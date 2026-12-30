@@ -1,5 +1,9 @@
 # compute-spec
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25794884.svg)](https://doi.org/10.5281/zenodo.25794884)
+
+Paper: https://doi.org/10.5281/zenodo.25794884
+
 Machine-checked error theorems for matrix products, written in Lean 4 with Mathlib.
 
 ## The goal
@@ -238,7 +242,19 @@ Apache License 2.0, see `LICENSE` and `NOTICE`.
 
 To cite (also in `CITATION.cff`):
 
-> Yoonsu Lee. An Accumulator That Is Never Wrong Without Saying So: Proved Arithmetic for bf16, from Theorem to Verilog. Version 1.0, December 30, 2026. https://github.com/Edward388/compute-spec
+> Yoonsu Lee. An Accumulator That Is Never Wrong Without Saying So: Proved Arithmetic for bf16, from Theorem to Verilog. Version 1.0, December 30, 2026. https://doi.org/10.5281/zenodo.25794884
+
+```bibtex
+@misc{lee2026accumulator,
+  author    = {Lee, Yoonsu},
+  title     = {{An Accumulator That Is Never Wrong Without Saying So: Proved Arithmetic for bf16, from Theorem to Verilog}},
+  year      = {2026},
+  publisher = {Zenodo},
+  version   = {v1.0},
+  doi       = {10.5281/zenodo.25794884},
+  url       = {https://doi.org/10.5281/zenodo.25794884}
+}
+```
 
 We hold no patents on this work and do not plan to file any. Related patents held by others exist; this license does not grant rights under them.
 Known to us: A. A. Jorgensen, US 9,817,662, US 10,540,143, US 11,023,230 and US 11,797,300. This list may be incomplete.

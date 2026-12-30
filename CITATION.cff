@@ -8,5 +8,6 @@ authors:
 repository-code: "https://github.com/Edward388/compute-spec"
 url: "https://yoonsulee.org/compute"
 version: 1.0.0
+doi: 10.5281/zenodo.25794884
 license: Apache-2.0
 date-released: 2026-12-30
