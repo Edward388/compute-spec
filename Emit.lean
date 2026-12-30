@@ -1,3 +1,6 @@
+import KC.Peak
+import KC.Up
+import KC.Out
 import KC.Unit
 
 /-!
@@ -129,6 +132,7 @@ def fields (k : String) (w ew : Nat) : List (String × Nat) := match k with
   | "fixed" => [("rr", w)]
   | "dual" => [("rr", 2 + w + ew)]
   | "plain" => [("rs", 1), ("rm", w), ("re", ew)]
+  | "peak" => [("rs", 1), ("rm", w), ("re", ew), ("rk", ew), ("rf", 1)]
   | _ => [("rs", 1), ("rm", w), ("re", ew), ("rf", 1)]
 
 /-- One step, for printing (`vOps`) and for computing (`natOps`) alike. -/
@@ -139,6 +143,10 @@ def next {β} (o : Ops β) (k : String) (w c ew J mw : Nat) {n : Nat} (mode : β
     [r.1.s, r.1.m, r.1.e, r.2.1.1, r.2.1.2, r.2.2.1, r.2.2.2]
   | "fixed" => [fixedStep o w (reg "rr") pr]
   | "dual" => [dual o w c ew J mw mode (reg "rr") pr]
+  | "peak" => let r := peakStep o w c ew J ⟨reg "rs", reg "rm", reg "re", reg "rf"⟩ (reg "rk") pl   -- largest scale kept (KC/Peak.lean)
+    [r.1.s, r.1.m, r.1.e, r.2, r.1.flag]
+  | "up" => let r := upStep o w c ew (J + 1) J ⟨reg "rs", reg "rm", reg "re", reg "rf"⟩ pl   -- scale only moves up (KC/Up.lean); J+1 bits for a shift of at most c
+    [r.s, r.m, r.e, r.flag]
   | _ => let r := step o w c ew J ⟨reg "rs", reg "rm", reg "re", if k == "plain" then o.lit 1 0 else reg "rf"⟩ pl
     [r.s, r.m, r.e] ++ if k == "plain" then [] else [r.flag]
 
@@ -248,6 +256,34 @@ partial def ulines (k : String) (n p x w c ew J : Nat) : IO Unit := do
     go
   go
 
+/-- The output circuit (KC/Out.lean), no registers. Outputs from the top: sign, exponent, fraction, and "not sure" (not for plain). -/
+def outV (ref : Bool) (k name : String) (w ew kb q x cb J off : Nat) : String :=
+  let ins := outIns k w ew kb
+  let vs := output vOps k w ew kb q x cb J off (fun s => .inp s ((ins.lookup s).getD 0))
+  let (names, str) := (vs.mapM V.emit : M _).run { ref := ref }
+  let bs := vs.map V.width
+  let nl := "\n"
+  s!"// Printed by Emit.lean: output circuit for {k}, w={w} ew={ew} K bits={kb} q={q} x={x} off={off}\nmodule {name}(\n" ++
+    ",\n".intercalate (ins.map (fun (s, b) => s!"  input [{b-1}:0] {s}") ++ [s!"  output [{bs.sum - 1}:0] out"]) ++ ");\n" ++ nl.intercalate str.ls.toList ++
+    String.join (((List.range vs.length).zip (bs.zip names)).map fun (i, b, v) => s!"\n  wire [{b-1}:0] q{i} = {v};") ++
+    "\n  assign out = {" ++ ", ".intercalate ((List.range vs.length).map fun i => s!"q{i}") ++ "};\nendmodule\n"
+
+/-- The same circuit on numbers: packed inputs in hexadecimal (first input on top), one per line. -/
+partial def outLines (k : String) (w ew kb q x cb J off : Nat) : IO Unit := do
+  let h ← IO.getStdin
+  let out ← IO.getStdout
+  let ins := outIns k w ew kb
+  let bs := (output vOps k w ew kb q x cb J off (fun s => .inp s ((ins.lookup s).getD 0))).map V.width
+  let rec go : IO Unit := do
+    let l ← h.getLine
+    if l.isEmpty then return
+    let v := l.trimAscii.toString.foldl (fun a ch => a * 16 + (if ch.isDigit then ch.toNat - 48 else ch.toNat - 87)) 0
+    let vals := (ins.foldr (fun (s, b) (r : List (String × Nat) × Nat) => ((s, r.2 % 2 ^ b) :: r.1, r.2 / 2 ^ b)) ([], v)).1
+    let r := output natOps k w ew kb q x cb J off (fun s => (vals.lookup s).getD 0)
+    out.putStrLn (String.ofList (Nat.toDigits 16 ((bs.zip r).foldl (fun a (b, y) => a * 2 ^ b + y) 0)))
+    go
+  go
+
 def main (args : List String) : IO Unit := do
   match args with
   | "verilog" :: name :: rest => match rest.map String.toNat! with
@@ -274,6 +310,18 @@ def main (args : List String) : IO Unit := do
   | "fields" :: k :: rest => match rest.map String.toNat! with
     | [w, ew] => for (s, b) in fields k w ew do IO.println s!"{s} {b}"
     | _ => throw (IO.userError "usage: emit fields KIND w ew")
+  | "out" :: k :: name :: rest => match rest.map String.toNat! with
+    | [w, ew, kb, q, x, cb, J, off] => IO.print (outV false k name w ew kb q x cb J off)
+    | _ => throw (IO.userError "usage: emit out KIND NAME w ew kb q x cb J off")
+  | "outref" :: k :: name :: rest => match rest.map String.toNat! with
+    | [w, ew, kb, q, x, cb, J, off] => IO.print (outV true k name w ew kb q x cb J off)
+    | _ => throw (IO.userError "usage: emit outref KIND NAME w ew kb q x cb J off")
+  | "outins" :: k :: rest => match rest.map String.toNat! with
+    | [w, ew, kb] => for (s, b) in outIns k w ew kb do IO.println s!"{s} {b}"
+    | _ => throw (IO.userError "usage: emit outins KIND w ew kb")
+  | "outlines" :: k :: rest => match rest.map String.toNat! with
+    | [w, ew, kb, q, x, cb, J, off] => outLines k w ew kb q x cb J off
+    | _ => throw (IO.userError "usage: emit outlines KIND w ew kb q x cb J off")
   | "part" :: k :: name :: rest => match rest.map String.toNat! with
     | [n, p, x, w, c, ew, J] => IO.print (partV k name n p x w c ew J)
     | _ => throw (IO.userError "usage: emit part KIND NAME n p x w c ew J")

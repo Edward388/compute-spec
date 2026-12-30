@@ -48,3 +48,8 @@
 'KC.Hw.bf16_passes36' depends on axioms: [propext, Classical.choice, Quot.sound]
 'KC.Hw.never_wrong_up' depends on axioms: [propext, Classical.choice, Quot.sound]
 'KC.Hw.bf16_sizesUp' depends on axioms: [propext, Quot.sound]
+'KC.Hw.finish_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KC.Hw.output_up' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KC.Hw.output_peak' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KC.Hw.output_flag' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KC.Hw.bf16_out' depends on axioms: [propext, Quot.sound]
