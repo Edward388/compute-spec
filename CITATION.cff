@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use this work, please cite it as below."
-title: "compute-spec: machine-checked error theorems for matrix products"
+title: "An Accumulator That Is Never Wrong Without Saying So: Proved Arithmetic for bf16, from Theorem to Verilog"
 type: software
 authors:
   - family-names: Lee
