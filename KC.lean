@@ -6,3 +6,6 @@ import KC.Width
 import KC.Sound
 import KC.Chain
 import KC.Circuit
+import KC.Unit
+import KC.Accum
+import KC.Fixed

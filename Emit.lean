@@ -1,4 +1,4 @@
-import KC.Circuit
+import KC.Unit
 
 /-!
 Prints the circuit of `KC/Circuit.lean` as Verilog, and evaluates the same definition on numbers.
@@ -27,25 +27,38 @@ def vOps : Ops V where
   eq := bin "==" 1
   lt := bin "<" 1
 
-abbrev M := StateM (Std.HashMap String String × Array String)
-partial def V.emit : V → M String
-  | .inp n _ => pure n
-  | .op _ s [] => pure s
-  | .op w s as => do
-    let xs ← as.mapM V.emit
-    let rhs := match s, xs with
-      | "max", [a, b] => s!"({a} > {b}) ? {a} : {b}"
-      | "mux", [c, a, b] => s!"({c} != 0) ? {a} : {b}"
-      | s, [a, b] => s!"{a} {s} {b}"
-      | s, _ => s
-    let key := s!"{w}|{rhs}"
-    let (m, ls) ← get
-    match m[key]? with
-    | some x => pure x
-    | none =>
-      let x := s!"t{m.size}"
-      set (m.insert key x, ls.push s!"  wire [{w-1}:0] {x} = {rhs};")
-      pure x
+/-- Printed lines, known expressions, and names of nodes already visited (by address: the expression is a graph
+with much sharing, and walking it as a tree would take exponential time). -/
+structure St where
+  m : Std.HashMap String String := {}
+  ls : Array String := #[]
+  seen : Std.HashMap USize String := {}
+  keep : Array V := #[]
+abbrev M := StateM St
+unsafe def V.emitU (v : V) : M String := do
+  let a := ptrAddrUnsafe v
+  if let some x := (← get).seen[a]? then return x
+  let x ← match v with
+    | .inp n _ => pure n
+    | .op _ s [] => pure s
+    | .op w s as => do
+      let mut xs : List String := []
+      for b in as do xs := xs ++ [← V.emitU b]
+      let rhs := match s, xs with
+        | "max", [a, b] => s!"({a} > {b}) ? {a} : {b}"
+        | "mux", [c, a, b] => s!"({c} != 0) ? {a} : {b}"
+        | s, [a, b] => s!"{a} {s} {b}"
+        | s, _ => s
+      let key := s!"{w}|{rhs}"
+      match (← get).m[key]? with
+      | some x => pure x
+      | none =>
+        let x := s!"t{(← get).m.size}"
+        modify fun st => { st with m := st.m.insert key x, ls := st.ls.push s!"  wire [{w-1}:0] {x} = {rhs};" }
+        pure x
+  modify fun st => { st with seen := st.seen.insert a x, keep := st.keep.push v }
+  return x
+@[implemented_by V.emitU] opaque V.emit (v : V) : M String
 
 /-- Two operands per product. -/
 def design {β} (o : Ops β) (p x : Nat) (g : Cfg) {n : Nat} (a b : Fin n → Num β) : Out β :=
@@ -58,7 +71,8 @@ def verilog (name : String) (n p x w c : Nat) : String :=
   let g := cfg p x w c
   let r := design vOps p x g (inp "a") (inp "b")
   let go : M (List String) := [r.neg, r.mag, r.exp, r.lostPos, r.lostNeg].mapM V.emit
-  let (outs, (_, ls)) := go.run ({}, #[])
+  let (outs, st) := go.run {}
+  let ls := st.ls
   let ports := (List.range n).flatMap fun i => ["a", "b"].flatMap fun z =>
     [s!"  input {z}s{i}", s!"  input [{p-1}:0] {z}m{i}", s!"  input [{x-1}:0] {z}e{i}"]
   let ops := [("neg", 1), ("mag", w + c), ("exp", x + 1), ("lost_pos", 1), ("lost_neg", 1)]
@@ -81,11 +95,37 @@ def table (n p x w c lo hi : Nat) : IO Unit := do
     if buf.length > 100000 then out.putStr buf; buf := ""
   out.putStr buf
 
+/-- Whole units with clocked registers: inputs and state are registered, so every path is register to register.
+`k` is the kind: plain, flag, loss, fixed, dual. For `fixed`, `w` is the full two's complement width. -/
+def unitV (k name : String) (n p x w c ew J : Nat) : String :=
+  let inp (z : String) (i : Fin n) : Num V := ⟨.inp s!"{z}s{i}" 1, .inp s!"{z}m{i}" p, .inp s!"{z}e{i}" x⟩
+  let pr : Fin n → Num V := fun i => prod vOps p x (inp "a" i) (inp "b" i)
+  let pl := fun i => place vOps w (2 * p) (pr i)
+  let a : Acc V := ⟨.inp "rs" 1, .inp "rm" w, .inp "re" ew, .inp "rf" 1⟩
+  let regs : List (String × Nat × V) := match k with
+    | "loss" => let r := lossStep vOps w c ew J a.num (.inp "pm" 8, .inp "pe" ew) (.inp "nm" 8, .inp "ne" ew) pl
+      [("rs", 1, r.1.s), ("rm", w, r.1.m), ("re", ew, r.1.e), ("pm", 8, r.2.1.1), ("pe", ew, r.2.1.2), ("nm", 8, r.2.2.1), ("ne", ew, r.2.2.2)]
+    | "fixed" => [("rr", w, fixedStep vOps w (.inp "rr" w) pr)]
+    | "dual" => [("rr", 2 + w + ew, dual vOps w c ew J (2 * p) (.inp "mode" 1) (.inp "rr" (2 + w + ew)) pr)]
+    | _ => let r := step vOps w c ew J a pl
+      [("rs", 1, r.s), ("rm", w, r.m), ("re", ew, r.e)] ++ if k == "flag" then [("rf", 1, r.flag)] else []
+  let (outs, st) := ((regs.map (·.2.2)).mapM V.emit : M _).run {}
+  let ins := (List.range n).flatMap (fun i => ["a", "b"].flatMap fun z => [(s!"{z}s{i}", 1), (s!"{z}m{i}", p), (s!"{z}e{i}", x)]) ++
+    (if k == "dual" then [("mode", 1)] else [])
+  let nl := "\n"
+  s!"// Printed by Emit.lean: {k} n={n} p={p} exponent bits={x} w={w} c={c} register exponent bits={ew}; register bits={(regs.map (·.2.1)).sum}\n// SPDX-License-Identifier: Apache-2.0   Copyright 2026 Yoonsu Lee   https://github.com/Edward388/compute-spec\nmodule {name}(\n  input clk, input rst,\n" ++
+    (",\n".intercalate (ins.map (fun (s, b) => s!"  input [{b-1}:0] i_{s}") ++ regs.map (fun (s, b, _) => s!"  output reg [{b-1}:0] {s}"))) ++ ");\n" ++
+    nl.intercalate (ins.map fun (s, b) => s!"  reg [{b-1}:0] {s}; always @(posedge clk) {s} <= i_{s};") ++ nl ++ nl.intercalate st.ls.toList ++ nl ++
+    nl.intercalate ((regs.zip outs).map fun ((s, b, _), v) => s!"  always @(posedge clk) {s} <= rst ? {b}'d0 : {v};") ++ "\nendmodule\n"
+
 def main (args : List String) : IO Unit := do
   match args with
   | "verilog" :: name :: rest => match rest.map String.toNat! with
     | [n, p, x, w, c] => IO.print (verilog name n p x w c)
     | _ => throw (IO.userError "usage")
+  | "unit" :: k :: name :: rest => match rest.map String.toNat! with
+    | [n, p, x, w, c, ew, J] => IO.print (unitV k name n p x w c ew J)
+    | _ => throw (IO.userError "usage: emit unit KIND NAME n p x w c ew J")
   | "table" :: rest => match rest.map String.toNat! with
     | [n, p, x, w, c, lo, hi] => table n p x w c lo hi
     | _ => throw (IO.userError "usage")

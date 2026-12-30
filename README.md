@@ -16,7 +16,7 @@ We build it from the bottom up, and each stage has to work before the next one s
 | 4. Many chips | The same connection for NVIDIA and AMD | One program, several chips, each answer with its certificate | planned |
 | 5. Community | Chips and operations added by others | Someone outside the project adds one | planned |
 
-Left in stage 1: the circuit theorem for many blocks, checking the bf16 Verilog, and synthesis to measure area.
+Left in stage 1: the error bound for flagged results, checking the bf16 Verilog, and synthesis to measure area.
 
 ## Open to everyone
 
@@ -33,7 +33,7 @@ Related patents held by others exist, and our license does not grant rights unde
 
 ## Where this repository stands
 
-**So far this is a reference specification, a set of theorems and a circuit for one block, written in Lean. No kernel on any real chip has
+**So far this is a reference specification, a set of theorems and a circuit, written in Lean. No kernel on any real chip has
 been certified with it.**
 
 ## What is proved
@@ -77,8 +77,34 @@ The circuit is defined from adders, shifters, comparators and multiplexers with 
 | `KC.Hw.block_exact` | If the window covers all exponents, the circuit's output is the exact sum. |
 | `KC.Hw.prod_val` | The multiplier in front of it is exact. |
 
-**The circuit proof covers one block.** Taking over an earlier sum, moving the scale and passing the flag on
-from block to block are not covered by a circuit theorem yet.
+### The whole unit: many blocks, one flag (`KC/Unit.lean`, `KC/Accum.lean`)
+
+The register holds a sign, `w` significand bits, an exponent and one flag. Each step lines up the old sum and `n`
+products, adds, and brings the sum back to `w` bits. Carry bits exist only inside the adder.
+
+| Theorem | Statement |
+|---|---|
+| `KC.Hw.unit_exact` | After any number of blocks, up to the product count the exponent field has room for: if the flag is 0, the register holds the exact sum of all products. Bits cut while lining up and bits cut when the sum is brought back to `w` bits are both covered. |
+| `KC.Hw.flag_stays` | A raised flag is never lowered by later blocks. |
+| `KC.Hw.bf16_sizes36`, `KC.Hw.bf16_sizes38` | The conditions hold for bf16 with windows of 36 and 38 bits, 8 products per step and up to 2^20 products. |
+
+**What this does not cover:** when the flag is 1, software has to use an error bound. The circuit theorem does not give that bound yet.
+
+### 8-bit formats on a fixed grid (`KC/Fixed.lean`)
+
+For E4M3 the grid can stay at the smallest product, 2^-18, and nothing is cut. Then only the number of products matters.
+
+| Theorem | Statement |
+|---|---|
+| `KC.Hw.e4m3_fixed_iff` | A two's complement register of `W` bits, sign included, shows the exact sum of `n` products for every input **if and only if** `n * 229376^2 < 2^(W-1)`. |
+| `KC.Hw.e4m3_49`, `_50`, `_51` | 49 bits: up to 5,349 products. 50 bits: 10,699. 51 bits: 21,399. |
+| `KC.Hw.e4m3_blocks` | The same count applies to the total over many blocks. |
+
+Assumed: both operands are finite E4M3 numbers, no infinity and no NaN. Exact fixed-point accumulators for 8-bit formats are earlier
+work: Desrentes, Dupont de Dinechin and Le Maire, DSD 2023 (cited above), who use 64 bits and leave room for about 4,000 products.
+Our share is the machine-checked count. `dual` in `KC/Unit.lean`, one register for both modes, has no theorem yet.
+
+### Verilog
 
 `Emit.lean` prints the same definition as Verilog. **The printing is not proved.** It was checked by comparing the
 Lean definition with the simulated Verilog on every input of four small configurations: `check/compare.sh`,
@@ -113,7 +139,7 @@ about this kind of test, not a claim to the idea.
 - **`flags_never_wrong`:** the flags are assumed to be raised whenever something was lost from a positive or
   a negative term, the grid and the number of terms are known, the sum of cut terms is exact, the output
   rounding is monotone, and the interval is computed exactly. `KC.Hw.flags_ok` proves
-  that the circuit in `KC/Circuit.lean` raises its flags this way, for one block.
+  that the circuit in `KC/Circuit.lean` raises its flags this way for one block; `KC.Hw.unit_exact` covers many blocks with one flag.
 - **The circuit:** `natOps` is taken to say what the gates do, and inputs are taken to fit their widths. Timing, resets
   and physical faults are outside the model.
 - NaN, infinity and signed zero are not modelled.
