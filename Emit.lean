@@ -122,6 +122,32 @@ def table (n p x w c lo hi : Nat) : IO Unit := do
     if buf.length > 100000 then out.putStr buf; buf := ""
   out.putStr buf
 
+/-- Registers of each kind, first one at the top of the packed word. The ONLY place where register widths are written.
+`next` gives their next values in the same order; the printers refuse to print if a width differs from the width of the Lean expression. -/
+def fields (k : String) (w ew : Nat) : List (String × Nat) := match k with
+  | "loss" => [("rs", 1), ("rm", w), ("re", ew), ("pm", 8), ("pe", ew), ("nm", 8), ("ne", ew)]
+  | "fixed" => [("rr", w)]
+  | "dual" => [("rr", 2 + w + ew)]
+  | "plain" => [("rs", 1), ("rm", w), ("re", ew)]
+  | _ => [("rs", 1), ("rm", w), ("re", ew), ("rf", 1)]
+
+/-- One step, for printing (`vOps`) and for computing (`natOps`) alike. -/
+def next {β} (o : Ops β) (k : String) (w c ew J mw : Nat) {n : Nat} (mode : β) (reg : String → β) (pr : Fin n → Num β) : List β :=
+  let pl := fun i => place o w mw (pr i)
+  match k with
+  | "loss" => let r := lossStep o w c ew J ⟨reg "rs", reg "rm", reg "re"⟩ (reg "pm", reg "pe") (reg "nm", reg "ne") pl
+    [r.1.s, r.1.m, r.1.e, r.2.1.1, r.2.1.2, r.2.2.1, r.2.2.2]
+  | "fixed" => [fixedStep o w (reg "rr") pr]
+  | "dual" => [dual o w c ew J mw mode (reg "rr") pr]
+  | _ => let r := step o w c ew J ⟨reg "rs", reg "rm", reg "re", if k == "plain" then o.lit 1 0 else reg "rf"⟩ pl
+    [r.s, r.m, r.e] ++ if k == "plain" then [] else [r.flag]
+
+def nextV (k : String) (w c ew J mw : Nat) {n : Nat} (pr : Fin n → Num V) : List (String × Nat × V) :=
+  let f := fields k w ew
+  let v := next vOps k w c ew J mw (.inp "mode" 1) (fun s => .inp s ((f.lookup s).getD 0)) pr
+  if f.map (·.2) == v.map V.width then (f.zip v).map fun ((s, b), x) => (s, b, x)
+  else panic! s!"register widths {f} differ from expression widths {v.map V.width}"
+
 /-- Whole units with clocked registers: inputs and state are registered, so every path is register to register.
 `k` is the kind: plain, flag, loss, fixed, dual. For `fixed`, `w` is the full two's complement width. -/
 -- `accOnly`: the products come in from outside, so the multipliers are not part of the module.
@@ -129,15 +155,7 @@ def unitV (accOnly : Bool) (k name : String) (n p x w c ew J : Nat) : String :=
   let inp (z : String) (i : Fin n) : Num V := ⟨.inp s!"{z}s{i}" 1, .inp s!"{z}m{i}" p, .inp s!"{z}e{i}" x⟩
   let pr : Fin n → Num V := fun i => if accOnly then ⟨.inp s!"xs{i}" 1, .inp s!"xm{i}" (2 * p), .inp s!"xe{i}" (x + 1)⟩
     else prod vOps p x (inp "a" i) (inp "b" i)
-  let pl := fun i => place vOps w (2 * p) (pr i)
-  let a : Acc V := ⟨.inp "rs" 1, .inp "rm" w, .inp "re" ew, .inp "rf" 1⟩
-  let regs : List (String × Nat × V) := match k with
-    | "loss" => let r := lossStep vOps w c ew J a.num (.inp "pm" 8, .inp "pe" ew) (.inp "nm" 8, .inp "ne" ew) pl
-      [("rs", 1, r.1.s), ("rm", w, r.1.m), ("re", ew, r.1.e), ("pm", 8, r.2.1.1), ("pe", ew, r.2.1.2), ("nm", 8, r.2.2.1), ("ne", ew, r.2.2.2)]
-    | "fixed" => [("rr", w, fixedStep vOps w (.inp "rr" w) pr)]
-    | "dual" => [("rr", 2 + w + ew, dual vOps w c ew J (2 * p) (.inp "mode" 1) (.inp "rr" (2 + w + ew)) pr)]
-    | _ => let r := step vOps w c ew J a pl
-      [("rs", 1, r.s), ("rm", w, r.m), ("re", ew, r.e)] ++ if k == "flag" then [("rf", 1, r.flag)] else []
+  let regs := nextV k w c ew J (2 * p) pr
   let (outs, st) := ((regs.map (·.2.2)).mapM V.emit : M _).run {}
   let ins := (if accOnly then (List.range n).flatMap fun i => [(s!"xs{i}", 1), (s!"xm{i}", 2 * p), (s!"xe{i}", x + 1)] else
     (List.range n).flatMap fun i => ["a", "b"].flatMap fun z => [(s!"{z}s{i}", 1), (s!"{z}m{i}", p), (s!"{z}e{i}", x)]) ++
@@ -188,36 +206,47 @@ def partV (k name : String) (n p x w c ew J : Nat) : String :=
 def combV (ref : Bool) (k name : String) (n p x w c ew J : Nat) : String :=
   let inp (z : String) (i : Fin n) : Num V := ⟨.inp s!"{z}s{i}" 1, .inp s!"{z}m{i}" p, .inp s!"{z}e{i}" x⟩
   let pr : Fin n → Num V := fun i => prod vOps p x (inp "a" i) (inp "b" i)
-  let pl := fun i => place vOps w (2 * p) (pr i)
   let ins := (List.range n).flatMap (fun i => ["a", "b"].flatMap fun z => [(s!"{z}e{i}", x), (s!"{z}m{i}", p), (s!"{z}s{i}", 1)])
-  let r := step vOps w c ew J ⟨.inp "rs" 1, .inp "rm" w, .inp "re" ew, .inp "rf" 1⟩ pl
-  let (st, outs) : List (String × Nat) × List (Nat × V) := match k with
-    | "fixed" => ([("rr", w)], [(w, fixedStep vOps w (.inp "rr" w) pr)])
-    | "dual" => ([("mode", 1), ("rr", 2 + w + ew)], [(2 + w + ew, dual vOps w c ew J (2 * p) (.inp "mode" 1) (.inp "rr" (2 + w + ew)) pr)])
-    | "loss" => let q := lossStep vOps w c ew J ⟨.inp "rs" 1, .inp "rm" w, .inp "re" ew⟩ (.inp "pm" 8, .inp "pe" ew) (.inp "nm" 8, .inp "ne" ew) pl
-      ([("rs", 1), ("rm", w), ("re", ew), ("pm", 8), ("pe", ew), ("nm", 8), ("ne", ew)],
-        [(1, q.1.s), (w, q.1.m), (ew, q.1.e), (8, q.2.1.1), (ew, q.2.1.2), (8, q.2.2.1), (ew, q.2.2.2)])
-    | _ => ([("rf", 1), ("re", ew), ("rm", w), ("rs", 1)], [(1, r.s), (w, r.m), (ew, r.e), (1, r.flag)])
+  let regs := nextV k w c ew J (2 * p) pr
+  let st := (if k == "dual" then [("mode", 1)] else []) ++ regs.map fun (s, b, _) => (s, b)
+  let outs := regs.map (·.2)
   let (names, str) := ((outs.map (·.2)).mapM V.emit : M _).run { ref := ref }
   let nl := "\n"
   s!"// Printed by Emit.lean: {k}, one step without registers, n={n} p={p} exponent bits={x} w={w} c={c} register exponent bits={ew} J={J}\nmodule {name}(\n" ++
     ",\n".intercalate ((ins ++ st).map (fun (s, b) => s!"  input [{b-1}:0] {s}") ++ [s!"  output [{(outs.map (·.1)).sum - 1}:0] out"]) ++ ");\n" ++ nl.intercalate str.ls.toList ++
-    "\n  assign out = {" ++ ", ".intercalate names ++ "};\nendmodule\n"
+    -- every field is first cut to its register width, so that the packed output has the stated layout
+    String.join (((List.range outs.length).zip (outs.zip names)).map fun (i, (b, _), v) => s!"\n  wire [{b-1}:0] q{i} = {v};") ++
+    "\n  assign out = {" ++ ", ".intercalate ((List.range outs.length).map fun i => s!"q{i}") ++ "};\nendmodule\n"
 
-/-- Input number `k`: operands as in `decode`, then the register: flag, exponent, significand, sign from low to high. -/
+/-- One step computed by Lean. `q` packs the input: operands as in `decode`, above them the registers with the last field lowest.
+The result packs the registers the same way. -/
+def stepNat (k : String) (n p x w c ew J q : Nat) : Nat :=
+  let pr := fun i : Fin n => prod natOps p x (decode p x q (2 * i)) (decode p x q (2 * i + 1))
+  let f := fields k w ew
+  let v := q / 2 ^ (2 * n * (1 + p + x))
+  let vals := (f.foldr (fun (s, b) (r : List (String × Nat) × Nat) => ((s, r.2 % 2 ^ b) :: r.1, r.2 / 2 ^ b)) ([], v)).1
+  let out := next natOps k w c ew J (2 * p) 0 (fun s => (vals.lookup s).getD 0) pr
+  (f.zip out).foldl (fun a ((_, b), y) => a * 2 ^ b + y) 0
+
 def utable (k : String) (n p x w c ew J lo hi : Nat) : IO Unit := do
   let out ← IO.getStdout
   let mut buf := ""
-  let B := 2 * n * (1 + p + x)
   for q in [lo:hi] do
-    let pr := fun i : Fin n => prod natOps p x (decode p x q (2 * i)) (decode p x q (2 * i + 1))
-    let v := q / 2 ^ B
-    let y := if k == "fixed" then fixedStep natOps w (v % 2 ^ w) pr else
-      let r := step natOps w c ew J ⟨v / 2 ^ (1 + ew + w) % 2, v / 2 ^ (1 + ew) % 2 ^ w, v / 2 % 2 ^ ew, v % 2⟩ (fun i => place natOps w (2 * p) (pr i))
-      ((r.s * 2 ^ w + r.m) * 2 ^ ew + r.e) * 2 + r.flag
-    buf := buf ++ s!"{y}\n"
+    buf := buf ++ s!"{stepNat k n p x w c ew J q}\n"
     if buf.length > 100000 then out.putStr buf; buf := ""
   out.putStr buf
+
+/-- Packed inputs in hexadecimal, one per line on standard input; one packed result per line. -/
+partial def ulines (k : String) (n p x w c ew J : Nat) : IO Unit := do
+  let h ← IO.getStdin
+  let out ← IO.getStdout
+  let rec go : IO Unit := do
+    let l ← h.getLine
+    if l.isEmpty then return
+    let q := l.trimAscii.toString.foldl (fun a ch => a * 16 + (if ch.isDigit then ch.toNat - 48 else ch.toNat - 87)) 0
+    out.putStrLn (String.ofList (Nat.toDigits 16 (stepNat k n p x w c ew J q)))
+    go
+  go
 
 def main (args : List String) : IO Unit := do
   match args with
@@ -239,6 +268,12 @@ def main (args : List String) : IO Unit := do
   | "utable" :: k :: rest => match rest.map String.toNat! with
     | [n, p, x, w, c, ew, J, lo, hi] => utable k n p x w c ew J lo hi
     | _ => throw (IO.userError "usage: emit utable KIND n p x w c ew J lo hi")
+  | "ulines" :: k :: rest => match rest.map String.toNat! with
+    | [n, p, x, w, c, ew, J] => ulines k n p x w c ew J
+    | _ => throw (IO.userError "usage: emit ulines KIND n p x w c ew J < inputs")
+  | "fields" :: k :: rest => match rest.map String.toNat! with
+    | [w, ew] => for (s, b) in fields k w ew do IO.println s!"{s} {b}"
+    | _ => throw (IO.userError "usage: emit fields KIND w ew")
   | "part" :: k :: name :: rest => match rest.map String.toNat! with
     | [n, p, x, w, c, ew, J] => IO.print (partV k name n p x w c ew J)
     | _ => throw (IO.userError "usage: emit part KIND NAME n p x w c ew J")

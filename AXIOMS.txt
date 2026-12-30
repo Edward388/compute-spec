@@ -31,3 +31,5 @@
 'KC.Hw.place_val' depends on axioms: [propext, Classical.choice, Quot.sound]
 'KC.Hw.bf16_sizes36' depends on axioms: [propext, Classical.choice, Quot.sound]
 'KC.Hw.unit_never_wrong' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KC.Hw.fold_add_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KC.Hw.tree_eq_fold' depends on axioms: [propext, Classical.choice, Quot.sound]

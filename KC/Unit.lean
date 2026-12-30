@@ -97,7 +97,9 @@ def lossAdd (ew : ℕ) (L : β × β) (count top q e2 : β) : β × β :=
   let E := o.max ew el (o.max ew et eq')
   let s := o.add 10 (ceilShr o 10 L.1 (o.sub ew E el)) (o.add 10 (ceilShr o 10 (o.shl 10 count (o.lit 32 4)) (o.sub ew E et))
     (ceilShr o 10 (o.shl 10 q (o.lit 32 7)) (o.sub ew E eq')))
-  halve o ew (halve o ew (halve o ew (s, E)))
+  -- s is at most 255 + 31*16 + 128 = 879, so after three halvings at most 220: the cut to 8 bits drops zeros only
+  let r := halve o ew (halve o ew (halve o ew (s, E)))
+  (o.shr 8 r.1 (o.lit 32 0), r.2)
 
 /-- For comparison: two loss registers (8 significand and `ew` exponent bits each), one per direction, no flag. -/
 def lossStep (w c ew J : ℕ) {n : ℕ} (a : Num β) (P N : β × β) (t : Fin n → Num β) : Num β × (β × β) × (β × β) :=

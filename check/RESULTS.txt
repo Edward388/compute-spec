@@ -22,4 +22,23 @@ flag  1 2 1 4 1 3 2      131072     131072            0      93264   PASS
 flag  2 1 1 3 2 3 2     1048576    1048576            0     716752   PASS
 fixed 2 1 1 8           1048576    1048576            0     524288   PASS
 flag  1 2 1 4 1 3 2      131072     131072        14608      93264   FAIL, as it should (one bit broken on purpose)
-Not checked: bf16 sizes.
+
+bf16 sizes: equivalence checked (check/equivalence.sh), not run on all inputs. Yosys 0.38+92 with its ABC. Printed Verilog against the reference text, one step, 8 products.
+Two ways: "lines" (each form of line by SAT, multipliers on all 65,536 inputs) and "whole" (multipliers on all inputs, everything else at once with ABC cec).
+design                    lines: forms with no differing input   whole
+flag  w=34                121 of 121                             no differing input
+flag  w=36                125 of 125                             no differing input
+flag  w=38                129 of 129                             no differing input
+flag  w=40                133 of 133                             no differing input
+flag  w=42                137 of 137                             not run
+loss  w=22                112 of 112                             no differing input
+loss  w=24                116 of 116                             no differing input
+loss  w=26                120 of 120                             no differing input
+loss  w=28                124 of 124                             no differing input
+loss  w=30                128 of 128                             no differing input
+dual  w=36                140 of 140                             no differing input
+fixed W=50 (E4M3)         8 of 8                                 not run
+flag  w=36, broken        125 of 126, 1 different, as it should  different, as it should
+loss  w=24, broken        not run                                different, as it should
+No check ran into the time limit. An earlier attempt with Yosys equiv_simple on the whole circuit did not get past the adders and was stopped.
+What is trusted: the reference text says what natOps says (compared with Lean on all inputs in the small sizes above), Yosys, ABC and Icarus Verilog.

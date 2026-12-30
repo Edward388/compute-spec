@@ -16,7 +16,7 @@ We build it from the bottom up, and each stage has to work before the next one s
 | 4. Many chips | The same connection for NVIDIA and AMD | One program, several chips, each answer with its certificate | planned |
 | 5. Community | Chips and operations added by others | Someone outside the project adds one | planned |
 
-Left in stage 1: checking the bf16 Verilog, and synthesis to measure area and choose the main design.
+Left in stage 1: synthesis to measure area and choose the main design.
 
 ## Open to everyone
 
@@ -120,7 +120,14 @@ Our share is the machine-checked count. `dual` in `KC/Unit.lean`, one register f
 
 `Emit.lean` prints the same definition as Verilog. **The printing is not proved.** It was checked by comparing the Lean definition with the
 simulated Verilog on every input of small configurations: four for one block (`check/compare.sh`), and for one whole step, on every input and every register content
-(`check/compare_unit.sh`). Results are in `check/RESULTS.txt`. The Verilog for bf16 has not been checked.
+(`check/compare_unit.sh`). Results are in `check/RESULTS.txt`.
+
+For bf16 there are far too many inputs to try. There the printed Verilog was **equivalence checked** against a second printout in which every bit width is spelled out:
+`check/equivalence.sh`. Two ways, line by line with SAT and the whole step at once with ABC, both find no differing input for windows of 34 to 40 bits. This is a check
+by tools, not a Lean proof: it trusts Yosys, ABC, Icarus Verilog and the second printer.
+
+`KC/Order.lean` proves that a fixed-width adder gives the same bits for every order and every tree of additions (`fold_add_order`, `tree_eq_fold`), which is what lets a
+synthesis tool rearrange the sum.
 
 The width of the full range is not ours: O. Desrentes, B. Dupont de Dinechin and F. de Dinechin, "Exact Fused
 Dot Product Add Operators", ARITH 2023, [doi:10.1109/ARITH58626.2023.00016](https://doi.org/10.1109/ARITH58626.2023.00016),
@@ -154,6 +161,7 @@ about this kind of test, not a claim to the idea.
   that the circuit in `KC/Circuit.lean` raises its flags this way for one block; `KC.Hw.unit_exact` covers many blocks with one flag.
 - **The circuit:** `natOps` is taken to say what the gates do, and inputs are taken to fit their widths. Timing, resets
   and physical faults are outside the model.
+- The printed Verilog, the synthesis tools and the clocking are outside the proofs; see "Verilog" above.
 - NaN, infinity and signed zero are not modelled.
 
 ## Build
