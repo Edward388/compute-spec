@@ -1,0 +1,504 @@
+PART model Qwen/Qwen3-0.6B seed 0 line 0 flag w 36 outputs 14184 undecided 41 wrong 0 outside 0 flag 4605 passes {"2": 41} recomputed_wrong 0
+LEN model Qwen/Qwen3-0.6B seed 0 line 0 flag w 36 length 1024 outputs 10152 undecided 7 wrong 0
+LEN model Qwen/Qwen3-0.6B seed 0 line 0 flag w 36 length 2048 outputs 2016 undecided 6 wrong 0
+LEN model Qwen/Qwen3-0.6B seed 0 line 0 flag w 36 length 3072 outputs 2016 undecided 28 wrong 0
+PART model Qwen/Qwen3-0.6B seed 0 line 0 flag w 38 outputs 14184 undecided 5 wrong 0 outside 0 flag 2365 passes {"2": 5} recomputed_wrong 0
+PART model Qwen/Qwen3-0.6B seed 0 line 0 flag w 40 outputs 14184 undecided 1 wrong 0 outside 0 flag 1053 passes {"2": 1} recomputed_wrong 0
+LEN model Qwen/Qwen3-0.6B seed 0 line 0 flag w 38 length 1024 outputs 10152 undecided 3 wrong 0
+LEN model Qwen/Qwen3-0.6B seed 0 line 0 flag w 38 length 2048 outputs 2016 undecided 0 wrong 0
+LEN model Qwen/Qwen3-0.6B seed 0 line 0 flag w 38 length 3072 outputs 2016 undecided 2 wrong 0
+LEN model Qwen/Qwen3-0.6B seed 0 line 0 flag w 40 length 1024 outputs 10152 undecided 0 wrong 0
+LEN model Qwen/Qwen3-0.6B seed 0 line 0 flag w 40 length 2048 outputs 2016 undecided 0 wrong 0
+LEN model Qwen/Qwen3-0.6B seed 0 line 0 flag w 40 length 3072 outputs 2016 undecided 1 wrong 0
+PART last Qwen/Qwen3-0.6B seed 0 line 0 flag w 36 outputs 14184 undecided 47 wrong 0 outside 0 flag 4403 passes {"2": 47} recomputed_wrong 0
+LEN last Qwen/Qwen3-0.6B seed 0 line 0 flag w 36 length 1024 outputs 10152 undecided 11 wrong 0
+LEN last Qwen/Qwen3-0.6B seed 0 line 0 flag w 36 length 2048 outputs 2016 undecided 6 wrong 0
+LEN last Qwen/Qwen3-0.6B seed 0 line 0 flag w 36 length 3072 outputs 2016 undecided 30 wrong 0
+PART last Qwen/Qwen3-0.6B seed 0 line 0 flag w 38 outputs 14184 undecided 5 wrong 0 outside 0 flag 2264 passes {"2": 5} recomputed_wrong 0
+PART last Qwen/Qwen3-0.6B seed 0 line 0 flag w 40 outputs 14184 undecided 0 wrong 0 outside 0 flag 1014 passes {} recomputed_wrong 0
+LEN last Qwen/Qwen3-0.6B seed 0 line 0 flag w 38 length 1024 outputs 10152 undecided 2 wrong 0
+LEN last Qwen/Qwen3-0.6B seed 0 line 0 flag w 38 length 2048 outputs 2016 undecided 0 wrong 0
+LEN last Qwen/Qwen3-0.6B seed 0 line 0 flag w 38 length 3072 outputs 2016 undecided 3 wrong 0
+LEN last Qwen/Qwen3-0.6B seed 0 line 0 flag w 40 length 1024 outputs 10152 undecided 0 wrong 0
+LEN last Qwen/Qwen3-0.6B seed 0 line 0 flag w 40 length 2048 outputs 2016 undecided 0 wrong 0
+LEN last Qwen/Qwen3-0.6B seed 0 line 0 flag w 40 length 3072 outputs 2016 undecided 0 wrong 0
+PART cancel Qwen/Qwen3-0.6B seed 0 line 0 flag w 36 outputs 14184 undecided 93 wrong 0 outside 0 flag 7988 passes {"2": 91, "3": 2} recomputed_wrong 0
+LEN cancel Qwen/Qwen3-0.6B seed 0 line 0 flag w 36 length 1024 outputs 10152 undecided 22 wrong 0
+LEN cancel Qwen/Qwen3-0.6B seed 0 line 0 flag w 36 length 2048 outputs 2016 undecided 29 wrong 0
+LEN cancel Qwen/Qwen3-0.6B seed 0 line 0 flag w 36 length 3072 outputs 2016 undecided 42 wrong 0
+PART cancel Qwen/Qwen3-0.6B seed 0 line 0 flag w 38 outputs 14184 undecided 15 wrong 0 outside 0 flag 5396 passes {"2": 15} recomputed_wrong 0
+PART cancel Qwen/Qwen3-0.6B seed 0 line 0 flag w 40 outputs 14184 undecided 3 wrong 0 outside 0 flag 2866 passes {"2": 3} recomputed_wrong 0
+LEN cancel Qwen/Qwen3-0.6B seed 0 line 0 flag w 38 length 1024 outputs 10152 undecided 4 wrong 0
+LEN cancel Qwen/Qwen3-0.6B seed 0 line 0 flag w 38 length 2048 outputs 2016 undecided 5 wrong 0
+LEN cancel Qwen/Qwen3-0.6B seed 0 line 0 flag w 38 length 3072 outputs 2016 undecided 6 wrong 0
+LEN cancel Qwen/Qwen3-0.6B seed 0 line 0 flag w 40 length 1024 outputs 10152 undecided 0 wrong 0
+LEN cancel Qwen/Qwen3-0.6B seed 0 line 0 flag w 40 length 2048 outputs 2016 undecided 1 wrong 0
+LEN cancel Qwen/Qwen3-0.6B seed 0 line 0 flag w 40 length 3072 outputs 2016 undecided 2 wrong 0
+PART model Qwen/Qwen3-1.7B seed 0 line 0 flag w 38 outputs 14184 undecided 34 wrong 0 outside 0 flag 3706 passes {"2": 34} recomputed_wrong 0
+PART model Qwen/Qwen3-1.7B seed 0 line 0 flag w 40 outputs 14184 undecided 6 wrong 0 outside 0 flag 1887 passes {"2": 6} recomputed_wrong 0
+LEN model Qwen/Qwen3-1.7B seed 0 line 0 flag w 38 length 2048 outputs 12168 undecided 10 wrong 0
+LEN model Qwen/Qwen3-1.7B seed 0 line 0 flag w 38 length 6144 outputs 2016 undecided 24 wrong 0
+LEN model Qwen/Qwen3-1.7B seed 0 line 0 flag w 40 length 2048 outputs 12168 undecided 2 wrong 0
+LEN model Qwen/Qwen3-1.7B seed 0 line 0 flag w 40 length 6144 outputs 2016 undecided 4 wrong 0
+PART pair Qwen/Qwen3-0.6B seed 0 line 0 flag w 38 outputs 14184 undecided 372 wrong 0 outside 0 flag 12557 passes {"2": 316, "3": 56} recomputed_wrong 0
+PART pair Qwen/Qwen3-0.6B seed 0 line 0 flag w 40 outputs 14184 undecided 87 wrong 0 outside 0 flag 9918 passes {"2": 87} recomputed_wrong 0
+LEN pair Qwen/Qwen3-0.6B seed 0 line 0 flag w 38 length 1024 outputs 10152 undecided 185 wrong 0
+LEN pair Qwen/Qwen3-0.6B seed 0 line 0 flag w 38 length 2048 outputs 2016 undecided 76 wrong 0
+LEN pair Qwen/Qwen3-0.6B seed 0 line 0 flag w 38 length 3072 outputs 2016 undecided 111 wrong 0
+LEN pair Qwen/Qwen3-0.6B seed 0 line 0 flag w 40 length 1024 outputs 10152 undecided 40 wrong 0
+LEN pair Qwen/Qwen3-0.6B seed 0 line 0 flag w 40 length 2048 outputs 2016 undecided 22 wrong 0
+LEN pair Qwen/Qwen3-0.6B seed 0 line 0 flag w 40 length 3072 outputs 2016 undecided 25 wrong 0
+PART model Qwen/Qwen3-1.7B seed 0 line 0 flag w 36 outputs 14184 undecided 157 wrong 0 outside 0 flag 6762 passes {"2": 138, "3": 19} recomputed_wrong 0
+LEN model Qwen/Qwen3-1.7B seed 0 line 0 flag w 36 length 2048 outputs 12168 undecided 45 wrong 0
+LEN model Qwen/Qwen3-1.7B seed 0 line 0 flag w 36 length 6144 outputs 2016 undecided 112 wrong 0
+PART last Qwen/Qwen3-1.7B seed 0 line 0 flag w 38 outputs 14184 undecided 35 wrong 0 outside 0 flag 3664 passes {"2": 35} recomputed_wrong 0
+PART last Qwen/Qwen3-1.7B seed 0 line 0 flag w 40 outputs 14184 undecided 7 wrong 0 outside 0 flag 1865 passes {"2": 7} recomputed_wrong 0
+LEN last Qwen/Qwen3-1.7B seed 0 line 0 flag w 38 length 2048 outputs 12168 undecided 11 wrong 0
+LEN last Qwen/Qwen3-1.7B seed 0 line 0 flag w 38 length 6144 outputs 2016 undecided 24 wrong 0
+LEN last Qwen/Qwen3-1.7B seed 0 line 0 flag w 40 length 2048 outputs 12168 undecided 2 wrong 0
+LEN last Qwen/Qwen3-1.7B seed 0 line 0 flag w 40 length 6144 outputs 2016 undecided 5 wrong 0
+PART last Qwen/Qwen3-1.7B seed 0 line 0 flag w 36 outputs 14184 undecided 165 wrong 0 outside 0 flag 6688 passes {"2": 147, "3": 18} recomputed_wrong 0
+LEN last Qwen/Qwen3-1.7B seed 0 line 0 flag w 36 length 2048 outputs 12168 undecided 55 wrong 0
+LEN last Qwen/Qwen3-1.7B seed 0 line 0 flag w 36 length 6144 outputs 2016 undecided 110 wrong 0
+PART cancel Qwen/Qwen3-1.7B seed 0 line 0 flag w 38 outputs 14184 undecided 59 wrong 0 outside 0 flag 7479 passes {"2": 59} recomputed_wrong 0
+PART cancel Qwen/Qwen3-1.7B seed 0 line 0 flag w 40 outputs 14184 undecided 17 wrong 0 outside 0 flag 4431 passes {"2": 17} recomputed_wrong 0
+LEN cancel Qwen/Qwen3-1.7B seed 0 line 0 flag w 38 length 2048 outputs 12168 undecided 23 wrong 0
+LEN cancel Qwen/Qwen3-1.7B seed 0 line 0 flag w 38 length 6144 outputs 2016 undecided 36 wrong 0
+LEN cancel Qwen/Qwen3-1.7B seed 0 line 0 flag w 40 length 2048 outputs 12168 undecided 6 wrong 0
+LEN cancel Qwen/Qwen3-1.7B seed 0 line 0 flag w 40 length 6144 outputs 2016 undecided 11 wrong 0
+PART pair Qwen/Qwen3-0.6B seed 0 line 0 flag w 36 outputs 14184 undecided 1205 wrong 0 outside 0 flag 13771 passes {"2": 802, "3": 403} recomputed_wrong 0
+LEN pair Qwen/Qwen3-0.6B seed 0 line 0 flag w 36 length 1024 outputs 10152 undecided 620 wrong 0
+LEN pair Qwen/Qwen3-0.6B seed 0 line 0 flag w 36 length 2048 outputs 2016 undecided 210 wrong 0
+LEN pair Qwen/Qwen3-0.6B seed 0 line 0 flag w 36 length 3072 outputs 2016 undecided 375 wrong 0
+PART cancel Qwen/Qwen3-1.7B seed 0 line 0 flag w 36 outputs 14184 undecided 251 wrong 0 outside 0 flag 11290 passes {"2": 226, "3": 25} recomputed_wrong 0
+LEN cancel Qwen/Qwen3-1.7B seed 0 line 0 flag w 36 length 2048 outputs 12168 undecided 126 wrong 0
+LEN cancel Qwen/Qwen3-1.7B seed 0 line 0 flag w 36 length 6144 outputs 2016 undecided 125 wrong 0
+PART pair Qwen/Qwen3-1.7B seed 0 line 0 flag w 38 outputs 14184 undecided 619 wrong 0 outside 0 flag 13311 passes {"2": 410, "3": 209} recomputed_wrong 0
+PART pair Qwen/Qwen3-1.7B seed 0 line 0 flag w 40 outputs 14184 undecided 161 wrong 0 outside 0 flag 10922 passes {"2": 133, "3": 28} recomputed_wrong 0
+LEN pair Qwen/Qwen3-1.7B seed 0 line 0 flag w 38 length 2048 outputs 12168 undecided 376 wrong 0
+LEN pair Qwen/Qwen3-1.7B seed 0 line 0 flag w 38 length 6144 outputs 2016 undecided 243 wrong 0
+LEN pair Qwen/Qwen3-1.7B seed 0 line 0 flag w 40 length 2048 outputs 12168 undecided 91 wrong 0
+LEN pair Qwen/Qwen3-1.7B seed 0 line 0 flag w 40 length 6144 outputs 2016 undecided 70 wrong 0
+PART pair Qwen/Qwen3-1.7B seed 0 line 0 flag w 36 outputs 14184 undecided 1802 wrong 0 outside 0 flag 13992 passes {"2": 855, "3": 928, "4": 19} recomputed_wrong 0
+LEN pair Qwen/Qwen3-1.7B seed 0 line 0 flag w 36 length 2048 outputs 12168 undecided 1148 wrong 0
+LEN pair Qwen/Qwen3-1.7B seed 0 line 0 flag w 36 length 6144 outputs 2016 undecided 654 wrong 0
+PART model Qwen/Qwen3-0.6B seed 0 line 1 flag w 36 outputs 14184 undecided 47 wrong 0 outside 0 flag 4787 passes {"2": 46, "3": 1} recomputed_wrong 0
+LEN model Qwen/Qwen3-0.6B seed 0 line 1 flag w 36 length 1024 outputs 10152 undecided 11 wrong 0
+LEN model Qwen/Qwen3-0.6B seed 0 line 1 flag w 36 length 2048 outputs 2016 undecided 7 wrong 0
+LEN model Qwen/Qwen3-0.6B seed 0 line 1 flag w 36 length 3072 outputs 2016 undecided 29 wrong 0
+PART model Qwen/Qwen3-0.6B seed 0 line 1 flag w 38 outputs 14184 undecided 4 wrong 0 outside 0 flag 2342 passes {"2": 3, "3": 1} recomputed_wrong 0
+PART model Qwen/Qwen3-0.6B seed 0 line 1 flag w 40 outputs 14184 undecided 1 wrong 0 outside 0 flag 985 passes {"2": 1} recomputed_wrong 0
+LEN model Qwen/Qwen3-0.6B seed 0 line 1 flag w 38 length 1024 outputs 10152 undecided 0 wrong 0
+LEN model Qwen/Qwen3-0.6B seed 0 line 1 flag w 38 length 2048 outputs 2016 undecided 1 wrong 0
+LEN model Qwen/Qwen3-0.6B seed 0 line 1 flag w 38 length 3072 outputs 2016 undecided 3 wrong 0
+LEN model Qwen/Qwen3-0.6B seed 0 line 1 flag w 40 length 1024 outputs 10152 undecided 0 wrong 0
+LEN model Qwen/Qwen3-0.6B seed 0 line 1 flag w 40 length 2048 outputs 2016 undecided 0 wrong 0
+LEN model Qwen/Qwen3-0.6B seed 0 line 1 flag w 40 length 3072 outputs 2016 undecided 1 wrong 0
+PART last Qwen/Qwen3-0.6B seed 0 line 1 flag w 36 outputs 14184 undecided 50 wrong 0 outside 0 flag 4604 passes {"2": 49, "3": 1} recomputed_wrong 0
+LEN last Qwen/Qwen3-0.6B seed 0 line 1 flag w 36 length 1024 outputs 10152 undecided 14 wrong 0
+LEN last Qwen/Qwen3-0.6B seed 0 line 1 flag w 36 length 2048 outputs 2016 undecided 7 wrong 0
+LEN last Qwen/Qwen3-0.6B seed 0 line 1 flag w 36 length 3072 outputs 2016 undecided 29 wrong 0
+PART last Qwen/Qwen3-0.6B seed 0 line 1 flag w 38 outputs 14184 undecided 5 wrong 0 outside 0 flag 2238 passes {"2": 4, "3": 1} recomputed_wrong 0
+PART last Qwen/Qwen3-0.6B seed 0 line 1 flag w 40 outputs 14184 undecided 1 wrong 0 outside 0 flag 945 passes {"2": 1} recomputed_wrong 0
+LEN last Qwen/Qwen3-0.6B seed 0 line 1 flag w 38 length 1024 outputs 10152 undecided 1 wrong 0
+LEN last Qwen/Qwen3-0.6B seed 0 line 1 flag w 38 length 2048 outputs 2016 undecided 1 wrong 0
+LEN last Qwen/Qwen3-0.6B seed 0 line 1 flag w 38 length 3072 outputs 2016 undecided 3 wrong 0
+LEN last Qwen/Qwen3-0.6B seed 0 line 1 flag w 40 length 1024 outputs 10152 undecided 0 wrong 0
+LEN last Qwen/Qwen3-0.6B seed 0 line 1 flag w 40 length 2048 outputs 2016 undecided 0 wrong 0
+LEN last Qwen/Qwen3-0.6B seed 0 line 1 flag w 40 length 3072 outputs 2016 undecided 1 wrong 0
+PART cancel Qwen/Qwen3-0.6B seed 0 line 1 flag w 36 outputs 14184 undecided 88 wrong 0 outside 0 flag 8030 passes {"2": 87, "3": 1} recomputed_wrong 0
+LEN cancel Qwen/Qwen3-0.6B seed 0 line 1 flag w 36 length 1024 outputs 10152 undecided 19 wrong 0
+LEN cancel Qwen/Qwen3-0.6B seed 0 line 1 flag w 36 length 2048 outputs 2016 undecided 26 wrong 0
+LEN cancel Qwen/Qwen3-0.6B seed 0 line 1 flag w 36 length 3072 outputs 2016 undecided 43 wrong 0
+PART cancel Qwen/Qwen3-0.6B seed 0 line 1 flag w 38 outputs 14184 undecided 11 wrong 0 outside 0 flag 5309 passes {"2": 10, "3": 1} recomputed_wrong 0
+PART cancel Qwen/Qwen3-0.6B seed 0 line 1 flag w 40 outputs 14184 undecided 2 wrong 0 outside 0 flag 2853 passes {"2": 2} recomputed_wrong 0
+LEN cancel Qwen/Qwen3-0.6B seed 0 line 1 flag w 38 length 1024 outputs 10152 undecided 1 wrong 0
+LEN cancel Qwen/Qwen3-0.6B seed 0 line 1 flag w 38 length 2048 outputs 2016 undecided 3 wrong 0
+LEN cancel Qwen/Qwen3-0.6B seed 0 line 1 flag w 38 length 3072 outputs 2016 undecided 7 wrong 0
+LEN cancel Qwen/Qwen3-0.6B seed 0 line 1 flag w 40 length 1024 outputs 10152 undecided 0 wrong 0
+LEN cancel Qwen/Qwen3-0.6B seed 0 line 1 flag w 40 length 2048 outputs 2016 undecided 0 wrong 0
+LEN cancel Qwen/Qwen3-0.6B seed 0 line 1 flag w 40 length 3072 outputs 2016 undecided 2 wrong 0
+PART model Qwen/Qwen3-1.7B seed 0 line 1 flag w 38 outputs 14184 undecided 27 wrong 0 outside 0 flag 3809 passes {"2": 26, "3": 1} recomputed_wrong 0
+PART model Qwen/Qwen3-1.7B seed 0 line 1 flag w 40 outputs 14184 undecided 6 wrong 0 outside 0 flag 1926 passes {"2": 6} recomputed_wrong 0
+LEN model Qwen/Qwen3-1.7B seed 0 line 1 flag w 38 length 2048 outputs 12168 undecided 5 wrong 0
+LEN model Qwen/Qwen3-1.7B seed 0 line 1 flag w 38 length 6144 outputs 2016 undecided 22 wrong 0
+LEN model Qwen/Qwen3-1.7B seed 0 line 1 flag w 40 length 2048 outputs 12168 undecided 2 wrong 0
+LEN model Qwen/Qwen3-1.7B seed 0 line 1 flag w 40 length 6144 outputs 2016 undecided 4 wrong 0
+PART pair Qwen/Qwen3-0.6B seed 0 line 1 flag w 38 outputs 14184 undecided 385 wrong 0 outside 0 flag 12690 passes {"2": 332, "3": 52, "4": 1} recomputed_wrong 0
+PART pair Qwen/Qwen3-0.6B seed 0 line 1 flag w 40 outputs 14184 undecided 98 wrong 0 outside 0 flag 10212 passes {"2": 95, "3": 3} recomputed_wrong 0
+LEN pair Qwen/Qwen3-0.6B seed 0 line 1 flag w 38 length 1024 outputs 10152 undecided 189 wrong 0
+LEN pair Qwen/Qwen3-0.6B seed 0 line 1 flag w 38 length 2048 outputs 2016 undecided 73 wrong 0
+LEN pair Qwen/Qwen3-0.6B seed 0 line 1 flag w 38 length 3072 outputs 2016 undecided 123 wrong 0
+LEN pair Qwen/Qwen3-0.6B seed 0 line 1 flag w 40 length 1024 outputs 10152 undecided 46 wrong 0
+LEN pair Qwen/Qwen3-0.6B seed 0 line 1 flag w 40 length 2048 outputs 2016 undecided 20 wrong 0
+LEN pair Qwen/Qwen3-0.6B seed 0 line 1 flag w 40 length 3072 outputs 2016 undecided 32 wrong 0
+PART model Qwen/Qwen3-1.7B seed 0 line 1 flag w 36 outputs 14184 undecided 170 wrong 0 outside 0 flag 6670 passes {"2": 148, "3": 22} recomputed_wrong 0
+LEN model Qwen/Qwen3-1.7B seed 0 line 1 flag w 36 length 2048 outputs 12168 undecided 46 wrong 0
+LEN model Qwen/Qwen3-1.7B seed 0 line 1 flag w 36 length 6144 outputs 2016 undecided 124 wrong 0
+PART last Qwen/Qwen3-1.7B seed 0 line 1 flag w 38 outputs 14184 undecided 28 wrong 0 outside 0 flag 3785 passes {"2": 27, "3": 1} recomputed_wrong 0
+PART last Qwen/Qwen3-1.7B seed 0 line 1 flag w 40 outputs 14184 undecided 8 wrong 0 outside 0 flag 1933 passes {"2": 8} recomputed_wrong 0
+LEN last Qwen/Qwen3-1.7B seed 0 line 1 flag w 38 length 2048 outputs 12168 undecided 6 wrong 0
+LEN last Qwen/Qwen3-1.7B seed 0 line 1 flag w 38 length 6144 outputs 2016 undecided 22 wrong 0
+LEN last Qwen/Qwen3-1.7B seed 0 line 1 flag w 40 length 2048 outputs 12168 undecided 2 wrong 0
+LEN last Qwen/Qwen3-1.7B seed 0 line 1 flag w 40 length 6144 outputs 2016 undecided 6 wrong 0
+PART last Qwen/Qwen3-1.7B seed 0 line 1 flag w 36 outputs 14184 undecided 165 wrong 0 outside 0 flag 6625 passes {"2": 142, "3": 23} recomputed_wrong 0
+LEN last Qwen/Qwen3-1.7B seed 0 line 1 flag w 36 length 2048 outputs 12168 undecided 48 wrong 0
+LEN last Qwen/Qwen3-1.7B seed 0 line 1 flag w 36 length 6144 outputs 2016 undecided 117 wrong 0
+PART cancel Qwen/Qwen3-1.7B seed 0 line 1 flag w 38 outputs 14184 undecided 45 wrong 0 outside 0 flag 7520 passes {"2": 44, "3": 1} recomputed_wrong 0
+PART cancel Qwen/Qwen3-1.7B seed 0 line 1 flag w 40 outputs 14184 undecided 15 wrong 0 outside 0 flag 4467 passes {"2": 15} recomputed_wrong 0
+LEN cancel Qwen/Qwen3-1.7B seed 0 line 1 flag w 38 length 2048 outputs 12168 undecided 15 wrong 0
+LEN cancel Qwen/Qwen3-1.7B seed 0 line 1 flag w 38 length 6144 outputs 2016 undecided 30 wrong 0
+LEN cancel Qwen/Qwen3-1.7B seed 0 line 1 flag w 40 length 2048 outputs 12168 undecided 3 wrong 0
+LEN cancel Qwen/Qwen3-1.7B seed 0 line 1 flag w 40 length 6144 outputs 2016 undecided 12 wrong 0
+PART pair Qwen/Qwen3-0.6B seed 0 line 1 flag w 36 outputs 14184 undecided 1290 wrong 0 outside 0 flag 13781 passes {"2": 833, "3": 456, "4": 1} recomputed_wrong 0
+LEN pair Qwen/Qwen3-0.6B seed 0 line 1 flag w 36 length 1024 outputs 10152 undecided 701 wrong 0
+LEN pair Qwen/Qwen3-0.6B seed 0 line 1 flag w 36 length 2048 outputs 2016 undecided 226 wrong 0
+LEN pair Qwen/Qwen3-0.6B seed 0 line 1 flag w 36 length 3072 outputs 2016 undecided 363 wrong 0
+PART cancel Qwen/Qwen3-1.7B seed 0 line 1 flag w 36 outputs 14184 undecided 264 wrong 0 outside 0 flag 11261 passes {"2": 236, "3": 28} recomputed_wrong 0
+LEN cancel Qwen/Qwen3-1.7B seed 0 line 1 flag w 36 length 2048 outputs 12168 undecided 126 wrong 0
+LEN cancel Qwen/Qwen3-1.7B seed 0 line 1 flag w 36 length 6144 outputs 2016 undecided 138 wrong 0
+PART pair Qwen/Qwen3-1.7B seed 0 line 1 flag w 38 outputs 14184 undecided 614 wrong 0 outside 0 flag 13394 passes {"2": 401, "3": 212, "4": 1} recomputed_wrong 0
+PART pair Qwen/Qwen3-1.7B seed 0 line 1 flag w 40 outputs 14184 undecided 157 wrong 0 outside 0 flag 11137 passes {"2": 116, "3": 41} recomputed_wrong 0
+LEN pair Qwen/Qwen3-1.7B seed 0 line 1 flag w 38 length 2048 outputs 12168 undecided 369 wrong 0
+LEN pair Qwen/Qwen3-1.7B seed 0 line 1 flag w 38 length 6144 outputs 2016 undecided 245 wrong 0
+LEN pair Qwen/Qwen3-1.7B seed 0 line 1 flag w 40 length 2048 outputs 12168 undecided 80 wrong 0
+LEN pair Qwen/Qwen3-1.7B seed 0 line 1 flag w 40 length 6144 outputs 2016 undecided 77 wrong 0
+PART pair Qwen/Qwen3-1.7B seed 0 line 1 flag w 36 outputs 14184 undecided 1858 wrong 0 outside 0 flag 14020 passes {"2": 892, "3": 944, "4": 22} recomputed_wrong 0
+LEN pair Qwen/Qwen3-1.7B seed 0 line 1 flag w 36 length 2048 outputs 12168 undecided 1205 wrong 0
+LEN pair Qwen/Qwen3-1.7B seed 0 line 1 flag w 36 length 6144 outputs 2016 undecided 653 wrong 0
+PART model Qwen/Qwen3-0.6B seed 0 line 2 flag w 36 outputs 14184 undecided 72 wrong 0 outside 0 flag 4537 passes {"2": 71, "3": 1} recomputed_wrong 0
+LEN model Qwen/Qwen3-0.6B seed 0 line 2 flag w 36 length 1024 outputs 10152 undecided 14 wrong 0
+LEN model Qwen/Qwen3-0.6B seed 0 line 2 flag w 36 length 2048 outputs 2016 undecided 13 wrong 0
+LEN model Qwen/Qwen3-0.6B seed 0 line 2 flag w 36 length 3072 outputs 2016 undecided 45 wrong 0
+PART model Qwen/Qwen3-0.6B seed 0 line 2 flag w 38 outputs 14184 undecided 12 wrong 0 outside 0 flag 2310 passes {"2": 12} recomputed_wrong 0
+PART model Qwen/Qwen3-0.6B seed 0 line 2 flag w 40 outputs 14184 undecided 0 wrong 0 outside 0 flag 957 passes {} recomputed_wrong 0
+LEN model Qwen/Qwen3-0.6B seed 0 line 2 flag w 38 length 1024 outputs 10152 undecided 2 wrong 0
+LEN model Qwen/Qwen3-0.6B seed 0 line 2 flag w 38 length 2048 outputs 2016 undecided 0 wrong 0
+LEN model Qwen/Qwen3-0.6B seed 0 line 2 flag w 38 length 3072 outputs 2016 undecided 10 wrong 0
+LEN model Qwen/Qwen3-0.6B seed 0 line 2 flag w 40 length 1024 outputs 10152 undecided 0 wrong 0
+LEN model Qwen/Qwen3-0.6B seed 0 line 2 flag w 40 length 2048 outputs 2016 undecided 0 wrong 0
+LEN model Qwen/Qwen3-0.6B seed 0 line 2 flag w 40 length 3072 outputs 2016 undecided 0 wrong 0
+PART model Qwen/Qwen3-1.7B seed 0 line 2 flag w 38 outputs 14184 undecided 28 wrong 0 outside 0 flag 3534 passes {"2": 27, "3": 1} recomputed_wrong 0
+PART model Qwen/Qwen3-1.7B seed 0 line 2 flag w 40 outputs 14184 undecided 4 wrong 0 outside 0 flag 1730 passes {"2": 4} recomputed_wrong 0
+LEN model Qwen/Qwen3-1.7B seed 0 line 2 flag w 38 length 2048 outputs 12168 undecided 3 wrong 0
+LEN model Qwen/Qwen3-1.7B seed 0 line 2 flag w 38 length 6144 outputs 2016 undecided 25 wrong 0
+LEN model Qwen/Qwen3-1.7B seed 0 line 2 flag w 40 length 2048 outputs 12168 undecided 0 wrong 0
+LEN model Qwen/Qwen3-1.7B seed 0 line 2 flag w 40 length 6144 outputs 2016 undecided 4 wrong 0
+PART last Qwen/Qwen3-0.6B seed 0 line 2 flag w 36 outputs 14184 undecided 62 wrong 0 outside 0 flag 4346 passes {"2": 61, "3": 1} recomputed_wrong 0
+LEN last Qwen/Qwen3-0.6B seed 0 line 2 flag w 36 length 1024 outputs 10152 undecided 13 wrong 0
+LEN last Qwen/Qwen3-0.6B seed 0 line 2 flag w 36 length 2048 outputs 2016 undecided 9 wrong 0
+LEN last Qwen/Qwen3-0.6B seed 0 line 2 flag w 36 length 3072 outputs 2016 undecided 40 wrong 0
+PART last Qwen/Qwen3-0.6B seed 0 line 2 flag w 38 outputs 14184 undecided 13 wrong 0 outside 0 flag 2180 passes {"2": 13} recomputed_wrong 0
+PART last Qwen/Qwen3-0.6B seed 0 line 2 flag w 40 outputs 14184 undecided 0 wrong 0 outside 0 flag 905 passes {} recomputed_wrong 0
+LEN last Qwen/Qwen3-0.6B seed 0 line 2 flag w 38 length 1024 outputs 10152 undecided 3 wrong 0
+LEN last Qwen/Qwen3-0.6B seed 0 line 2 flag w 38 length 2048 outputs 2016 undecided 0 wrong 0
+LEN last Qwen/Qwen3-0.6B seed 0 line 2 flag w 38 length 3072 outputs 2016 undecided 10 wrong 0
+LEN last Qwen/Qwen3-0.6B seed 0 line 2 flag w 40 length 1024 outputs 10152 undecided 0 wrong 0
+LEN last Qwen/Qwen3-0.6B seed 0 line 2 flag w 40 length 2048 outputs 2016 undecided 0 wrong 0
+LEN last Qwen/Qwen3-0.6B seed 0 line 2 flag w 40 length 3072 outputs 2016 undecided 0 wrong 0
+PART model Qwen/Qwen3-1.7B seed 0 line 2 flag w 36 outputs 14184 undecided 177 wrong 0 outside 0 flag 6586 passes {"2": 154, "3": 23} recomputed_wrong 0
+LEN model Qwen/Qwen3-1.7B seed 0 line 2 flag w 36 length 2048 outputs 12168 undecided 57 wrong 0
+LEN model Qwen/Qwen3-1.7B seed 0 line 2 flag w 36 length 6144 outputs 2016 undecided 120 wrong 0
+PART last Qwen/Qwen3-1.7B seed 0 line 2 flag w 38 outputs 14184 undecided 31 wrong 0 outside 0 flag 3545 passes {"2": 30, "3": 1} recomputed_wrong 0
+PART last Qwen/Qwen3-1.7B seed 0 line 2 flag w 40 outputs 14184 undecided 4 wrong 0 outside 0 flag 1747 passes {"2": 4} recomputed_wrong 0
+LEN last Qwen/Qwen3-1.7B seed 0 line 2 flag w 38 length 2048 outputs 12168 undecided 5 wrong 0
+LEN last Qwen/Qwen3-1.7B seed 0 line 2 flag w 38 length 6144 outputs 2016 undecided 26 wrong 0
+LEN last Qwen/Qwen3-1.7B seed 0 line 2 flag w 40 length 2048 outputs 12168 undecided 0 wrong 0
+LEN last Qwen/Qwen3-1.7B seed 0 line 2 flag w 40 length 6144 outputs 2016 undecided 4 wrong 0
+PART cancel Qwen/Qwen3-0.6B seed 0 line 2 flag w 36 outputs 14184 undecided 113 wrong 0 outside 0 flag 7898 passes {"2": 110, "3": 3} recomputed_wrong 0
+LEN cancel Qwen/Qwen3-0.6B seed 0 line 2 flag w 36 length 1024 outputs 10152 undecided 29 wrong 0
+LEN cancel Qwen/Qwen3-0.6B seed 0 line 2 flag w 36 length 2048 outputs 2016 undecided 31 wrong 0
+LEN cancel Qwen/Qwen3-0.6B seed 0 line 2 flag w 36 length 3072 outputs 2016 undecided 53 wrong 0
+PART cancel Qwen/Qwen3-0.6B seed 0 line 2 flag w 38 outputs 14184 undecided 26 wrong 0 outside 0 flag 5175 passes {"2": 26} recomputed_wrong 0
+PART cancel Qwen/Qwen3-0.6B seed 0 line 2 flag w 40 outputs 14184 undecided 4 wrong 0 outside 0 flag 2756 passes {"2": 4} recomputed_wrong 0
+LEN cancel Qwen/Qwen3-0.6B seed 0 line 2 flag w 38 length 1024 outputs 10152 undecided 5 wrong 0
+LEN cancel Qwen/Qwen3-0.6B seed 0 line 2 flag w 38 length 2048 outputs 2016 undecided 8 wrong 0
+LEN cancel Qwen/Qwen3-0.6B seed 0 line 2 flag w 38 length 3072 outputs 2016 undecided 13 wrong 0
+LEN cancel Qwen/Qwen3-0.6B seed 0 line 2 flag w 40 length 1024 outputs 10152 undecided 0 wrong 0
+LEN cancel Qwen/Qwen3-0.6B seed 0 line 2 flag w 40 length 2048 outputs 2016 undecided 1 wrong 0
+LEN cancel Qwen/Qwen3-0.6B seed 0 line 2 flag w 40 length 3072 outputs 2016 undecided 3 wrong 0
+PART last Qwen/Qwen3-1.7B seed 0 line 2 flag w 36 outputs 14184 undecided 185 wrong 0 outside 0 flag 6503 passes {"2": 161, "3": 24} recomputed_wrong 0
+LEN last Qwen/Qwen3-1.7B seed 0 line 2 flag w 36 length 2048 outputs 12168 undecided 69 wrong 0
+LEN last Qwen/Qwen3-1.7B seed 0 line 2 flag w 36 length 6144 outputs 2016 undecided 116 wrong 0
+PART pair Qwen/Qwen3-0.6B seed 0 line 2 flag w 38 outputs 14184 undecided 384 wrong 0 outside 0 flag 12651 passes {"2": 319, "3": 65} recomputed_wrong 0
+PART pair Qwen/Qwen3-0.6B seed 0 line 2 flag w 40 outputs 14184 undecided 117 wrong 0 outside 0 flag 10024 passes {"2": 111, "3": 6} recomputed_wrong 0
+LEN pair Qwen/Qwen3-0.6B seed 0 line 2 flag w 38 length 1024 outputs 10152 undecided 187 wrong 0
+LEN pair Qwen/Qwen3-0.6B seed 0 line 2 flag w 38 length 2048 outputs 2016 undecided 77 wrong 0
+LEN pair Qwen/Qwen3-0.6B seed 0 line 2 flag w 38 length 3072 outputs 2016 undecided 120 wrong 0
+LEN pair Qwen/Qwen3-0.6B seed 0 line 2 flag w 40 length 1024 outputs 10152 undecided 43 wrong 0
+LEN pair Qwen/Qwen3-0.6B seed 0 line 2 flag w 40 length 2048 outputs 2016 undecided 29 wrong 0
+LEN pair Qwen/Qwen3-0.6B seed 0 line 2 flag w 40 length 3072 outputs 2016 undecided 45 wrong 0
+PART cancel Qwen/Qwen3-1.7B seed 0 line 2 flag w 38 outputs 14184 undecided 58 wrong 0 outside 0 flag 7472 passes {"2": 57, "3": 1} recomputed_wrong 0
+PART cancel Qwen/Qwen3-1.7B seed 0 line 2 flag w 40 outputs 14184 undecided 18 wrong 0 outside 0 flag 4313 passes {"2": 18} recomputed_wrong 0
+LEN cancel Qwen/Qwen3-1.7B seed 0 line 2 flag w 38 length 2048 outputs 12168 undecided 23 wrong 0
+LEN cancel Qwen/Qwen3-1.7B seed 0 line 2 flag w 38 length 6144 outputs 2016 undecided 35 wrong 0
+LEN cancel Qwen/Qwen3-1.7B seed 0 line 2 flag w 40 length 2048 outputs 12168 undecided 7 wrong 0
+LEN cancel Qwen/Qwen3-1.7B seed 0 line 2 flag w 40 length 6144 outputs 2016 undecided 11 wrong 0
+PART cancel Qwen/Qwen3-1.7B seed 0 line 2 flag w 36 outputs 14184 undecided 269 wrong 0 outside 0 flag 11227 passes {"2": 235, "3": 34} recomputed_wrong 0
+LEN cancel Qwen/Qwen3-1.7B seed 0 line 2 flag w 36 length 2048 outputs 12168 undecided 144 wrong 0
+LEN cancel Qwen/Qwen3-1.7B seed 0 line 2 flag w 36 length 6144 outputs 2016 undecided 125 wrong 0
+PART pair Qwen/Qwen3-0.6B seed 0 line 2 flag w 36 outputs 14184 undecided 1220 wrong 0 outside 0 flag 13791 passes {"2": 784, "3": 435, "4": 1} recomputed_wrong 0
+LEN pair Qwen/Qwen3-0.6B seed 0 line 2 flag w 36 length 1024 outputs 10152 undecided 609 wrong 0
+LEN pair Qwen/Qwen3-0.6B seed 0 line 2 flag w 36 length 2048 outputs 2016 undecided 238 wrong 0
+LEN pair Qwen/Qwen3-0.6B seed 0 line 2 flag w 36 length 3072 outputs 2016 undecided 373 wrong 0
+PART pair Qwen/Qwen3-1.7B seed 0 line 2 flag w 38 outputs 14184 undecided 610 wrong 0 outside 0 flag 13347 passes {"2": 393, "3": 216, "4": 1} recomputed_wrong 0
+PART pair Qwen/Qwen3-1.7B seed 0 line 2 flag w 40 outputs 14184 undecided 186 wrong 0 outside 0 flag 10992 passes {"2": 154, "3": 32} recomputed_wrong 0
+LEN pair Qwen/Qwen3-1.7B seed 0 line 2 flag w 38 length 2048 outputs 12168 undecided 364 wrong 0
+LEN pair Qwen/Qwen3-1.7B seed 0 line 2 flag w 38 length 6144 outputs 2016 undecided 246 wrong 0
+LEN pair Qwen/Qwen3-1.7B seed 0 line 2 flag w 40 length 2048 outputs 12168 undecided 103 wrong 0
+LEN pair Qwen/Qwen3-1.7B seed 0 line 2 flag w 40 length 6144 outputs 2016 undecided 83 wrong 0
+PART pair Qwen/Qwen3-1.7B seed 0 line 2 flag w 36 outputs 14184 undecided 1845 wrong 0 outside 0 flag 14017 passes {"2": 878, "3": 943, "4": 24} recomputed_wrong 0
+LEN pair Qwen/Qwen3-1.7B seed 0 line 2 flag w 36 length 2048 outputs 12168 undecided 1187 wrong 0
+LEN pair Qwen/Qwen3-1.7B seed 0 line 2 flag w 36 length 6144 outputs 2016 undecided 658 wrong 0
+PART model Qwen/Qwen3-0.6B seed 1 line 0 flag w 36 outputs 14184 undecided 57 wrong 0 outside 0 flag 4743 passes {"2": 57} recomputed_wrong 0
+LEN model Qwen/Qwen3-0.6B seed 1 line 0 flag w 36 length 1024 outputs 10152 undecided 11 wrong 0
+LEN model Qwen/Qwen3-0.6B seed 1 line 0 flag w 36 length 2048 outputs 2016 undecided 15 wrong 0
+LEN model Qwen/Qwen3-0.6B seed 1 line 0 flag w 36 length 3072 outputs 2016 undecided 31 wrong 0
+PART model Qwen/Qwen3-0.6B seed 1 line 0 flag w 38 outputs 14184 undecided 11 wrong 0 outside 0 flag 2472 passes {"2": 11} recomputed_wrong 0
+PART model Qwen/Qwen3-0.6B seed 1 line 0 flag w 40 outputs 14184 undecided 2 wrong 0 outside 0 flag 1084 passes {"2": 2} recomputed_wrong 0
+LEN model Qwen/Qwen3-0.6B seed 1 line 0 flag w 38 length 1024 outputs 10152 undecided 2 wrong 0
+LEN model Qwen/Qwen3-0.6B seed 1 line 0 flag w 38 length 2048 outputs 2016 undecided 4 wrong 0
+LEN model Qwen/Qwen3-0.6B seed 1 line 0 flag w 38 length 3072 outputs 2016 undecided 5 wrong 0
+LEN model Qwen/Qwen3-0.6B seed 1 line 0 flag w 40 length 1024 outputs 10152 undecided 0 wrong 0
+LEN model Qwen/Qwen3-0.6B seed 1 line 0 flag w 40 length 2048 outputs 2016 undecided 1 wrong 0
+LEN model Qwen/Qwen3-0.6B seed 1 line 0 flag w 40 length 3072 outputs 2016 undecided 1 wrong 0
+PART last Qwen/Qwen3-0.6B seed 1 line 0 flag w 36 outputs 14184 undecided 60 wrong 0 outside 0 flag 4546 passes {"2": 60} recomputed_wrong 0
+LEN last Qwen/Qwen3-0.6B seed 1 line 0 flag w 36 length 1024 outputs 10152 undecided 11 wrong 0
+LEN last Qwen/Qwen3-0.6B seed 1 line 0 flag w 36 length 2048 outputs 2016 undecided 19 wrong 0
+LEN last Qwen/Qwen3-0.6B seed 1 line 0 flag w 36 length 3072 outputs 2016 undecided 30 wrong 0
+PART last Qwen/Qwen3-0.6B seed 1 line 0 flag w 38 outputs 14184 undecided 9 wrong 0 outside 0 flag 2390 passes {"2": 9} recomputed_wrong 0
+PART last Qwen/Qwen3-0.6B seed 1 line 0 flag w 40 outputs 14184 undecided 2 wrong 0 outside 0 flag 1022 passes {"2": 2} recomputed_wrong 0
+LEN last Qwen/Qwen3-0.6B seed 1 line 0 flag w 38 length 1024 outputs 10152 undecided 2 wrong 0
+LEN last Qwen/Qwen3-0.6B seed 1 line 0 flag w 38 length 2048 outputs 2016 undecided 2 wrong 0
+LEN last Qwen/Qwen3-0.6B seed 1 line 0 flag w 38 length 3072 outputs 2016 undecided 5 wrong 0
+LEN last Qwen/Qwen3-0.6B seed 1 line 0 flag w 40 length 1024 outputs 10152 undecided 0 wrong 0
+LEN last Qwen/Qwen3-0.6B seed 1 line 0 flag w 40 length 2048 outputs 2016 undecided 1 wrong 0
+LEN last Qwen/Qwen3-0.6B seed 1 line 0 flag w 40 length 3072 outputs 2016 undecided 1 wrong 0
+PART cancel Qwen/Qwen3-0.6B seed 1 line 0 flag w 36 outputs 14184 undecided 113 wrong 0 outside 0 flag 7910 passes {"2": 113} recomputed_wrong 0
+LEN cancel Qwen/Qwen3-0.6B seed 1 line 0 flag w 36 length 1024 outputs 10152 undecided 20 wrong 0
+LEN cancel Qwen/Qwen3-0.6B seed 1 line 0 flag w 36 length 2048 outputs 2016 undecided 41 wrong 0
+LEN cancel Qwen/Qwen3-0.6B seed 1 line 0 flag w 36 length 3072 outputs 2016 undecided 52 wrong 0
+PART cancel Qwen/Qwen3-0.6B seed 1 line 0 flag w 38 outputs 14184 undecided 28 wrong 0 outside 0 flag 5285 passes {"2": 28} recomputed_wrong 0
+PART cancel Qwen/Qwen3-0.6B seed 1 line 0 flag w 40 outputs 14184 undecided 3 wrong 0 outside 0 flag 2925 passes {"2": 3} recomputed_wrong 0
+LEN cancel Qwen/Qwen3-0.6B seed 1 line 0 flag w 38 length 1024 outputs 10152 undecided 3 wrong 0
+LEN cancel Qwen/Qwen3-0.6B seed 1 line 0 flag w 38 length 2048 outputs 2016 undecided 12 wrong 0
+LEN cancel Qwen/Qwen3-0.6B seed 1 line 0 flag w 38 length 3072 outputs 2016 undecided 13 wrong 0
+LEN cancel Qwen/Qwen3-0.6B seed 1 line 0 flag w 40 length 1024 outputs 10152 undecided 0 wrong 0
+LEN cancel Qwen/Qwen3-0.6B seed 1 line 0 flag w 40 length 2048 outputs 2016 undecided 2 wrong 0
+LEN cancel Qwen/Qwen3-0.6B seed 1 line 0 flag w 40 length 3072 outputs 2016 undecided 1 wrong 0
+PART model Qwen/Qwen3-1.7B seed 1 line 0 flag w 38 outputs 14184 undecided 30 wrong 0 outside 0 flag 3776 passes {"2": 30} recomputed_wrong 0
+PART model Qwen/Qwen3-1.7B seed 1 line 0 flag w 40 outputs 14184 undecided 3 wrong 0 outside 0 flag 1922 passes {"2": 3} recomputed_wrong 0
+LEN model Qwen/Qwen3-1.7B seed 1 line 0 flag w 38 length 2048 outputs 12168 undecided 6 wrong 0
+LEN model Qwen/Qwen3-1.7B seed 1 line 0 flag w 38 length 6144 outputs 2016 undecided 24 wrong 0
+LEN model Qwen/Qwen3-1.7B seed 1 line 0 flag w 40 length 2048 outputs 12168 undecided 1 wrong 0
+LEN model Qwen/Qwen3-1.7B seed 1 line 0 flag w 40 length 6144 outputs 2016 undecided 2 wrong 0
+PART pair Qwen/Qwen3-0.6B seed 1 line 0 flag w 38 outputs 14184 undecided 435 wrong 0 outside 0 flag 12645 passes {"2": 356, "3": 79} recomputed_wrong 0
+PART pair Qwen/Qwen3-0.6B seed 1 line 0 flag w 40 outputs 14184 undecided 106 wrong 0 outside 0 flag 10025 passes {"2": 103, "3": 3} recomputed_wrong 0
+LEN pair Qwen/Qwen3-0.6B seed 1 line 0 flag w 38 length 1024 outputs 10152 undecided 179 wrong 0
+LEN pair Qwen/Qwen3-0.6B seed 1 line 0 flag w 38 length 2048 outputs 2016 undecided 105 wrong 0
+LEN pair Qwen/Qwen3-0.6B seed 1 line 0 flag w 38 length 3072 outputs 2016 undecided 151 wrong 0
+LEN pair Qwen/Qwen3-0.6B seed 1 line 0 flag w 40 length 1024 outputs 10152 undecided 34 wrong 0
+LEN pair Qwen/Qwen3-0.6B seed 1 line 0 flag w 40 length 2048 outputs 2016 undecided 28 wrong 0
+LEN pair Qwen/Qwen3-0.6B seed 1 line 0 flag w 40 length 3072 outputs 2016 undecided 44 wrong 0
+PART model Qwen/Qwen3-1.7B seed 1 line 0 flag w 36 outputs 14184 undecided 186 wrong 0 outside 0 flag 6580 passes {"2": 166, "3": 20} recomputed_wrong 0
+LEN model Qwen/Qwen3-1.7B seed 1 line 0 flag w 36 length 2048 outputs 12168 undecided 59 wrong 0
+LEN model Qwen/Qwen3-1.7B seed 1 line 0 flag w 36 length 6144 outputs 2016 undecided 127 wrong 0
+PART last Qwen/Qwen3-1.7B seed 1 line 0 flag w 38 outputs 14184 undecided 32 wrong 0 outside 0 flag 3761 passes {"2": 32} recomputed_wrong 0
+PART last Qwen/Qwen3-1.7B seed 1 line 0 flag w 40 outputs 14184 undecided 3 wrong 0 outside 0 flag 1912 passes {"2": 3} recomputed_wrong 0
+LEN last Qwen/Qwen3-1.7B seed 1 line 0 flag w 38 length 2048 outputs 12168 undecided 9 wrong 0
+LEN last Qwen/Qwen3-1.7B seed 1 line 0 flag w 38 length 6144 outputs 2016 undecided 23 wrong 0
+LEN last Qwen/Qwen3-1.7B seed 1 line 0 flag w 40 length 2048 outputs 12168 undecided 1 wrong 0
+LEN last Qwen/Qwen3-1.7B seed 1 line 0 flag w 40 length 6144 outputs 2016 undecided 2 wrong 0
+PART last Qwen/Qwen3-1.7B seed 1 line 0 flag w 36 outputs 14184 undecided 196 wrong 0 outside 0 flag 6524 passes {"2": 175, "3": 21} recomputed_wrong 0
+LEN last Qwen/Qwen3-1.7B seed 1 line 0 flag w 36 length 2048 outputs 12168 undecided 77 wrong 0
+LEN last Qwen/Qwen3-1.7B seed 1 line 0 flag w 36 length 6144 outputs 2016 undecided 119 wrong 0
+PART cancel Qwen/Qwen3-1.7B seed 1 line 0 flag w 38 outputs 14184 undecided 68 wrong 0 outside 0 flag 7441 passes {"2": 68} recomputed_wrong 0
+PART cancel Qwen/Qwen3-1.7B seed 1 line 0 flag w 40 outputs 14184 undecided 13 wrong 0 outside 0 flag 4433 passes {"2": 13} recomputed_wrong 0
+LEN cancel Qwen/Qwen3-1.7B seed 1 line 0 flag w 38 length 2048 outputs 12168 undecided 27 wrong 0
+LEN cancel Qwen/Qwen3-1.7B seed 1 line 0 flag w 38 length 6144 outputs 2016 undecided 41 wrong 0
+LEN cancel Qwen/Qwen3-1.7B seed 1 line 0 flag w 40 length 2048 outputs 12168 undecided 3 wrong 0
+LEN cancel Qwen/Qwen3-1.7B seed 1 line 0 flag w 40 length 6144 outputs 2016 undecided 10 wrong 0
+PART cancel Qwen/Qwen3-1.7B seed 1 line 0 flag w 36 outputs 14184 undecided 298 wrong 0 outside 0 flag 11157 passes {"2": 269, "3": 29} recomputed_wrong 0
+LEN cancel Qwen/Qwen3-1.7B seed 1 line 0 flag w 36 length 2048 outputs 12168 undecided 157 wrong 0
+LEN cancel Qwen/Qwen3-1.7B seed 1 line 0 flag w 36 length 6144 outputs 2016 undecided 141 wrong 0
+PART pair Qwen/Qwen3-0.6B seed 1 line 0 flag w 36 outputs 14184 undecided 1260 wrong 0 outside 0 flag 13803 passes {"2": 800, "3": 460} recomputed_wrong 0
+LEN pair Qwen/Qwen3-0.6B seed 1 line 0 flag w 36 length 1024 outputs 10152 undecided 599 wrong 0
+LEN pair Qwen/Qwen3-0.6B seed 1 line 0 flag w 36 length 2048 outputs 2016 undecided 256 wrong 0
+LEN pair Qwen/Qwen3-0.6B seed 1 line 0 flag w 36 length 3072 outputs 2016 undecided 405 wrong 0
+PART pair Qwen/Qwen3-1.7B seed 1 line 0 flag w 38 outputs 14184 undecided 664 wrong 0 outside 0 flag 13336 passes {"2": 442, "3": 222} recomputed_wrong 0
+PART pair Qwen/Qwen3-1.7B seed 1 line 0 flag w 40 outputs 14184 undecided 173 wrong 0 outside 0 flag 10889 passes {"2": 140, "3": 33} recomputed_wrong 0
+LEN pair Qwen/Qwen3-1.7B seed 1 line 0 flag w 38 length 2048 outputs 12168 undecided 416 wrong 0
+LEN pair Qwen/Qwen3-1.7B seed 1 line 0 flag w 38 length 6144 outputs 2016 undecided 248 wrong 0
+LEN pair Qwen/Qwen3-1.7B seed 1 line 0 flag w 40 length 2048 outputs 12168 undecided 95 wrong 0
+LEN pair Qwen/Qwen3-1.7B seed 1 line 0 flag w 40 length 6144 outputs 2016 undecided 78 wrong 0
+PART pair Qwen/Qwen3-1.7B seed 1 line 0 flag w 36 outputs 14184 undecided 1951 wrong 0 outside 0 flag 14010 passes {"2": 965, "3": 966, "4": 20} recomputed_wrong 0
+LEN pair Qwen/Qwen3-1.7B seed 1 line 0 flag w 36 length 2048 outputs 12168 undecided 1273 wrong 0
+LEN pair Qwen/Qwen3-1.7B seed 1 line 0 flag w 36 length 6144 outputs 2016 undecided 678 wrong 0
+PART model Qwen/Qwen3-0.6B seed 1 line 1 flag w 36 outputs 14184 undecided 64 wrong 0 outside 0 flag 4699 passes {"2": 62, "3": 2} recomputed_wrong 0
+LEN model Qwen/Qwen3-0.6B seed 1 line 1 flag w 36 length 1024 outputs 10152 undecided 20 wrong 0
+LEN model Qwen/Qwen3-0.6B seed 1 line 1 flag w 36 length 2048 outputs 2016 undecided 6 wrong 0
+LEN model Qwen/Qwen3-0.6B seed 1 line 1 flag w 36 length 3072 outputs 2016 undecided 38 wrong 0
+PART model Qwen/Qwen3-0.6B seed 1 line 1 flag w 38 outputs 14184 undecided 10 wrong 0 outside 0 flag 2330 passes {"2": 10} recomputed_wrong 0
+PART model Qwen/Qwen3-0.6B seed 1 line 1 flag w 40 outputs 14184 undecided 2 wrong 0 outside 0 flag 963 passes {"2": 2} recomputed_wrong 0
+LEN model Qwen/Qwen3-0.6B seed 1 line 1 flag w 38 length 1024 outputs 10152 undecided 4 wrong 0
+LEN model Qwen/Qwen3-0.6B seed 1 line 1 flag w 38 length 2048 outputs 2016 undecided 1 wrong 0
+LEN model Qwen/Qwen3-0.6B seed 1 line 1 flag w 38 length 3072 outputs 2016 undecided 5 wrong 0
+LEN model Qwen/Qwen3-0.6B seed 1 line 1 flag w 40 length 1024 outputs 10152 undecided 0 wrong 0
+LEN model Qwen/Qwen3-0.6B seed 1 line 1 flag w 40 length 2048 outputs 2016 undecided 0 wrong 0
+LEN model Qwen/Qwen3-0.6B seed 1 line 1 flag w 40 length 3072 outputs 2016 undecided 2 wrong 0
+PART last Qwen/Qwen3-0.6B seed 1 line 1 flag w 36 outputs 14184 undecided 70 wrong 0 outside 0 flag 4429 passes {"2": 68, "3": 2} recomputed_wrong 0
+LEN last Qwen/Qwen3-0.6B seed 1 line 1 flag w 36 length 1024 outputs 10152 undecided 23 wrong 0
+LEN last Qwen/Qwen3-0.6B seed 1 line 1 flag w 36 length 2048 outputs 2016 undecided 5 wrong 0
+LEN last Qwen/Qwen3-0.6B seed 1 line 1 flag w 36 length 3072 outputs 2016 undecided 42 wrong 0
+PART last Qwen/Qwen3-0.6B seed 1 line 1 flag w 38 outputs 14184 undecided 12 wrong 0 outside 0 flag 2245 passes {"2": 12} recomputed_wrong 0
+PART last Qwen/Qwen3-0.6B seed 1 line 1 flag w 40 outputs 14184 undecided 2 wrong 0 outside 0 flag 923 passes {"2": 2} recomputed_wrong 0
+LEN last Qwen/Qwen3-0.6B seed 1 line 1 flag w 38 length 1024 outputs 10152 undecided 6 wrong 0
+LEN last Qwen/Qwen3-0.6B seed 1 line 1 flag w 38 length 2048 outputs 2016 undecided 0 wrong 0
+LEN last Qwen/Qwen3-0.6B seed 1 line 1 flag w 38 length 3072 outputs 2016 undecided 6 wrong 0
+LEN last Qwen/Qwen3-0.6B seed 1 line 1 flag w 40 length 1024 outputs 10152 undecided 0 wrong 0
+LEN last Qwen/Qwen3-0.6B seed 1 line 1 flag w 40 length 2048 outputs 2016 undecided 0 wrong 0
+LEN last Qwen/Qwen3-0.6B seed 1 line 1 flag w 40 length 3072 outputs 2016 undecided 2 wrong 0
+PART cancel Qwen/Qwen3-0.6B seed 1 line 1 flag w 36 outputs 14184 undecided 114 wrong 0 outside 0 flag 7901 passes {"2": 112, "3": 2} recomputed_wrong 0
+LEN cancel Qwen/Qwen3-0.6B seed 1 line 1 flag w 36 length 1024 outputs 10152 undecided 38 wrong 0
+LEN cancel Qwen/Qwen3-0.6B seed 1 line 1 flag w 36 length 2048 outputs 2016 undecided 21 wrong 0
+LEN cancel Qwen/Qwen3-0.6B seed 1 line 1 flag w 36 length 3072 outputs 2016 undecided 55 wrong 0
+PART cancel Qwen/Qwen3-0.6B seed 1 line 1 flag w 38 outputs 14184 undecided 26 wrong 0 outside 0 flag 5254 passes {"2": 26} recomputed_wrong 0
+PART cancel Qwen/Qwen3-0.6B seed 1 line 1 flag w 40 outputs 14184 undecided 4 wrong 0 outside 0 flag 2818 passes {"2": 4} recomputed_wrong 0
+LEN cancel Qwen/Qwen3-0.6B seed 1 line 1 flag w 38 length 1024 outputs 10152 undecided 10 wrong 0
+LEN cancel Qwen/Qwen3-0.6B seed 1 line 1 flag w 38 length 2048 outputs 2016 undecided 6 wrong 0
+LEN cancel Qwen/Qwen3-0.6B seed 1 line 1 flag w 38 length 3072 outputs 2016 undecided 10 wrong 0
+LEN cancel Qwen/Qwen3-0.6B seed 1 line 1 flag w 40 length 1024 outputs 10152 undecided 2 wrong 0
+LEN cancel Qwen/Qwen3-0.6B seed 1 line 1 flag w 40 length 2048 outputs 2016 undecided 0 wrong 0
+LEN cancel Qwen/Qwen3-0.6B seed 1 line 1 flag w 40 length 3072 outputs 2016 undecided 2 wrong 0
+PART model Qwen/Qwen3-1.7B seed 1 line 1 flag w 38 outputs 14184 undecided 45 wrong 0 outside 0 flag 3973 passes {"2": 45} recomputed_wrong 0
+PART model Qwen/Qwen3-1.7B seed 1 line 1 flag w 40 outputs 14184 undecided 4 wrong 0 outside 0 flag 1934 passes {"2": 4} recomputed_wrong 0
+LEN model Qwen/Qwen3-1.7B seed 1 line 1 flag w 38 length 2048 outputs 12168 undecided 8 wrong 0
+LEN model Qwen/Qwen3-1.7B seed 1 line 1 flag w 38 length 6144 outputs 2016 undecided 37 wrong 0
+LEN model Qwen/Qwen3-1.7B seed 1 line 1 flag w 40 length 2048 outputs 12168 undecided 0 wrong 0
+LEN model Qwen/Qwen3-1.7B seed 1 line 1 flag w 40 length 6144 outputs 2016 undecided 4 wrong 0
+PART pair Qwen/Qwen3-0.6B seed 1 line 1 flag w 38 outputs 14184 undecided 469 wrong 0 outside 0 flag 12668 passes {"2": 395, "3": 74} recomputed_wrong 0
+PART pair Qwen/Qwen3-0.6B seed 1 line 1 flag w 40 outputs 14184 undecided 114 wrong 0 outside 0 flag 10215 passes {"2": 111, "3": 3} recomputed_wrong 0
+LEN pair Qwen/Qwen3-0.6B seed 1 line 1 flag w 38 length 1024 outputs 10152 undecided 231 wrong 0
+LEN pair Qwen/Qwen3-0.6B seed 1 line 1 flag w 38 length 2048 outputs 2016 undecided 88 wrong 0
+LEN pair Qwen/Qwen3-0.6B seed 1 line 1 flag w 38 length 3072 outputs 2016 undecided 150 wrong 0
+LEN pair Qwen/Qwen3-0.6B seed 1 line 1 flag w 40 length 1024 outputs 10152 undecided 56 wrong 0
+LEN pair Qwen/Qwen3-0.6B seed 1 line 1 flag w 40 length 2048 outputs 2016 undecided 18 wrong 0
+LEN pair Qwen/Qwen3-0.6B seed 1 line 1 flag w 40 length 3072 outputs 2016 undecided 40 wrong 0
+PART model Qwen/Qwen3-1.7B seed 1 line 1 flag w 36 outputs 14184 undecided 195 wrong 0 outside 0 flag 6951 passes {"2": 173, "3": 22} recomputed_wrong 0
+LEN model Qwen/Qwen3-1.7B seed 1 line 1 flag w 36 length 2048 outputs 12168 undecided 73 wrong 0
+LEN model Qwen/Qwen3-1.7B seed 1 line 1 flag w 36 length 6144 outputs 2016 undecided 122 wrong 0
+PART last Qwen/Qwen3-1.7B seed 1 line 1 flag w 38 outputs 14184 undecided 47 wrong 0 outside 0 flag 3897 passes {"2": 47} recomputed_wrong 0
+PART last Qwen/Qwen3-1.7B seed 1 line 1 flag w 40 outputs 14184 undecided 5 wrong 0 outside 0 flag 1961 passes {"2": 5} recomputed_wrong 0
+LEN last Qwen/Qwen3-1.7B seed 1 line 1 flag w 38 length 2048 outputs 12168 undecided 11 wrong 0
+LEN last Qwen/Qwen3-1.7B seed 1 line 1 flag w 38 length 6144 outputs 2016 undecided 36 wrong 0
+LEN last Qwen/Qwen3-1.7B seed 1 line 1 flag w 40 length 2048 outputs 12168 undecided 0 wrong 0
+LEN last Qwen/Qwen3-1.7B seed 1 line 1 flag w 40 length 6144 outputs 2016 undecided 5 wrong 0
+PART last Qwen/Qwen3-1.7B seed 1 line 1 flag w 36 outputs 14184 undecided 212 wrong 0 outside 0 flag 6837 passes {"2": 191, "3": 21} recomputed_wrong 0
+LEN last Qwen/Qwen3-1.7B seed 1 line 1 flag w 36 length 2048 outputs 12168 undecided 93 wrong 0
+LEN last Qwen/Qwen3-1.7B seed 1 line 1 flag w 36 length 6144 outputs 2016 undecided 119 wrong 0
+PART cancel Qwen/Qwen3-1.7B seed 1 line 1 flag w 38 outputs 14184 undecided 80 wrong 0 outside 0 flag 7732 passes {"2": 80} recomputed_wrong 0
+PART cancel Qwen/Qwen3-1.7B seed 1 line 1 flag w 40 outputs 14184 undecided 11 wrong 0 outside 0 flag 4603 passes {"2": 11} recomputed_wrong 0
+LEN cancel Qwen/Qwen3-1.7B seed 1 line 1 flag w 38 length 2048 outputs 12168 undecided 30 wrong 0
+LEN cancel Qwen/Qwen3-1.7B seed 1 line 1 flag w 38 length 6144 outputs 2016 undecided 50 wrong 0
+LEN cancel Qwen/Qwen3-1.7B seed 1 line 1 flag w 40 length 2048 outputs 12168 undecided 2 wrong 0
+LEN cancel Qwen/Qwen3-1.7B seed 1 line 1 flag w 40 length 6144 outputs 2016 undecided 9 wrong 0
+PART cancel Qwen/Qwen3-1.7B seed 1 line 1 flag w 36 outputs 14184 undecided 292 wrong 0 outside 0 flag 11328 passes {"2": 261, "3": 31} recomputed_wrong 0
+LEN cancel Qwen/Qwen3-1.7B seed 1 line 1 flag w 36 length 2048 outputs 12168 undecided 160 wrong 0
+LEN cancel Qwen/Qwen3-1.7B seed 1 line 1 flag w 36 length 6144 outputs 2016 undecided 132 wrong 0
+PART pair Qwen/Qwen3-0.6B seed 1 line 1 flag w 36 outputs 14184 undecided 1400 wrong 0 outside 0 flag 13791 passes {"2": 899, "3": 499, "4": 2} recomputed_wrong 0
+LEN pair Qwen/Qwen3-0.6B seed 1 line 1 flag w 36 length 1024 outputs 10152 undecided 733 wrong 0
+LEN pair Qwen/Qwen3-0.6B seed 1 line 1 flag w 36 length 2048 outputs 2016 undecided 253 wrong 0
+LEN pair Qwen/Qwen3-0.6B seed 1 line 1 flag w 36 length 3072 outputs 2016 undecided 414 wrong 0
+PART pair Qwen/Qwen3-1.7B seed 1 line 1 flag w 38 outputs 14184 undecided 620 wrong 0 outside 0 flag 13387 passes {"2": 403, "3": 217} recomputed_wrong 0
+PART pair Qwen/Qwen3-1.7B seed 1 line 1 flag w 40 outputs 14184 undecided 178 wrong 0 outside 0 flag 11178 passes {"2": 144, "3": 34} recomputed_wrong 0
+LEN pair Qwen/Qwen3-1.7B seed 1 line 1 flag w 38 length 2048 outputs 12168 undecided 401 wrong 0
+LEN pair Qwen/Qwen3-1.7B seed 1 line 1 flag w 38 length 6144 outputs 2016 undecided 219 wrong 0
+LEN pair Qwen/Qwen3-1.7B seed 1 line 1 flag w 40 length 2048 outputs 12168 undecided 107 wrong 0
+LEN pair Qwen/Qwen3-1.7B seed 1 line 1 flag w 40 length 6144 outputs 2016 undecided 71 wrong 0
+PART pair Qwen/Qwen3-1.7B seed 1 line 1 flag w 36 outputs 14184 undecided 1944 wrong 0 outside 0 flag 14016 passes {"2": 906, "3": 1016, "4": 22} recomputed_wrong 0
+LEN pair Qwen/Qwen3-1.7B seed 1 line 1 flag w 36 length 2048 outputs 12168 undecided 1301 wrong 0
+LEN pair Qwen/Qwen3-1.7B seed 1 line 1 flag w 36 length 6144 outputs 2016 undecided 643 wrong 0
+PART model Qwen/Qwen3-0.6B seed 1 line 2 flag w 36 outputs 14184 undecided 52 wrong 0 outside 0 flag 4725 passes {"2": 52} recomputed_wrong 0
+LEN model Qwen/Qwen3-0.6B seed 1 line 2 flag w 36 length 1024 outputs 10152 undecided 9 wrong 0
+LEN model Qwen/Qwen3-0.6B seed 1 line 2 flag w 36 length 2048 outputs 2016 undecided 9 wrong 0
+LEN model Qwen/Qwen3-0.6B seed 1 line 2 flag w 36 length 3072 outputs 2016 undecided 34 wrong 0
+PART model Qwen/Qwen3-0.6B seed 1 line 2 flag w 38 outputs 14184 undecided 11 wrong 0 outside 0 flag 2353 passes {"2": 11} recomputed_wrong 0
+PART model Qwen/Qwen3-0.6B seed 1 line 2 flag w 40 outputs 14184 undecided 2 wrong 0 outside 0 flag 940 passes {"2": 2} recomputed_wrong 0
+LEN model Qwen/Qwen3-0.6B seed 1 line 2 flag w 38 length 1024 outputs 10152 undecided 1 wrong 0
+LEN model Qwen/Qwen3-0.6B seed 1 line 2 flag w 38 length 2048 outputs 2016 undecided 2 wrong 0
+LEN model Qwen/Qwen3-0.6B seed 1 line 2 flag w 38 length 3072 outputs 2016 undecided 8 wrong 0
+LEN model Qwen/Qwen3-0.6B seed 1 line 2 flag w 40 length 1024 outputs 10152 undecided 0 wrong 0
+LEN model Qwen/Qwen3-0.6B seed 1 line 2 flag w 40 length 2048 outputs 2016 undecided 1 wrong 0
+LEN model Qwen/Qwen3-0.6B seed 1 line 2 flag w 40 length 3072 outputs 2016 undecided 1 wrong 0
+PART last Qwen/Qwen3-0.6B seed 1 line 2 flag w 36 outputs 14184 undecided 60 wrong 0 outside 0 flag 4498 passes {"2": 60} recomputed_wrong 0
+LEN last Qwen/Qwen3-0.6B seed 1 line 2 flag w 36 length 1024 outputs 10152 undecided 12 wrong 0
+LEN last Qwen/Qwen3-0.6B seed 1 line 2 flag w 36 length 2048 outputs 2016 undecided 11 wrong 0
+LEN last Qwen/Qwen3-0.6B seed 1 line 2 flag w 36 length 3072 outputs 2016 undecided 37 wrong 0
+PART last Qwen/Qwen3-0.6B seed 1 line 2 flag w 38 outputs 14184 undecided 11 wrong 0 outside 0 flag 2225 passes {"2": 11} recomputed_wrong 0
+PART last Qwen/Qwen3-0.6B seed 1 line 2 flag w 40 outputs 14184 undecided 3 wrong 0 outside 0 flag 874 passes {"2": 3} recomputed_wrong 0
+LEN last Qwen/Qwen3-0.6B seed 1 line 2 flag w 38 length 1024 outputs 10152 undecided 1 wrong 0
+LEN last Qwen/Qwen3-0.6B seed 1 line 2 flag w 38 length 2048 outputs 2016 undecided 3 wrong 0
+LEN last Qwen/Qwen3-0.6B seed 1 line 2 flag w 38 length 3072 outputs 2016 undecided 7 wrong 0
+LEN last Qwen/Qwen3-0.6B seed 1 line 2 flag w 40 length 1024 outputs 10152 undecided 0 wrong 0
+LEN last Qwen/Qwen3-0.6B seed 1 line 2 flag w 40 length 2048 outputs 2016 undecided 1 wrong 0
+LEN last Qwen/Qwen3-0.6B seed 1 line 2 flag w 40 length 3072 outputs 2016 undecided 2 wrong 0
+PART cancel Qwen/Qwen3-0.6B seed 1 line 2 flag w 36 outputs 14184 undecided 107 wrong 0 outside 0 flag 8025 passes {"2": 107} recomputed_wrong 0
+LEN cancel Qwen/Qwen3-0.6B seed 1 line 2 flag w 36 length 1024 outputs 10152 undecided 31 wrong 0
+LEN cancel Qwen/Qwen3-0.6B seed 1 line 2 flag w 36 length 2048 outputs 2016 undecided 28 wrong 0
+LEN cancel Qwen/Qwen3-0.6B seed 1 line 2 flag w 36 length 3072 outputs 2016 undecided 48 wrong 0
+PART cancel Qwen/Qwen3-0.6B seed 1 line 2 flag w 38 outputs 14184 undecided 27 wrong 0 outside 0 flag 5229 passes {"2": 27} recomputed_wrong 0
+PART cancel Qwen/Qwen3-0.6B seed 1 line 2 flag w 40 outputs 14184 undecided 4 wrong 0 outside 0 flag 2811 passes {"2": 4} recomputed_wrong 0
+LEN cancel Qwen/Qwen3-0.6B seed 1 line 2 flag w 38 length 1024 outputs 10152 undecided 4 wrong 0
+LEN cancel Qwen/Qwen3-0.6B seed 1 line 2 flag w 38 length 2048 outputs 2016 undecided 7 wrong 0
+LEN cancel Qwen/Qwen3-0.6B seed 1 line 2 flag w 38 length 3072 outputs 2016 undecided 16 wrong 0
+LEN cancel Qwen/Qwen3-0.6B seed 1 line 2 flag w 40 length 1024 outputs 10152 undecided 0 wrong 0
+LEN cancel Qwen/Qwen3-0.6B seed 1 line 2 flag w 40 length 2048 outputs 2016 undecided 2 wrong 0
+LEN cancel Qwen/Qwen3-0.6B seed 1 line 2 flag w 40 length 3072 outputs 2016 undecided 2 wrong 0
+PART model Qwen/Qwen3-1.7B seed 1 line 2 flag w 38 outputs 14184 undecided 29 wrong 0 outside 0 flag 3688 passes {"2": 28, "3": 1} recomputed_wrong 0
+PART model Qwen/Qwen3-1.7B seed 1 line 2 flag w 40 outputs 14184 undecided 8 wrong 0 outside 0 flag 1833 passes {"2": 8} recomputed_wrong 0
+LEN model Qwen/Qwen3-1.7B seed 1 line 2 flag w 38 length 2048 outputs 12168 undecided 4 wrong 0
+LEN model Qwen/Qwen3-1.7B seed 1 line 2 flag w 38 length 6144 outputs 2016 undecided 25 wrong 0
+LEN model Qwen/Qwen3-1.7B seed 1 line 2 flag w 40 length 2048 outputs 12168 undecided 0 wrong 0
+LEN model Qwen/Qwen3-1.7B seed 1 line 2 flag w 40 length 6144 outputs 2016 undecided 8 wrong 0
+PART pair Qwen/Qwen3-0.6B seed 1 line 2 flag w 38 outputs 14184 undecided 378 wrong 0 outside 0 flag 12649 passes {"2": 316, "3": 62} recomputed_wrong 0
+PART pair Qwen/Qwen3-0.6B seed 1 line 2 flag w 40 outputs 14184 undecided 112 wrong 0 outside 0 flag 10194 passes {"2": 105, "3": 7} recomputed_wrong 0
+LEN pair Qwen/Qwen3-0.6B seed 1 line 2 flag w 38 length 1024 outputs 10152 undecided 179 wrong 0
+LEN pair Qwen/Qwen3-0.6B seed 1 line 2 flag w 38 length 2048 outputs 2016 undecided 69 wrong 0
+LEN pair Qwen/Qwen3-0.6B seed 1 line 2 flag w 38 length 3072 outputs 2016 undecided 130 wrong 0
+LEN pair Qwen/Qwen3-0.6B seed 1 line 2 flag w 40 length 1024 outputs 10152 undecided 53 wrong 0
+LEN pair Qwen/Qwen3-0.6B seed 1 line 2 flag w 40 length 2048 outputs 2016 undecided 23 wrong 0
+LEN pair Qwen/Qwen3-0.6B seed 1 line 2 flag w 40 length 3072 outputs 2016 undecided 36 wrong 0
+PART model Qwen/Qwen3-1.7B seed 1 line 2 flag w 36 outputs 14184 undecided 182 wrong 0 outside 0 flag 6667 passes {"2": 159, "3": 23} recomputed_wrong 0
+LEN model Qwen/Qwen3-1.7B seed 1 line 2 flag w 36 length 2048 outputs 12168 undecided 61 wrong 0
+LEN model Qwen/Qwen3-1.7B seed 1 line 2 flag w 36 length 6144 outputs 2016 undecided 121 wrong 0
+PART last Qwen/Qwen3-1.7B seed 1 line 2 flag w 38 outputs 14184 undecided 34 wrong 0 outside 0 flag 3672 passes {"2": 33, "3": 1} recomputed_wrong 0
+PART last Qwen/Qwen3-1.7B seed 1 line 2 flag w 40 outputs 14184 undecided 8 wrong 0 outside 0 flag 1825 passes {"2": 8} recomputed_wrong 0
+LEN last Qwen/Qwen3-1.7B seed 1 line 2 flag w 38 length 2048 outputs 12168 undecided 9 wrong 0
+LEN last Qwen/Qwen3-1.7B seed 1 line 2 flag w 38 length 6144 outputs 2016 undecided 25 wrong 0
+LEN last Qwen/Qwen3-1.7B seed 1 line 2 flag w 40 length 2048 outputs 12168 undecided 0 wrong 0
+LEN last Qwen/Qwen3-1.7B seed 1 line 2 flag w 40 length 6144 outputs 2016 undecided 8 wrong 0
+PART last Qwen/Qwen3-1.7B seed 1 line 2 flag w 36 outputs 14184 undecided 182 wrong 0 outside 0 flag 6562 passes {"2": 158, "3": 24} recomputed_wrong 0
+LEN last Qwen/Qwen3-1.7B seed 1 line 2 flag w 36 length 2048 outputs 12168 undecided 71 wrong 0
+LEN last Qwen/Qwen3-1.7B seed 1 line 2 flag w 36 length 6144 outputs 2016 undecided 111 wrong 0
+PART cancel Qwen/Qwen3-1.7B seed 1 line 2 flag w 38 outputs 14184 undecided 60 wrong 0 outside 0 flag 7503 passes {"2": 59, "3": 1} recomputed_wrong 0
+PART cancel Qwen/Qwen3-1.7B seed 1 line 2 flag w 40 outputs 14184 undecided 13 wrong 0 outside 0 flag 4354 passes {"2": 13} recomputed_wrong 0
+LEN cancel Qwen/Qwen3-1.7B seed 1 line 2 flag w 38 length 2048 outputs 12168 undecided 21 wrong 0
+LEN cancel Qwen/Qwen3-1.7B seed 1 line 2 flag w 38 length 6144 outputs 2016 undecided 39 wrong 0
+LEN cancel Qwen/Qwen3-1.7B seed 1 line 2 flag w 40 length 2048 outputs 12168 undecided 3 wrong 0
+LEN cancel Qwen/Qwen3-1.7B seed 1 line 2 flag w 40 length 6144 outputs 2016 undecided 10 wrong 0
+PART cancel Qwen/Qwen3-1.7B seed 1 line 2 flag w 36 outputs 14184 undecided 286 wrong 0 outside 0 flag 11261 passes {"2": 257, "3": 29} recomputed_wrong 0
+LEN cancel Qwen/Qwen3-1.7B seed 1 line 2 flag w 36 length 2048 outputs 12168 undecided 153 wrong 0
+LEN cancel Qwen/Qwen3-1.7B seed 1 line 2 flag w 36 length 6144 outputs 2016 undecided 133 wrong 0
+PART pair Qwen/Qwen3-0.6B seed 1 line 2 flag w 36 outputs 14184 undecided 1304 wrong 0 outside 0 flag 13789 passes {"2": 846, "3": 458} recomputed_wrong 0
+LEN pair Qwen/Qwen3-0.6B seed 1 line 2 flag w 36 length 1024 outputs 10152 undecided 689 wrong 0
+LEN pair Qwen/Qwen3-0.6B seed 1 line 2 flag w 36 length 2048 outputs 2016 undecided 226 wrong 0
+LEN pair Qwen/Qwen3-0.6B seed 1 line 2 flag w 36 length 3072 outputs 2016 undecided 389 wrong 0
+PART pair Qwen/Qwen3-1.7B seed 1 line 2 flag w 38 outputs 14184 undecided 649 wrong 0 outside 0 flag 13393 passes {"2": 428, "3": 220, "4": 1} recomputed_wrong 0
+PART pair Qwen/Qwen3-1.7B seed 1 line 2 flag w 40 outputs 14184 undecided 185 wrong 0 outside 0 flag 11195 passes {"2": 140, "3": 45} recomputed_wrong 0
+LEN pair Qwen/Qwen3-1.7B seed 1 line 2 flag w 38 length 2048 outputs 12168 undecided 396 wrong 0
+LEN pair Qwen/Qwen3-1.7B seed 1 line 2 flag w 38 length 6144 outputs 2016 undecided 253 wrong 0
+LEN pair Qwen/Qwen3-1.7B seed 1 line 2 flag w 40 length 2048 outputs 12168 undecided 103 wrong 0
+LEN pair Qwen/Qwen3-1.7B seed 1 line 2 flag w 40 length 6144 outputs 2016 undecided 82 wrong 0
+PART pair Qwen/Qwen3-1.7B seed 1 line 2 flag w 36 outputs 14184 undecided 1910 wrong 0 outside 0 flag 14019 passes {"2": 930, "3": 956, "4": 24} recomputed_wrong 0
+LEN pair Qwen/Qwen3-1.7B seed 1 line 2 flag w 36 length 2048 outputs 12168 undecided 1225 wrong 0
+LEN pair Qwen/Qwen3-1.7B seed 1 line 2 flag w 36 length 6144 outputs 2016 undecided 685 wrong 0

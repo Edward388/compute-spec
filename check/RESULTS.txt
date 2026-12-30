@@ -120,3 +120,18 @@ plain 24  3 80f910de4e56cc59        35       35       35     0  0  0     435  43
 complete 28 of 28
 Four circuits broken on purpose were again reported DIFFERENT with all bits paired. With the flag left out on one side, or a register renamed, the count itself fails, as it should.
 check/equivalence.sh now ends with FAIL if the bits compared are not the expected number on both sides, or if any line of either text is not covered.
+
+--- December 30, 2026, later: units without H and the output circuit, in a fresh clone (compared / expected / mismatches) ---
+check/compare_unit.sh, every input and register content:
+flag  1 1 2 4 2 3 2           131,072 / 131,072 / 0        PASS
+flag  1 2 1 4 2 3 2           131,072 / 131,072 / 0        PASS
+peak  1 1 2 3 2 3 2           524,288 / 524,288 / 0        PASS
+up    1 1 2 4 2 3 1           131,072 / 131,072 / 0        PASS
+up    1 2 1 4 2 3 1           131,072 / 131,072 / 0        PASS
+flag  1 2 1 4 2 3 2 broken    131,072 / 131,072 / 14,224   FAIL, as it should
+peak  1 2 1 3 2 3 2 broken    524,288 / 524,288 / 64,768   FAIL, as it should
+up    1 2 1 4 2 3 1 broken    131,072 / 131,072 / 15,824   FAIL, as it should
+A first try, "flag 1 1 2 4 2 3 2 broken", was not caught: 0 mismatches. With 1 significand bit the bit that the test clears is always 0, so nothing had been broken. The script now refuses that case.
+check/compare_out.sh: 14 of 14 as they should be, 4 of them broken on purpose.
+bf16, the files that were synthesized, against the reference printed from Lean (ABC): no differing input for "up" windows 29 to 32, 36, 38, 40 and "peak"; circuits broken on purpose reported DIFFERENT.
+With feedback, 5,999 and 5,998 clock steps of the "up" unit with window 38 (2 and 3 stages) against Lean: 0 mismatches; feedback damaged on purpose, four ways: caught. This is a test, not a comparison of all inputs.

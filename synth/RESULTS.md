@@ -1,6 +1,8 @@
 # Area and time, December 30, 2026
 
 All numbers: bf16, 8 products per clock step, Nangate45 open cell library, typical corner, estimates after placement and timing repair (no clock tree, no routing), Yosys 0.38+92 and OpenROAD.
+
+**Added December 30, 2026.** The 1.28 % below is the worst of the inputs measured for version 1.0. In an order made hard on purpose (`pair`) window 36 leaves 8.7 to 13.6 % undecided, window 38 2.7 to 4.5 %. Wrong among decided answers: 0. See `measure/ORDERS.md`. The areas below do not contain the final rounding; with it: `UNITS_V11.md`.
 "Time" is the shortest clock step at the best area x time point. The numbers compare these designs with each other. They say nothing about the clock rate of a GPU.
 **The final rounding is not in these areas.** The unit ends at its register. Turning the register into a bf16 number, and testing whether the flag leaves the answer undecided, is done outside it. The same holds for the ordinary fp32 accumulator it is compared with.
 Ratios are to ordinary fp32 accumulation with the same number of stages. "Whole block" has the 8 multipliers, "accumulator only" gets the products from registers.

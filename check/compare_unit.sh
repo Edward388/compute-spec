@@ -3,6 +3,8 @@
 # usage: check/compare_unit.sh KIND n p x w c ew J [ref|broken|refbroken]     KIND = flag or fixed. Run `lake build emit` first.
 # ref: the second printer, which writes every width out. broken: one bit is wrong on purpose, the comparison must report it.
 set -e
+# with 1 significand bit the bit that is cleared is always 0, so nothing would be broken and the comparison would rightly pass: not a test
+[[ "$9" == *broken && "$3" -lt 2 ]] && { echo "broken needs p >= 2: with p = 1 the change has no effect"; exit 2; }
 EM=$(cd "$(dirname "$0")/.." && pwd)/.lake/build/bin/emit; export EM
 export K=$1 N=$2 P=$3 X=$4 WW=$5 C=$6 EW=$7 J=$8 T=$(mktemp -d); mkdir -p $T
 case "$9" in ref*) PR=ref;; *) PR=comb;; esac; echo "printer: $PR"; $EM $PR $K unit $N $P $X $WW $C $EW $J > $T/u.v

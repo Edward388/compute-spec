@@ -1,0 +1,111 @@
+ROUTE plain24_S3_c.28,.53_p1.0a | exit 0 1 | register to register, wires from global routes 3.181 ns area 16039 at 51.02 | rule violations left: 0
+ROUTE plain24_S3_c.28,.53_p1.0b | exit 0 1 | register to register, wires from global routes 3.187 ns area 16327 at 52.04 | rule violations left: 0
+ROUTE plain24_S3_c.28,.53_p2.47a | exit 0 1 | register to register, wires from global routes 3.216 ns area 16009 at 51.48 | rule violations left: 0
+ROUTE plain24_S3_c.28,.53_p2.47b | exit 0 1 | register to register, wires from global routes 3.230 ns area 16323 at 52.72 | rule violations left: 0
+ROUTE plain24_S3_c.28,.53_p2.40b | exit 0 1 | register to register, wires from global routes 2.979 ns area 15132 at 45.08 | rule violations left: 0
+ROUTE plain24_S3_c.28,.53_p2.40a | exit 0 1 | register to register, wires from global routes 3.097 ns area 14768 at 45.74 | rule violations left: 0
+ROUTE plain24_S2_c.43_p1.0b | exit 0 1 | register to register, wires from global routes 4.163 ns area 15526 at 64.63 | rule violations left: 0
+ROUTE plain24_S2_c.43_p3.04b | exit 0 1 | register to register, wires from global routes 3.763 ns area 15637 at 58.84 | rule violations left: 0
+ROUTE plain24_S2_c.43_p3.04a | exit 0 1 | register to register, wires from global routes 3.852 ns area 15293 at 58.90 | rule violations left: 0
+ROUTE plain24_S2_c.43_p1.0a | exit 0 1 | register to register, wires from global routes 4.157 ns area 15128 at 62.88 | rule violations left: 0
+ROUTE plain24_S2_c.43_p3.42b | exit 0 1 | register to register, wires from global routes 3.763 ns area 15644 at 58.86 | rule violations left: 0
+ROUTE plain24_S2_c.43_p3.42a | exit 0 1 | register to register, wires from global routes 3.878 ns area 15289 at 59.30 | rule violations left: 0
+ROUTE_DONE
+ROUTE flag36_S3_c.33,.62_p2.47b | exit 0 1 | register to register, wires from global routes 3.208 ns area 18862 at 60.52 | rule violations left: 0
+ROUTE flag36_S3_c.33,.62_p1.0a | exit 0 1 | register to register, wires from global routes 3.139 ns area 18437 at 57.87 | rule violations left: 0
+ROUTE flag36_S3_c.33,.62_p1.0b | exit 0 1 | register to register, wires from global routes 3.148 ns area 19001 at 59.82 | rule violations left: 0
+ROUTE flag36_S3_c.33,.62_p2.47a | exit 0 1 | register to register, wires from global routes 3.157 ns area 18488 at 58.36 | rule violations left: 0
+ROUTE flag36_S3_c.33,.62_p2.78a | exit 0 1 | register to register, wires from global routes 3.150 ns area 18470 at 58.19 | rule violations left: 0
+ROUTE flag36_S3_c.33,.62_p2.78b | exit 0 1 | register to register, wires from global routes 3.170 ns area 18893 at 59.90 | rule violations left: 0
+ROUTE flag36_S2_c.43_p1.0a | exit 0 1 | register to register, wires from global routes 4.500 ns area 18253 at 82.14 | rule violations left: 0
+ROUTE flag36_S2_c.43_p1.0b | exit 0 1 | register to register, wires from global routes 4.350 ns area 18850 at 81.99 | rule violations left: 0
+ROUTE flag36_S2_c.43_p3.60a | exit 0 1 | register to register, wires from global routes 4.471 ns area 18228 at 81.51 | rule violations left: 0
+ROUTE flag36_S2_c.43_p3.60b | exit 0 1 | register to register, wires from global routes 4.361 ns area 18759 at 81.81 | rule violations left: 0
+ROUTE flag36_S2_c.43_p4.05b | exit 0 1 | register to register, wires from global routes 4.408 ns area 18676 at 82.33 | rule violations left: 0
+ROUTE flag36_S2_c.43_p4.05a | exit 0 1 | register to register, wires from global routes 4.500 ns area 18224 at 82.00 | rule violations left: 0
+ROUTE_DONE
+ROUTE up32_S3_c.33,.58_p2.47b | exit 0 1 | register to register, wires from global routes 2.511 ns area 19402 at 48.72 | rule violations left: 0
+ROUTE up32_S3_c.33,.58_p1.0b | exit 0 1 | register to register, wires from global routes 2.458 ns area 19640 at 48.28 | rule violations left: 0
+ROUTE up32_S3_c.33,.58_p2.47a | exit 0 1 | register to register, wires from global routes 2.509 ns area 19091 at 47.89 | rule violations left: 0
+ROUTE up32_S3_c.33,.58_p1.0a | exit 0 1 | register to register, wires from global routes 2.433 ns area 19377 at 47.14 | rule violations left: 0
+ROUTE up32_S3_c.33,.58_p2.78b | exit 0 1 | register to register, wires from global routes 2.758 ns area 19203 at 52.96 | rule violations left: 0
+ROUTE up32_S3_c.33,.58_p2.78a | exit 0 1 | register to register, wires from global routes 2.773 ns area 18936 at 52.51 | rule violations left: 0
+ROUTE up32_S2_c.43_p1.0b | exit 0 1 | register to register, wires from global routes 3.693 ns area 17256 at 63.73 | rule violations left: 0
+ROUTE up32_S2_c.43_p1.0a | exit 0 1 | register to register, wires from global routes 3.728 ns area 16719 at 62.32 | rule violations left: 0
+ROUTE up32_S2_c.43_p3.60a | exit 0 1 | register to register, wires from global routes 3.814 ns area 16830 at 64.19 | rule violations left: 0
+ROUTE up32_S2_c.43_p4.05a | exit 0 1 | register to register, wires from global routes 4.095 ns area 16384 at 67.09 | rule violations left: 0
+ROUTE up32_S2_c.43_p3.60b | exit 0 1 | register to register, wires from global routes 3.846 ns area 17141 at 65.93 | rule violations left: 0
+ROUTE up32_S2_c.43_p4.05b | exit 0 1 | register to register, wires from global routes 4.119 ns area 16760 at 69.03 | rule violations left: 0
+ROUTE_DONE
+ROUTE up30_S3_c.33,.58_p2.47a | exit 0 1 | register to register, wires from global routes 2.504 ns area 18518 at 46.37 | rule violations left: 0
+ROUTE up30_S3_c.33,.58_p1.0a | exit 0 1 | register to register, wires from global routes 2.431 ns area 18776 at 45.65 | rule violations left: 0
+ROUTE up30_S3_c.33,.58_p1.0b | exit 0 1 | register to register, wires from global routes 2.486 ns area 18929 at 47.06 | rule violations left: 0
+ROUTE up30_S3_c.33,.58_p2.47b | exit 0 1 | register to register, wires from global routes 2.495 ns area 18803 at 46.91 | rule violations left: 0
+ROUTE up30_S3_c.33,.58_p2.78a | exit 0 1 | register to register, wires from global routes 2.769 ns area 18309 at 50.71 | rule violations left: 0
+ROUTE up30_S2_c.43_p1.0a | exit 0 1 | register to register, wires from global routes 3.657 ns area 16030 at 58.62 | rule violations left: 0
+ROUTE up30_S2_c.43_p1.0b | exit 0 1 | register to register, wires from global routes 3.676 ns area 16418 at 60.35 | rule violations left: 0
+ROUTE up30_S3_c.33,.58_p2.78b | exit 0 1 | register to register, wires from global routes 2.707 ns area 18617 at 50.39 | rule violations left: 0
+ROUTE up30_S2_c.43_p4.05a | exit 0 1 | register to register, wires from global routes 4.082 ns area 15755 at 64.30 | rule violations left: 0
+ROUTE up30_S2_c.43_p3.60a | exit 0 1 | register to register, wires from global routes 3.668 ns area 16158 at 59.26 | rule violations left: 0
+ROUTE up30_S2_c.43_p3.60b | exit 0 1 | register to register, wires from global routes 3.742 ns area 16429 at 61.48 | rule violations left: 0
+ROUTE up30_S2_c.43_p4.05b | exit 0 1 | register to register, wires from global routes 4.085 ns area 16147 at 65.96 | rule violations left: 0
+ROUTE_DONE
+ROUTE peak32_S3_c.33,.62_p2.47b | exit 0 1 | register to register, wires from global routes 3.266 ns area 17854 at 58.30 | rule violations left: 0
+ROUTE peak32_S3_c.33,.62_p2.78b | exit 0 1 | register to register, wires from global routes 3.274 ns area 17844 at 58.43 | rule violations left: 0
+ROUTE peak32_S3_c.33,.62_p2.78a | exit 0 1 | register to register, wires from global routes 3.262 ns area 17383 at 56.70 | rule violations left: 0
+ROUTE peak32_S3_c.33,.62_p2.47a | exit 0 1 | register to register, wires from global routes 3.266 ns area 17318 at 56.57 | rule violations left: 0
+ROUTE peak32_S3_c.33,.62_p3.09b | exit 0 1 | register to register, wires from global routes 3.261 ns area 17862 at 58.26 | rule violations left: 0
+ROUTE peak32_S3_c.33,.62_p3.09a | exit 0 1 | register to register, wires from global routes 3.267 ns area 17367 at 56.74 | rule violations left: 0
+ROUTE peak32_S2_c.43_p1.0a | exit 0 1 | register to register, wires from global routes 4.281 ns area 17569 at 75.22 | rule violations left: 0
+ROUTE peak32_S2_c.43_p1.0b | exit 0 1 | register to register, wires from global routes 4.290 ns area 17935 at 76.94 | rule violations left: 0
+ROUTE peak32_S2_c.43_p3.60b | exit 0 1 | register to register, wires from global routes 4.333 ns area 17919 at 77.63 | rule violations left: 0
+ROUTE peak32_S2_c.43_p3.60a | exit 0 1 | register to register, wires from global routes 4.362 ns area 17358 at 75.71 | rule violations left: 0
+ROUTE peak32_S2_c.43_p4.05a | exit 0 1 | register to register, wires from global routes 4.378 ns area 17352 at 75.96 | rule violations left: 0
+ROUTE peak32_S2_c.43_p4.05b | exit 0 1 | register to register, wires from global routes 4.351 ns area 17815 at 77.51 | rule violations left: 0
+ROUTE_DONE
+ROUTE up38_S3_c.33,.62_p2.47a | exit 0 1 | register to register, wires from global routes 2.604 ns area 21144 at 55.07 | rule violations left: 0
+ROUTE up38_S3_c.33,.62_p2.47b | exit 0 1 | register to register, wires from global routes 2.616 ns area 21485 at 56.20 | rule violations left: 0
+ROUTE up38_S3_c.33,.62_p1.0b | exit 0 1 | register to register, wires from global routes 2.649 ns area 21482 at 56.91 | rule violations left: 0
+ROUTE up38_S3_c.33,.62_p1.0a | exit 0 1 | register to register, wires from global routes 2.556 ns area 21418 at 54.75 | rule violations left: 0
+ROUTE up38_S3_c.33,.62_p2.78a | exit 0 1 | register to register, wires from global routes 2.807 ns area 20696 at 58.10 | rule violations left: 0
+ROUTE up38_S3_c.33,.62_p2.78b | exit 0 1 | register to register, wires from global routes 2.813 ns area 20988 at 59.03 | rule violations left: 0
+ROUTE up38_S2_c.46_p1.0a | exit 0 1 | register to register, wires from global routes 3.896 ns area 18411 at 71.73 | rule violations left: 0
+ROUTE up38_S2_c.46_p1.0b | exit 0 1 | register to register, wires from global routes 3.918 ns area 18907 at 74.08 | rule violations left: 0
+ROUTE up38_S2_c.46_p3.60a | exit 0 1 | register to register, wires from global routes 3.863 ns area 18532 at 71.59 | rule violations left: 0
+ROUTE up38_S2_c.46_p4.05b | exit 0 1 | register to register, wires from global routes 4.092 ns area 18612 at 76.15 | rule violations left: 0
+ROUTE up38_S2_c.46_p4.05a | exit 0 1 | register to register, wires from global routes 4.107 ns area 18161 at 74.58 | rule violations left: 0
+ROUTE up38_S2_c.46_p3.60b | exit 0 1 | register to register, wires from global routes 3.835 ns area 18925 at 72.58 | rule violations left: 0
+ROUTE_DONE
+ROUTE up36_S3_c.33,.58_p2.47b | exit 0 1 | register to register, wires from global routes 2.672 ns area 21047 at 56.25 | rule violations left: 0
+ROUTE up36_S3_c.33,.58_p2.47a | exit 0 1 | register to register, wires from global routes 2.599 ns area 20783 at 54.01 | rule violations left: 0
+ROUTE up36_S3_c.33,.58_p1.0b | exit 0 1 | register to register, wires from global routes 2.594 ns area 21005 at 54.48 | rule violations left: 0
+ROUTE up36_S3_c.33,.58_p1.0a | exit 0 1 | register to register, wires from global routes 2.573 ns area 20690 at 53.23 | rule violations left: 0
+ROUTE up36_S3_c.33,.58_p2.78a | exit 0 1 | register to register, wires from global routes 2.823 ns area 20378 at 57.53 | rule violations left: 0
+ROUTE up36_S2_c.46_p1.0a | exit 0 1 | register to register, wires from global routes 3.813 ns area 17418 at 66.42 | rule violations left: 0
+ROUTE up36_S3_c.33,.58_p2.78b | exit 0 1 | register to register, wires from global routes 2.821 ns area 20787 at 58.65 | rule violations left: 0
+ROUTE up36_S2_c.46_p1.0b | exit 0 1 | register to register, wires from global routes 3.818 ns area 17874 at 68.24 | rule violations left: 0
+ROUTE up36_S2_c.46_p3.60a | exit 0 1 | register to register, wires from global routes 3.842 ns area 17492 at 67.21 | rule violations left: 0
+ROUTE up36_S2_c.46_p3.60b | exit 0 1 | register to register, wires from global routes 3.806 ns area 17943 at 68.29 | rule violations left: 0
+ROUTE up36_S2_c.46_p4.05b | exit 0 1 | register to register, wires from global routes 4.099 ns area 17721 at 72.64 | rule violations left: 0
+ROUTE up36_S2_c.46_p4.05a | exit 0 1 | register to register, wires from global routes 4.111 ns area 17192 at 70.68 | rule violations left: 0
+ROUTE flag38_S3_c.33,.62_p1.0a | not found
+ROUTE flag38_S3_c.33,.62_p2.52a | not found
+ROUTE flag38_S3_c.33,.62_p2.52b | not found
+ROUTE flag38_S3_c.33,.62_p2.84a | not found
+ROUTE flag38_S3_c.33,.62_p2.84b | not found
+ROUTE flag38_S2_c.44_p3.53a | not found
+ROUTE flag38_S2_c.44_p1.0a | not found
+ROUTE flag38_S2_c.44_p3.53b | not found
+ROUTE flag38_S2_c.44_p3.97a | not found
+ROUTE flag38_S2_c.44_p3.97b | not found
+ROUTE peak38_S3_c.33,.62_p2.47b | exit 0 1 | register to register, wires from global routes 3.263 ns area 19337 at 63.09 | rule violations left: 0
+ROUTE peak38_S3_c.33,.62_p2.47a | exit 0 1 | register to register, wires from global routes 3.259 ns area 19102 at 62.25 | rule violations left: 0
+ROUTE_DONE
+ROUTE peak38_S3_c.33,.62_p2.78a | exit 0 1 | register to register, wires from global routes 3.278 ns area 19127 at 62.70 | rule violations left: 0
+ROUTE peak38_S3_c.33,.62_p2.78b | exit 0 1 | register to register, wires from global routes 3.259 ns area 19403 at 63.24 | rule violations left: 0
+ROUTE peak38_S3_c.33,.62_p3.09b | exit 0 1 | register to register, wires from global routes 3.260 ns area 19402 at 63.25 | rule violations left: 0
+ROUTE peak38_S3_c.33,.62_p3.09a | exit 0 1 | register to register, wires from global routes 3.262 ns area 19123 at 62.39 | rule violations left: 0
+ROUTE peak38_S2_c.43_p3.60b | exit 0 1 | register to register, wires from global routes 4.396 ns area 20151 at 88.58 | rule violations left: 0
+ROUTE peak38_S2_c.43_p3.60a | exit 0 1 | register to register, wires from global routes 4.530 ns area 19467 at 88.18 | rule violations left: 0
+ROUTE peak38_S2_c.43_p1.0b | exit 0 1 | register to register, wires from global routes 4.447 ns area 19970 at 88.80 | rule violations left: 0
+ROUTE peak38_S2_c.43_p1.0a | exit 0 1 | register to register, wires from global routes 4.590 ns area 19324 at 88.69 | rule violations left: 0

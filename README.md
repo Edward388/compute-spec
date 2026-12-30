@@ -20,7 +20,7 @@ We build it from the bottom up, and each stage has to work before the next one s
 | 4. Many chips | The same connection for NVIDIA and AMD | One program, several chips, each answer with its certificate | planned |
 | 5. Community | Chips and operations added by others | Someone outside the project adds one | planned |
 
-Moved to v1.1: do the gates that come out of synthesis equal the Verilog that goes in? Six designs were tried; all timed out at 600 s, so this is not yet known. Two deliberately broken circuits were caught.
+Moved to v1.1: do the gates that come out of synthesis equal the Verilog that goes in? Six designs were tried; all timed out at 600 s, so this is not yet known. Two deliberately broken circuits were caught. **Added December 30, 2026:** circuits synthesized with borders between their parts passed, up to the gates after placement; for the circuits of the published tables it is still not known. See [`check/GATES.md`](check/GATES.md).
 
 ## Open to everyone
 
@@ -137,7 +137,8 @@ Not proved: that a given program follows these steps, and that it computes the i
 
 ### Towards version 1.1: no number `H` needed, and computing again always ends (`KC/Peak.lean`, `KC/Up.lean`, `KC/Passes.lean`)
 
-Not part of version 1.0. Proved for circuits defined in Lean; their Verilog has not been compared or synthesized yet, and version 1.0 stays the recommended unit until it has.
+Not part of version 1.0. Proved for circuits defined in Lean. Their Verilog has been compared with Lean, and area and time are measured: [`synth/UNITS_V11.md`](synth/UNITS_V11.md). By the rule fixed beforehand the unit whose scale only moves up, with **window 38**, is the choice for version 1.1
+([`measure/ORDERS.md`](measure/ORDERS.md)). Version 1.0 stays the default until the gates of the new unit have been compared with its Verilog for 2 and 3 stages.
 
 | Theorem | Statement |
 |---|---|
@@ -149,6 +150,24 @@ Not part of version 1.0. Proved for circuits defined in Lean; their Verilog has 
 
 **Assumptions left.** `H` is gone for `never_wrong_peak` and `never_wrong_up`; `passes_exact` does not use it, because the flag stays off. The condition on inputs is still there for all of them: no subnormals, infinities or NaN.
 Also as before: up to 2^20 (1,048,576) products, and software computes the interval from the registers without rounding errors of its own (not proved). For the passes, choosing the products of each pass happens outside the unit.
+
+### The last step: from the register to a bf16 number (`KC/Out.lean`, `KC/OutProof.lean`, `KC/OutUnit.lean`)
+
+This circuit builds the interval, rounds both ends, and prints a bf16 number with one more bit, "not sure".
+
+| Theorem | Statement |
+|---|---|
+| `KC.Hw.finish_sound` | If "not sure" is off, **every** number in the error interval rounds to the printed number, half to even. Powers of two, where the grid changes, are included. |
+| `KC.Hw.output_up`, `output_peak`, `output_flag` | For each of the three units, after any number of steps the sizes allow: if "not sure" is off, the printed number is the exact sum rounded once, with the right sign. |
+| `KC.Hw.bf16_out` | The sizes hold for bf16 and windows of 30 to 40 bits. |
+
+- **Zero** is printed only if the exact sum is 0. **Too large** for bf16 is printed as infinity, only if the exact sum rounds to that. **Below the smallest normal bf16 number** the circuit always says "not sure".
+- **Assumptions:** no subnormal, infinite or NaN inputs; up to 2^20 products; `K = T (n+2)`, with `T` the number of steps, is handed in correctly and is below `2^w` (`up`) or `2^kb` (`peak`). For version 1.0 (`output_flag`) software also supplies a safe `H` and an error bound rounded up.
+- With this circuit the interval is no longer computed by software for `up` and `peak`, so that open point is closed for them.
+- **Two faults were found in the first draft**, before it was synthesized or published. (1) When the interval reached across a power of two, the lower end was rounded on the grid of the upper end, and a wrong answer could be called sure. It was in the circuits of all three units, not in the ordinary one, which has no such decision. (2) A shift amount was one bit too narrow; only the circuit for version 1.0 had it.
+  The decision published with version 1.0 rounds both ends separately and never had fault (1): 200,006 cases of 200,006 compared with exact arithmetic, 14,176 of them across a power of two, 0 mismatches. All published rates used that decision.
+
+`check/compare_out.sh` compares the circuit with exact integer arithmetic.
 
 ### 8-bit formats on a fixed grid (`KC/Fixed.lean`)
 
@@ -179,7 +198,8 @@ Measured after version 1.0: computed again on the same unit, an undecided output
 
 The main design, window 36, against ordinary fp32 accumulation, 8 products per clock step, 3 pipeline stages: 1.21 times the area, 1.05 times the clock step,
 1.27 times area x time (2 stages: 1.25, 1.13, 1.41). Undecided rate (worst case measured): 1.28 %. Area and time: Nangate45, estimates after placement.
-**The final rounding is not in these areas.** The unit ends at its register. Turning the register into a bf16 number, and testing whether the flag leaves the answer undecided, is done outside it. The same holds for the ordinary fp32 accumulator it is compared with.
+**Added December 30, 2026:** 1.28 % is the worst of the inputs measured for version 1.0. In an order made hard on purpose, with two very large products that cancel, it rises to 8.7 to 13.6 %; wrong among decided answers: still 0. With that order counted, window 38 costs less than 36 ([`measure/ORDERS.md`](measure/ORDERS.md)).
+**The final rounding is not in these areas.** The unit ends at its register. The same holds for the ordinary fp32 accumulator it is compared with. Measured later: one output circuit shared by 16 accumulators makes it 1.28 times instead of 1.27; one for each makes it 1.40 ([`synth/UNITS_V11.md`](synth/UNITS_V11.md)).
 On the models we measured, 0 decided answers were wrong (measured). With a safe `H`, every decided answer of the circuit as defined in Lean is the correctly rounded exact result (proved).
 The rates come from a model of the circuit in Python, not from hardware or Verilog. It was compared step by step with the Lean definition of the unit, windows 36 and 38: 179,200 steps compared of 179,200 expected, 0 mismatches in value and flag, and 0 wrong among 4,400 final answers. The inputs were random numbers, a wide range of exponents, large terms that cancel, sums next to a rounding boundary, and real inputs and weights of both models. Four runs with a window made wrong on purpose were caught. This is a test, not a proof. The model was not compared with the Verilog directly; the Verilog has its own comparison with the reference circuit printed from Lean.
 Full table, graph data, the rule fixed beforehand, the design that lost and what went wrong on the way: [`synth/RESULTS.md`](synth/RESULTS.md).
@@ -195,7 +215,7 @@ simulated Verilog on every input of small configurations: four for one block (`c
 
 For bf16 there are far too many inputs to try. There the printed Verilog was **equivalence checked** against a second printout in which every bit width is spelled out:
 `check/equivalence.sh`. Two ways, line by line with SAT and the whole step at once with ABC, both find no differing input for windows of 34 to 42 bits. The exact files that went into synthesis were compared too; their hashes are in `check/RESULTS.txt`. This is a check
-by tools, not a Lean proof: it trusts Yosys, ABC, Icarus Verilog and the second printer. Whether the gates that come out of synthesis equal the Verilog: six designs were tried; all timed out at 600 s, so this is not yet known. Two deliberately broken circuits were caught.
+by tools, not a Lean proof: it trusts Yosys, ABC, Icarus Verilog and the second printer. Whether the gates that come out of synthesis equal the Verilog: six designs were tried; all timed out at 600 s, so this is not yet known. Two deliberately broken circuits were caught. **Added December 30, 2026:** circuits synthesized with borders between their parts passed, up to the gates after placement; for the circuits of the published tables it is still not known. See [`check/GATES.md`](check/GATES.md).
 
 `KC/Order.lean` proves that a fixed-width adder gives the same bits for every order and every tree of additions (`fold_add_order`, `tree_eq_fold`), which is what lets a
 synthesis tool rearrange the sum.
