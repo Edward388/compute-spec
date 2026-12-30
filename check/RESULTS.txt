@@ -41,7 +41,7 @@ flag  w=36, 16 products   not run                                no differing in
 fixed W=50 (E4M3)         8 of 8                                 not run
 flag  w=36, broken        125 of 126, 1 different, as it should  different, as it should
 loss  w=24, broken        not run                                different, as it should
-No check ran into the time limit. An earlier attempt with Yosys equiv_simple on the whole circuit did not get past the adders and was stopped.
+None of the checks above ran into the time limit. With the multipliers left inside (nothing cut, nothing shared), flag w=36 and loss w=24 did: TIMEOUT after 900 s, no result. An earlier attempt with Yosys equiv_simple on the whole circuit did not get past the adders and was stopped.
 What is trusted: the reference text says what natOps says (compared with Lean on all inputs in the small sizes above), Yosys, ABC and Icarus Verilog.
 
 The exact files that went into synthesis, with pipeline stages, against the same reference text (ABC cec, the 8 products shared, limit 240 s). J=5 for w+c above 32, else 4.

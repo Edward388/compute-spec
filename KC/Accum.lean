@@ -413,7 +413,7 @@ theorem place_val {w mw : ℕ} (hw : mw ≤ w) (h32 : w < 2 ^ 32) {x : Num ℕ} 
   congr 2
   push_cast [Nat.cast_sub hw]; ring
 
-/-- bf16, 8 products per step, window 36, 4 carry bits in the adder, 10 exponent bits: up to `2^20` products. -/
+/-- bf16, 8 products per step, window 36, 4 carry bits in the adder, 10 exponent bits: up to `2^20` = 1,048,576 products. -/
 theorem bf16_sizes36 : Sizes 36 4 10 5 8 508 20 := by constructor <;> norm_num
 /-- The same with window 38. -/
 theorem bf16_sizes38 : Sizes 38 4 10 5 8 508 20 := by constructor <;> norm_num

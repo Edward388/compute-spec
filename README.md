@@ -10,13 +10,13 @@ We build it from the bottom up, and each stage has to work before the next one s
 
 | Stage | What we build | Done when | Status |
 |---|---|---|---|
-| 1. Arithmetic | An accumulator proved never to be wrong without saying so | Proof, Verilog and measured area are public | in progress |
+| 1. Arithmetic | An accumulator proved never to be wrong without saying so | Proof, Verilog and measured area are public | done December 30, 2026: [version 1.0](https://github.com/Edward388/compute-spec/releases/tag/v1.0), [measurements](synth/RESULTS.md) |
 | 2. Matrix unit | Many accumulators working as one unit | A matrix product runs in simulation, then on an FPGA | planned |
 | 3. Software | A connection from PyTorch to the unit, through an existing open compiler | A small language model runs with its code unchanged | planned |
 | 4. Many chips | The same connection for NVIDIA and AMD | One program, several chips, each answer with its certificate | planned |
 | 5. Community | Chips and operations added by others | Someone outside the project adds one | planned |
 
-Left in stage 1: synthesis to measure area and choose the main design.
+Remaining work from stage 1: comparing the gates that come out of synthesis with the Verilog that goes in. Next is stage 2.
 
 ## Open to everyone
 
@@ -86,7 +86,7 @@ products, adds, and brings the sum back to `w` bits. Carry bits exist only insid
 |---|---|
 | `KC.Hw.unit_exact` | After any number of blocks, up to the product count the exponent field has room for: if the flag is 0, the register holds the exact sum of all products. Bits cut while lining up and bits cut when the sum is brought back to `w` bits are both covered. |
 | `KC.Hw.flag_stays` | A raised flag is never lowered by later blocks. |
-| `KC.Hw.bf16_sizes36`, `KC.Hw.bf16_sizes38` | The conditions hold for bf16 with windows of 36 and 38 bits, 8 products per step and up to 2^20 products. |
+| `KC.Hw.bf16_sizes36`, `KC.Hw.bf16_sizes38` | The conditions hold for bf16 with windows of 36 and 38 bits, 8 products per step and up to 2^20 (1,048,576) products. |
 
 This is the design with one flag (48 register bits for a 36-bit window). For the design with two running bounds, `lossStep`, only the
 arithmetic is proved (`KC.run_never_wrong`), not the circuit. Limit on length: with largest product exponent `E`, `c` carry bits and an
@@ -98,9 +98,35 @@ When the flag is 1, software needs an error bound (`KC/Bound.lean`):
 |---|---|
 | `KC.Hw.unit_never_wrong` | Any number of steps `T` of `n` products. Software uses error 0 if the flag is 0 and `T * (4(n+1) + 2) * H / 2^w` if it is 1, and answers only when the whole interval rounds to one number. Every answer it gives is the rounded exact sum. |
 
-`H` has to be supplied by software. It must be at least the size of every partial sum plus the error bound itself, and at least a quarter of `2^w` units of the
-last place of every nonzero product as placed in the window. For a row `x` and a column `w`, the product of their Euclidean norms bounds all partial sums. That a given program computes such
-an `H` is not proved here, and neither is that software evaluates the interval correctly in floating point. The bound is a worst case.
+#### Read this before using the flag: the number `H`
+
+**What it is.** When the flag is 1 the register may be off, and `H` sets how far. It has to come from software; the circuit does not check it.
+
+**If `H` is too small, a wrong answer can be accepted, and nothing warns you.** If it is too large, answers stay right but the unit is undecided more often.
+
+**The way to use** (`KC.Hw.never_wrong_fp64`, `KC/Safe64.lean`). For bf16 inputs, in fp64:
+
+```
+X = sum of x[i]^2     Y = sum of w[i]^2      (any order, up to 1,048,576 entries)
+H = 1.02 * (sqrt(X) * sqrt(Y))               (if stored in fp32: round UP)
+```
+
+Squares of bf16 numbers can neither overflow nor underflow in fp64, so nothing is assumed about that, and the 2 % covers all roundings on the way. `sqrt(Y)` is computed once per weight column.
+It holds for up to 14,128,181 steps of 8 products with a 36-bit window and 56,512,727 with 38 bits.
+
+**Second way, norms in fp32** (`KC.Hw.never_wrong_euclid_computed`, `KC/Safe.lean`). The same formula, but **you** have to make sure that no square, sum, root or product
+overflows or underflows, and that at most 83,883 roundings follow each other in a sum. Squares of small bf16 numbers do underflow in fp32.
+
+| Theorem | Safe choice |
+|---|---|
+| `KC.Hw.never_wrong_fp64` | As above. No assumption about underflow. |
+| `KC.Hw.never_wrong_euclid_computed` | As above in fp32 or any format, with the assumption on underflow. |
+| `KC.Hw.never_wrong_euclid` | 1.02 times the exact norms: up to 35,458,966 steps (window 36) and 141,835,865 (window 38). |
+| `KC.Hw.never_wrong_from_inputs` | `H = 2 * A`, with `A` at least the sum of the absolute values of all products. |
+| `KC.Hw.never_wrong_from_norms` | `H = 2 * X * Y`, with `X` at least every absolute value in the row and `Y` at least the sum of the absolute values in the column. |
+
+All of them need products with one of their two top bits set: no subnormal inputs, zero is fine. (There were none in the models we measured.) Any larger `H` is safe too.
+Not proved: that a given program follows these steps, and that it computes the interval itself without rounding errors. How `H` changes the undecided rate is in `synth/RESULTS.md`.
 
 ### 8-bit formats on a fixed grid (`KC/Fixed.lean`)
 
@@ -115,6 +141,15 @@ For E4M3 the grid can stay at the smallest product, 2^-18, and nothing is cut. T
 Assumed: both operands are finite E4M3 numbers, no infinity and no NaN. Exact fixed-point accumulators for 8-bit formats are earlier
 work: Desrentes, Dupont de Dinechin and Le Maire, DSD 2023 (cited above), who use 64 bits and leave room for about 4,000 products.
 Our share is the machine-checked count. `dual` in `KC/Unit.lean`, one register for both modes, has no theorem yet.
+
+### Area and time
+
+Main design: **one flag, window 36, 48 register bits.** Against ordinary fp32 accumulation, 8 products per clock step, 3 pipeline stages: 1.21 times the area, 1.05 times the clock step,
+1.27 times area x time (2 stages: 1.25, 1.13, 1.41). Undecided rate (worst case measured): 1.28 %, with 0 wrong among the decided answers. Nangate45, estimates after placement.
+Full table, graph data, the rule fixed beforehand, the design that lost and what went wrong on the way: [`synth/RESULTS.md`](synth/RESULTS.md).
+To repeat a run: `synth/flow.sh`. It first runs `synth/check_params.py`, which stops on settings that are too small (wrong circuit) or too large (area counted too high).
+
+![Area x time against the undecided rate](synth/area_time_2026-12-30.png)
 
 ### Verilog
 

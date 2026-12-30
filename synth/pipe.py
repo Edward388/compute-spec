@@ -1,0 +1,78 @@
+"""Pipeline a printed step circuit (output of `emit comb KIND`) into S stages, the same rule for every design.
+usage: pipe.py IN.v KIND S CUTS MODE > OUT.v     CUTS: fractions of the estimated delay, e.g. 0.4,0.7 ('-' for S=1)
+MODE unit    input registers, S-1 ranks of pipeline registers, state register, feedback. A sum uses the unit every S-th
+             cycle, S independent sums take turns. Hold rst for S cycles.
+     core    inputs and state in, new state out S-1 cycles later (for simulation against the original)
+     strip   core with every pipeline register replaced by a wire, original wire names kept (for the equivalence check)
+Each wire is given a stage from a rough delay estimate; a value used in a later stage passes through one register per stage.
+check() then reads the result again and makes sure that logic of stage k reads stage k only and registers go from k to k+1.
+KIND plain: the flag circuit without flag input and flag output."""
+import re,sys
+src=open(sys.argv[1]).read();KIND,S,CUTS,MODE=sys.argv[2],int(sys.argv[3]),sys.argv[4],sys.argv[5]
+cuts=[] if CUTS=='-' else [float(c) for c in CUTS.split(',')]; assert len(cuts)==S-1 and cuts==sorted(cuts)
+W={};E={};ins=[]
+for w,n in re.findall(r"^  input \[(\d+):0\] (\w+)",src,re.M): W[n]=int(w)+1;ins.append(n)
+for w,n,e in re.findall(r"^  wire \[(\d+):0\] (\w+) = (.*);$",src,re.M): W[n]=int(w)+1;E[n]=e
+outs=re.search(r"assign out = \{(.*)\};",src)[1].split(', ')
+state=[n for n in ins if n in('rs','rm','re','rf','pm','pe','nm','ne','rr')]
+order={'loss':['rs','rm','re','pm','pe','nm','ne'],'fixed':['rr']}.get(KIND,['rs','rm','re','rf'])
+assert sorted(order)==sorted(state) and len(outs)==len(order)
+if KIND=='plain': order,outs=order[:-1],outs[:-1];ins.remove('rf');state.remove('rf')
+ops=[n for n in ins if n not in state]
+ID=re.compile(r"(?<![\w'])[A-Za-z_]\w*")
+args={n:list(dict.fromkeys(ID.findall(e))) for n,e in E.items()}
+free=lambda n: n in E and re.fullmatch(r"\w+( (<<|>>) \d+'d\d+)?",E[n]) is not None   # shift by a constant: wiring only
+def cost(n):
+    e=E[n]
+    if free(n): return 0
+    if ' * ' in e: return 1.1
+    if ' + ' in e or ' - ' in e: return .15 if any(' + ' in E.get(a,'') for a in args[n]) and W[n]>16 else .6
+    if ' > ' in e: return .4
+    if '<<' in e or '>>' in e: return .6
+    if '!= 0' in e: return .04 if W[n]==1 else .1
+    return .3
+arr={n:0. for n in ins}
+if KIND=='plain': arr['rf']=0.   # only reached by logic that is not printed
+for n in E: arr[n]=max([arr[a] for a in args[n]],default=0)+cost(n)   # printed in order of use
+total=max(arr[o] for o in outs if o in arr)
+stage={n:sum(arr[n]>c*total+1e-9 for c in cuts) for n in arr}
+lines=[];done={}
+def at(n,k):
+    """name of value n in stage k"""
+    if n not in W: return n
+    if (n,k) in done: return done[n,k]
+    s=stage[n]; assert k>=s,(n,k,s)
+    x=f"{n}_s{k}"
+    if n in E and (k==s or free(n)): lines.append(f"  wire [{W[n]-1}:0] {x} = {ID.sub(lambda m:at(m[0],k),E[n])};")
+    elif k==0: lines.append(f"  wire [{W[n]-1}:0] {x} = {n};")
+    else:
+        p=at(n,k-1); lines.append(f"  reg [{W[n]-1}:0] {x}; always @(posedge clk) {x} <= {p};")
+    done[n,k]=x; return x
+fin=[at(o,S-1) for o in outs]
+def check():
+    rk=lambda t: {int(m) for m in re.findall(r"\w+_s(\d+)\b",t)}
+    r=0
+    for l in lines:
+        m=re.fullmatch(r"  reg \[(\d+):0\] (\w+)_s(\d+); always @\(posedge clk\) (\w+)_s(\d+) <= (\w+)_s(\d+);",l)
+        if m: assert m[2]==m[4]==m[6] and m[3]==m[5] and int(m[3])==int(m[7])+1; r+=int(m[1])+1; continue
+        m=re.fullmatch(r"  wire \[\d+:0\] \w+_s(\d+) = (.*);",l); a=rk(m[2]); assert a<={int(m[1])},l
+        if not a: assert int(m[1])==0 or not ID.findall(m[2]),l   # inputs enter in stage 0 only
+    assert all(rk(f)<={S-1} for f in fin); return r
+pr=check(); sb=sum(W[n] for n in order); ib=sum(W[n] for n in ops)
+name={'unit':'top','core':'pipe','strip':'gate'}[MODE]
+print(f"// pipe.py: {KIND}, {S} stages, cuts {CUTS}; register bits={sb} pipeline bits={pr} input bits={ib} estimate {total:.2f}\n// SPDX-License-Identifier: Apache-2.0   Copyright 2026 Yoonsu Lee   https://github.com/Edward388/compute-spec")
+if MODE=='unit':
+    print(f"module {name}(\n  input clk, input rst,\n"+",\n".join([f"  input [{W[n]-1}:0] i_{n}" for n in ops]+[f"  output reg [{W[n]-1}:0] {n}" for n in order])+");")
+    for n in ops: print(f"  reg [{W[n]-1}:0] {n}; always @(posedge clk) {n} <= i_{n};")
+else: print(f"module {name}(\n"+"  input clk,\n"*(MODE=='core')+",\n".join([f"  input [{W[n]-1}:0] {n}" for n in ins]+[f"  output [{sb-1}:0] out"])+");")
+for l in lines:
+    if MODE=='strip': l=re.sub(r"  reg (\[\d+:0\]) (\w+); always @\(posedge clk\) \w+ <= (\w+);",r"  wire \1 \2 = \3;",l)
+    print(l)
+if MODE=='unit':
+    for n,f in zip(order,fin): print(f"  always @(posedge clk) {n} <= rst ? {W[n]}'d0 : {f};")
+else:
+    if MODE=='strip':
+        for n in E:
+            if (n,stage[n]) in done: print(f"  wire [{W[n]-1}:0] {n} = {done[n,stage[n]]};")
+    print("  assign out = {"+", ".join(fin)+"};")
+print("endmodule")
