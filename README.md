@@ -159,7 +159,7 @@ simulated Verilog on every input of small configurations: four for one block (`c
 
 For bf16 there are far too many inputs to try. There the printed Verilog was **equivalence checked** against a second printout in which every bit width is spelled out:
 `check/equivalence.sh`. Two ways, line by line with SAT and the whole step at once with ABC, both find no differing input for windows of 34 to 42 bits. The exact files that went into synthesis were compared too; their hashes are in `check/RESULTS.txt`. This is a check
-by tools, not a Lean proof: it trusts Yosys, ABC, Icarus Verilog and the second printer. The gates that come out of synthesis have not been compared with the Verilog yet.
+by tools, not a Lean proof: it trusts Yosys, ABC, Icarus Verilog and the second printer. The gates that come out of synthesis have not been shown equal to the Verilog: that check was tried and ran out of time (600 s).
 
 `KC/Order.lean` proves that a fixed-width adder gives the same bits for every order and every tree of additions (`fold_add_order`, `tree_eq_fold`), which is what lets a
 synthesis tool rearrange the sum.

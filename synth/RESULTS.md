@@ -65,6 +65,10 @@ The rule was fixed before the grid was widened (`RULE.md`). Area x time of the r
 Both means are outside the 5 % that would count as a tie, so the one-flag design is the main design: the other one costs 19 % more with 2 stages and 9.5 % more with 3.
 The corrected points, 80 in the last round for ordinary accumulation and window 30, are all included.
 
+**Noise of the tools.** Windows 36 (one flag) and 24 (running bounds) were placed again with five small changes of two settings (density 0.58, 0.59, 0.61; utilization 39, 41).
+Best area x time moved by at most 1.4 %, a single run by at most 2.9 %. In all combinations the running-bounds design stayed behind, by 14.9 to 18.5 % with 2 stages and 12.6 to 14.9 %
+with 3 (these two do not have exactly the same undecided rate). The difference that decides is larger than the noise. Raw: `NOISE_2026-12-30.txt`.
+
 **Why the order changed on the way.** Our first table looked at area only, one stage, one run per design at a 10 ns target. There the running-bounds design with window 24 was smaller (1.22 against
 1.26 times ordinary), but it missed the target and needs more time. With time counted, many targets per design, and pipeline stages, the order is the other way round.
 
