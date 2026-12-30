@@ -1,0 +1,24 @@
+PASS Qwen/Qwen3-0.6B seed 0 w 34 | outputs 42552 undecided 843 = 1.9811 % | passes mean 2.1459 max 4 counts [0, 0, 721, 121, 1] | recomputed 843 wrong 0
+PASS Qwen/Qwen3-0.6B seed 0 w 36 | outputs 42552 undecided 182 = 0.4277 % | passes mean 2.0165 max 3 counts [0, 0, 179, 3] | recomputed 182 wrong 0
+PASS Qwen/Qwen3-0.6B seed 0 w 38 | outputs 42552 undecided 29 = 0.0682 % | passes mean 2.0345 max 3 counts [0, 0, 28, 1] | recomputed 29 wrong 0
+PASS Qwen/Qwen3-0.6B seed 0 w 40 | outputs 42552 undecided 2 = 0.0047 % | passes mean 2.0000 max 2 counts [0, 0, 2] | recomputed 2 wrong 0
+PASS Qwen/Qwen3-0.6B seed 0 w 42 | outputs 42552 undecided 1 = 0.0024 % | passes mean 2.0000 max 2 counts [0, 0, 1] | recomputed 1 wrong 0
+PASS_DONE
+PASS Qwen/Qwen3-0.6B seed 1 w 34 | outputs 42552 undecided 908 = 2.1339 % | passes mean 2.1608 max 3 counts [0, 0, 762, 146] | recomputed 908 wrong 0
+PASS Qwen/Qwen3-0.6B seed 1 w 36 | outputs 42552 undecided 167 = 0.3925 % | passes mean 2.0180 max 3 counts [0, 0, 164, 3] | recomputed 167 wrong 0
+PASS Qwen/Qwen3-0.6B seed 1 w 38 | outputs 42552 undecided 31 = 0.0729 % | passes mean 2.0000 max 2 counts [0, 0, 31] | recomputed 31 wrong 0
+PASS Qwen/Qwen3-0.6B seed 1 w 40 | outputs 42552 undecided 7 = 0.0165 % | passes mean 2.0000 max 2 counts [0, 0, 7] | recomputed 7 wrong 0
+PASS Qwen/Qwen3-0.6B seed 1 w 42 | outputs 42552 undecided 0 = 0.0000 % | passes mean 0.0000 max 0 counts [] | recomputed 0 wrong 0
+PASS_DONE
+PASS Qwen/Qwen3-1.7B seed 0 w 34 | outputs 42552 undecided 2173 = 5.1067 % | passes mean 2.4625 max 4 counts [0, 0, 1172, 997, 4] | recomputed 2173 wrong 0
+PASS Qwen/Qwen3-1.7B seed 0 w 36 | outputs 42552 undecided 545 = 1.2808 % | passes mean 2.1083 max 3 counts [0, 0, 486, 59] | recomputed 545 wrong 0
+PASS Qwen/Qwen3-1.7B seed 0 w 38 | outputs 42552 undecided 105 = 0.2468 % | passes mean 2.0190 max 3 counts [0, 0, 103, 2] | recomputed 105 wrong 0
+PASS Qwen/Qwen3-1.7B seed 0 w 40 | outputs 42552 undecided 19 = 0.0447 % | passes mean 2.0000 max 2 counts [0, 0, 19] | recomputed 19 wrong 0
+PASS Qwen/Qwen3-1.7B seed 0 w 42 | outputs 42552 undecided 4 = 0.0094 % | passes mean 2.0000 max 2 counts [0, 0, 4] | recomputed 4 wrong 0
+PASS_DONE
+PASS Qwen/Qwen3-1.7B seed 1 w 34 | outputs 42552 undecided 2136 = 5.0197 % | passes mean 2.4448 max 4 counts [0, 0, 1191, 940, 5] | recomputed 2136 wrong 0
+PASS Qwen/Qwen3-1.7B seed 1 w 36 | outputs 42552 undecided 472 = 1.1092 % | passes mean 2.1271 max 3 counts [0, 0, 412, 60] | recomputed 472 wrong 0
+PASS Qwen/Qwen3-1.7B seed 1 w 38 | outputs 42552 undecided 101 = 0.2374 % | passes mean 2.0198 max 3 counts [0, 0, 99, 2] | recomputed 101 wrong 0
+PASS Qwen/Qwen3-1.7B seed 1 w 40 | outputs 42552 undecided 14 = 0.0329 % | passes mean 2.0000 max 2 counts [0, 0, 14] | recomputed 14 wrong 0
+PASS Qwen/Qwen3-1.7B seed 1 w 42 | outputs 42552 undecided 2 = 0.0047 % | passes mean 2.0000 max 2 counts [0, 0, 2] | recomputed 2 wrong 0
+PASS_DONE

@@ -160,7 +160,7 @@ Our share is the machine-checked count. `dual` in `KC/Unit.lean`, one register f
 
 The break-even point is arithmetic, not a measurement. With cost counted as area x time and ordinary fp32 accumulation as 1, one output costs 1.2735 + 0.012808 R with window 36 and
 1.3285 + 0.002468 R with window 38, where R is the cost of computing one undecided output again. They are equal at R = (1.3285 - 1.2735) / (0.012808 - 0.002468) = 5.3.
-What a recomputation really costs has not been measured yet.
+Measured after version 1.0: computed again on the same unit, an undecided output takes 2.1 passes on average, 2.7 times ordinary fp32 accumulation. With that included, window 36 costs 1.308 and window 38 costs 1.335, so **36 stays the cheapest**. In software on an A100 our plain recomputation is far more expensive. Tables and limits: [`measure/RECOMPUTE.md`](measure/RECOMPUTE.md).
 
 The main design, window 36, against ordinary fp32 accumulation, 8 products per clock step, 3 pipeline stages: 1.21 times the area, 1.05 times the clock step,
 1.27 times area x time (2 stages: 1.25, 1.13, 1.41). Undecided rate (worst case measured): 1.28 %. Area and time: Nangate45, estimates after placement.

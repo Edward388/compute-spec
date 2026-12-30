@@ -1,0 +1,17 @@
+undecided outputs computed again: 7741 wrong: 0 runs per window {34: 4, 36: 4, 38: 4, 40: 4, 42: 4}
+stages 3 w 34 | unit 1.2602 | undecided worst 5.1067 % | passes mean 2.367, worst run 2.462, max 4 | R = 3.10 | total 1.4186 (runs 1.3137 to 1.4186)
+stages 3 w 36 | unit 1.2735 | undecided worst 1.2808 % | passes mean 2.092, worst run 2.127, max 3 | R = 2.71 | total 1.3082 (runs 1.2836 to 1.3079)
+stages 3 w 38 | unit 1.3285 | undecided worst 0.2468 % | passes mean 2.019, worst run 2.034, max 3 | R = 2.70 | total 1.3351 (runs 1.3303 to 1.3351)
+stages 3 w 40 | unit 1.4291 | undecided worst 0.0447 % | passes mean 2.000, worst run 2.000, max 2 | R = 2.86 | total 1.4303 (runs 1.4292 to 1.4303)
+stages 3 w 42 | unit 1.4233 | undecided worst 0.0094 % | passes mean 2.000, worst run 2.000, max 2 | R = 2.85 | total 1.4236 (runs 1.4233 to 1.4236)
+  smallest: w 36; w 34 +8.4 %, w 38 +2.1 %, w 40 +9.3 %, w 42 +8.8 %
+stages 2 w 34 | unit 1.3853 | undecided worst 5.1067 % | passes mean 2.367, worst run 2.462, max 4 | R = 3.41 | total 1.5595 (runs 1.4442 to 1.5595)
+stages 2 w 36 | unit 1.4099 | undecided worst 1.2808 % | passes mean 2.092, worst run 2.127, max 3 | R = 3.00 | total 1.4483 (runs 1.4211 to 1.4480)
+stages 2 w 38 | unit 1.4599 | undecided worst 0.2468 % | passes mean 2.019, worst run 2.034, max 3 | R = 2.97 | total 1.4672 (runs 1.4619 to 1.4672)
+stages 2 w 40 | unit 1.5088 | undecided worst 0.0447 % | passes mean 2.000, worst run 2.000, max 2 | R = 3.02 | total 1.5102 (runs 1.5090 to 1.5102)
+stages 2 w 42 | unit 1.6098 | undecided worst 0.0094 % | passes mean 2.000, worst run 2.000, max 2 | R = 3.22 | total 1.6101 (runs 1.6098 to 1.6101)
+  smallest: w 36; w 34 +7.7 %, w 38 +1.3 %, w 40 +4.3 %, w 42 +11.2 %
+stages 1 w 36 | unit 1.2903 | undecided worst 1.2808 % | passes mean 2.092, worst run 2.127, max 3 | R = 2.74 | total 1.3254 (runs 1.3005 to 1.3251)
+stages 1 w 38 | unit 1.4177 | undecided worst 0.2468 % | passes mean 2.019, worst run 2.034, max 3 | R = 2.88 | total 1.4248 (runs 1.4197 to 1.4247)
+stages 1 w 40 | unit 1.4699 | undecided worst 0.0447 % | passes mean 2.000, worst run 2.000, max 2 | R = 2.94 | total 1.4712 (runs 1.4700 to 1.4712)
+  smallest: w 36; w 38 +7.5 %, w 40 +11.0 %
