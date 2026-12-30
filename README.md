@@ -1,9 +1,12 @@
 # compute-spec
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25804762.svg)](https://doi.org/10.5281/zenodo.25804762)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25794883.svg)](https://doi.org/10.5281/zenodo.25794883)
 
-Paper, version 1.1: https://doi.org/10.5281/zenodo.25804762
-Paper, version 1.0: https://doi.org/10.5281/zenodo.25794884
+- **Paper (latest version):** https://doi.org/10.5281/zenodo.25794883
+- v1.1: https://doi.org/10.5281/zenodo.25804762
+- v1.0: https://doi.org/10.5281/zenodo.25794884
+
+To cite, use the DOI of the version that you read; see the end of this page.
 
 Machine-checked error theorems for matrix products, written in Lean 4 with Mathlib.
 

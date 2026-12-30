@@ -132,6 +132,20 @@ for name, u in (("version 1.0, window 36", "flag36"), ("version 1.0, window 38",
         if d in DOC:
             q = [x for x in rows(d, h) if x[0] == name and len(x) == 10]; w = [r(old(u, 3), old("plain24", 3)), r(old(u, 2), old("plain24", 2))]
             if not q or [q[0][4], q[0][8]] != w: bad.append((d, name, "expected", w, "found", q))
+# the three DOIs, letter by letter: the one for all versions (ends in 883) and that of version 1.0 (884) differ in one digit
+D = {"latest": "10.5281/zenodo.25794883", "1.1": "10.5281/zenodo.25804762", "1.0": "10.5281/zenodo.25794884"}; U = {k: "https://doi.org/" + d for k, d in D.items()}; k = 0
+def doi(where, s, want): global k; k += 1; got = re.findall(r"10\.5281/zenodo\.\d+", s); got == want or bad.append((where, "DOI expected", want, "found", got))
+for d in DOC:
+    if d not in ("README.md", "web"): continue
+    s = plain(DOC[d], d == "web").replace("- ", ""); lab = [("latest", r"Paper \(latest version\): (\S+)"), ("1.1", r"v1\.1: (\S+)"), ("1.0", r"v1\.0: (\S+)")]
+    for v, pat in lab: m = re.search(pat, s); doi(f"{d}, link of {v}", m[1] if m else "", [D[v]])
+    x = set(re.findall(r"10\.5281/zenodo\.\d+", DOC[d])) - set(D.values()); k += 1; x and bad.append((d, "unknown DOI", x))
+doi("README.md, badge", re.search(r"\[!\[DOI\].*", DOC["README.md"])[0], [D["latest"]] * 2)
+q = DOC["README.md"].split("```bibtex"); doi("README.md, how to cite", q[0][q[0].index("To cite (also"):] + q[1].split("```")[0], [D["1.1"]] * 3); doi("README.md, version 1.0", q[2].split("```")[0], [D["1.0"]] * 2)
+if "web" in DOC:
+    if True:
+        m = re.findall(r'<a href="([^"]*zenodo[^"]*)">([^<]*)</a>', DOC["web"]); k += 1; any(a != b for a, b in m) and bad.append(("web", "a link whose text is another address", [x for x in m if x[0] != x[1]]))
+c = rd("CITATION.cff"); doi("CITATION.cff, doi", re.search(r"(?m)^doi: .*", c)[0], [D["1.1"]]); print("DOIs compared", k, "| all right" if not any("DOI" in str(b) or "address" in str(b) for b in bad) else "| WRONG")
 k, e = texts(); print(f"tables and sentences compared {k} in {len(DOC)} texts{'' if page else ' (no web page given)'}, not equal {len(e)}"); bad += e
 # does the comparison notice a wrong figure? change one digit in each text
 for d, a, b in (("README.md", "1.21 times", "1.22 times"), ("synth/UNITS_V11.md", "18,931", "18,981"), ("measure/ORDERS.md", "57.05", "57.10"), ("web", "57.05", "57.10")):
