@@ -30,7 +30,7 @@ The first line says `SAME: 1,848 of 1,848` or where the first difference is. No 
 - **"Not sure" (worst case measured, two models):** 0.002 % in the order of the model, 1.45 % in an order made hard on purpose (`pair`). Wrong among decided answers: 0.
 - **Proved to the end:** from the bf16 inputs to the printed bf16 number. If the unit is sure, the number is the exact sum rounded once.
 - **Compared down to the gates:** the synthesized circuit equals its Verilog for all inputs, after placement and after routing (checked by tools).
-- **Qwen3-0.6B** ran with its code unchanged through a software model that equals the circuit: 35,345,408 outputs of linear layers, 0 wrong; the same with Qwen3-1.7B, 45,982,976 outputs. On a CPU and a GPU the linear layers agree bit for bit; the whole model does not yet, and the first difference is `cos`. [More](pytorch/README.md)
+- **Qwen3-0.6B** ran with its code unchanged through a software model that equals the circuit: 35,345,408 outputs of linear layers, 0 wrong; the same with Qwen3-1.7B, 45,982,976 outputs. With the other operations given one definition too, every operation and every final score of both models is the same bit for bit on a Xeon CPU and an A100, in the range measured (8 prompts each). [More](pytorch/README.md)
 
 **Recommended design: one.** Scale only moves up, window 38, fixed adder rows (`up38_fix`), 50 register bits, 8 products per step.
 **Conditions:** no subnormal numbers, infinities or NaN among the inputs, and at most 2^20 (1,048,576) products. The check for such inputs belongs at the entrance of the matrix unit, once for all accumulators; that is stage 2 and not built. If no condition is wanted: `up38all_fix`, which takes any bf16 input.
@@ -73,7 +73,7 @@ Related patents held by others exist, and our license does not grant rights unde
 | **Proved in Lean** | - If the unit is sure, the printed number is the exact sum rounded once: recommended unit with normal or zero inputs, and the variant for any bf16 input<br>- No number from outside is needed for the error bound<br>- The order of additions does not change a fixed-width sum |
 | **Compared by tools, no differing input** | - Lean's reference, Verilog, gates after placement, gates after routing: eight circuits<br>- Output circuit with its selector: Lean's reference and Verilog, and down to the gates after placement |
 | **Tested or measured** | - The software unit against Lean (140,000 steps) and against the Verilog (112,000 steps)<br>- Adding up the passes, and the exact routine in software<br>- Two models with unchanged code, every linear output checked on the GPU<br>- Area, time and undecided rates |
-| **Not there yet** | - Proof that computing again always ends for the recommended unit<br>- Proof for adding up the passes<br>- Proof of the printer from Lean to Verilog<br>- The input check at the entrance of a matrix unit, and the matrix unit<br>- The whole model equal bit for bit on different chips<br>- FPGA, chip, power |
+| **Not there yet** | - Proof that computing again always ends for the recommended unit<br>- Proof for adding up the passes<br>- Proof of the printer from Lean to Verilog<br>- The input check at the entrance of a matrix unit, and the matrix unit<br>- The whole model equal bit for bit on more than two kinds of chip<br>- FPGA, chip, power |
 
 ## What this project is about
 

@@ -13,10 +13,10 @@ python check_chip.py full --model 1.7B
 
 | | short | full |
 |---|---|---|
-| Xeon 6760P, 16 threads, no GPU | 17 s | 55 s |
-| A100 | @SA | @FA |
+| Xeon 6760P, 16 threads, no GPU | 20 s | 51 s |
+| A100-PCIE-40GB | 28 s | 57 s |
 
-Download not counted. The first line of the output is the result:
+Measured in a new folder with only the commands above, checking the files included, download not counted. The first line of the output is the result:
 
 ```
 SAME: 1,848 of 1,848
@@ -25,6 +25,8 @@ NOT RUN: why
 ```
 
 **What is compared.** A hash of the output of every floating-point operation of one pass over each prompt, the scores of every step of the generation, and the text. The reference is in `bits/`; it was made on a Xeon 6760P. Any one bit gives another hash.
+
+**It checks itself first.** Every run changes hashes of the reference on purpose and must see `DIFFERENT` each time, before the real comparison; if that fails, no result is printed. `SAME` is printed only if the number of operations compared is the expected one (1,848, 14,777). `--flip 700` changes the last bit of one computed value and must end with `DIFFERENT: first at operation 700`; we ran it on the Xeon and on the A100.
 
 **What is fixed.** The model comes from Hugging Face at one version (commit), and the hash of every file is checked before the run (`models.json`): other weights would give other results. PyTorch 2.8.0 and transformers 4.57.1: other versions may call other operations, so the program stops unless you add `--any-version`.
 
@@ -45,6 +47,11 @@ With fast-math on, `cr/crmath.h` does not compile: the build stops.
 **Tell us:** [chip, driver, first line, time](https://github.com/Edward388/compute-spec/issues/new?template=chip-result.yml). Please no names, host names or paths.
 
 Other switches: `--unit` runs the integer model of the circuit instead of the quicker way (same bits), `--plain` runs ordinary PyTorch against the same reference, to see that it differs.
+
+# The same bits for the whole model (December 30, 2026)
+
+**In the range measured, two Qwen3 models, 8 prompts, a Xeon CPU and an A100, every operation and every final score is the same, bit for bit.** Measured, not proved; software, no chip. Tables, speed and quality: https://yoonsulee.org/compute#d2026-12-30-bits . Raw record: [`results/bits_2026-12-30.txt`](results/bits_2026-12-30.txt); `page_numbers.py` takes every figure of that page from it again. What each operation computes and where it rounds: the head of `same.py`.
+Slower than ordinary PyTorch: 4.5 times (0.6B) and 5.1 times (1.7B) on the A100, 4.8 times on the Xeon (0.6B).
 
 # Version 1.1: every bf16 linear layer rounded correctly
 
@@ -114,7 +121,7 @@ Seconds, one run: GPU 1.75 with ordinary PyTorch, 10.58 with the unit; CPU 5.69 
 
 ## Are CPU and GPU the same, bit for bit?
 
-**The linear layers are the same. The whole model is not yet, and the first difference is `cos`.**
+**Version 1.1: the linear layers are the same; the whole model was not yet, and the first difference was `cos`.** Since then the rest was done too, see the section above.
 
 | | Ordinary PyTorch, CPU against GPU | With the unit, CPU against GPU |
 |---|---|---|
@@ -139,6 +146,6 @@ A software model of a circuit is slow, and this one is. Seconds for the 56 token
 
 ## Limits
 
-Two models, one prompt, one GPU type so far. A run on an H100 is waiting for a machine. Inference only. AMD has not been tried.
+This section: two models, one prompt, one GPU type. A run on an H100 is waiting for a machine. Inference only. AMD has not been tried.
 
 Files: `unit.h` the unit; `unit_cpu.cpp` for the CPU; `cspec.py` the connection; `generate.py` the script; `measure.py`, `compare.py` counts and comparisons; `test_unit.py`, `test_matmul.py` the tests. `test_unit.py` expects our folder layout and is here to be read.

@@ -1,0 +1,163 @@
+PAIR q06_ours_cpu_1 q06_ours_a100_1
+HASH reference: ours, recommended unit, Intel(R) Xeon(R) 6760P | operations 14777
+HASH ours, recommended unit, NVIDIA A100-PCIE-40GB: operations compared 14777 / expected 14777 and 14777 / different 0 | first difference: none | steps of the generation equal 224 of 224 and 224 | PASS
+PAIR q06_ours_cpu_1 q06_ours_a100_2
+HASH reference: ours, recommended unit, Intel(R) Xeon(R) 6760P | operations 14777
+HASH ours, recommended unit, NVIDIA A100-PCIE-40GB: operations compared 14777 / expected 14777 and 14777 / different 0 | first difference: none | steps of the generation equal 224 of 224 and 224 | PASS
+PAIR q06_ours_cpu_1 q06_any_a100_1
+HASH reference: ours, recommended unit, Intel(R) Xeon(R) 6760P | operations 14777
+HASH ours, unit for any input, NVIDIA A100-PCIE-40GB: operations compared 14777 / expected 14777 and 14777 / different 0 | first difference: none | steps of the generation equal 224 of 224 and 224 | PASS
+PAIR q06_ours_cpu_1 q06_fast_a100_1
+HASH reference: ours, recommended unit, Intel(R) Xeon(R) 6760P | operations 14777
+HASH ours, fp64 first, NVIDIA A100-PCIE-40GB: operations compared 14777 / expected 14777 and 14777 / different 0 | first difference: none | steps of the generation equal 224 of 224 and 224 | PASS
+PAIR q17_ours_cpu_1 q17_ours_a100_1
+HASH reference: ours, recommended unit, Intel(R) Xeon(R) 6760P | operations 14777
+HASH ours, recommended unit, NVIDIA A100-PCIE-40GB: operations compared 14777 / expected 14777 and 14777 / different 0 | first difference: none | steps of the generation equal 237 of 237 and 237 | PASS
+PAIR q06_plain_cpu_1 q06_plain_a100_1
+HASH reference: ordinary PyTorch, Intel(R) Xeon(R) 6760P | operations 25553
+HASH ordinary PyTorch, NVIDIA A100-PCIE-40GB: operations compared 19281 / expected 25553 and 19281 / different 19255 | first difference: operation 14, prompt 0: model.rotary_emb, cos.default / cos.default | steps of the generation equal 0 of 226 and 226 | DIFFERENT
+PAIR q17_plain_cpu_1 q17_plain_a100_1
+HASH reference: ordinary PyTorch, Intel(R) Xeon(R) 6760P | operations 25553
+HASH ordinary PyTorch, NVIDIA A100-PCIE-40GB: operations compared 19281 / expected 25553 and 19281 / different 19255 | first difference: operation 14, prompt 0: model.rotary_emb, cos.default / cos.default | steps of the generation equal 0 of 237 and 237 | DIFFERENT
+TEXTS q06 ours: prompts 8 | new tokens 224 and 224 | texts the same 8
+TEXTS q06 plain: prompts 8 | new tokens 226 and 226 | texts the same 8
+TEXTS q17 ours: prompts 8 | new tokens 237 and 237 | texts the same 8
+TEXTS q17 plain: prompts 8 | new tokens 237 and 237 | texts the same 7
+RUN 1 Qwen3-0.6B
+TIME one pass over 23 tokens, 3774.7 ms measured operation by operation (this slows it down): linear.default 3615.2 ms (96 %, 197 calls); scaled_dot_product_attention.default 106.0 ms (3 %, 28 calls); mul.Tensor 10.1 ms (0 %, 368 calls); mean.dim 9.4 ms (0 %, 113 calls); _to_copy.default 6.8 ms (0 %, 229 calls); add.Tensor 5.7 ms (0 %, 225 calls); silu.default 5.2 ms (0 %, 28 calls); rsqrt.default 4.5 ms (0 %, 113 calls); cat.
+WAY ours, unit, Intel(R) Xeon(R) Gold 6238R CPU @ 2.20GHz | one token at a time: scores compared 13978112, different 0 same
+WAY ours, unit, Intel(R) Xeon(R) Gold 6238R CPU @ 2.20GHz | batch of 2 equal texts: scores compared 6989056, different 0 same
+WAY ours, unit, Intel(R) Xeon(R) Gold 6238R CPU @ 2.20GHz | batch of 3 equal texts: scores compared 10483584, different 0 same
+WAY ours, unit, Intel(R) Xeon(R) Gold 6238R CPU @ 2.20GHz | batch of 8 equal texts: scores compared 27956224, different 0 same
+WAY ours, unit, Intel(R) Xeon(R) Gold 6238R CPU @ 2.20GHz | batch of 4 different texts, filled up on the left: scores compared 13978112, different 0 same
+WAY ours, unit, Intel(R) Xeon(R) Gold 6238R CPU @ 2.20GHz | 1 threads: scores compared 3494528, different 0 same
+WAY ours, unit, Intel(R) Xeon(R) Gold 6238R CPU @ 2.20GHz | 5 threads: scores compared 3494528, different 0 same
+WAY ours, unit, Intel(R) Xeon(R) Gold 6238R CPU @ 2.20GHz | 28 threads: scores compared 3494528, different 0 same
+SPEED ours, unit, Intel(R) Xeon(R) Gold 6238R CPU @ 2.20GHz: 2.6 tokens/s (2.6, 2.6)
+TIME one pass over 23 tokens, 281.4 ms measured operation by operation (this slows it down): mm.default 209.6 ms (74 %, 197 calls); _to_copy.default 11.1 ms (4 %, 369 calls); mul.Tensor 10.3 ms (4 %, 368 calls); mean.dim 6.2 ms (2 %, 113 calls); add.Tensor 5.7 ms (2 %, 253 calls); view.default 5.2 ms (2 %, 479 calls); pow.Tensor_Scalar 3.3 ms (1 %, 113 calls); cat.default 3.1 ms (1 %, 113 calls); _unsafe_view.default 2.9 ms (1
+WAY ordinary PyTorch, Intel(R) Xeon(R) Gold 6238R CPU @ 2.20GHz | one token at a time: scores compared 13978112, different 12836231 DIFFERENT
+WAY ordinary PyTorch, Intel(R) Xeon(R) Gold 6238R CPU @ 2.20GHz | batch of 2 equal texts: scores compared 6989056, different 0 same
+WAY ordinary PyTorch, Intel(R) Xeon(R) Gold 6238R CPU @ 2.20GHz | batch of 3 equal texts: scores compared 10483584, different 9083159 DIFFERENT
+WAY ordinary PyTorch, Intel(R) Xeon(R) Gold 6238R CPU @ 2.20GHz | batch of 8 equal texts: scores compared 27956224, different 25064592 DIFFERENT
+WAY ordinary PyTorch, Intel(R) Xeon(R) Gold 6238R CPU @ 2.20GHz | batch of 4 different texts, filled up on the left: scores compared 13978112, different 12775581 DIFFERENT
+WAY ordinary PyTorch, Intel(R) Xeon(R) Gold 6238R CPU @ 2.20GHz | 1 threads: scores compared 3494528, different 3223821 DIFFERENT
+WAY ordinary PyTorch, Intel(R) Xeon(R) Gold 6238R CPU @ 2.20GHz | 5 threads: scores compared 3494528, different 3201598 DIFFERENT
+WAY ordinary PyTorch, Intel(R) Xeon(R) Gold 6238R CPU @ 2.20GHz | 28 threads: scores compared 3494528, different 0 same
+SPEED ordinary PyTorch, Intel(R) Xeon(R) Gold 6238R CPU @ 2.20GHz: 14.7 tokens/s (14.7, 14.7)
+TIME one pass over 23 tokens, 659.3 ms measured operation by operation (this slows it down): scaled_dot_product_attention.default 307.8 ms (47 %, 28 calls); linear.default 246.3 ms (37 %, 197 calls); mean.dim 40.8 ms (6 %, 113 calls); mul.Tensor 12.8 ms (2 %, 368 calls); _to_copy.default 10.2 ms (2 %, 229 calls); add.Tensor 8.8 ms (1 %, 225 calls); rsqrt.default 8.4 ms (1 %, 113 calls); cat.default 4.8 ms (1 %, 113 calls); pow
+WAY ours, unit, NVIDIA A100-PCIE-40GB | one token at a time: scores compared 13978112, different 0 same
+WAY ours, unit, NVIDIA A100-PCIE-40GB | batch of 2 equal texts: scores compared 6989056, different 0 same
+WAY ours, unit, NVIDIA A100-PCIE-40GB | batch of 3 equal texts: scores compared 10483584, different 0 same
+WAY ours, unit, NVIDIA A100-PCIE-40GB | batch of 8 equal texts: scores compared 27956224, different 0 same
+WAY ours, unit, NVIDIA A100-PCIE-40GB | batch of 4 different texts, filled up on the left: scores compared 13978112, different 0 same
+SPEED ours, unit, NVIDIA A100-PCIE-40GB: 1.9 tokens/s (1.9, 1.9)
+TIME one pass over 23 tokens, 111.8 ms measured operation by operation (this slows it down): mm.default 30.8 ms (28 %, 197 calls); mul.Tensor 13.4 ms (12 %, 368 calls); _to_copy.default 11.2 ms (10 %, 229 calls); add.Tensor 9.2 ms (8 %, 225 calls); view.default 7.3 ms (7 %, 311 calls); mean.dim 6.1 ms (6 %, 113 calls); cat.default 5.5 ms (5 %, 113 calls); pow.Tensor_Scalar 4.7 ms (4 %, 113 calls); _unsafe_view.default 3.8 ms (
+WAY ordinary PyTorch, NVIDIA A100-PCIE-40GB | one token at a time: scores compared 13978112, different 12612911 DIFFERENT
+WAY ordinary PyTorch, NVIDIA A100-PCIE-40GB | batch of 2 equal texts: scores compared 6989056, different 6383398 DIFFERENT
+WAY ordinary PyTorch, NVIDIA A100-PCIE-40GB | batch of 3 equal texts: scores compared 10483584, different 9483930 DIFFERENT
+WAY ordinary PyTorch, NVIDIA A100-PCIE-40GB | batch of 8 equal texts: scores compared 27956224, different 25391928 DIFFERENT
+WAY ordinary PyTorch, NVIDIA A100-PCIE-40GB | batch of 4 different texts, filled up on the left: scores compared 13978112, different 12809050 DIFFERENT
+SPEED ordinary PyTorch, NVIDIA A100-PCIE-40GB: 30.9 tokens/s (30.8, 30.9)
+RUN 2 Qwen3-0.6B
+BITS counts {'calls': 253576, 'outputs': 380044480, 'products': 399104065536, 'first': 379923251, 'later': 1421, 'software': 0, 'refused': 119808, 'most_passes': 5, 'checked': 0, 'wrong': 0, 'left_to_pytorch': 0}
+RUN 3 Qwen3-0.6B
+BITS counts {'calls': 253576, 'outputs': 380044480, 'products': 399104065536, 'first': 379923251, 'later': 1421, 'software': 0, 'refused': 119808, 'most_passes': 5, 'checked': 0, 'wrong': 0, 'left_to_pytorch': 0}
+RUN 4 Qwen3-1.7B
+BITS counts {'calls': 267785, 'outputs': 557425088, 'products': 1201553424384, 'first': 557414239, 'later': 6753, 'software': 0, 'refused': 4096, 'most_passes': 5, 'checked': 0, 'wrong': 0, 'left_to_pytorch': 0}
+RUN 5 Qwen3-0.6B
+BITS counts {'calls': 253576, 'outputs': 380044480, 'products': 399104065536, 'first': 380043052, 'later': 1428, 'software': 0, 'refused': 0, 'most_passes': 5, 'checked': 0, 'wrong': 0, 'left_to_pytorch': 0}
+RUN 6 Qwen3-0.6B
+BITS counts {'calls': 253576, 'outputs': 380044480, 'products': 399104065536, 'first': 0, 'later': 0, 'software': 0, 'refused': 0, 'most_passes': 0, 'checked': 0, 'wrong': 0, 'left_to_pytorch': 0, 'fp64': 380029470, 'exactly_again': 15010}
+RUN 7 Qwen3-1.7B
+BITS counts {'calls': 267785, 'outputs': 557425088, 'products': 1201553424384, 'first': 557418335, 'later': 6753, 'software': 0, 'refused': 0, 'most_passes': 5, 'checked': 0, 'wrong': 0, 'left_to_pytorch': 0}
+RUN 8 Qwen3-0.6B
+TIME one pass over 23 tokens, 318.4 ms measured operation by operation (this slows it down): scaled_dot_product_attention.default 111.6 ms (35 %, 28 calls); linear.default 90.9 ms (29 %, 197 calls); mean.dim 52.6 ms (17 %, 113 calls); mul.Tensor 12.7 ms (4 %, 368 calls); _to_copy.default 10.0 ms (3 %, 229 calls); add.Tensor 8.7 ms (3 %, 225 calls); rsqrt.default 8.2 ms (3 %, 113 calls); cat.default 4.8 ms (1 %, 113 calls); pow
+WAY ours, fp64 first, NVIDIA A100-PCIE-40GB | one token at a time: scores compared 13978112, different 0 same
+WAY ours, fp64 first, NVIDIA A100-PCIE-40GB | batch of 2 equal texts: scores compared 6989056, different 0 same
+WAY ours, fp64 first, NVIDIA A100-PCIE-40GB | batch of 3 equal texts: scores compared 10483584, different 0 same
+WAY ours, fp64 first, NVIDIA A100-PCIE-40GB | batch of 8 equal texts: scores compared 27956224, different 0 same
+WAY ours, fp64 first, NVIDIA A100-PCIE-40GB | batch of 4 different texts, filled up on the left: scores compared 13978112, different 0 same
+SPEED ours, fp64 first, NVIDIA A100-PCIE-40GB: 6.9 tokens/s (6.9, 6.9)
+RUN 9 Qwen3-0.6B
+TIME one pass over 23 tokens, 761.0 ms measured operation by operation (this slows it down): scaled_dot_product_attention.default 397.1 ms (52 %, 28 calls); linear.default 246.2 ms (32 %, 197 calls); mean.dim 39.7 ms (5 %, 113 calls); mul.Tensor 15.7 ms (2 %, 368 calls); _to_copy.default 12.4 ms (2 %, 229 calls); add.Tensor 10.6 ms (1 %, 225 calls); rsqrt.default 9.7 ms (1 %, 113 calls); cat.default 5.8 ms (1 %, 113 calls); po
+WAY ours, unit, NVIDIA A100-PCIE-40GB | one token at a time: scores compared 13978112, different 0 same
+WAY ours, unit, NVIDIA A100-PCIE-40GB | batch of 2 equal texts: scores compared 6989056, different 0 same
+WAY ours, unit, NVIDIA A100-PCIE-40GB | batch of 3 equal texts: scores compared 10483584, different 0 same
+WAY ours, unit, NVIDIA A100-PCIE-40GB | batch of 8 equal texts: scores compared 27956224, different 0 same
+WAY ours, unit, NVIDIA A100-PCIE-40GB | batch of 4 different texts, filled up on the left: scores compared 13978112, different 0 same
+SPEED ours, unit, NVIDIA A100-PCIE-40GB: 1.5 tokens/s (1.5, 1.5)
+RUN 10 Qwen3-1.7B
+TIME one pass over 23 tokens, 438.8 ms measured operation by operation (this slows it down): linear.default 141.2 ms (32 %, 197 calls); scaled_dot_product_attention.default 140.5 ms (32 %, 28 calls); mean.dim 79.5 ms (18 %, 113 calls); mul.Tensor 15.6 ms (4 %, 368 calls); _to_copy.default 12.6 ms (3 %, 229 calls); add.Tensor 10.5 ms (2 %, 225 calls); rsqrt.default 9.5 ms (2 %, 113 calls); cat.default 5.7 ms (1 %, 113 calls); p
+WAY ours, fp64 first, NVIDIA A100-PCIE-40GB | one token at a time: scores compared 13978112, different 0 same
+WAY ours, fp64 first, NVIDIA A100-PCIE-40GB | batch of 2 equal texts: scores compared 6989056, different 0 same
+WAY ours, fp64 first, NVIDIA A100-PCIE-40GB | batch of 3 equal texts: scores compared 10483584, different 0 same
+WAY ours, fp64 first, NVIDIA A100-PCIE-40GB | batch of 8 equal texts: scores compared 27956224, different 0 same
+WAY ours, fp64 first, NVIDIA A100-PCIE-40GB | batch of 4 different texts, filled up on the left: scores compared 13978112, different 0 same
+SPEED ours, fp64 first, NVIDIA A100-PCIE-40GB: 4.5 tokens/s (4.5, 4.5)
+RUN 11 Qwen3-1.7B
+TIME one pass over 23 tokens, 123.4 ms measured operation by operation (this slows it down): mm.default 21.7 ms (18 %, 197 calls); mul.Tensor 17.2 ms (14 %, 368 calls); _to_copy.default 14.0 ms (11 %, 229 calls); add.Tensor 11.3 ms (9 %, 225 calls); view.default 10.3 ms (8 %, 311 calls); mean.dim 7.7 ms (6 %, 113 calls); cat.default 6.2 ms (5 %, 113 calls); pow.Tensor_Scalar 5.4 ms (4 %, 113 calls); _unsafe_view.default 5.3 ms
+WAY ordinary PyTorch, NVIDIA A100-PCIE-40GB | one token at a time: scores compared 13978112, different 11974070 DIFFERENT
+WAY ordinary PyTorch, NVIDIA A100-PCIE-40GB | batch of 2 equal texts: scores compared 6989056, different 5725154 DIFFERENT
+WAY ordinary PyTorch, NVIDIA A100-PCIE-40GB | batch of 3 equal texts: scores compared 10483584, different 9239673 DIFFERENT
+WAY ordinary PyTorch, NVIDIA A100-PCIE-40GB | batch of 8 equal texts: scores compared 27956224, different 24331536 DIFFERENT
+WAY ordinary PyTorch, NVIDIA A100-PCIE-40GB | batch of 4 different texts, filled up on the left: scores compared 13978112, different 12037117 DIFFERENT
+SPEED ordinary PyTorch, NVIDIA A100-PCIE-40GB: 23.1 tokens/s (23.0, 23.1)
+RUN 12 Qwen3-0.6B
+TIME one pass over 23 tokens, 111.6 ms measured operation by operation (this slows it down): mm.default 30.7 ms (28 %, 197 calls); mul.Tensor 13.4 ms (12 %, 368 calls); _to_copy.default 11.0 ms (10 %, 229 calls); add.Tensor 9.2 ms (8 %, 225 calls); view.default 7.4 ms (7 %, 311 calls); mean.dim 6.1 ms (5 %, 113 calls); cat.default 5.4 ms (5 %, 113 calls); pow.Tensor_Scalar 4.6 ms (4 %, 113 calls); _unsafe_view.default 3.9 ms (
+WAY ordinary PyTorch, NVIDIA A100-PCIE-40GB | one token at a time: scores compared 13978112, different 12612911 DIFFERENT
+WAY ordinary PyTorch, NVIDIA A100-PCIE-40GB | batch of 2 equal texts: scores compared 6989056, different 6383398 DIFFERENT
+WAY ordinary PyTorch, NVIDIA A100-PCIE-40GB | batch of 3 equal texts: scores compared 10483584, different 9483930 DIFFERENT
+WAY ordinary PyTorch, NVIDIA A100-PCIE-40GB | batch of 8 equal texts: scores compared 27956224, different 25391928 DIFFERENT
+WAY ordinary PyTorch, NVIDIA A100-PCIE-40GB | batch of 4 different texts, filled up on the left: scores compared 13978112, different 12809050 DIFFERENT
+SPEED ordinary PyTorch, NVIDIA A100-PCIE-40GB: 30.8 tokens/s (30.7, 30.8)
+RUN 13 Qwen3-0.6B
+TIME one pass over 23 tokens, 404.7 ms measured operation by operation (this slows it down): linear.default 336.9 ms (83 %, 197 calls); scaled_dot_product_attention.default 38.0 ms (9 %, 28 calls); mean.dim 5.7 ms (1 %, 113 calls); mul.Tensor 5.3 ms (1 %, 368 calls); _to_copy.default 3.7 ms (1 %, 229 calls); add.Tensor 3.2 ms (1 %, 225 calls); silu.default 3.1 ms (1 %, 28 calls); rsqrt.default 2.0 ms (0 %, 113 calls); pow.Tens
+WAY ours, fp64 first, Intel(R) Xeon(R) 6760P | one token at a time: scores compared 13978112, different 0 same
+WAY ours, fp64 first, Intel(R) Xeon(R) 6760P | batch of 2 equal texts: scores compared 6989056, different 0 same
+WAY ours, fp64 first, Intel(R) Xeon(R) 6760P | batch of 3 equal texts: scores compared 10483584, different 0 same
+WAY ours, fp64 first, Intel(R) Xeon(R) 6760P | batch of 8 equal texts: scores compared 27956224, different 0 same
+WAY ours, fp64 first, Intel(R) Xeon(R) 6760P | batch of 4 different texts, filled up on the left: scores compared 13978112, different 0 same
+WAY ours, fp64 first, Intel(R) Xeon(R) 6760P | 1 threads: scores compared 3494528, different 0 same
+WAY ours, fp64 first, Intel(R) Xeon(R) 6760P | 5 threads: scores compared 3494528, different 0 same
+WAY ours, fp64 first, Intel(R) Xeon(R) 6760P | 16 threads: scores compared 3494528, different 0 same
+SPEED ours, fp64 first, Intel(R) Xeon(R) 6760P: 5.3 tokens/s (5.3, 5.2)
+RUN 14 Qwen3-0.6B
+TIME one pass over 23 tokens, 67.4 ms measured operation by operation (this slows it down): mm.default 32.8 ms (49 %, 197 calls); _to_copy.default 6.1 ms (9 %, 369 calls); mul.Tensor 4.6 ms (7 %, 368 calls); mean.dim 3.0 ms (4 %, 113 calls); add.Tensor 2.8 ms (4 %, 253 calls); view.default 2.7 ms (4 %, 479 calls); _safe_softmax.default 1.8 ms (3 %, 28 calls); pow.Tensor_Scalar 1.6 ms (2 %, 113 calls); bmm.default 1.4 ms (2 %, 
+WAY ordinary PyTorch, Intel(R) Xeon(R) 6760P | one token at a time: scores compared 13978112, different 12174594 DIFFERENT
+WAY ordinary PyTorch, Intel(R) Xeon(R) 6760P | batch of 2 equal texts: scores compared 6989056, different 0 same
+WAY ordinary PyTorch, Intel(R) Xeon(R) 6760P | batch of 3 equal texts: scores compared 10483584, different 8536416 DIFFERENT
+WAY ordinary PyTorch, Intel(R) Xeon(R) 6760P | batch of 8 equal texts: scores compared 27956224, different 22763776 DIFFERENT
+WAY ordinary PyTorch, Intel(R) Xeon(R) 6760P | batch of 4 different texts, filled up on the left: scores compared 13978112, different 12086580 DIFFERENT
+WAY ordinary PyTorch, Intel(R) Xeon(R) 6760P | 1 threads: scores compared 3494528, different 0 same
+WAY ordinary PyTorch, Intel(R) Xeon(R) 6760P | 5 threads: scores compared 3494528, different 0 same
+WAY ordinary PyTorch, Intel(R) Xeon(R) 6760P | 16 threads: scores compared 3494528, different 0 same
+SPEED ordinary PyTorch, Intel(R) Xeon(R) 6760P: 25.4 tokens/s (25.2, 25.4)
+RUN 15 Qwen3-0.6B
+TIME one pass over 23 tokens, 4687.5 ms measured operation by operation (this slows it down): linear.default 4597.9 ms (98 %, 197 calls); scaled_dot_product_attention.default 61.1 ms (1 %, 28 calls); mean.dim 5.2 ms (0 %, 113 calls); mul.Tensor 5.1 ms (0 %, 368 calls); _to_copy.default 4.1 ms (0 %, 229 calls); add.Tensor 3.1 ms (0 %, 225 calls); silu.default 3.0 ms (0 %, 28 calls); rsqrt.default 1.9 ms (0 %, 113 calls); pow.Te
+WAY ours, unit, Intel(R) Xeon(R) 6760P | one token at a time: scores compared 13978112, different 0 same
+WAY ours, unit, Intel(R) Xeon(R) 6760P | batch of 2 equal texts: scores compared 6989056, different 0 same
+WAY ours, unit, Intel(R) Xeon(R) 6760P | batch of 3 equal texts: scores compared 10483584, different 0 same
+WAY ours, unit, Intel(R) Xeon(R) 6760P | batch of 8 equal texts: scores compared 27956224, different 0 same
+WAY ours, unit, Intel(R) Xeon(R) 6760P | batch of 4 different texts, filled up on the left: scores compared 13978112, different 0 same
+WAY ours, unit, Intel(R) Xeon(R) 6760P | 1 threads: scores compared 3494528, different 0 same
+WAY ours, unit, Intel(R) Xeon(R) 6760P | 5 threads: scores compared 3494528, different 0 same
+WAY ours, unit, Intel(R) Xeon(R) 6760P | 16 threads: scores compared 3494528, different 0 same
+SPEED ours, unit, Intel(R) Xeon(R) 6760P: 2.8 tokens/s (2.8, 2.8)
+RUN 16 Qwen3-0.6B
+QUALITY Qwen/Qwen3-0.6B: texts 31, positions 1218; mean negative log-likelihood per token: fp32 2.63123, ordinary bf16 2.62756, ours 2.62572
+QUALITY ordinary bf16 against fp32: mean score difference 0.0446, largest 1.568, same next token 1184 of 1218, mean KL 1.00e-03
+QUALITY ours against fp32: mean score difference 0.0518, largest 3.980, same next token 1191 of 1218, mean KL 1.34e-03
+QUALITY ours against ordinary bf16: mean score difference 0.0582, largest 3.281, same next token 1191 of 1218, mean KL 1.94e-03
+QUALITY sentences of 48 tokens equal to ordinary bf16: 5 of 8
+RUN 17 Qwen3-0.6B
+QUALITY Qwen/Qwen3-0.6B: texts 31, positions 1218; mean negative log-likelihood per token: fp32 2.63123, ordinary bf16 2.62756, ours 2.62572
+QUALITY ordinary bf16 against fp32: mean score difference 0.0446, largest 1.568, same next token 1184 of 1218, mean KL 1.00e-03
+QUALITY ours against fp32: mean score difference 0.0518, largest 3.980, same next token 1191 of 1218, mean KL 1.34e-03
+QUALITY ours against ordinary bf16: mean score difference 0.0582, largest 3.281, same next token 1191 of 1218, mean KL 1.94e-03
+QUALITY sentences of 48 tokens equal to ordinary bf16: 5 of 8
+RUN 18 Qwen3-1.7B
+QUALITY Qwen/Qwen3-1.7B: texts 31, positions 1218; mean negative log-likelihood per token: fp32 2.56827, ordinary bf16 2.56584, ours 2.57824
+QUALITY ordinary bf16 against fp32: mean score difference 0.0831, largest 3.121, same next token 1195 of 1218, mean KL 5.15e-03
+QUALITY ours against fp32: mean score difference 0.0870, largest 3.029, same next token 1192 of 1218, mean KL 5.46e-03
+QUALITY ours against ordinary bf16: mean score difference 0.0998, largest 5.562, same next token 1195 of 1218, mean KL 3.71e-03
+QUALITY sentences of 48 tokens equal to ordinary bf16: 5 of 8
