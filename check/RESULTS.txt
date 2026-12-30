@@ -16,7 +16,7 @@ flag  1 1 1 4 1 3 2       32768      32768            0      19408   PASS
 flag  1 2 1 4 1 3 2      131072     131072            0      93264   PASS
 flag  2 1 1 3 2 3 2     1048576    1048576            0     716752   PASS
 fixed 2 1 1 8           1048576    1048576            0     524288   PASS
-flag  1 2 1 4 1 3 2      131072     131072        59264      93264   FAIL, as it should (one bit broken on purpose)
+flag  1 2 1 4 1 3 2      131072     131072        59264      93264   FAIL, as it should (one bit broken on purpose; with the printer as it is now the same break gives 14608)
 With the second printer (every width written out):
 flag  1 2 1 4 1 3 2      131072     131072            0      93264   PASS
 flag  2 1 1 3 2 3 2     1048576    1048576            0     716752   PASS
@@ -30,15 +30,53 @@ flag  w=34                121 of 121                             no differing in
 flag  w=36                125 of 125                             no differing input
 flag  w=38                129 of 129                             no differing input
 flag  w=40                133 of 133                             no differing input
-flag  w=42                137 of 137                             not run
+flag  w=42                137 of 137                             no differing input
 loss  w=22                112 of 112                             no differing input
 loss  w=24                116 of 116                             no differing input
 loss  w=26                120 of 120                             no differing input
 loss  w=28                124 of 124                             no differing input
-loss  w=30                128 of 128                             no differing input
+loss  w=30, J=4           128 of 128                             no differing input   (the comparison holds, but J=4 is too small for this window: use J=5, below)
 dual  w=36                140 of 140                             no differing input
+flag  w=36, 16 products   not run                                no differing input
 fixed W=50 (E4M3)         8 of 8                                 not run
 flag  w=36, broken        125 of 126, 1 different, as it should  different, as it should
 loss  w=24, broken        not run                                different, as it should
 No check ran into the time limit. An earlier attempt with Yosys equiv_simple on the whole circuit did not get past the adders and was stopped.
 What is trusted: the reference text says what natOps says (compared with Lean on all inputs in the small sizes above), Yosys, ABC and Icarus Verilog.
+
+The exact files that went into synthesis, with pipeline stages, against the same reference text (ABC cec, the 8 products shared, limit 240 s). J=5 for w+c above 32, else 4.
+Their registers are read as wires; that every register leads from one stage to the next is checked by a separate script.
+kind   w stages cuts       file SHA-256 (first 16)   result               time
+flag  34 2      .44        3071db37e4edff3f          NO_DIFFERING_INPUT   17 s
+flag  34 3      .33,.62    6c0bf862d8f62bac          NO_DIFFERING_INPUT   17 s
+flag  36 1      -          bda6b79a9f691ae7          NO_DIFFERING_INPUT   19 s
+flag  36 2      .44        9757b41be17f10f7          NO_DIFFERING_INPUT   17 s
+flag  36 3      .33,.62    206fb660a6af7beb          NO_DIFFERING_INPUT   17 s
+flag  38 1      -          415015a53f989824          NO_DIFFERING_INPUT   20 s
+flag  38 2      .43        3026edebecbe330a          NO_DIFFERING_INPUT   20 s
+flag  38 3      .33,.62    3180293269027172          NO_DIFFERING_INPUT   19 s
+flag  40 1      -          bc4c6f8ea9290d97          NO_DIFFERING_INPUT   22 s
+flag  40 2      .43        366522b15f5afe30          NO_DIFFERING_INPUT   20 s
+flag  40 3      .33,.62    5e93116002da2397          NO_DIFFERING_INPUT   19 s
+flag  42 2      .44        c206eb8d7ae1a9f8          NO_DIFFERING_INPUT   22 s
+flag  42 3      .33,.62    3f7ac618044ae062          NO_DIFFERING_INPUT   21 s
+loss  22 2      .38        afa2cc66b43ab1e9          NO_DIFFERING_INPUT   11 s
+loss  22 3      .2,.4      e72b70bd5773cc86          NO_DIFFERING_INPUT   11 s
+loss  24 1      -          f2b737207c3b68cf          NO_DIFFERING_INPUT   20 s
+loss  24 2      .38        7580158c17ea0918          NO_DIFFERING_INPUT   21 s
+loss  24 3      .2,.46     37642ea048445fc3          NO_DIFFERING_INPUT   11 s
+loss  26 2      .38        5e6f615ae50be1f9          NO_DIFFERING_INPUT   22 s
+loss  26 3      .22,.46    d3afdc24b28d3787          NO_DIFFERING_INPUT   22 s
+loss  28 1      -          1a7d69eafed1130a          NO_DIFFERING_INPUT   24 s
+loss  28 2      .38        1e9233ff9596272c          NO_DIFFERING_INPUT   24 s
+loss  28 3      .22,.43    2e353bd0734f3445          NO_DIFFERING_INPUT   24 s
+loss  30 2      .38        d317ea73ccdc59c8          NO_DIFFERING_INPUT   25 s
+loss  30 3      .22,.46    328d66df2c6f7960          NO_DIFFERING_INPUT   27 s
+plain 24 1      -          7f30b5c2dc4eb1cb          NO_DIFFERING_INPUT   10 s
+plain 24 2      .43        e27b6e0971e01793          NO_DIFFERING_INPUT   7 s
+plain 24 3      .28,.53    80f910de4e56cc59          NO_DIFFERING_INPUT   7 s
+flag  36 1      -          bda6b79a9f691ae7          DIFFERENT            0 s   one bit broken on purpose, as it should
+flag  38 3      .33,.62    3180293269027172          DIFFERENT            0 s   one bit broken on purpose, as it should
+loss  24 3      .2,.46     37642ea048445fc3          DIFFERENT            0 s   one bit broken on purpose, as it should
+plain 24 1      -          7f30b5c2dc4eb1cb          DIFFERENT            0 s   one bit broken on purpose, as it should
+Not finished: the gates that come out of synthesis against the Verilog that goes in.
