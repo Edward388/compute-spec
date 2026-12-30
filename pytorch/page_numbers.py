@@ -1,4 +1,4 @@
-"""The figures of the web entry on equal bits, each taken again from the raw record and rounded once. usage: python page_numbers.py PAGE.html      exit code 0 only if every figure is found where it belongs"""
+"""The figures of the web entry on equal bits, each taken again from the raw record and rounded once. usage: python page_numbers.py PAGE.html [README.md ...]      exit code 0 only if every figure is found where it belongs"""
 import html, os, re, sys
 R = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "results/bits_2026-12-30.txt")).read(); page = open(sys.argv[1]).read(); i = page.index('id="d2026-12-30-bits"'); E = page[i:page.find("<h3 id=", i) if page.find("<h3 id=", i) > 0 else None]
 clean = lambda s: " ".join(html.unescape(re.sub(r"<[^>]*>", "", s)).split()); rows = {}
@@ -35,4 +35,8 @@ z = re.search(r"RUN 8 .*?TIME .*?attention\.default [\d.]+ ms \((\d+) %.*?linear
 Q = re.findall(r"QUALITY Qwen/Qwen3-0.6B: texts (\d+), positions (\d+).*?fp32 ([\d.]+), ordinary bf16 ([\d.]+), ours ([\d.]+)\n.*?difference ([\d.]+), largest ([\d.]+), same next token (\d+) of (\d+).*?\n.*?difference ([\d.]+), largest ([\d.]+), same next token (\d+) of (\d+).*?\n.*?difference ([\d.]+), largest ([\d.]+),.*?\n.*?: (\d+) of (\d+)", R)
 eq("two equal quality runs", (len(Q), len(set(Q))), (2, 1)); v = Q[0]; has("quality size", f"{v[0]} texts, {f(v[1])} positions"); eq("likelihood", rows[f"Mean negative log-likelihood per token (fp32: {v[2]})"], [v[3], v[4]]); eq("next token", rows["Same most likely next token as fp32"], [f"{f(v[7])} of {f(v[8])}", f"{f(v[11])} of {f(v[12])}"])
 eq("mean distance", rows["Mean distance of the scores from fp32"], [v[5], v[9]]); eq("largest", rows["Largest distance from fp32"], [v[6], v[10]]); has("against ordinary", f"mean distance {v[13]}, largest {v[14]}; {v[15]} of {v[16]} sentences")
-EXPECTED = 56; print(f"figures compared {n} / expected {EXPECTED} / wrong {bad} | {'PASS' if n == EXPECTED and not bad else 'FAIL'}"); sys.exit(bool(bad) or n != EXPECTED)
+TODAY = "Today: two small language models, code unchanged, give the same bits on a CPU and an NVIDIA GPU. It is slower than ordinary PyTorch, and no chip has been built."; pct = 100 * max(speed["0.6B", "ours, fp64 first", A]) / 30.8; eq("ordinary speed used in the top rows", min(speed["0.6B", "ordinary PyTorch", A]), 30.8)
+top = clean(page[:page.index('id="log"')]); say = f"about {pct:.0f} %"; both = f"({max(speed['0.6B', 'ours, fp64 first', A])} against 30.8 tokens per second)"
+eq("top: today", top.count(TODAY), 1); eq("top: two speed rows", (top.count(say), top.count(both)), (2, 2)); eq("top: slower than SamePath, said so", "slower than the 55 %" in top, True); eq("top: links to the entry", page[:page.index('id="log"')].count("#d2026-12-30-bits") >= 6, True)
+for f_ in sys.argv[2:]: eq("same sentence in " + os.path.basename(f_), clean(open(f_).read()).replace("**", "").replace('" "', "").count(TODAY), 1)
+EXPECTED = 61 + len(sys.argv[2:]); print(f"figures compared {n} / expected {EXPECTED} / wrong {bad} | {'PASS' if n == EXPECTED and not bad else 'FAIL'}"); sys.exit(bool(bad) or n != EXPECTED)

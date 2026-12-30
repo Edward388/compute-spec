@@ -8,7 +8,9 @@
 
 To cite, use the DOI of the version that you read; see the end of this page.
 
-Machine-checked error theorems for matrix products, written in Lean 4 with Mathlib.
+**Today: two small language models, code unchanged, give the same bits on a CPU and an NVIDIA GPU.** It is slower than ordinary PyTorch, and no chip has been built. [Figures](https://yoonsulee.org/compute#d2026-12-30-bits)
+
+Below that: machine-checked error theorems for matrix products, written in Lean 4 with Mathlib, and circuits printed from them.
 
 ## Try it on your chip
 
@@ -48,7 +50,7 @@ We build it from the bottom up. Stages 2 and 3 now run side by side: the softwar
 | 1. Arithmetic | An accumulator proved never to be wrong without saying so | Proof, Verilog and measured area are public | done December 30, 2026: [version 1.0](https://github.com/Edward388/compute-spec/releases/tag/v1.0), [measurements](synth/RESULTS.md); [version 1.1](https://github.com/Edward388/compute-spec/releases/tag/v1.1), [measurements](synth/UNITS_V11.md) |
 | 2. Matrix unit | Many accumulators working as one unit | A matrix product runs in simulation, then on an FPGA | design written, not built |
 | 3. Software | A connection from PyTorch to the unit, through an existing open compiler | A small language model runs with its code unchanged | [first result December 30, 2026](pytorch/README.md): Qwen3-0.6B runs unchanged through **a software model that equals the circuit**; no hardware yet |
-| 4. Many chips | The same connection for NVIDIA and AMD | One program, several chips, each answer with its certificate | planned |
+| 4. Many chips | The same connection for NVIDIA and AMD | One program, several chips, each answer with its certificate | begun: [the same bits on a CPU and an A100](pytorch/README.md), in software, December 30, 2026. AMD: not tried. Certificates: not yet |
 | 5. Community | Chips and operations added by others | Someone outside the project adds one | planned |
 
 Moved to v1.1: do the gates that come out of synthesis equal the Verilog that goes in? Six designs were tried; all timed out at 600 s, so this is not yet known. Two deliberately broken circuits were caught. **Added December 30, 2026:** circuits synthesized with borders between their parts passed, up to the gates after placement; for the circuits of the published tables it was not known then. **Version 1.1:** for the recommended design the answer is yes: the very circuit of the table equals its Verilog, with 2 and 3 stages, down to the routed gates. For the circuits of the version 1.0 tables it is still not known. See [`check/GATES.md`](check/GATES.md).
