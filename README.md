@@ -88,6 +88,10 @@ products, adds, and brings the sum back to `w` bits. Carry bits exist only insid
 | `KC.Hw.flag_stays` | A raised flag is never lowered by later blocks. |
 | `KC.Hw.bf16_sizes36`, `KC.Hw.bf16_sizes38` | The conditions hold for bf16 with windows of 36 and 38 bits, 8 products per step and up to 2^20 products. |
 
+This is the design with one flag (48 register bits for a 36-bit window). For the design with two running bounds, `lossStep`, only the
+arithmetic is proved (`KC.run_never_wrong`), not the circuit. Limit on length: with largest product exponent `E`, `c` carry bits and an
+exponent field of `ew` bits, up to `2^L` products as long as `E + L + 1 + c < 2^ew`.
+
 **What this does not cover:** when the flag is 1, software has to use an error bound. The circuit theorem does not give that bound yet.
 
 ### 8-bit formats on a fixed grid (`KC/Fixed.lean`)
