@@ -19,3 +19,5 @@ import KC.Up
 import KC.Out
 import KC.OutProof
 import KC.OutUnit
+import KC.Subnormal
+import KC.Full

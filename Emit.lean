@@ -1,6 +1,8 @@
 import KC.Peak
 import KC.Up
 import KC.Out
+import KC.Subnormal
+import KC.Full
 import KC.Unit
 
 /-!
@@ -133,6 +135,7 @@ def fields (k : String) (w ew : Nat) : List (String × Nat) := match k with
   | "dual" => [("rr", 2 + w + ew)]
   | "plain" => [("rs", 1), ("rm", w), ("re", ew)]
   | "peak" => [("rs", 1), ("rm", w), ("re", ew), ("rk", ew), ("rf", 1)]
+  | "upx" | "upx+sub" => [("rs", 1), ("rm", w), ("re", ew), ("rf", 1), ("rp", 1)]
   | _ => [("rs", 1), ("rm", w), ("re", ew), ("rf", 1)]
 
 /-- One step, for printing (`vOps`) and for computing (`natOps`) alike. -/
@@ -211,11 +214,26 @@ def partV (k name : String) (n p x w c ew J : Nat) : String :=
     nl.intercalate (on.map fun (i, _, v) => s!"  always @(posedge clk) o{i} <= {v};") ++ "\nendmodule\n"
 
 /-- The same step without clocked registers, one packed output, for the comparison with `utable`. -/
-def combV (ref : Bool) (k name : String) (n p x w c ew J : Nat) : String :=
-  let inp (z : String) (i : Fin n) : Num V := ⟨.inp s!"{z}s{i}" 1, .inp s!"{z}m{i}" p, .inp s!"{z}e{i}" x⟩
+-- KIND+sub: operands are stored fields (fraction without the hidden bit), subnormal numbers read as they are (KC/Subnormal.lean).
+-- KIND+zero: stored fields, subnormal numbers read as 0; only to compare the area.
+def combV (ref : Bool) (kind name : String) (n p x w c ew J : Nat) : String :=
+  let k := (kind.splitOn "+").headD kind
+  let md := ((kind.splitOn "+").drop 1).headD ""
+  let mb := if md == "" then p else p - 1
+  let inp (z : String) (i : Fin n) : Num V :=
+    let s : V := .inp s!"{z}s{i}" 1; let m : V := .inp s!"{z}m{i}" mb; let e : V := .inp s!"{z}e{i}" x
+    if md == "sub" then operand vOps p x s e m
+    else if md == "zero" then ⟨s, vOps.mux p (vOps.eq e (vOps.lit x 0)) (vOps.lit p 0) (vOps.add p m (vOps.lit p (2 ^ (p - 1)))), e⟩
+    else ⟨s, m, e⟩
   let pr : Fin n → Num V := fun i => prod vOps p x (inp "a" i) (inp "b" i)
-  let ins := (List.range n).flatMap (fun i => ["a", "b"].flatMap fun z => [(s!"{z}e{i}", x), (s!"{z}m{i}", p), (s!"{z}s{i}", 1)])
-  let regs := nextV k w c ew J (2 * p) pr
+  let ins := (List.range n).flatMap (fun i => ["a", "b"].flatMap fun z => [(s!"{z}e{i}", x), (s!"{z}m{i}", mb), (s!"{z}s{i}", 1)])
+  -- upx: the whole unit of KC/Full.lean, operands as stored, one more bit for infinity and NaN
+  let regs := if k == "upx" then
+      let rd (z : String) (i : Fin n) : V × V × V := (.inp s!"{z}s{i}" 1, .inp s!"{z}e{i}" x, .inp s!"{z}m{i}" (p - 1))
+      let r := fullStep vOps p x w c ew (J + 1) J (⟨.inp "rs" 1, .inp "rm" w, .inp "re" ew, .inp "rf" 1⟩, .inp "rp" 1) (fun i : Fin n => (rd "a" i, rd "b" i))
+      let f := fields k w ew; let v := [r.1.s, r.1.m, r.1.e, r.1.flag, r.2]
+      if f.map (·.2) == v.map V.width then (f.zip v).map fun ((s, b), y) => (s, b, y) else panic! "register widths"
+    else nextV k w c ew J (2 * p) pr
   let st := (if k == "dual" then [("mode", 1)] else []) ++ regs.map fun (s, b, _) => (s, b)
   let outs := regs.map (·.2)
   let (names, str) := ((outs.map (·.2)).mapM V.emit : M _).run { ref := ref }
@@ -228,12 +246,21 @@ def combV (ref : Bool) (k name : String) (n p x w c ew J : Nat) : String :=
 
 /-- One step computed by Lean. `q` packs the input: operands as in `decode`, above them the registers with the last field lowest.
 The result packs the registers the same way. -/
-def stepNat (k : String) (n p x w c ew J q : Nat) : Nat :=
-  let pr := fun i : Fin n => prod natOps p x (decode p x q (2 * i)) (decode p x q (2 * i + 1))
+def stepNat (kind : String) (n p x w c ew J q : Nat) : Nat :=
+  let k := (kind.splitOn "+").headD kind
+  let sub := ((kind.splitOn "+").drop 1).headD "" == "sub"
+  let mb := if sub then p - 1 else p
+  let rd := fun j => let u := decode mb x q j; if sub then operand natOps p x u.s u.e u.m else u
+  let pr := fun i : Fin n => prod natOps p x (rd (2 * i)) (rd (2 * i + 1))
   let f := fields k w ew
-  let v := q / 2 ^ (2 * n * (1 + p + x))
+  let v := q / 2 ^ (2 * n * (1 + mb + x))
   let vals := (f.foldr (fun (s, b) (r : List (String × Nat) × Nat) => ((s, r.2 % 2 ^ b) :: r.1, r.2 / 2 ^ b)) ([], v)).1
-  let out := next natOps k w c ew J (2 * p) 0 (fun s => (vals.lookup s).getD 0) pr
+  let reg := fun s => (vals.lookup s).getD 0
+  let out := if k == "upx" then
+      let rd := fun j => let u := decode mb x q j; (u.s, u.e, u.m)
+      let r := fullStep natOps p x w c ew (J + 1) J (⟨reg "rs", reg "rm", reg "re", reg "rf"⟩, reg "rp") (fun i : Fin n => (rd (2 * i), rd (2 * i + 1)))
+      [r.1.s, r.1.m, r.1.e, r.1.flag, r.2]
+    else next natOps k w c ew J (2 * p) 0 reg pr
   (f.zip out).foldl (fun a ((_, b), y) => a * 2 ^ b + y) 0
 
 def utable (k : String) (n p x w c ew J lo hi : Nat) : IO Unit := do
@@ -256,10 +283,15 @@ partial def ulines (k : String) (n p x w c ew J : Nat) : IO Unit := do
     go
   go
 
+/-- KIND `ups`: the scale-only-up unit with subnormal results (KC/Subnormal.lean). -/
+def outAny {β} (o : Ops β) (k : String) (w ew kb q x cb J off : Nat) (i : String → β) : List β :=
+  if k == "ups" then outputS o w ew kb q x cb J off i else if k == "upx" then outputFull o w ew kb q x cb J off i else output o k w ew kb q x cb J off i
+def outInsAny (k : String) (w ew kb : Nat) := outIns (if k == "ups" || k == "upx" then "up" else k) w ew kb ++ if k == "upx" then [("rp", 1)] else []
+
 /-- The output circuit (KC/Out.lean), no registers. Outputs from the top: sign, exponent, fraction, and "not sure" (not for plain). -/
 def outV (ref : Bool) (k name : String) (w ew kb q x cb J off : Nat) : String :=
-  let ins := outIns k w ew kb
-  let vs := output vOps k w ew kb q x cb J off (fun s => .inp s ((ins.lookup s).getD 0))
+  let ins := outInsAny k w ew kb
+  let vs := outAny vOps k w ew kb q x cb J off (fun s => .inp s ((ins.lookup s).getD 0))
   let (names, str) := (vs.mapM V.emit : M _).run { ref := ref }
   let bs := vs.map V.width
   let nl := "\n"
@@ -272,14 +304,14 @@ def outV (ref : Bool) (k name : String) (w ew kb q x cb J off : Nat) : String :=
 partial def outLines (k : String) (w ew kb q x cb J off : Nat) : IO Unit := do
   let h ← IO.getStdin
   let out ← IO.getStdout
-  let ins := outIns k w ew kb
-  let bs := (output vOps k w ew kb q x cb J off (fun s => .inp s ((ins.lookup s).getD 0))).map V.width
+  let ins := outInsAny k w ew kb
+  let bs := (outAny vOps k w ew kb q x cb J off (fun s => .inp s ((ins.lookup s).getD 0))).map V.width
   let rec go : IO Unit := do
     let l ← h.getLine
     if l.isEmpty then return
     let v := l.trimAscii.toString.foldl (fun a ch => a * 16 + (if ch.isDigit then ch.toNat - 48 else ch.toNat - 87)) 0
     let vals := (ins.foldr (fun (s, b) (r : List (String × Nat) × Nat) => ((s, r.2 % 2 ^ b) :: r.1, r.2 / 2 ^ b)) ([], v)).1
-    let r := output natOps k w ew kb q x cb J off (fun s => (vals.lookup s).getD 0)
+    let r := outAny natOps k w ew kb q x cb J off (fun s => (vals.lookup s).getD 0)
     out.putStrLn (String.ofList (Nat.toDigits 16 ((bs.zip r).foldl (fun a (b, y) => a * 2 ^ b + y) 0)))
     go
   go
@@ -317,7 +349,7 @@ def main (args : List String) : IO Unit := do
     | [w, ew, kb, q, x, cb, J, off] => IO.print (outV true k name w ew kb q x cb J off)
     | _ => throw (IO.userError "usage: emit outref KIND NAME w ew kb q x cb J off")
   | "outins" :: k :: rest => match rest.map String.toNat! with
-    | [w, ew, kb] => for (s, b) in outIns k w ew kb do IO.println s!"{s} {b}"
+    | [w, ew, kb] => for (s, b) in outInsAny k w ew kb do IO.println s!"{s} {b}"
     | _ => throw (IO.userError "usage: emit outins KIND w ew kb")
   | "outlines" :: k :: rest => match rest.map String.toNat! with
     | [w, ew, kb, q, x, cb, J, off] => outLines k w ew kb q x cb J off

@@ -6,17 +6,21 @@ MODE unit    input registers, S-1 ranks of pipeline registers, state register, f
      strip   core with every pipeline register replaced by a wire, original wire names kept (for the equivalence check)
 Each wire is given a stage from a rough delay estimate; a value used in a later stage passes through one register per stage.
 check() then reads the result again and makes sure that logic of stage k reads stage k only and registers go from k to k+1.
+     feed N the output circuit (KC/Out.lean): no state, no feedback; N > 1: a selector in front, N accumulators take turns
 KIND plain: the flag circuit without flag input and flag output."""
-import re,sys
+import re,sys,os
+START=int(os.environ.get('START') or 0)   # exponent in the register after a reset
 src=open(sys.argv[1]).read();KIND,S,CUTS,MODE=sys.argv[2],int(sys.argv[3]),sys.argv[4],sys.argv[5]
 cuts=[] if CUTS=='-' else [float(c) for c in CUTS.split(',')]; assert len(cuts)==S-1 and cuts==sorted(cuts)
 W={};E={};ins=[]
 for w,n in re.findall(r"^  input \[(\d+):0\] (\w+)",src,re.M): W[n]=int(w)+1;ins.append(n)
 for w,n,e in re.findall(r"^  wire \[(\d+):0\] (\w+) = (.*);$",src,re.M): W[n]=int(w)+1;E[n]=e
 outs=re.search(r"assign out = \{(.*)\};",src)[1].split(', ')
-state=[n for n in ins if n in('rs','rm','re','rf','pm','pe','nm','ne','rr')]
-order={'loss':['rs','rm','re','pm','pe','nm','ne'],'fixed':['rr']}.get(KIND,['rs','rm','re','rf'])
-assert sorted(order)==sorted(state) and len(outs)==len(order)
+state=[n for n in ins if n in('rs','rm','re','rk','rf','rp','pm','pe','nm','ne','rr')]
+KIND=KIND.split('+')[0]
+order={'loss':['rs','rm','re','pm','pe','nm','ne'],'fixed':['rr'],'peak':['rs','rm','re','rk','rf'],'upx':['rs','rm','re','rf','rp']}.get(KIND,['rs','rm','re','rf'])
+if MODE=='feed': NS=int(sys.argv[6]); order=['os','oe','of','ons'][:len(outs)]; state=[]; W.update({n:W[o] for n,o in zip(order,outs)}); KIND='out_'+KIND
+assert MODE=='feed' or sorted(order)==sorted(state) and len(outs)==len(order)
 if KIND=='plain': order,outs=order[:-1],outs[:-1];ins.remove('rf');state.remove('rf')
 ops=[n for n in ins if n not in state]
 ID=re.compile(r"(?<![\w'])[A-Za-z_]\w*")
@@ -26,12 +30,14 @@ def cost(n):
     e=E[n]
     if free(n): return 0
     if ' * ' in e: return 1.1
+    if ' ^ ' in e or ' & ' in e: return .1     # one row of full adders (csa.py)
     if ' + ' in e or ' - ' in e: return .15 if any(' + ' in E.get(a,'') for a in args[n]) and W[n]>16 else .6
     if ' > ' in e: return .4
     if '<<' in e or '>>' in e: return .6
     if '!= 0' in e: return .04 if W[n]==1 else .1
     return .3
-arr={n:0. for n in ins}
+own=[n for n in ins if n not in('K','bm','be')]   # from the accumulators; the others are the same for all and come from the control
+arr={n:(.6 if MODE=='feed' and NS>1 and n in own else 0.) for n in ins}
 if KIND=='plain': arr['rf']=0.   # only reached by logic that is not printed
 for n in E: arr[n]=max([arr[a] for a in args[n]],default=0)+cost(n)   # printed in order of use
 total=max(arr[o] for o in outs if o in arr)
@@ -59,17 +65,24 @@ def check():
         if not a: assert int(m[1])==0 or not ID.findall(m[2]),l   # inputs enter in stage 0 only
     assert all(rk(f)<={S-1} for f in fin); return r
 pr=check(); sb=sum(W[n] for n in order); ib=sum(W[n] for n in ops)
-name={'unit':'top','core':'pipe','strip':'gate'}[MODE]
+name={'unit':'top','feed':'top','core':'pipe','strip':'gate'}[MODE]
 print(f"// pipe.py: {KIND}, {S} stages, cuts {CUTS}; register bits={sb} pipeline bits={pr} input bits={ib} estimate {total:.2f}\n// SPDX-License-Identifier: Apache-2.0   Copyright 2026 Yoonsu Lee   https://github.com/Edward388/compute-spec")
 if MODE=='unit':
     print(f"module {name}(\n  input clk, input rst,\n"+",\n".join([f"  input [{W[n]-1}:0] i_{n}" for n in ops]+[f"  output reg [{W[n]-1}:0] {n}" for n in order])+");")
     for n in ops: print(f"  reg [{W[n]-1}:0] {n}; always @(posedge clk) {n} <= i_{n};")
+elif MODE=='feed':
+    many=[n for n in ops if NS>1 and n in own]; one=[n for n in ops if n not in many]; I=[(f"{n}_{j}",W[n]) for n in many for j in range(NS)]+[(n,W[n]) for n in one]+([('sel',(NS-1).bit_length())] if NS>1 else [])
+    print(f"module top(\n  input clk, input rst,\n"+",\n".join([f"  input [{w-1}:0] i_{n}" for n,w in I]+[f"  output reg [{W[n]-1}:0] {n}" for n in order])+");\n// input register bits {}, of these the selector's {}".format(sum(w for _,w in I),(NS-1).bit_length() if NS>1 else 0))
+    for n,w in I: print(f"  reg [{w-1}:0] {n}; always @(posedge clk) {n} <= i_{n};")
+    for n in many: print(f"  wire [{NS*W[n]-1}:0] {n}_all = {{"+", ".join(f"{n}_{j}" for j in reversed(range(NS)))+f"}};\n  wire [{W[n]-1}:0] {n} = {n}_all[sel*{W[n]} +: {W[n]}];")
 else: print(f"module {name}(\n"+"  input clk,\n"*(MODE=='core')+",\n".join([f"  input [{W[n]-1}:0] {n}" for n in ins]+[f"  output [{sb-1}:0] out"])+");")
 for l in lines:
     if MODE=='strip': l=re.sub(r"  reg (\[\d+:0\]) (\w+); always @\(posedge clk\) \w+ <= (\w+);",r"  wire \1 \2 = \3;",l)
     print(l)
 if MODE=='unit':
-    for n,f in zip(order,fin): print(f"  always @(posedge clk) {n} <= rst ? {W[n]}'d0 : {f};")
+    for n,f in zip(order,fin): print(f"  always @(posedge clk) {n} <= rst ? {W[n]}'d{START if n=='re' else 0} : {f};")
+elif MODE=='feed':
+    for n,f in zip(order,fin): print(f"  always @(posedge clk) {n} <= {f};")
 else:
     if MODE=='strip':
         for n in E:

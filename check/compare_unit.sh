@@ -1,16 +1,17 @@
 #!/bin/bash
 # One whole step: the Lean circuit against its printed Verilog (Icarus Verilog), all inputs and all register contents.
-# usage: check/compare_unit.sh KIND n p x w c ew J [ref|broken|refbroken]     KIND = flag or fixed. Run `lake build emit` first.
+# usage: check/compare_unit.sh KIND n p x w c ew J [ref|broken|refbroken]     KIND = flag, fixed, peak, up, or up+sub, upx+sub (stored operands, KC/Subnormal.lean, KC/Full.lean). Run `lake build emit` first.
 # ref: the second printer, which writes every width out. broken: one bit is wrong on purpose, the comparison must report it.
 set -e
 # with 1 significand bit the bit that is cleared is always 0, so nothing would be broken and the comparison would rightly pass: not a test
 [[ "$9" == *broken && "$3" -lt 2 ]] && { echo "broken needs p >= 2: with p = 1 the change has no effect"; exit 2; }
 EM=$(cd "$(dirname "$0")/.." && pwd)/.lake/build/bin/emit; export EM
-export K=$1 N=$2 P=$3 X=$4 WW=$5 C=$6 EW=$7 J=$8 T=$(mktemp -d); mkdir -p $T
+export K=$1 N=$2 PB=$3 P=$3; case $1 in *+*) PB=$(($3-1));; esac   # stored operands: no hidden bit
+export X=$4 WW=$5 C=$6 EW=$7 J=$8 T=$(mktemp -d); mkdir -p $T
 case "$9" in ref*) PR=ref;; *) PR=comb;; esac; echo "printer: $PR"; $EM $PR $K unit $N $P $X $WW $C $EW $J > $T/u.v
 if [[ "$9" == *broken ]]; then awk '!d && /^  wire \[[0-9]+:0\] t[0-9]+ = /{n++; if(n=='$((2*N+3))'){sub(/= /,"= (");sub(/;$/,") \\& ~1;");d=1;print "// BROKEN ON PURPOSE"}}{print}' $T/u.v > $T/b.v; mv $T/b.v $T/u.v; grep -A1 BROKEN $T/u.v; fi
-R=$($EM fields $K $WW $EW | awk '{s+=$2} END{print s}'); B=$((2*N*(1+P+X)+R)); TOT=$((1<<B)); export S=$((TOT/64)); echo "$K n=$N p=$P x=$X w=$WW c=$C ew=$EW J=$J: input bits $((B-R)), register bits $R, cases $TOT"
-python3 - $K $N $P $X $WW $C $EW > $T/tb.v <<'PY'
+R=$($EM fields $K $WW $EW | awk '{s+=$2} END{print s}'); B=$((2*N*(1+PB+X)+R)); TOT=$((1<<B)); export S=$((TOT/64)); echo "$K n=$N p=$P x=$X w=$WW c=$C ew=$EW J=$J: input bits $((B-R)), register bits $R, cases $TOT"
+python3 - $K $N $PB $X $WW $C $EW > $T/tb.v <<'PY'
 import sys,os,subprocess
 F=subprocess.run([os.environ["EM"],"fields",sys.argv[1],sys.argv[5],sys.argv[7]],capture_output=True,text=True,check=True).stdout.split("\n")[:-1]
 k=sys.argv[1];n,p,x,w,c,ew=map(int,sys.argv[2:]);L=1+p+x;B=2*n*L;con=[]
