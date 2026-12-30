@@ -70,6 +70,8 @@ def prod (o : Ops β) (p x : ℕ) (a b : Num β) : Num β where
 
 def fold (n : ℕ) (f : Fin n → β) (op : β → β → β) (z : β) : β := (List.finRange n).foldr (fun i r => op (f i) r) z
 
+def orAll (o : Ops β) {n : ℕ} (f : Fin n → β) : β := fold n f (fun a r => o.mux 1 a (o.lit 1 1) r) (o.lit 1 0)
+
 section
 variable (o : Ops β) (g : Cfg) {n : ℕ} (t : Fin n → Num β)
 /-- A zero term does not take part in choosing the scale. -/
@@ -79,10 +81,11 @@ def dist (i : Fin n) : β := o.sub g.ew (top o g t) (ex o g t i)
 /-- The term at the top of the window, before it is moved to its place. -/
 def wide (i : Fin n) : β := o.shl g.w (t i).m (o.lit 32 (g.w - g.mw))
 def kept (i : Fin n) : β := o.shr g.w (wide o g t i) (dist o g t i)
-def lost (i : Fin n) : β := o.eq (o.eq (o.shl g.w (kept o g t i) (dist o g t i)) (wide o g t i)) (o.lit 1 0)
+/-- Something is cut from term `i`: some bit `k` is 1 and lies below the shift distance. No second shifter is needed. -/
+def lost (i : Fin n) : β :=
+  orAll o fun k : Fin g.w => o.mux 1 (o.shr 1 (wide o g t i) (o.lit 32 k)) (o.lt (o.lit 32 k) (dist o g t i)) (o.lit 1 0)
 def pos : β := fold n (fun i => o.mux g.w (t i).s (o.lit g.w 0) (kept o g t i)) (o.add (g.w + g.c)) (o.lit (g.w + g.c) 0)
 def neg : β := fold n (fun i => o.mux g.w (t i).s (kept o g t i) (o.lit g.w 0)) (o.add (g.w + g.c)) (o.lit (g.w + g.c) 0)
-def orAll (f : Fin n → β) : β := fold n f (fun a r => o.mux 1 a (o.lit 1 1) r) (o.lit 1 0)
 /-- The circuit. -/
 def block : Out β where
   neg := o.lt (pos o g t) (neg o g t)
@@ -228,13 +231,64 @@ theorem kept_eq (h : Fits g t) (i : Fin n) :
 theorem kept_lt (h : Fits g t) (i : Fin n) : kept natOps g t i < 2 ^ g.w := by
   rw [kept_eq h]; exact (Nat.div_le_self _ _).trans_lt (wide_eq h i).2
 
+/-- A number has a nonzero remainder modulo `2^d` exactly when one of its lowest `d` bits is 1. -/
+theorem mod_ne_iff (A d : ℕ) : A % 2 ^ d ≠ 0 ↔ ∃ k < d, A / 2 ^ k % 2 = 1 := by
+  constructor
+  · intro h; by_contra q; push Not at q
+    apply h; clear h
+    induction d with
+    | zero => simp [Nat.mod_one]
+    | succ d ih =>
+      rw [Nat.mod_pow_succ, ih (fun k hk => q k (by omega))]
+      have := q d (by omega)
+      have z : A / 2 ^ d % 2 = 0 := by omega
+      rw [z]; simp
+  · rintro ⟨k, hk, hb⟩ h
+    obtain ⟨q, hq⟩ := Nat.dvd_of_mod_eq_zero h
+    have e : A = 2 ^ k * (2 * (2 ^ (d - k - 1) * q)) := by
+      rw [hq, ← mul_assoc, ← mul_assoc, ← pow_succ, ← pow_add]; congr 2; omega
+    rw [e, Nat.mul_div_cancel_left _ (by positivity), Nat.mul_mod_right] at hb
+    exact absurd hb (by norm_num)
+
+theorem lost_lt (_h : Fits g t) (i : Fin n) : lost natOps g t i < 2 := by
+  unfold lost orAll fold
+  cases List.finRange g.w with
+  | nil => show 0 % 2 ^ 1 < 2; norm_num
+  | cons _ _ => exact Nat.mod_lt _ (by norm_num)
+
 theorem lost_iff (h : Fits g t) (i : Fin n) : lost natOps g t i ≠ 0 ↔
     kept natOps g t i * 2 ^ (top natOps g t - ex natOps g t i) ≠ (t i).m * 2 ^ (g.w - g.mw) := by
-  have e : lost natOps g t i = if (if kept natOps g t i * 2 ^ dist natOps g t i % 2 ^ g.w = wide natOps g t i then 1 else 0) = 0 then 1 else 0 := rfl
-  have le : kept natOps g t i * 2 ^ (top natOps g t - ex natOps g t i) ≤ (t i).m * 2 ^ (g.w - g.mw) := by
-    rw [kept_eq h]; exact Nat.div_mul_le_self _ _
-  rw [e, dist_eq h, (wide_eq h i).1, Nat.mod_eq_of_lt (le.trans_lt (wide_eq h i).2)]
-  split_ifs with a b b <;> simp_all
+  set A := (t i).m * 2 ^ (g.w - g.mw) with hA
+  set d := top natOps g t - ex natOps g t i with hd
+  have hw := (wide_eq h i).1
+  have lA : A < 2 ^ g.w := (wide_eq h i).2
+  have bit : ∀ k : Fin g.w, natOps.mux 1 (natOps.shr 1 (wide natOps g t i) (natOps.lit 32 k))
+      (natOps.lt (natOps.lit 32 k) (dist natOps g t i)) (natOps.lit 1 0) ≠ 0 ↔ A / 2 ^ (k : ℕ) % 2 = 1 ∧ (k : ℕ) < d := by
+    intro k
+    have k32 : (k : ℕ) % 2 ^ 32 = k := Nat.mod_eq_of_lt (k.2.trans h.small)
+    have e : natOps.mux 1 (natOps.shr 1 (wide natOps g t i) (natOps.lit 32 k)) (natOps.lt (natOps.lit 32 k) (dist natOps g t i))
+        (natOps.lit 1 0) = (if A / 2 ^ (k : ℕ) % 2 = 0 then 0 else if (k : ℕ) < d then 1 else 0) % 2 := by
+      show (if wide natOps g t i / 2 ^ ((k : ℕ) % 2 ^ 32) % 2 ^ 1 = 0 then 0 % 2 ^ 1 else
+        if (k : ℕ) % 2 ^ 32 < dist natOps g t i then 1 else 0) % 2 ^ 1 = _
+      rw [k32, hw, dist_eq h, pow_one]
+    rw [e]
+    have two : A / 2 ^ (k : ℕ) % 2 = 0 ∨ A / 2 ^ (k : ℕ) % 2 = 1 := by omega
+    rcases two with q | q <;> by_cases c : (k : ℕ) < d <;> simp [q, c]
+  have l : lost natOps g t i ≠ 0 ↔ ∃ k < d, A / 2 ^ k % 2 = 1 := by
+    unfold lost
+    rw [orAll_ne]
+    constructor
+    · rintro ⟨k, hk⟩; have := (bit k).mp hk; exact ⟨k, this.2, this.1⟩
+    · rintro ⟨k, hk, hb⟩
+      have kw : k < g.w := by
+        by_contra q
+        have : A / 2 ^ k = 0 := Nat.div_eq_of_lt (lA.trans_le (Nat.pow_le_pow_right (by norm_num) (by omega)))
+        rw [this] at hb; exact absurd hb (by norm_num)
+      exact ⟨⟨k, kw⟩, (bit ⟨k, kw⟩).mpr ⟨hb, hk⟩⟩
+  rw [l, ← mod_ne_iff, kept_eq h, ← hA, ← hd]
+  have := Nat.div_add_mod A (2 ^ d)
+  rw [mul_comm] at this
+  constructor <;> intro x y <;> apply x <;> omega
 
 /-- Value of a term; `b` is the exponent bias of the format. -/
 noncomputable def val (b : ℤ) (x : Num ℕ) : ℝ := (if x.s = 0 then 1 else -1) * (x.m * 2 ^ ((x.e : ℤ) + b))
@@ -381,12 +435,7 @@ theorem flags_ok (h : Fits g t) (b : ℤ) :
     ((∃ i, val b (t i) < 0 ∧ cutZero (ulp b g (top natOps g t)) (val b (t i)) ≠ val b (t i)) →
       (block natOps g t).lostNeg ≠ 0) := by
   have l1 : ∀ i, lost natOps g t i ≠ 0 → lost natOps g t i = 1 := fun i hi => by
-    have e : lost natOps g t i = if natOps.eq (natOps.shl g.w (kept natOps g t i) (dist natOps g t i)) (wide natOps g t i)
-        = natOps.lit 1 0 then 1 else 0 := rfl
-    rw [e] at hi ⊢
-    split_ifs at hi ⊢ with c
-    · rfl
-    · exact absurd rfl hi
+    have := lost_lt h i; omega
   constructor
   · rintro ⟨i, hp, hc⟩
     have s := (val_sign b (t i)).1 hp

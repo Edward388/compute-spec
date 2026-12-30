@@ -92,7 +92,7 @@ def halve (ew : ℕ) (r : β × β) : β × β :=
 /-- `L + count * 2^top + q * 2^e2`, rounded up to 8 bits; the exponent of `L` is biased by 8. -/
 def lossAdd (ew : ℕ) (L : β × β) (count top q e2 : β) : β × β :=
   let el := o.mux ew (o.eq L.1 (o.lit 8 0)) (o.lit ew 0) L.2
-  let et := o.mux ew (o.eq count (o.lit 4 0)) (o.lit ew 0) (o.add ew top (o.lit ew 4))
+  let et := o.mux ew (o.eq count (o.lit 5 0)) (o.lit ew 0) (o.add ew top (o.lit ew 4))
   let eq' := o.mux ew q (o.add ew e2 (o.lit ew 1)) (o.lit ew 0)
   let E := o.max ew el (o.max ew et eq')
   let s := o.add 10 (ceilShr o 10 L.1 (o.sub ew E el)) (o.add 10 (ceilShr o 10 (o.shl 10 count (o.lit 32 4)) (o.sub ew E et))
@@ -105,7 +105,7 @@ def lossStep (w c ew J : ℕ) {n : ℕ} (a : Num β) (P N : β × β) (t : Fin n
   let u : Fin (n + 1) → Num β := Fin.cons a t
   let r := block o g u
   let z := renorm o w c ew J r.mag r.exp
-  let cnt := fun (v : Fin (n + 1) → β) => fold (n + 1) v (o.add 4) (o.lit 4 0)
+  let cnt := fun (v : Fin (n + 1) → β) => fold (n + 1) v (o.add 5) (o.lit 5 0)
   let cp := cnt fun i => o.mux 1 (u i).s (o.lit 1 0) (lost o g u i)
   let cn := cnt fun i => o.mux 1 (u i).s (lost o g u i) (o.lit 1 0)
   (⟨r.neg, z.1, z.2.1⟩, lossAdd o ew P cp r.exp (o.mux 1 r.neg (o.lit 1 0) z.2.2) z.2.1,

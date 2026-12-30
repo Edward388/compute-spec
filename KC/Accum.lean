@@ -199,10 +199,10 @@ structure Good (w ew E : ℕ) (b : ℤ) (k : ℕ) (S : ℝ) (a : Acc ℕ) : Prop
   size : |val 0 a.num| ≤ k * (2 ^ w * 2 ^ E)
   exact : a.flag = 0 → val b a.num = S
 
-theorem step_good {w c ew J n E L : ℕ} (z : Sizes w c ew J n E L) {b : ℤ} {k : ℕ} {S : ℝ} {a : Acc ℕ}
+theorem step_setup {w c ew J n E L : ℕ} (z : Sizes w c ew J n E L) {b : ℤ} {k : ℕ} {S : ℝ} {a : Acc ℕ}
     (h : Good w ew E b k S a) (hk : k ≤ 2 ^ L) (t : Fin n → Num ℕ) (ht : ∀ i, (t i).m < 2 ^ w ∧ (t i).e ≤ E) :
-    Good w ew E b (k + n) (S + ∑ i, val b (t i)) (step natOps w c ew J a t) ∧
-      (a.flag ≠ 0 → (step natOps w c ew J a t).flag ≠ 0) := by
+    Fits ⟨w, ew, w, c⟩ (Fin.cons a.num t : Fin (n + 1) → Num ℕ) ∧
+      top natOps ⟨w, ew, w, c⟩ (Fin.cons a.num t : Fin (n + 1) → Num ℕ) ≤ E + L + 1 := by
   set g : Cfg := ⟨w, ew, w, c⟩ with hg
   set u : Fin (n + 1) → Num ℕ := Fin.cons a.num t with hu
   have u0 : u 0 = a.num := rfl
@@ -251,6 +251,18 @@ theorem step_good {w c ew J n E L : ℕ} (z : Sizes w c ew J n E L) {b : ℤ} {k
           · have := (ht i).2; omega
     have z0 : natOps.lit g.ew 0 = 0 := by simp [natOps]
     unfold top fold; rw [z0]; exact key _
+  exact ⟨fits, topb⟩
+
+theorem step_good {w c ew J n E L : ℕ} (z : Sizes w c ew J n E L) {b : ℤ} {k : ℕ} {S : ℝ} {a : Acc ℕ}
+    (h : Good w ew E b k S a) (hk : k ≤ 2 ^ L) (t : Fin n → Num ℕ) (ht : ∀ i, (t i).m < 2 ^ w ∧ (t i).e ≤ E) :
+    Good w ew E b (k + n) (S + ∑ i, val b (t i)) (step natOps w c ew J a t) ∧
+      (a.flag ≠ 0 → (step natOps w c ew J a t).flag ≠ 0) := by
+  obtain ⟨fits, topb⟩ := step_setup z h hk t ht
+  set g : Cfg := ⟨w, ew, w, c⟩ with hg
+  set u : Fin (n + 1) → Num ℕ := Fin.cons a.num t with hu
+  have u0 : u 0 = a.num := rfl
+  have us : ∀ i, u (Fin.succ i) = t i := fun i => rfl
+  have room := z.room
   set r := block natOps g u with hr
   have rmag : r.mag < 2 ^ (w + c) := Nat.mod_lt _ (by positivity)
   have rexp : r.exp = top natOps g u := rfl

@@ -8,4 +8,18 @@ n p x w c   compared   expected   mismatches   inputs with a flag   result
 One bit broken on purpose, to test the comparison itself:
 2 2 2 6 1    1048576    1048576        40032                59040   FAIL, as it should
 3 2 1 4 2   16777216   16777216      4611904              4064256   FAIL, as it should
-Not checked: bf16 and FP8 sizes.
+The circuit that finds out whether bits were cut was replaced by a smaller one on December 30, 2026. The theorems were proved again and all runs above were repeated with it: same numbers.
+
+One whole step, all inputs and all register contents (check/compare_unit.sh). ew register exponent bits, J+1 normalising stages. Last column: cases whose last output bit (the flag, or the lowest bit for fixed) is 1.
+kind  n p x w c ew J   compared   expected   mismatches   last bit   result
+flag  1 1 1 4 1 3 2       32768      32768            0      19408   PASS
+flag  1 2 1 4 1 3 2      131072     131072            0      93264   PASS
+flag  2 1 1 3 2 3 2     1048576    1048576            0     716752   PASS
+fixed 2 1 1 8           1048576    1048576            0     524288   PASS
+flag  1 2 1 4 1 3 2      131072     131072        59264      93264   FAIL, as it should (one bit broken on purpose)
+With the second printer (every width written out):
+flag  1 2 1 4 1 3 2      131072     131072            0      93264   PASS
+flag  2 1 1 3 2 3 2     1048576    1048576            0     716752   PASS
+fixed 2 1 1 8           1048576    1048576            0     524288   PASS
+flag  1 2 1 4 1 3 2      131072     131072        14608      93264   FAIL, as it should (one bit broken on purpose)
+Not checked: bf16 sizes.

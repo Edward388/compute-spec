@@ -16,7 +16,7 @@ We build it from the bottom up, and each stage has to work before the next one s
 | 4. Many chips | The same connection for NVIDIA and AMD | One program, several chips, each answer with its certificate | planned |
 | 5. Community | Chips and operations added by others | Someone outside the project adds one | planned |
 
-Left in stage 1: the error bound for flagged results, checking the bf16 Verilog, and synthesis to measure area.
+Left in stage 1: checking the bf16 Verilog, and synthesis to measure area and choose the main design.
 
 ## Open to everyone
 
@@ -92,7 +92,15 @@ This is the design with one flag (48 register bits for a 36-bit window). For the
 arithmetic is proved (`KC.run_never_wrong`), not the circuit. Limit on length: with largest product exponent `E`, `c` carry bits and an
 exponent field of `ew` bits, up to `2^L` products as long as `E + L + 1 + c < 2^ew`.
 
-**What this does not cover:** when the flag is 1, software has to use an error bound. The circuit theorem does not give that bound yet.
+When the flag is 1, software needs an error bound (`KC/Bound.lean`):
+
+| Theorem | Statement |
+|---|---|
+| `KC.Hw.unit_never_wrong` | Any number of steps `T` of `n` products. Software uses error 0 if the flag is 0 and `T * (4(n+1) + 2) * H / 2^w` if it is 1, and answers only when the whole interval rounds to one number. Every answer it gives is the rounded exact sum. |
+
+`H` has to be supplied by software. It must be at least the size of every partial sum plus the error bound itself, and at least a quarter of `2^w` units of the
+last place of every nonzero product as placed in the window. For a row `x` and a column `w`, the product of their Euclidean norms bounds all partial sums. That a given program computes such
+an `H` is not proved here, and neither is that software evaluates the interval correctly in floating point. The bound is a worst case.
 
 ### 8-bit formats on a fixed grid (`KC/Fixed.lean`)
 
@@ -110,9 +118,9 @@ Our share is the machine-checked count. `dual` in `KC/Unit.lean`, one register f
 
 ### Verilog
 
-`Emit.lean` prints the same definition as Verilog. **The printing is not proved.** It was checked by comparing the
-Lean definition with the simulated Verilog on every input of four small configurations: `check/compare.sh`,
-results in `check/RESULTS.txt`. The Verilog for bf16 and FP8 sizes has not been checked.
+`Emit.lean` prints the same definition as Verilog. **The printing is not proved.** It was checked by comparing the Lean definition with the
+simulated Verilog on every input of small configurations: four for one block (`check/compare.sh`), and for one whole step, on every input and every register content
+(`check/compare_unit.sh`). Results are in `check/RESULTS.txt`. The Verilog for bf16 has not been checked.
 
 The width of the full range is not ours: O. Desrentes, B. Dupont de Dinechin and F. de Dinechin, "Exact Fused
 Dot Product Add Operators", ARITH 2023, [doi:10.1109/ARITH58626.2023.00016](https://doi.org/10.1109/ARITH58626.2023.00016),

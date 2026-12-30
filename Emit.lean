@@ -34,7 +34,34 @@ structure St where
   ls : Array String := #[]
   seen : Std.HashMap USize String := {}
   keep : Array V := #[]
+  ref : Bool := false
 abbrev M := StateM St
+
+/-- The reference text of a gate for the equivalence check: `natOps` written out, with every operand first copied to a wire
+of its own width, sums and products computed without truncation and only then reduced, and shifts written as a choice between
+constant shifts. Nothing relies on Verilog's rules for the width of an expression. -/
+def refLine (x : String) (w : Nat) (s : String) (as : List V) (xs : List String) : String :=
+  let ws := as.map V.width
+  let nm := (List.range as.length).map fun i => s!"{x}_{i}"
+  let decl := String.join ((nm.zip (ws.zip xs)).map fun (a, b, v) => s!"  wire [{b-1}:0] {a} = {v};\n")
+  let W := (ws.foldl max w) + 1
+  let ext (k : Nat) (i : Nat) := s!"\{\{{k - ws.getD i 0}\{1'b0}}, {nm.getD i ""}}"
+  let wide (k : Nat) (f : String) := s!"  wire [{k-1}:0] {x}_w = {f};\n  wire [{w-1}:0] {x} = {x}_w[{w-1}:0];"
+  let one (c : String) := s!"  wire {x}_b = {c};\n  wire [{w-1}:0] {x} = {x}_b;"
+  let bw := ws.getD 1 1
+  let aw := ws.getD 0 1
+  let cases (n : Nat) (dir : String) := " | ".intercalate ((List.range n).filterMap fun k =>
+    if k < 2 ^ bw then some s!"(({nm.getD 1 ""} == {bw}'d{k}) ? ({ext (aw + w + 1) 0} {dir} {k}) : {aw + w + 1}'d0)" else none)
+  decl ++ match s with
+    | "+" => wide W s!"{ext W 0} + {ext W 1}"
+    | "-" => wide (W + 1) (s!"{ext (W+1) 0} + ({W+1}'d{2 ^ w} - ({ext (W+1) 1} & {W+1}'d{2 ^ w - 1}))")
+    | "*" => wide (aw + bw + w) s!"{ext (aw + bw + w) 0} * {ext (aw + bw + w) 1}"
+    | "<<" => wide (aw + w + 1) (cases w "<<")
+    | ">>" => wide (aw + w + 1) (cases aw ">>")
+    | "max" => wide W s!"({ext W 0} > {ext W 1}) ? {ext W 0} : {ext W 1}"
+    | "mux" => wide W s!"({nm.getD 0 ""} == {aw}'d0) ? {ext W 2} : {ext W 1}"
+    | "==" => one s!"{ext W 0} == {ext W 1}"
+    | _ => one s!"{ext W 0} < {ext W 1}"
 unsafe def V.emitU (v : V) : M String := do
   let a := ptrAddrUnsafe v
   if let some x := (← get).seen[a]? then return x
@@ -54,7 +81,7 @@ unsafe def V.emitU (v : V) : M String := do
       | some x => pure x
       | none =>
         let x := s!"t{(← get).m.size}"
-        modify fun st => { st with m := st.m.insert key x, ls := st.ls.push s!"  wire [{w-1}:0] {x} = {rhs};" }
+        modify fun st => { st with m := st.m.insert key x, ls := st.ls.push (if st.ref then refLine x w s as xs else s!"  wire [{w-1}:0] {x} = {rhs};") }
         pure x
   modify fun st => { st with seen := st.seen.insert a x, keep := st.keep.push v }
   return x
@@ -97,9 +124,11 @@ def table (n p x w c lo hi : Nat) : IO Unit := do
 
 /-- Whole units with clocked registers: inputs and state are registered, so every path is register to register.
 `k` is the kind: plain, flag, loss, fixed, dual. For `fixed`, `w` is the full two's complement width. -/
-def unitV (k name : String) (n p x w c ew J : Nat) : String :=
+-- `accOnly`: the products come in from outside, so the multipliers are not part of the module.
+def unitV (accOnly : Bool) (k name : String) (n p x w c ew J : Nat) : String :=
   let inp (z : String) (i : Fin n) : Num V := ⟨.inp s!"{z}s{i}" 1, .inp s!"{z}m{i}" p, .inp s!"{z}e{i}" x⟩
-  let pr : Fin n → Num V := fun i => prod vOps p x (inp "a" i) (inp "b" i)
+  let pr : Fin n → Num V := fun i => if accOnly then ⟨.inp s!"xs{i}" 1, .inp s!"xm{i}" (2 * p), .inp s!"xe{i}" (x + 1)⟩
+    else prod vOps p x (inp "a" i) (inp "b" i)
   let pl := fun i => place vOps w (2 * p) (pr i)
   let a : Acc V := ⟨.inp "rs" 1, .inp "rm" w, .inp "re" ew, .inp "rf" 1⟩
   let regs : List (String × Nat × V) := match k with
@@ -110,7 +139,8 @@ def unitV (k name : String) (n p x w c ew J : Nat) : String :=
     | _ => let r := step vOps w c ew J a pl
       [("rs", 1, r.s), ("rm", w, r.m), ("re", ew, r.e)] ++ if k == "flag" then [("rf", 1, r.flag)] else []
   let (outs, st) := ((regs.map (·.2.2)).mapM V.emit : M _).run {}
-  let ins := (List.range n).flatMap (fun i => ["a", "b"].flatMap fun z => [(s!"{z}s{i}", 1), (s!"{z}m{i}", p), (s!"{z}e{i}", x)]) ++
+  let ins := (if accOnly then (List.range n).flatMap fun i => [(s!"xs{i}", 1), (s!"xm{i}", 2 * p), (s!"xe{i}", x + 1)] else
+    (List.range n).flatMap fun i => ["a", "b"].flatMap fun z => [(s!"{z}s{i}", 1), (s!"{z}m{i}", p), (s!"{z}e{i}", x)]) ++
     (if k == "dual" then [("mode", 1)] else [])
   let nl := "\n"
   s!"// Printed by Emit.lean: {k} n={n} p={p} exponent bits={x} w={w} c={c} register exponent bits={ew}; register bits={(regs.map (·.2.1)).sum}\n// SPDX-License-Identifier: Apache-2.0   Copyright 2026 Yoonsu Lee   https://github.com/Edward388/compute-spec\nmodule {name}(\n  input clk, input rst,\n" ++
@@ -118,14 +148,100 @@ def unitV (k name : String) (n p x w c ew J : Nat) : String :=
     nl.intercalate (ins.map fun (s, b) => s!"  reg [{b-1}:0] {s}; always @(posedge clk) {s} <= i_{s};") ++ nl ++ nl.intercalate st.ls.toList ++ nl ++
     nl.intercalate ((regs.zip outs).map fun ((s, b, _), v) => s!"  always @(posedge clk) {s} <= rst ? {b}'d0 : {v};") ++ "\nendmodule\n"
 
+/-- One part of the unit alone, between registers, to see where the area goes. The inputs of a part are the outputs of
+the part before it, so logic that two parts share is counted twice and simplification across parts is not seen. -/
+def partV (k name : String) (n p x w c ew J : Nat) : String :=
+  let g : Cfg := ⟨w, ew, w, c⟩
+  let pl : Fin n → Num V := fun i => place vOps w (2 * p) ⟨.inp s!"xs{i}" 1, .inp s!"xm{i}" (2 * p), .inp s!"xe{i}" (x + 1)⟩
+  let u : Fin (n + 1) → Num V := Fin.cons ⟨.inp "rs" 1, .inp "rm" w, .inp "re" ew⟩ pl
+  let xin := (List.range n).flatMap fun i => [(s!"xs{i}", 1), (s!"xm{i}", 2 * p), (s!"xe{i}", x + 1)]
+  let st := [("rs", 1), ("rm", w), ("re", ew)]
+  let ab := (List.range n).flatMap fun i => ["a", "b"].flatMap fun z => [(s!"{z}s{i}", 1), (s!"{z}m{i}", p), (s!"{z}e{i}", x)]
+  let ds := (List.range (n + 1)).map fun i => (s!"d{i}", ew)
+  let sg := (List.range (n + 1)).map fun i => (s!"s{i}", 1)
+  let ks := (List.range (n + 1)).map fun i => (s!"k{i}", w)
+  let sm (f : Fin (n + 1) → V) := fold (n + 1) f (vOps.add (w + c)) (vOps.lit (w + c) 0)
+  let P := sm fun i => vOps.mux w (.inp s!"s{i}" 1) (vOps.lit w 0) (.inp s!"k{i}" w)
+  let N := sm fun i => vOps.mux w (.inp s!"s{i}" 1) (.inp s!"k{i}" w) (vOps.lit w 0)
+  let lo : Fin (n + 1) → V := fun i => orAll vOps fun b : Fin w => vOps.mux 1 (vOps.shr 1 (u i).m (vOps.lit 32 b))
+    (vOps.lt (vOps.lit 32 b) (.inp s!"d{i}" ew)) (vOps.lit 1 0)
+  let cnt := fold (n + 1) (fun i => vOps.mux 1 (u i).s (vOps.lit 1 0) (.inp s!"l{i}" 1)) (vOps.add 5) (vOps.lit 5 0)
+  let L := lossAdd vOps ew (.inp "lm" 8, .inp "le" ew) cnt (.inp "tp" ew) (.inp "q" 1) (.inp "e2" ew)
+  let z := renorm vOps w c ew J (.inp "mag" (w + c)) (.inp "tp" ew)
+  let (ins, outs) : List (String × Nat) × List (Nat × V) := match k with
+    | "mul" => (ab, (List.finRange n).flatMap fun i => let q := prod vOps p x ⟨.inp s!"as{i}" 1, .inp s!"am{i}" p, .inp s!"ae{i}" x⟩ ⟨.inp s!"bs{i}" 1, .inp s!"bm{i}" p, .inp s!"be{i}" x⟩
+        [(1, q.s), (2 * p, q.m), (x + 1, q.e)])
+    | "scale" => (xin ++ st, (ew, top vOps g u) :: (List.finRange (n + 1)).map fun i => (ew, dist vOps g u i))
+    | "shift" => (xin ++ st ++ ds, (List.finRange (n + 1)).map fun i => (w, vOps.shr w (wide vOps g u i) (.inp s!"d{i}" ew)))
+    | "add" => (sg ++ ks, [(1, vOps.lt P N), (w + c, vOps.mux (w + c) (vOps.lt P N) (vOps.sub (w + c) N P) (vOps.sub (w + c) P N))])
+    | "norm" => ([("mag", w + c), ("tp", ew)], [(w, z.1), (ew, z.2.1), (1, z.2.2)])
+    | "lost" => (xin ++ st ++ ds, (List.finRange (n + 1)).map fun i => (1, lo i))
+    | _ => ((List.range (n + 1)).map (fun i => (s!"l{i}", 1)) ++ xin ++ st ++ [("lm", 8), ("le", ew), ("tp", ew), ("q", 1), ("e2", ew)], [(8, L.1), (ew, L.2)])
+  let (names, str) := ((outs.map (·.2)).mapM V.emit : M _).run {}
+  let nl := "\n"
+  let on := (List.range outs.length).zip (outs.zip names)
+  s!"// Part {k}\nmodule {name}(\n  input clk,\n" ++ ",\n".intercalate (ins.map (fun (s, b) => s!"  input [{b-1}:0] i_{s}") ++ on.map (fun (i, (b, _), _) => s!"  output reg [{b-1}:0] o{i}")) ++ ");\n" ++
+    nl.intercalate (ins.map fun (s, b) => s!"  reg [{b-1}:0] {s}; always @(posedge clk) {s} <= i_{s};") ++ nl ++ nl.intercalate str.ls.toList ++ nl ++
+    nl.intercalate (on.map fun (i, _, v) => s!"  always @(posedge clk) o{i} <= {v};") ++ "\nendmodule\n"
+
+/-- The same step without clocked registers, one packed output, for the comparison with `utable`. -/
+def combV (ref : Bool) (k name : String) (n p x w c ew J : Nat) : String :=
+  let inp (z : String) (i : Fin n) : Num V := ⟨.inp s!"{z}s{i}" 1, .inp s!"{z}m{i}" p, .inp s!"{z}e{i}" x⟩
+  let pr : Fin n → Num V := fun i => prod vOps p x (inp "a" i) (inp "b" i)
+  let pl := fun i => place vOps w (2 * p) (pr i)
+  let ins := (List.range n).flatMap (fun i => ["a", "b"].flatMap fun z => [(s!"{z}e{i}", x), (s!"{z}m{i}", p), (s!"{z}s{i}", 1)])
+  let r := step vOps w c ew J ⟨.inp "rs" 1, .inp "rm" w, .inp "re" ew, .inp "rf" 1⟩ pl
+  let (st, outs) : List (String × Nat) × List (Nat × V) := match k with
+    | "fixed" => ([("rr", w)], [(w, fixedStep vOps w (.inp "rr" w) pr)])
+    | "dual" => ([("mode", 1), ("rr", 2 + w + ew)], [(2 + w + ew, dual vOps w c ew J (2 * p) (.inp "mode" 1) (.inp "rr" (2 + w + ew)) pr)])
+    | "loss" => let q := lossStep vOps w c ew J ⟨.inp "rs" 1, .inp "rm" w, .inp "re" ew⟩ (.inp "pm" 8, .inp "pe" ew) (.inp "nm" 8, .inp "ne" ew) pl
+      ([("rs", 1), ("rm", w), ("re", ew), ("pm", 8), ("pe", ew), ("nm", 8), ("ne", ew)],
+        [(1, q.1.s), (w, q.1.m), (ew, q.1.e), (8, q.2.1.1), (ew, q.2.1.2), (8, q.2.2.1), (ew, q.2.2.2)])
+    | _ => ([("rf", 1), ("re", ew), ("rm", w), ("rs", 1)], [(1, r.s), (w, r.m), (ew, r.e), (1, r.flag)])
+  let (names, str) := ((outs.map (·.2)).mapM V.emit : M _).run { ref := ref }
+  let nl := "\n"
+  s!"// Printed by Emit.lean: {k}, one step without registers, n={n} p={p} exponent bits={x} w={w} c={c} register exponent bits={ew} J={J}\nmodule {name}(\n" ++
+    ",\n".intercalate ((ins ++ st).map (fun (s, b) => s!"  input [{b-1}:0] {s}") ++ [s!"  output [{(outs.map (·.1)).sum - 1}:0] out"]) ++ ");\n" ++ nl.intercalate str.ls.toList ++
+    "\n  assign out = {" ++ ", ".intercalate names ++ "};\nendmodule\n"
+
+/-- Input number `k`: operands as in `decode`, then the register: flag, exponent, significand, sign from low to high. -/
+def utable (k : String) (n p x w c ew J lo hi : Nat) : IO Unit := do
+  let out ← IO.getStdout
+  let mut buf := ""
+  let B := 2 * n * (1 + p + x)
+  for q in [lo:hi] do
+    let pr := fun i : Fin n => prod natOps p x (decode p x q (2 * i)) (decode p x q (2 * i + 1))
+    let v := q / 2 ^ B
+    let y := if k == "fixed" then fixedStep natOps w (v % 2 ^ w) pr else
+      let r := step natOps w c ew J ⟨v / 2 ^ (1 + ew + w) % 2, v / 2 ^ (1 + ew) % 2 ^ w, v / 2 % 2 ^ ew, v % 2⟩ (fun i => place natOps w (2 * p) (pr i))
+      ((r.s * 2 ^ w + r.m) * 2 ^ ew + r.e) * 2 + r.flag
+    buf := buf ++ s!"{y}\n"
+    if buf.length > 100000 then out.putStr buf; buf := ""
+  out.putStr buf
+
 def main (args : List String) : IO Unit := do
   match args with
   | "verilog" :: name :: rest => match rest.map String.toNat! with
     | [n, p, x, w, c] => IO.print (verilog name n p x w c)
     | _ => throw (IO.userError "usage")
   | "unit" :: k :: name :: rest => match rest.map String.toNat! with
-    | [n, p, x, w, c, ew, J] => IO.print (unitV k name n p x w c ew J)
+    | [n, p, x, w, c, ew, J] => IO.print (unitV false k name n p x w c ew J)
     | _ => throw (IO.userError "usage: emit unit KIND NAME n p x w c ew J")
+  | "acc" :: k :: name :: rest => match rest.map String.toNat! with
+    | [n, p, x, w, c, ew, J] => IO.print (unitV true k name n p x w c ew J)
+    | _ => throw (IO.userError "usage: emit acc KIND NAME n p x w c ew J")
+  | "comb" :: k :: name :: rest => match rest.map String.toNat! with
+    | [n, p, x, w, c, ew, J] => IO.print (combV false k name n p x w c ew J)
+    | _ => throw (IO.userError "usage: emit comb KIND NAME n p x w c ew J")
+  | "ref" :: k :: name :: rest => match rest.map String.toNat! with
+    | [n, p, x, w, c, ew, J] => IO.print (combV true k name n p x w c ew J)
+    | _ => throw (IO.userError "usage: emit ref KIND NAME n p x w c ew J")
+  | "utable" :: k :: rest => match rest.map String.toNat! with
+    | [n, p, x, w, c, ew, J, lo, hi] => utable k n p x w c ew J lo hi
+    | _ => throw (IO.userError "usage: emit utable KIND n p x w c ew J lo hi")
+  | "part" :: k :: name :: rest => match rest.map String.toNat! with
+    | [n, p, x, w, c, ew, J] => IO.print (partV k name n p x w c ew J)
+    | _ => throw (IO.userError "usage: emit part KIND NAME n p x w c ew J")
   | "table" :: rest => match rest.map String.toNat! with
     | [n, p, x, w, c, lo, hi] => table n p x w c lo hi
     | _ => throw (IO.userError "usage")

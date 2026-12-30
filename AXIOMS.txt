@@ -30,3 +30,4 @@
 'KC.Hw.flag_stays' depends on axioms: [propext, Classical.choice, Quot.sound]
 'KC.Hw.place_val' depends on axioms: [propext, Classical.choice, Quot.sound]
 'KC.Hw.bf16_sizes36' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KC.Hw.unit_never_wrong' depends on axioms: [propext, Classical.choice, Quot.sound]
