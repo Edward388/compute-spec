@@ -9,7 +9,7 @@ for f in sys.argv[1:]:
         if len(t)<9: continue
         o=1 if t[1] in("unit","acc","comb") else 0
         k=t[1+o]
-        k=k.split("+")[0]; k={"upx":"up"}.get(k,k)
+        k=k.split("+")[0]; k={"upx":"up","upc":"up"}.get(k,k)
         if k not in("plain","flag","loss","dual","peak","up"): continue
         n,p,x,w,c,ew,J=map(int,t[2+o:9+o]); R.setdefault((k,n,w,c,ew,J),set()).add(f.split('/')[-1])
 bad=0

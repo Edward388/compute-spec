@@ -60,3 +60,5 @@
 'KC.Hw.bf16_answerS' depends on axioms: [propext, Classical.choice, Quot.sound]
 'KC.Hw.runFull_snd' depends on axioms: [propext, Classical.choice, Quot.sound]
 'KC.Hw.sure_is_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KC.Hw.runCheck_snd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KC.Hw.sure_is_right_check' depends on axioms: [propext, Classical.choice, Quot.sound]

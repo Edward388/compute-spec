@@ -1,12 +1,15 @@
 #!/bin/bash
 # The circuit of the table (synthesized without borders), Verilog to gates in small steps: every intermediate result of the synthesis is saved and compared with the next one (ABC, registers cut by name, every bit accounted for).
-# The steps are the commands of 'synth -flatten' and of synth3.sbatch, one by one; the final netlist must be the same text as the one that was placed for the table, otherwise nothing counts.
+# The steps are the commands of 'synth -flatten' and of synth3.sh, one by one; the final netlist must be the same text as the one that was placed for the table, otherwise nothing counts.
+# Output circuits (synth_out.sh) work the same way: FROM='.../tmp/outs_*', names end in _nSHARE.
 # usage: chain.sh NAME...   NAME_S_c_pTARGETr as in the tables, from tmp/syn3_*; a trailing =broken puts one wrong gate after mapping
 W=$PWD; export W HOME=$W/tmp PATH=$W/eda/bin:$PATH P=$W/pdk/nangate45 LIM=${LIM:-900} GOLDSELF=1 T=$W/tmp/chain_$$; mkdir -p $T; cd $T; hostname; date; sha256sum $W/design/regs.py; yosys -V | cut -c1-40; echo "limit $LIM s per step"
 eval "$(sed -n '/^cecv()/,/^export -f cecv/p' $W/design/hier.sh)"
 STEPS_=("begin|" "flattened|hierarchy -check -top top; proc; flatten; opt_expr; opt_clean; check" "optimized 1|opt -nodffe -nosdff; fsm; opt" "narrowed|wreduce; peepopt; opt_clean" "sums merged|alumacc" "shared|share" "optimized 2|opt; memory -nomap; opt_clean; opt -fast -full; memory_map; opt -full" "simple gates|techmap; opt -fast" "simple gates optimized|abc -fast; opt -fast; hierarchy -check; check" "flip-flops of the library|dfflibmap -liberty LIB" "gates of the library|abc -liberty LIB -D PS CO" "netlist|setundef -zero; hilomap -hicell LOGIC1_X1 Z -locell LOGIC0_X1 Z; splitnets; opt_clean -purge")
-make_(){ X=$1; D=${X%=broken}; LIB=$P/lib/NangateOpenCellLibrary_typical.lib; s=$(ls $W/tmp/syn3_*/$D.fin.v 2>/dev/null | tail -1); s=${s%/*}; [ -n "$s" ] || { echo "CHAIN $X | not found"; return; }
- mkdir -p "$T/$X"; cd "$T/$X"; cp "$s/$D.v" u.v; cp "$s/$D.net.v" net.v; cp "$s/$D.fin.v" fin.v; RE=${D: -1}; PER=$(echo $D | sed -E 's/.*_p([0-9.]+)[ab]$/\1/'); PS=$(python3 -c "print(int(float('$PER')*1000))"); CO=; [ $RE = b ] && { printf 'set_driving_cell BUF_X1\nset_load 10.0 [all_outputs]\n' > c.constr; CO="-constr c.constr"; }
+# FIX=1: the circuits with fixed adder rows (NAME_fix): no alumacc, no share, as in their synthesis
+[ -n "$FIX" ] && for i in ${!STEPS_[@]}; do case "${STEPS_[$i]}" in "sums merged|"*) STEPS_[$i]="sums merged (off)|opt_clean";; "shared|"*) STEPS_[$i]="shared (off)|opt_clean";; esac; done
+make_(){ X=$1; D=${X%=broken}; LIB=$P/lib/NangateOpenCellLibrary_typical.lib; s=$(ls ${FROM:-$W/tmp/syn3_*}/$D.fin.v 2>/dev/null | tail -1); s=${s%/*}; [ -n "$s" ] || { echo "CHAIN $X | not found"; return; }
+ mkdir -p "$T/$X"; cd "$T/$X"; cp "$s/$D.v" u.v; cp "$s/$D.net.v" net.v; cp "$s/$D.fin.v" fin.v; E_=${D%_n[0-9]*}; RE=${E_: -1}; PER=$(echo $E_ | sed -E 's/.*_p([0-9.]+)[ab]$/\1/'); PS=$(python3 -c "print(int(float('$PER')*1000))"); CO=; [ $RE = b ] && { printf 'set_driving_cell BUF_X1\nset_load 10.0 [all_outputs]\n' > c.constr; CO="-constr c.constr"; }
  python3 -c "import re,sys
 for w,n in sorted(set(re.findall(r'reg \[(\d+):0\] (\w+)',open('u.v').read()))): print(n,int(w)+1)" > regs
  # write_rtlil sorts the design and so changes what later commands produce: every intermediate result comes from its own run from the start, and one run without saving must give the netlist of the table

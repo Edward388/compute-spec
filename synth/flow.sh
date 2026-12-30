@@ -1,9 +1,9 @@
 #!/bin/bash
 # Area and speed of whole units with 1, 2 or 3 pipeline stages: Lean -> Verilog -> pipe.py -> Yosys -> OpenROAD. Nangate45 open cell library, typical corner, estimates after
 # placement and timing repair: no clock tree, no routing. Use the numbers to compare designs with each other only, not with a chip.
-# usage: synth/flow.sh LISTFILE    lines: NAME KIND n p x w c ew J S CUTS TARGET_NS [a|b]    KIND plain|flag|loss|peak|up, with +sub (stored operands, subnormals kept) or +zero (read as 0), upx+sub (also infinity and NaN); NAME ending in _fix: fixed adder rows (csa.py); CUTS e.g. 0.33,0.62 or - for S=1
+# usage: synth/flow.sh LISTFILE    lines: NAME KIND n p x w c ew J S CUTS TARGET_NS [a|b]    KIND plain|flag|loss|peak|up, with +sub (stored operands, subnormals kept) or +zero (read as 0), upx+sub (also infinity and NaN), upc+sub (subnormals, infinity and NaN refused); NAME ending in _fix: fixed adder rows (csa.py); CUTS e.g. 0.33,0.62 or - for S=1
 #   recipe a: Yosys default mapping. recipe b: gates are also sized for the target. Output: one line per run with the delay reached and the area.
-# needs: lake build emit, Yosys, OpenROAD, and PDK=folder of the Nangate45 platform (lib/, lef/, make_tracks.tcl, setRC.tcl). JOBS = parallel runs.
+# needs: lake build emit, Yosys, Icarus Verilog, OpenROAD, and PDK=folder of the Nangate45 platform (lib/, lef/, make_tracks.tcl, setRC.tcl). JOBS = parallel runs.
 H=$(cd "$(dirname "$0")" && pwd); export H EM=$H/../.lake/build/bin/emit P=${PDK:?set PDK to the Nangate45 folder}; L=$(realpath "$1")
 # a setting that is too small gives wrong circuits, one that is too large makes a design look bigger than it is: stop on either
 python3 $H/check_params.py "$L" || exit 1
@@ -11,8 +11,9 @@ T=$(mktemp -d); cd $T
 one(){ set -- $1; N=$1; K=$2; S=${10}; C=${11}; PER=${12}; RE=${13:-a}; D=${N}_S${S}_c${C}_p$PER$RE; CO=; [ $RE = b ] && { printf 'set_driving_cell BUF_X1\nset_load 10.0 [all_outputs]\n' > $D.constr; CO="-constr $D.constr"; }; LIB=$P/lib/NangateOpenCellLibrary_typical.lib; EK=${K/plain/flag}
  $EM comb $EK comb $3 $4 $5 $6 $7 $8 $9 > $D.c.v; NA=; START=
  case $N in *_fix) python3 $H/csa.py $D.c.v all > $D.f.v && mv $D.f.v $D.c.v; NA='-noalumacc -noshare';; esac   # sums as rows of full adders, not rearranged by Yosys
- case $K in up+sub|upx+sub) START=126;; esac   # exponent in the register after a reset
+ case $K in up+sub|upx+sub|upc+sub) START=126;; esac   # exponent in the register after a reset
  START=$START python3 $H/pipe.py $D.c.v $K $S $C unit > $D.v || { echo "SYN3 $D ERROR pipe"; return; }
+ python3 $H/no_x.py $D.v > $D.nox || { echo "SYN3 $D ERROR undefined value: $(tail -1 $D.nox)"; return; }
  PS=$(python3 -c "print(int(float('$PER')*1000))"); t0=$(date +%s)
  timeout 20m yosys -q -p "read_verilog $D.v; synth -flatten $NA -top top; dfflibmap -liberty $LIB; abc -liberty $LIB -D $PS $CO; setundef -zero; hilomap -hicell LOGIC1_X1 Z -locell LOGIC0_X1 Z; splitnets; opt_clean -purge; tee -o $D.stat stat -liberty $LIB; write_verilog -noattr -noexpr -nohex -nodec $D.net.v" > $D.ylog 2>&1
  cat > $D.tcl <<TCL

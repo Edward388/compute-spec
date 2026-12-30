@@ -1,0 +1,96 @@
+# PyTorch code, unchanged, with every bf16 linear layer rounded correctly
+
+December 30, 2026. **This was run with a software model that equals the circuit, not with hardware.** No chip and no FPGA has been built.
+
+```
+python cspec.py generate.py Qwen/Qwen3-0.6B cuda 56      # generate.py is an ordinary Hugging Face script and does not know about the unit
+```
+
+`cspec.py` gives the PyTorch operator `aten::linear` another implementation for bf16 inputs without a bias. We chose this way because the script stays as it is. `torch.compile` needs a call in the script, a new device would need every operation, and IREE is a larger step that we keep for later.
+
+## What the unit in software is
+
+`unit.h` is the recommended unit of version 1.1 (scale only up, window 38, `up38`) with its output circuit, in plain C integers. The same text is compiled for the CPU and, by NVIDIA's run-time compiler, for the GPU.
+
+| Compared | Inputs | Result |
+|---|---|---|
+| software unit with the Lean definition, after each step and at the output | 140,000 of 140,000, 14 seeds | 0 mismatches |
+| the same steps with the Verilog file that was synthesized | 112,000 of 112,000 | 0 mismatches |
+| whole sums, computing again included, with exact fractions in Python | 28,000 of 28,000 | 0 wrong |
+| whole matrix products with subnormal numbers, infinities and NaN planted, on CPU and GPU | 2,880 of 2,880, three seeds each | 0 mismatches; all 720 marked outputs stopped at the entrance |
+| broken on purpose: software; Verilog | 1,000; 112,000 | 80 and 5,076 mismatches, caught |
+
+This is a test, not a proof.
+
+**Computing again.** That it always ends on the unit is **not proved** for the recommended design. The software therefore has a fixed limit of 8 passes; beyond it the output is computed once exactly in software. So an answer always comes, and it is not wrong without a sign: an output counts as settled only if both ends of its error interval round to the same number.
+
+| Where | Outputs | Undecided at first | Settled on the unit | Went to exact software | Most passes |
+|---|---|---|---|---|---|
+| four orders, window 38: `model` | 170,208 | 1 | 1 | 0 | 2 |
+| `last` | 170,208 | 1 | 1 | 0 | 2 |
+| `cancel` | 170,208 | 40 | 40 | 0 | 2 |
+| `pair` | 170,208 | 2,047 | 2,047 | 0 | 3 |
+| Qwen3-0.6B, whole run, GPU | 35,345,408 | 136 | 136 | 0 | 3 |
+| Qwen3-0.6B, CPU | 35,345,408 | 148 | 148 | 0 | 3 |
+| Qwen3-1.7B, whole run, GPU | 45,982,976 | 615 | 615 | 0 | 5 |
+| Qwen3-1.7B, CPU | 45,982,976 | 652 | 652 | 0 | 5 |
+| **sums made hard on purpose** | 28,000 | 6,298 | 4,718 | **1,580** | 7, then software |
+
+In the four orders and on both models every undecided output was settled on the unit. In the sums made hard on purpose it was not: 1,580 of 28,000 went to exact software. All answers in the table that were compared with exact arithmetic were right; for the two whole runs that was done on the GPU. The four orders were measured with the Python model of the unit, the rest with the software unit in `pytorch/`.
+
+**At the entrance** rows and columns with a subnormal number, an infinity or a NaN are found before the product; their outputs go to exact software and are counted.
+
+## Qwen3-0.6B
+
+One prompt, greedy choice. A100-PCIE-40GB and Xeon Gold 6238R, PyTorch 2.8.0+cu126, transformers 4.57.1. Every count below came out the same in two runs.
+
+- Prompt 23 tokens, 56 new tokens, so 78 positions were computed and the next token was chosen 56 times.
+- 197 of 197 linear layers went through the unit: 28 each of `q_proj`, `k_proj`, `v_proj`, `o_proj`, `gate_proj`, `up_proj`, `down_proj`, and `lm_head`. 11,032 calls, 35,345,408 outputs, 43,063,967,744 products. None was left to PyTorch.
+- **Checked against exact arithmetic, on the GPU: 35,345,408 of 35,345,408 outputs, 0 wrong.**
+
+| | GPU | CPU |
+|---|---|---|
+| "Not sure" in the first pass | 136 | 148 |
+| settled by computing again | 136 | 148 |
+| most passes needed | 3 | 3 |
+| computed exactly in software | 0 | 0 |
+| stopped at the entrance | 0 | 0 |
+
+On the GPU the 136 were: `down_proj` 55, `up_proj` 33, `gate_proj` 29, `o_proj` 15, `k_proj` 3, `lm_head` 1. The two columns differ because the inputs of the layers differ, for the reason below.
+
+## Qwen3-1.7B
+
+The same script and machine, 46 new tokens, 68 positions, 197 of 197 linear layers, 9,062 calls.
+**Checked against exact arithmetic, on the GPU: 45,982,976 of 45,982,976 outputs, 0 wrong.** "Not sure": 615 on the GPU (the same in two runs), 652 on the CPU (one run). Most passes 5, in software 0, stopped at the entrance 0. The first difference between CPU and GPU is again `cos`, 248 of 2,944 values.
+Seconds, one run: GPU 1.75 with ordinary PyTorch, 10.58 with the unit; CPU 5.69 and 33.26.
+
+## Are CPU and GPU the same, bit for bit?
+
+**The linear layers are the same. The whole model is not yet, and the first difference is `cos`.**
+
+| | Ordinary PyTorch, CPU against GPU | With the unit, CPU against GPU |
+|---|---|---|
+| Linear layers on the same inputs, 11,408,000 outputs | 7,240 differ | **0 differ** |
+| Text and tokens | same | same |
+| Final scores (logits), 56 steps | equal in 0 | equal in 0 |
+| First operation with a different result | `cos`, 248 of 2,944 values | `cos`, 248 of 2,944 values |
+
+On those same inputs ordinary PyTorch was not correctly rounded in 1,435 outputs on the CPU and 7,056 on the GPU.
+`cos` is the fp32 cosine of the rotary positions, the third operation compared. Everything after it gets different inputs. The comparison on the same inputs was made with the unit for any input (`up38all`).
+
+**Not done by the unit,** but by PyTorch as usual: embedding; fp32 normalization (square, mean, reciprocal root, product); `cos`, `sin` and the product of the rotary positions; bf16 products and sums between tensors; the attention product and softmax; `silu`. These are the places where chips can still differ. Removing them one by one, from the front, is the next step.
+
+## Speed
+
+A software model of a circuit is slow, and this one is. Seconds for the 56 tokens, two runs:
+
+| | GPU | CPU |
+|---|---|---|
+| ordinary PyTorch | 2.54, 1.94 | 3.81, 3.84 |
+| with the unit | 8.76, 8.73 | 15.53, 15.56 |
+
+## Limits
+
+Two models, one prompt, one GPU type so far. A run on an H100 is waiting for a machine. Inference only. AMD has not been tried.
+
+Files: `unit.h` the unit; `unit_cpu.cpp` for the CPU; `cspec.py` the connection; `generate.py` the script; `measure.py`, `compare.py` counts and comparisons; `test_unit.py`, `test_matmul.py` the tests. `test_unit.py` expects our folder layout and is here to be read.

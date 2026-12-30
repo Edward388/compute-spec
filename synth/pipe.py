@@ -18,7 +18,7 @@ for w,n,e in re.findall(r"^  wire \[(\d+):0\] (\w+) = (.*);$",src,re.M): W[n]=in
 outs=re.search(r"assign out = \{(.*)\};",src)[1].split(', ')
 state=[n for n in ins if n in('rs','rm','re','rk','rf','rp','pm','pe','nm','ne','rr')]
 KIND=KIND.split('+')[0]
-order={'loss':['rs','rm','re','pm','pe','nm','ne'],'fixed':['rr'],'peak':['rs','rm','re','rk','rf'],'upx':['rs','rm','re','rf','rp']}.get(KIND,['rs','rm','re','rf'])
+order={'loss':['rs','rm','re','pm','pe','nm','ne'],'fixed':['rr'],'peak':['rs','rm','re','rk','rf'],'upx':['rs','rm','re','rf','rp'],'upc':['rs','rm','re','rf','rp']}.get(KIND,['rs','rm','re','rf'])
 if MODE=='feed': NS=int(sys.argv[6]); order=['os','oe','of','ons'][:len(outs)]; state=[]; W.update({n:W[o] for n,o in zip(order,outs)}); KIND='out_'+KIND
 assert MODE=='feed' or sorted(order)==sorted(state) and len(outs)==len(order)
 if KIND=='plain': order,outs=order[:-1],outs[:-1];ins.remove('rf');state.remove('rf')
@@ -74,7 +74,9 @@ elif MODE=='feed':
     many=[n for n in ops if NS>1 and n in own]; one=[n for n in ops if n not in many]; I=[(f"{n}_{j}",W[n]) for n in many for j in range(NS)]+[(n,W[n]) for n in one]+([('sel',(NS-1).bit_length())] if NS>1 else [])
     print(f"module top(\n  input clk, input rst,\n"+",\n".join([f"  input [{w-1}:0] i_{n}" for n,w in I]+[f"  output reg [{W[n]-1}:0] {n}" for n in order])+");\n// input register bits {}, of these the selector's {}".format(sum(w for _,w in I),(NS-1).bit_length() if NS>1 else 0))
     for n,w in I: print(f"  reg [{w-1}:0] {n}; always @(posedge clk) {n} <= i_{n};")
-    for n in many: print(f"  wire [{NS*W[n]-1}:0] {n}_all = {{"+", ".join(f"{n}_{j}" for j in reversed(range(NS)))+f"}};\n  wire [{W[n]-1}:0] {n} = {n}_all[sel*{W[n]} +: {W[n]}];")
+    # a tree of 2-way choices, one per selector bit; places beyond N are 0. (Before Dec 30, 2026 this was an indexed part-select, which leaves places beyond N undefined.)
+    def tree(n,j,b): return (f"{n}_{j}" if j<NS else f"{W[n]}'d0") if b<0 else f"(sel[{b}] ? {tree(n,j+2**b,b-1)} : {tree(n,j,b-1)})"
+    for n in many: print(f"  wire [{W[n]-1}:0] {n} = {tree(n,0,(NS-1).bit_length()-1)};")
 else: print(f"module {name}(\n"+"  input clk,\n"*(MODE=='core')+",\n".join([f"  input [{W[n]-1}:0] {n}" for n in ins]+[f"  output [{sb-1}:0] out"])+");")
 for l in lines:
     if MODE=='strip': l=re.sub(r"  reg (\[\d+:0\]) (\w+); always @\(posedge clk\) \w+ <= (\w+);",r"  wire \1 \2 = \3;",l)

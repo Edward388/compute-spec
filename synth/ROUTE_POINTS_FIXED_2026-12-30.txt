@@ -1,0 +1,9 @@
+ROUTE pl_fix_S2_c.43_p3.20a | exit 0 1 | register to register, wires from global routes 3.948 ns area 15482 at 61.12 | rule violations left: 0
+ROUTE pl_fix_S3_c.33,.62_p2.47a | exit 0 1 | register to register, wires from global routes 2.772 ns area 15520 at 43.03 | rule violations left: 0
+ROUTE plsub_fix_S2_c.46_p1.0a | exit 0 1 | register to register, wires from global routes 4.049 ns area 15539 at 62.91 | rule violations left: 0
+ROUTE plsub_fix_S3_c.36,.62_p2.47a | exit 0 1 | register to register, wires from global routes 2.809 ns area 15532 at 43.62 | rule violations left: 0
+ROUTE up38_fix_S2_c.5_p1.0a | exit 0 1 | register to register, wires from global routes 3.889 ns area 18816 at 73.18 | rule violations left: 0
+ROUTE up38_fix_S3_c.4,.7_p1.0a | exit 0 1 | register to register, wires from global routes 2.725 ns area 19079 at 51.99 | rule violations left: 0
+ROUTE up38all_fix_S2_c.53_p1.0a | exit 0 1 | register to register, wires from global routes 3.865 ns area 19181 at 74.13 | rule violations left: 0
+ROUTE up38all_fix_S3_c.36,.62_p2.47b | exit 0 1 | register to register, wires from global routes 3.002 ns area 19931 at 59.82 | rule violations left: 0
+ROUTE up38all_fix_S3_c.4,.66_p1.0a | exit 0 1 | register to register, wires from global routes 2.821 ns area 19896 at 56.13 | rule violations left: 0

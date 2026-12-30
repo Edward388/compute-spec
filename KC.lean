@@ -21,3 +21,4 @@ import KC.OutProof
 import KC.OutUnit
 import KC.Subnormal
 import KC.Full
+import KC.Check

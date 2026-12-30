@@ -3,6 +3,7 @@ import KC.Up
 import KC.Out
 import KC.Subnormal
 import KC.Full
+import KC.Check
 import KC.Unit
 
 /-!
@@ -135,7 +136,7 @@ def fields (k : String) (w ew : Nat) : List (String × Nat) := match k with
   | "dual" => [("rr", 2 + w + ew)]
   | "plain" => [("rs", 1), ("rm", w), ("re", ew)]
   | "peak" => [("rs", 1), ("rm", w), ("re", ew), ("rk", ew), ("rf", 1)]
-  | "upx" | "upx+sub" => [("rs", 1), ("rm", w), ("re", ew), ("rf", 1), ("rp", 1)]
+  | "upx" | "upx+sub" | "upc" | "upc+sub" => [("rs", 1), ("rm", w), ("re", ew), ("rf", 1), ("rp", 1)]
   | _ => [("rs", 1), ("rm", w), ("re", ew), ("rf", 1)]
 
 /-- One step, for printing (`vOps`) and for computing (`natOps`) alike. -/
@@ -228,9 +229,10 @@ def combV (ref : Bool) (kind name : String) (n p x w c ew J : Nat) : String :=
   let pr : Fin n → Num V := fun i => prod vOps p x (inp "a" i) (inp "b" i)
   let ins := (List.range n).flatMap (fun i => ["a", "b"].flatMap fun z => [(s!"{z}e{i}", x), (s!"{z}m{i}", mb), (s!"{z}s{i}", 1)])
   -- upx: the whole unit of KC/Full.lean, operands as stored, one more bit for infinity and NaN
-  let regs := if k == "upx" then
+  -- upc: the same with the input check of KC/Check.lean, subnormal numbers are refused instead of read
+  let regs := if k == "upx" || k == "upc" then
       let rd (z : String) (i : Fin n) : V × V × V := (.inp s!"{z}s{i}" 1, .inp s!"{z}e{i}" x, .inp s!"{z}m{i}" (p - 1))
-      let r := fullStep vOps p x w c ew (J + 1) J (⟨.inp "rs" 1, .inp "rm" w, .inp "re" ew, .inp "rf" 1⟩, .inp "rp" 1) (fun i : Fin n => (rd "a" i, rd "b" i))
+      let r := (if k == "upc" then checkStep vOps p x w c ew (J + 1) J else fullStep vOps p x w c ew (J + 1) J) (⟨.inp "rs" 1, .inp "rm" w, .inp "re" ew, .inp "rf" 1⟩, .inp "rp" 1) (fun i : Fin n => (rd "a" i, rd "b" i))
       let f := fields k w ew; let v := [r.1.s, r.1.m, r.1.e, r.1.flag, r.2]
       if f.map (·.2) == v.map V.width then (f.zip v).map fun ((s, b), y) => (s, b, y) else panic! "register widths"
     else nextV k w c ew J (2 * p) pr
@@ -256,9 +258,9 @@ def stepNat (kind : String) (n p x w c ew J q : Nat) : Nat :=
   let v := q / 2 ^ (2 * n * (1 + mb + x))
   let vals := (f.foldr (fun (s, b) (r : List (String × Nat) × Nat) => ((s, r.2 % 2 ^ b) :: r.1, r.2 / 2 ^ b)) ([], v)).1
   let reg := fun s => (vals.lookup s).getD 0
-  let out := if k == "upx" then
+  let out := if k == "upx" || k == "upc" then
       let rd := fun j => let u := decode mb x q j; (u.s, u.e, u.m)
-      let r := fullStep natOps p x w c ew (J + 1) J (⟨reg "rs", reg "rm", reg "re", reg "rf"⟩, reg "rp") (fun i : Fin n => (rd (2 * i), rd (2 * i + 1)))
+      let r := (if k == "upc" then checkStep natOps p x w c ew (J + 1) J else fullStep natOps p x w c ew (J + 1) J) (⟨reg "rs", reg "rm", reg "re", reg "rf"⟩, reg "rp") (fun i : Fin n => (rd (2 * i), rd (2 * i + 1)))
       [r.1.s, r.1.m, r.1.e, r.1.flag, r.2]
     else next natOps k w c ew J (2 * p) 0 reg pr
   (f.zip out).foldl (fun a ((_, b), y) => a * 2 ^ b + y) 0

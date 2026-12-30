@@ -1,10 +1,10 @@
 #!/bin/bash
 # After placement: clock tree, global and detailed routing (OpenROAD, Nangate45, no power grid), then: are the gates still the same function? Compared with the netlist before this step by the same tool as in hier.sh.
-# usage: route.sh flat NAME...   circuits of the table (synthesized without borders), wherever synth3.sbatch left them in tmp/syn3_*
+# usage: route.sh flat NAME...   circuits of the table (synthesized without borders), wherever synth3.sh left them in tmp/syn3_*
 #        route.sh HIERJOB NAME...   NAME as printed by hier.sh; reads tmp/hier_HIERJOB/NAME.fin.v and NAME.regs
 W=$PWD; export W HOME=$W/tmp PATH=$W/eda/bin:$PATH P=$W/pdk/nangate45 LIM=${LIM:-300} MODE=$1 SRC=$W/tmp/hier_$1; shift; T=$W/tmp/route_$$; export T; mkdir -p $T; cd $T; hostname; date; openroad -version | head -1; ls $P $P/lef | tr '\n' ' '; echo
 eval "$(sed -n '/^cecv()/,/^export -f cecv/p' $W/design/hier.sh)"
-r(){ D=$1; mkdir -p "$T/$D" && cd "$T/$D" || { echo "ROUTE $D | no folder"; return; }; LIB=$P/lib/NangateOpenCellLibrary_typical.lib; PER=$(echo $D | sed -E 's/.*_p([0-9.]+)[ab]_.*/\1/'); if [ $MODE = flat ]; then s=$(ls $W/tmp/syn3_*/$D.fin.v 2>/dev/null | tail -1); s=${s%/*}; [ -n "$s" ] || { echo "ROUTE $D | not found"; return; }; PER=$(echo $D | sed -E 's/.*_p([0-9.]+)[ab]$/\1/'); cp "$s/$D.fin.v" "$s/$D.net.v" "$s/$D.v" "$s/$D.olog" .
+r(){ D=$1; mkdir -p "$T/$D" && cd "$T/$D" || { echo "ROUTE $D | no folder"; return; }; LIB=$P/lib/NangateOpenCellLibrary_typical.lib; PER=$(echo $D | sed -E 's/.*_p([0-9.]+)[ab]_.*/\1/'); if [ $MODE = flat ]; then s=$(ls ${FROM:-$W/tmp/syn3_*}/$D.fin.v 2>/dev/null | tail -1); s=${s%/*}; [ -n "$s" ] || { echo "ROUTE $D | not found"; return; }; PER=$(echo $D | sed -E 's/.*_p([0-9.]+)[ab]$/\1/'); cp "$s/$D.fin.v" "$s/$D.net.v" "$s/$D.v" "$s/$D.olog" .
   python3 -c "import re,sys
 for w,n in sorted(set(re.findall(r'reg \[(\d+):0\] (\w+)',open(sys.argv[1]).read()))): print(n,int(w)+1)" $D.v > $D.regs; else cp "$SRC/$D.fin.v" "$SRC/$D.regs" .; fi
  cat > $D.r.tcl <<TCL

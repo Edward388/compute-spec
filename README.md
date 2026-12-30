@@ -1,26 +1,41 @@
 # compute-spec
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25794884.svg)](https://doi.org/10.5281/zenodo.25794884)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25804762.svg)](https://doi.org/10.5281/zenodo.25804762)
 
-Paper: https://doi.org/10.5281/zenodo.25794884
+Paper, version 1.1: https://doi.org/10.5281/zenodo.25804762
+Paper, version 1.0: https://doi.org/10.5281/zenodo.25794884
 
 Machine-checked error theorems for matrix products, written in Lean 4 with Mathlib.
+
+## Version 1.1 in short
+
+- **No number `H` any more.** The error bound comes from the unit's own register. Nothing has to be supplied by software.
+- **Cost:** 1.21 times ordinary fp32 accumulation with 3 stages, 1.20 with 2 (area x time, both built the same way, Nangate45, estimates after placement).
+- **"Not sure" (worst case measured, two models):** 0.002 % in the order of the model, 1.45 % in an order made hard on purpose (`pair`). Wrong among decided answers: 0.
+- **Proved to the end:** from the bf16 inputs to the printed bf16 number. If the unit is sure, the number is the exact sum rounded once.
+- **Compared down to the gates:** the synthesized circuit equals its Verilog for all inputs, after placement and after routing (checked by tools).
+- **Qwen3-0.6B** ran with its code unchanged through a software model that equals the circuit: 35,345,408 outputs of linear layers, 0 wrong; the same with Qwen3-1.7B, 45,982,976 outputs. On a CPU and a GPU the linear layers agree bit for bit; the whole model does not yet, and the first difference is `cos`. [More](pytorch/README.md)
+
+**Recommended design: one.** Scale only moves up, window 38, fixed adder rows (`up38_fix`), 50 register bits, 8 products per step.
+**Conditions:** no subnormal numbers, infinities or NaN among the inputs, and at most 2^20 (1,048,576) products. The check for such inputs belongs at the entrance of the matrix unit, once for all accumulators; that is stage 2 and not built. If no condition is wanted: `up38all_fix`, which takes any bf16 input.
 
 ## The goal
 
 An open alternative to CUDA: PyTorch code that runs unchanged on chips from any maker, with answers that carry a proof. No one owns it, and anyone can use it.
 
-We build it from the bottom up, and each stage has to work before the next one starts.
+**What is different here:** the project does not stop at proving the parts. It goes on until unchanged code gives the same answer on any chip. We are not there yet.
+
+We build it from the bottom up. Stages 2 and 3 now run side by side: the software uses a model of the circuit until the matrix unit exists.
 
 | Stage | What we build | Done when | Status |
 |---|---|---|---|
-| 1. Arithmetic | An accumulator proved never to be wrong without saying so | Proof, Verilog and measured area are public | done December 30, 2026: [version 1.0](https://github.com/Edward388/compute-spec/releases/tag/v1.0), [measurements](synth/RESULTS.md) |
-| 2. Matrix unit | Many accumulators working as one unit | A matrix product runs in simulation, then on an FPGA | planned |
-| 3. Software | A connection from PyTorch to the unit, through an existing open compiler | A small language model runs with its code unchanged | planned |
+| 1. Arithmetic | An accumulator proved never to be wrong without saying so | Proof, Verilog and measured area are public | done December 30, 2026: [version 1.0](https://github.com/Edward388/compute-spec/releases/tag/v1.0), [measurements](synth/RESULTS.md); [version 1.1](https://github.com/Edward388/compute-spec/releases/tag/v1.1), [measurements](synth/UNITS_V11.md) |
+| 2. Matrix unit | Many accumulators working as one unit | A matrix product runs in simulation, then on an FPGA | design written, not built |
+| 3. Software | A connection from PyTorch to the unit, through an existing open compiler | A small language model runs with its code unchanged | [first result December 30, 2026](pytorch/README.md): Qwen3-0.6B runs unchanged through **a software model that equals the circuit**; no hardware yet |
 | 4. Many chips | The same connection for NVIDIA and AMD | One program, several chips, each answer with its certificate | planned |
 | 5. Community | Chips and operations added by others | Someone outside the project adds one | planned |
 
-Moved to v1.1: do the gates that come out of synthesis equal the Verilog that goes in? Six designs were tried; all timed out at 600 s, so this is not yet known. Two deliberately broken circuits were caught. **Added December 30, 2026:** circuits synthesized with borders between their parts passed, up to the gates after placement; for the circuits of the published tables it is still not known. See [`check/GATES.md`](check/GATES.md).
+Moved to v1.1: do the gates that come out of synthesis equal the Verilog that goes in? Six designs were tried; all timed out at 600 s, so this is not yet known. Two deliberately broken circuits were caught. **Added December 30, 2026:** circuits synthesized with borders between their parts passed, up to the gates after placement; for the circuits of the published tables it was not known then. **Version 1.1:** for the recommended design the answer is yes: the very circuit of the table equals its Verilog, with 2 and 3 stages, down to the routed gates. For the circuits of the version 1.0 tables it is still not known. See [`check/GATES.md`](check/GATES.md).
 
 ## Open to everyone
 
@@ -34,6 +49,29 @@ This project is not run for profit. It is pure research: we want to know what a 
 To start, open an issue on [GitHub](https://github.com/Edward388/compute-spec). See `CONTRIBUTING.md`.
 
 Related patents held by others exist, and our license does not grant rights under them.
+
+## What is proved, compared, tested, and missing
+
+| Kind | What |
+|---|---|
+| **Proved in Lean** | - If the unit is sure, the printed number is the exact sum rounded once: recommended unit with normal or zero inputs, and the variant for any bf16 input<br>- No number from outside is needed for the error bound<br>- The order of additions does not change a fixed-width sum |
+| **Compared by tools, no differing input** | - Lean's reference, Verilog, gates after placement, gates after routing: eight circuits<br>- Output circuit with its selector: Lean's reference and Verilog, and down to the gates after placement |
+| **Tested or measured** | - The software unit against Lean (140,000 steps) and against the Verilog (112,000 steps)<br>- Adding up the passes, and the exact routine in software<br>- Two models with unchanged code, every linear output checked on the GPU<br>- Area, time and undecided rates |
+| **Not there yet** | - Proof that computing again always ends for the recommended unit<br>- Proof for adding up the passes<br>- Proof of the printer from Lean to Verilog<br>- The input check at the entrance of a matrix unit, and the matrix unit<br>- The whole model equal bit for bit on different chips<br>- FPGA, chip, power |
+
+## What this project is about
+
+**A narrow accumulator, a signal when it is not sure, computing again on the same circuit, comparison down to the gates, and the measured cost of all that.**
+
+Proved circuits for bf16 and proved matrix circuits are **not** unique to this project. The closest work we know of:
+
+| Work | What it does | Where it overlaps with us | What is different |
+|---|---|---|---|
+| [S. Singh, systolic FP16 matrix multipliers](https://satnam6502.github.io/systolic-matrix-mul-fv/), November 2026 | Matrix units from 4 x 4 to 64 x 64 in SystemVerilog, proved in Lean 4 with control and reset, for all FP16 inputs | A matrix unit proved in Lean. There it is further than we are: our matrix unit is not built yet | Exact accumulator of full width (85 bits for 4 x 4), so nothing to signal; the exact sum is not rounded back; the reports we read give no area |
+| [ARCH, S. Zhao, arXiv 2607.23715](https://arxiv.org/abs/2607.23715), July 2026 | fp32 and bf16 operators from one description to SystemVerilog, SMT and Lean 4 | bf16 circuits proved in Lean, one definition printed as Verilog and the printing checked by tools, figures for Nangate45 | Single operations, not sums of many products; no status flags |
+| [Ledoux and Casas](https://arxiv.org/abs/2406.02579), 2022 to 2024 | Generator for matrix units on FPGAs with a fixed-point accumulator of chosen width, bf16 included | Narrow accumulators, rounded once, in a matrix unit | We found no proofs and no signal when the width was not enough |
+
+Within what we searched on December 30, 2026 we found no matrix unit that does all of the above. The search had gaps: arXiv, web and patent searches, IEEE and ACM only through Crossref, and it missed ARCH at first.
 
 ## Where this repository stands
 
@@ -138,7 +176,7 @@ Not proved: that a given program follows these steps, and that it computes the i
 ### Towards version 1.1: no number `H` needed, and computing again always ends (`KC/Peak.lean`, `KC/Up.lean`, `KC/Passes.lean`)
 
 Not part of version 1.0. Proved for circuits defined in Lean. Their Verilog has been compared with Lean, and area and time are measured: [`synth/UNITS_V11.md`](synth/UNITS_V11.md). By the rule fixed beforehand the unit whose scale only moves up, with **window 38**, is the choice for version 1.1
-([`measure/ORDERS.md`](measure/ORDERS.md)). Version 1.0 stays the default until the gates of the new unit have been compared with its Verilog for 2 and 3 stages.
+([`measure/ORDERS.md`](measure/ORDERS.md)). With fixed adder rows its gates have been compared with its Verilog for 2 and 3 stages, so by the rule **it is now the default**, in place of version 1.0.
 
 | Theorem | Statement |
 |---|---|
@@ -150,6 +188,37 @@ Not part of version 1.0. Proved for circuits defined in Lean. Their Verilog has 
 
 **Assumptions left.** `H` is gone for `never_wrong_peak` and `never_wrong_up`; `passes_exact` does not use it, because the flag stays off. The condition on inputs is still there for all of them: no subnormals, infinities or NaN.
 Also as before: up to 2^20 (1,048,576) products, and software computes the interval from the registers without rounding errors of its own (not proved). For the passes, choosing the products of each pass happens outside the unit.
+
+### Any bf16 input (`KC/Subnormal.lean`, `KC/Full.lean`, `KC/Check.lean`)
+
+| Theorem | Statement |
+|---|---|
+| `KC.Hw.sure_is_right` | **For any bf16 inputs whatever: if the unit does not say "not sure", its answer is the exact sum of the products, rounded once to bf16.** |
+| `KC.Hw.runFull_snd` | The added bit is on exactly if an infinity or a NaN came in. |
+| `KC.Hw.operand_val` | The operand built from the stored fields is the stored number, subnormal or not. |
+| `KC.Hw.finishS_sound` | The output circuit also rounds to subnormal bf16 numbers, and is right whenever it is sure. |
+| `KC.Hw.sure_is_right_check` | The same first sentence for a unit that refuses subnormal numbers, infinities and NaN with a check, instead of reading subnormal numbers. |
+
+The only limit is the length: up to 2^20 (1,048,576) products. This is about the unit whose scale only moves up, 8 products per step, windows of 30 to 40 bits, with one more register bit (51 for window 38): `up38all`.
+Half to even; infinity is printed exactly if the rounded sum is too large. **The conditions of version 1.0 have not changed**: they are about another unit.
+**A check inside every accumulator was measured and dropped:** against `up38all_fix` it needs 1.0 % less area x time with 3 stages, which is within the noise, and 3.1 % more with 2. The check belongs at the entrance of a matrix unit, once for all accumulators, and `sure_is_right_check` is kept for that.
+Costs: [`synth/UNITS_V11.md`](synth/UNITS_V11.md).
+
+**Computing again.** That it always ends on the unit is **not proved** for the recommended design. The software therefore has a fixed limit of 8 passes; beyond it the output is computed once exactly in software. So an answer always comes, and it is not wrong without a sign: an output counts as settled only if both ends of its error interval round to the same number.
+
+| Where | Outputs | Undecided at first | Settled on the unit | Went to exact software | Most passes |
+|---|---|---|---|---|---|
+| four orders, window 38: `model` | 170,208 | 1 | 1 | 0 | 2 |
+| `last` | 170,208 | 1 | 1 | 0 | 2 |
+| `cancel` | 170,208 | 40 | 40 | 0 | 2 |
+| `pair` | 170,208 | 2,047 | 2,047 | 0 | 3 |
+| Qwen3-0.6B, whole run, GPU | 35,345,408 | 136 | 136 | 0 | 3 |
+| Qwen3-0.6B, CPU | 35,345,408 | 148 | 148 | 0 | 3 |
+| Qwen3-1.7B, whole run, GPU | 45,982,976 | 615 | 615 | 0 | 5 |
+| Qwen3-1.7B, CPU | 45,982,976 | 652 | 652 | 0 | 5 |
+| **sums made hard on purpose** | 28,000 | 6,298 | 4,718 | **1,580** | 7, then software |
+
+In the four orders and on both models every undecided output was settled on the unit. In the sums made hard on purpose it was not: 1,580 of 28,000 went to exact software. All answers in the table that were compared with exact arithmetic were right; for the two whole runs that was done on the GPU. The four orders were measured with the Python model of the unit, the rest with the software unit in `pytorch/`. `passes_exact` and `bf16_passes36` above are about the unit of version 1.0.
 
 ### The last step: from the register to a bf16 number (`KC/Out.lean`, `KC/OutProof.lean`, `KC/OutUnit.lean`)
 
@@ -185,7 +254,9 @@ Our share is the machine-checked count. `dual` in `KC/Unit.lean`, one register f
 
 ### Area and time
 
-**Two recommended settings.** Both are the one-flag design, compared with ordinary fp32 accumulation, 3 stages:
+**Version 1.1:** [`synth/UNITS_V11.md`](synth/UNITS_V11.md). What follows is version 1.0.
+
+**Two recommended settings of version 1.0.** Both are the one-flag design, compared with ordinary fp32 accumulation, 3 stages:
 
 | Window | Register bits | Area x time | Undecided rate (worst case measured) | Wrong among decided answers | Good when |
 |---|---|---|---|---|---|
@@ -215,7 +286,7 @@ simulated Verilog on every input of small configurations: four for one block (`c
 
 For bf16 there are far too many inputs to try. There the printed Verilog was **equivalence checked** against a second printout in which every bit width is spelled out:
 `check/equivalence.sh`. Two ways, line by line with SAT and the whole step at once with ABC, both find no differing input for windows of 34 to 42 bits. The exact files that went into synthesis were compared too; their hashes are in `check/RESULTS.txt`. This is a check
-by tools, not a Lean proof: it trusts Yosys, ABC, Icarus Verilog and the second printer. Whether the gates that come out of synthesis equal the Verilog: six designs were tried; all timed out at 600 s, so this is not yet known. Two deliberately broken circuits were caught. **Added December 30, 2026:** circuits synthesized with borders between their parts passed, up to the gates after placement; for the circuits of the published tables it is still not known. See [`check/GATES.md`](check/GATES.md).
+by tools, not a Lean proof: it trusts Yosys, ABC, Icarus Verilog and the second printer. Whether the gates that come out of synthesis equal the Verilog: six designs were tried; all timed out at 600 s, so this is not yet known. Two deliberately broken circuits were caught. **Added December 30, 2026:** circuits synthesized with borders between their parts passed, up to the gates after placement; for the circuits of the published tables it was not known then. **Version 1.1:** for the recommended design the answer is yes: the very circuit of the table equals its Verilog, with 2 and 3 stages, down to the routed gates. For the circuits of the version 1.0 tables it is still not known. See [`check/GATES.md`](check/GATES.md).
 
 `KC/Order.lean` proves that a fixed-width adder gives the same bits for every order and every tree of additions (`fold_add_order`, `tree_eq_fold`), which is what lets a
 synthesis tool rearrange the sum.
@@ -253,7 +324,7 @@ about this kind of test, not a claim to the idea.
 - **The circuit:** `natOps` is taken to say what the gates do, and inputs are taken to fit their widths. Timing, resets
   and physical faults are outside the model.
 - The printed Verilog, the synthesis tools and the clocking are outside the proofs; see "Verilog" above.
-- NaN, infinity and signed zero are not modelled.
+- NaN and infinity are inputs only in `KC/Full.lean` and `KC/Check.lean`; everywhere else they are excluded. Signed zero is not modelled: for a sum of 0 the theorems do not say which sign is printed.
 
 ## Build
 
@@ -278,10 +349,24 @@ Apache License 2.0, see `LICENSE` and `NOTICE`.
 
 To cite (also in `CITATION.cff`):
 
-> Yoonsu Lee. An Accumulator That Is Never Wrong Without Saying So: Proved Arithmetic for bf16, from Theorem to Verilog. Version 1.0, December 30, 2026. https://doi.org/10.5281/zenodo.25794884
+> Yoonsu Lee. An Accumulator That Is Never Wrong Without Saying So: Proved Arithmetic for bf16, from Theorem to Verilog. Version 1.1, December 30, 2026. https://doi.org/10.5281/zenodo.25804762
 
 ```bibtex
 @misc{lee2026accumulator,
+  author    = {Lee, Yoonsu},
+  title     = {{An Accumulator That Is Never Wrong Without Saying So: Proved Arithmetic for bf16, from Theorem to Verilog}},
+  year      = {2026},
+  publisher = {Zenodo},
+  version   = {v1.1},
+  doi       = {10.5281/zenodo.25804762},
+  url       = {https://doi.org/10.5281/zenodo.25804762}
+}
+```
+
+Version 1.0, which describes the earlier unit that needs a number `H`, has its own DOI:
+
+```bibtex
+@misc{lee2026accumulatorv10,
   author    = {Lee, Yoonsu},
   title     = {{An Accumulator That Is Never Wrong Without Saying So: Proved Arithmetic for bf16, from Theorem to Verilog}},
   year      = {2026},

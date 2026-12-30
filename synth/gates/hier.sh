@@ -11,7 +11,7 @@ cecv(){ # GOLD_SCRIPT GATE_SCRIPT TAG FIELDS: both scripts leave one module; reg
  yosys -q -p "$2; rename -top gate; hierarchy -top gate; proc; techmap; splitnets -ports; opt_clean; write_rtlil $3.h.il; aigmap; write_aiger -symbols $3.h.aig" > $3.l2 2>&1 || { echo "ERROR gate $(grep ERROR $3.l2|head -1|cut -c1-120)"; return; }
  [ "$(head -1 $3.h.aig | tr -d '\0' | awk '{print $4}')" = 0 ] || { echo "UNDECIDED registers left in the gates"; return; }
  : > $3.f; [ -n "$4" ] && cp $4 $3.f
- rm -f $3.not; local s=$(date +%s) try; for try in $(seq 1 60); do
+ rm -f $3.not; local s=$(date +%s) try; for try in $(seq 1 600); do
  R=$(python3 $W/design/regs.py plan $3.g.aig $3.h.aig $3.f $3.mt.v $3.not 2>&1) || { echo "UNDECIDED $(echo "$R" | tail -1 | cut -c1-300)"; return; }
  yosys -q -p "read_rtlil $3.g.il; read_rtlil $3.h.il; read_verilog $3.mt.v; hierarchy -check -top mt; flatten; techmap; opt_clean; aigmap; write_aiger $3.mt.aig" > $3.l3 2>&1 || { echo "ERROR compare $(grep ERROR $3.l3|head -1|cut -c1-200)"; return; }
  grep -qi undriven $3.l1 $3.l2 $3.l3 && { echo "UNDECIDED undriven bits: $(grep -hi undriven $3.l1 $3.l2 $3.l3 | head -1 | cut -c1-120)"; return; }
@@ -19,7 +19,7 @@ cecv(){ # GOLD_SCRIPT GATE_SCRIPT TAG FIELDS: both scripts leave one module; reg
 import sys; i,o=map(int,sys.argv[1].split()); open(sys.argv[2],'wb').write(b'aig %d %d 0 %d 0\n'%(i,i,o)+b'0\n'*o)" "$n" $3.zero.aig
  timeout $LIM yosys-abc -c "cec -n $3.mt.aig $3.zero.aig" > $3.abc 2>&1; rc=$?; e=$(( $(date +%s)-s ))
  # the only failing output says "these two register bits are not always equal": that was our guess, not a claim about the gates. Withdraw it and compare again.
- b=$(grep -q "NOT EQUIVALENT" $3.abc && awk -v k="$(grep -oE '^Output po[0-9]+' $3.abc | head -1 | sed 's/Output po0*//;s/^$/0/')" '$1==k{print $2}' $3.mt.v.tw); [ -n "$b" ] && [ $try -lt 60 ] && { echo "$b" >> $3.not; continue; }; break; done
+ b=$(grep -q "NOT EQUIVALENT" $3.abc && awk -v k="$(grep -oE '^Output po[0-9]+' $3.abc | head -1 | sed 's/Output po0*//;s/^$/0/')" '$1==k{print $2}' $3.mt.v.tw); [ -n "$b" ] && [ $try -lt 600 ] && { echo "$b" >> $3.not; continue; }; break; done
  if [ $rc = 0 ] && grep -q "are equivalent" $3.abc && [ -s $3.mt.v.base.v ]; then   # the register relations used above must hold at the start too
   yosys -q -p "read_rtlil $3.g.il; read_verilog $3.mt.v.base.v; hierarchy -check -top mt; flatten; techmap; opt_clean; aigmap; write_aiger $3.b.aig" > $3.l4 2>&1 || { echo "ERROR start $(grep ERROR $3.l4|head -1|cut -c1-200)"; return; }
   grep -qi undriven $3.l4 && { echo "UNDECIDED undriven bits in the start check"; return; }
@@ -27,10 +27,10 @@ import sys; i,o=map(int,sys.argv[1].split()); open(sys.argv[2],'wb').write(b'aig
 import sys; i,o=map(int,sys.argv[1].split()); open(sys.argv[2],'wb').write(b'aig %d %d 0 %d 0\n'%(i,i,o)+b'0\n'*o)" "$n" $3.zero0.aig
   timeout $LIM yosys-abc -c "cec -n $3.b.aig $3.zero0.aig" > $3.abc0 2>&1; grep -q "are equivalent" $3.abc0 || { echo "UNDECIDED start of the register relations not confirmed: $(tail -1 $3.abc0 | cut -c1-100) | $R"; return; }
   R="$R; the ${n#* } relations between register bits also hold at the start (any contents, 4 clocks of reset)"; e=$(( $(date +%s)-s )); fi
- if [ $rc = 124 ]; then echo "TIMEOUT $e s"; elif grep -q "NOT EQUIVALENT" $3.abc; then echo "DIFFERENT $e s | $R"; elif grep -q "are equivalent" $3.abc; then echo "NO_DIFFERING_INPUT $e s | $R"; else echo "UNDECIDED $(tail -1 $3.abc|cut -c1-120)"; fi; }
+ if [ $rc = 124 ]; then echo "TIMEOUT $e s"; elif [ -n "$b" ]; then echo "UNDECIDED $e s: too many wrong guesses about equal register bits | $R"; elif grep -q "NOT EQUIVALENT" $3.abc; then echo "DIFFERENT $e s | $R"; elif grep -q "are equivalent" $3.abc; then echo "NO_DIFFERING_INPUT $e s | $R"; else echo "UNDECIDED $(tail -1 $3.abc|cut -c1-120)"; fi; }
 export -f cecv
-one(){ set -- $1; N=$1; K=$2; S=${10}; C=${11}; PER=${12}; RE=${13}; H=${14}; OK=${15}; D=${N}_S${S}_c${C}_p$PER${RE}_$H; [ $OK != ok ] && D=${D}_$OK; LIB=$P/lib/NangateOpenCellLibrary_typical.lib; EK=$K; [ $K = plain ] && EK=flag; CO=; [ $RE = b ] && { printf 'set_driving_cell BUF_X1\nset_load 10.0 [all_outputs]\n' > $D.constr; CO="-constr $D.constr"; }
- $EM comb $EK comb $3 $4 $5 $6 $7 $8 $9 > $D.c.v; python3 $W/pipe.py $D.c.v $K $S $C unit > $D.u.v || { echo "HIER $D ERROR pipe"; return; }
+one(){ set -- $1; N=$1; K=$2; S=${10}; C=${11}; PER=${12}; RE=${13}; H=${14}; OK=${15}; D=${N}_S${S}_c${C}_p$PER${RE}_$H; [ $OK != ok ] && D=${D}_$OK; LIB=$P/lib/NangateOpenCellLibrary_typical.lib; EK=${K/plain/flag}; START=; case $K in up+sub|upx+sub|upc+sub) START=126;; esac; CO=; [ $RE = b ] && { printf 'set_driving_cell BUF_X1\nset_load 10.0 [all_outputs]\n' > $D.constr; CO="-constr $D.constr"; }
+ $EM comb $EK comb $3 $4 $5 $6 $7 $8 $9 > $D.c.v; START=$START python3 $W/pipe.py $D.c.v $K $S $C unit > $D.u.v || { echo "HIER $D ERROR pipe"; return; }
  if [ $H = flat ]; then cp $D.u.v $D.v; FL=-flatten; else python3 $W/design/hier.py $D.u.v $H > $D.v 2> $D.mods || { echo "HIER $D ERROR hier $(tail -1 $D.mods)"; return; }; FL=; fi
  RG=$(grep -oE "reg \[[0-9]+:0\] \w+" $D.u.v | awk '{print $3}' | sort -u); python3 -c "import re,sys
 for w,n in sorted(set(re.findall(r'reg \[(\d+):0\] (\w+)',open(sys.argv[1]).read()))): print(n,int(w)+1)" $D.u.v > $D.regs; KEEP="rename -hide w:*"; for r in $RG; do KEEP="$KEEP w:$r %d w:$r?[0123456789]* %d"; done;
