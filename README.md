@@ -42,6 +42,13 @@ B. Dupont de Dinechin and J. Le Maire, "Exact Dot Product Accumulate Operators f
 Deep Learning", DSD 2023, [doi:10.1109/DSD60849.2023.00093](https://doi.org/10.1109/DSD60849.2023.00093). Our share is
 the machine-checked "if and only if".
 
+Circuits that carry an error bound along with a result and signal when too few bits are left are earlier
+work by others: A. A. Jorgensen, "Apparatus for calculating and retaining a bound on error during floating
+point operations and methods thereof", US 9,817,662 (priority 2015), and later patents of the same family.
+Software that answers only when an error interval settles the rounding goes back to Ziv's method; Certunda
+(arXiv 2612.12468) applies it to GPU matrix products. `flags_never_wrong` is a machine-checked statement
+about this kind of test, not a claim to the idea.
+
 ## What is assumed, not proved
 
 - **Relative error for every real number.** Each rounding is assumed to have relative error
