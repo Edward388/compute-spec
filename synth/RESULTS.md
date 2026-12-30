@@ -2,6 +2,7 @@
 
 All numbers: bf16, 8 products per clock step, Nangate45 open cell library, typical corner, estimates after placement and timing repair (no clock tree, no routing), Yosys 0.38+92 and OpenROAD.
 "Time" is the shortest clock step at the best area x time point. The numbers compare these designs with each other. They say nothing about the clock rate of a GPU.
+**The final rounding is not in these areas.** The unit ends at its register. Turning the register into a bf16 number, and testing whether the flag leaves the answer undecided, is done outside it. The same holds for the ordinary fp32 accumulator it is compared with.
 Ratios are to ordinary fp32 accumulation with the same number of stages. "Whole block" has the 8 multipliers, "accumulator only" gets the products from registers.
 
 **Undecided rate (worst case measured)**: share of outputs for which the unit says "not sure", the largest of four runs (Qwen3-0.6B and 1.7B, two seeds, 42,552 outputs each).
