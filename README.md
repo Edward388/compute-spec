@@ -114,6 +114,9 @@ H = 1.02 * (sqrt(X) * sqrt(Y))               (if stored in fp32: round UP)
 Squares of bf16 numbers can neither overflow nor underflow in fp64, so nothing is assumed about that, and the 2 % covers all roundings on the way. `sqrt(Y)` is computed once per weight column.
 It holds for up to 14,128,181 steps of 8 products with a 36-bit window and 56,512,727 with 38 bits.
 
+**Conditions.** No input may be infinite, NaN or subnormal; zero is fine. If software first replaces subnormal inputs by 0, every decided answer is the correctly rounded
+exact result **for the inputs after that replacement**, not for the original ones.
+
 **Second way, norms in fp32** (`KC.Hw.never_wrong_euclid_computed`, `KC/Safe.lean`). The same formula, but **you** have to make sure that no square, sum, root or product
 overflows or underflows, and that at most 83,883 roundings follow each other in a sum. Squares of small bf16 numbers do underflow in fp32.
 
@@ -125,7 +128,7 @@ overflows or underflows, and that at most 83,883 roundings follow each other in 
 | `KC.Hw.never_wrong_from_inputs` | `H = 2 * A`, with `A` at least the sum of the absolute values of all products. |
 | `KC.Hw.never_wrong_from_norms` | `H = 2 * X * Y`, with `X` at least every absolute value in the row and `Y` at least the sum of the absolute values in the column. |
 
-All of them need products with one of their two top bits set: no subnormal inputs, zero is fine. (There were none in the models we measured.) Any larger `H` is safe too.
+(There were no subnormal inputs in the models we measured.) Any larger `H` is safe too.
 Not proved: that a given program follows these steps, and that it computes the interval itself without rounding errors. How `H` changes the undecided rate is in `synth/RESULTS.md`.
 
 ### 8-bit formats on a fixed grid (`KC/Fixed.lean`)
@@ -144,8 +147,20 @@ Our share is the machine-checked count. `dual` in `KC/Unit.lean`, one register f
 
 ### Area and time
 
-Main design: **one flag, window 36, 48 register bits.** Against ordinary fp32 accumulation, 8 products per clock step, 3 pipeline stages: 1.21 times the area, 1.05 times the clock step,
+**Two recommended settings.** Both are the one-flag design, compared with ordinary fp32 accumulation, 3 stages:
+
+| Window | Register bits | Area x time | Undecided rate (worst case measured) | Wrong among decided answers | Good when |
+|---|---|---|---|---|---|
+| 36 | 48 | 1.27x | 1.28 % | 0 | computing an undecided output again costs less than about 5.3 times ordinary fp32 accumulation |
+| 38 | 50 | 1.33x | 0.25 % | 0 | it costs more than that |
+
+The break-even point is arithmetic, not a measurement. With cost counted as area x time and ordinary fp32 accumulation as 1, one output costs 1.2735 + 0.012808 R with window 36 and
+1.3285 + 0.002468 R with window 38, where R is the cost of computing one undecided output again. They are equal at R = (1.3285 - 1.2735) / (0.012808 - 0.002468) = 5.3.
+What a recomputation really costs has not been measured yet.
+
+The main design, window 36, against ordinary fp32 accumulation, 8 products per clock step, 3 pipeline stages: 1.21 times the area, 1.05 times the clock step,
 1.27 times area x time (2 stages: 1.25, 1.13, 1.41). Undecided rate (worst case measured): 1.28 %, with 0 wrong among the decided answers. Nangate45, estimates after placement.
+The rates come from a model of the circuit in Python, not from hardware or Verilog. It was compared step by step with the Lean definition of the unit, windows 36 and 38: 179,200 steps compared of 179,200 expected, 0 mismatches in value and flag, and 0 wrong among 4,400 final answers. The inputs were random numbers, a wide range of exponents, large terms that cancel, sums next to a rounding boundary, and real inputs and weights of both models. Four runs with a window made wrong on purpose were caught. This is a test, not a proof. The model was not compared with the Verilog directly; the Verilog has its own comparison with the reference circuit printed from Lean.
 Full table, graph data, the rule fixed beforehand, the design that lost and what went wrong on the way: [`synth/RESULTS.md`](synth/RESULTS.md).
 To repeat a run: `synth/flow.sh`. It first runs `synth/check_params.py`, which stops on settings that are too small (wrong circuit) or too large (area counted too high).
 

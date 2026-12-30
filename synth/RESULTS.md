@@ -7,6 +7,19 @@ Ratios are to ordinary fp32 accumulation with the same number of stages. "Whole 
 **Undecided rate (worst case measured)**: share of outputs for which the unit says "not sure", the largest of four runs (Qwen3-0.6B and 1.7B, two seeds, 42,552 outputs each).
 It is not an error. **Among the decided answers 0 were wrong.** For the one-flag design with a safe H that is also proved, for the circuit as defined in Lean.
 
+**Two recommended settings.** Both are the one-flag design, compared with ordinary fp32 accumulation, 3 stages:
+
+| Window | Register bits | Area x time | Undecided rate (worst case measured) | Wrong among decided answers | Good when |
+|---|---|---|---|---|---|
+| 36 | 48 | 1.27x | 1.28 % | 0 | computing an undecided output again costs less than about 5.3 times ordinary fp32 accumulation |
+| 38 | 50 | 1.33x | 0.25 % | 0 | it costs more than that |
+
+The break-even point is arithmetic, not a measurement. With cost counted as area x time and ordinary fp32 accumulation as 1, one output costs 1.2735 + 0.012808 R with window 36 and
+1.3285 + 0.002468 R with window 38, where R is the cost of computing one undecided output again. They are equal at R = (1.3285 - 1.2735) / (0.012808 - 0.002468) = 5.3.
+What a recomputation really costs has not been measured yet.
+
+The rates come from a model of the circuit in Python, not from hardware or Verilog. It was compared step by step with the Lean definition of the unit, windows 36 and 38: 179,200 steps compared of 179,200 expected, 0 mismatches in value and flag, and 0 wrong among 4,400 final answers. The inputs were random numbers, a wide range of exponents, large terms that cancel, sums next to a rounding boundary, and real inputs and weights of both models. Four runs with a window made wrong on purpose were caught. This is a test, not a proof. The model was not compared with the Verilog directly; the Verilog has its own comparison with the reference circuit printed from Lean.
+
 **Main design: one flag, window 36, 48 register bits.** 36 is the smallest window whose undecided rate stays below that of the fp32 software method measured on the same outputs (2.55 %).
 
 | Part | Stages | Design | Register bits | Area um2 | Time ns | Area x time | Undecided rate (worst case measured) | Wrong among decided answers |
