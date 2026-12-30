@@ -19,32 +19,34 @@ if m == "stim":
     results = R * C * S; now = turn = 0
     while now < T:
         for z in range(R + C + S + 1): say(int(z == 0), r.getrandbits(1), r.getrandbits(1), junk()); now += 1
+        calm = 0          # up to this clock ordinary numbers only (no infinity, no cancelling), so that there are sure answers before the first fault
         steps = []; free = 0          # steps: (valid bit per place, mark); free: first step that may be a last one
         need = -(-(2 * S + results) // S)
         if kind == "wild": piece = [(int(r.random() < .85), int(r.random() < .02)) for _ in range(500)]
         elif kind == "mixed":
             for q in range(4):
-                for s in range(r.choice([1, 4, 9]) - 1): steps.append(([int(r.random() < .9) for _ in range(S)], 0))
+                for s in range(r.choice([1, 4, 9] if q > 1 else [1, 4]) - 1): steps.append(([int(r.random() < .9) for _ in range(S)], 0))
                 while len(steps) < free: steps.append(([0] * S, 0))
                 steps.append(([1] * S, 1)); free = len(steps) - 1 + need
-            piece = [(v[h], l) for v, l in steps + [([0] * S, 0)] * (need + 1) for h in range(S)]; first = [u for u in range(0, len(piece), S) if piece[u][1]]; f = lambda u, l: piece.__setitem__(u, (piece[u][0], l)); kinds = ["edge", "early", "missing", "late"] if S > 1 else ["edge", "early"]; z = kinds[(seed + turn) % len(kinds)]; turn += 1          # edge: a mark in the very clock in which the last answer of a matrix is taken, one clock too early
+            piece = [(v[h], l) for v, l in steps + [([0] * S, 0)] * (need + 1) for h in range(S)]; first = [u for u in range(0, len(piece), S) if piece[u][1]]; f = lambda u, l: piece.__setitem__(u, (piece[u][0], l)); kinds = ["edge", "early", "missing", "late"] if S > 1 else ["edge", "early"]; z = kinds[(seed + turn) % len(kinds)]; turn += 1; calm = first[1] + S          # edge: a mark in the very clock in which the last answer of a matrix is taken, one clock too early
             if z == "edge": f(first[1] + 2 * S + results - 1, 1)
             elif z == "early": f(first[1] + S * r.randint(1, need - 1), 1)
             elif z == "missing": f(first[2] + r.randrange(S), 0)
             else: f(first[2], 0); f(first[2] + S, 1)
         else:
             for q in range(r.randint(3, 7)):
-                K = 1 if q % 2 else r.choice([2, 9, 23, 40]); z = r.random() < .15          # every second matrix has one step only; some have no valid step
+                K = 1 if q % 2 else r.choice([2, 9, 23, 40]); z = r.random() < .15; own = kind == "rude" and q == 0; K, z = (2, False) if own else (K, z)          # every second matrix has one step only; some have no valid step
                 for s in range(K - 1): steps.append(([int(not z and r.random() < .9) for _ in range(S)], 0))
-                if kind == "polite" or r.random() < .4:
+                if kind == "polite" or q == 1 or r.random() < .4:
                     while len(steps) < free: steps.append(([0] * S, 0))
                 steps.append(([int(not z and r.random() < .95) for _ in range(S)], 1)); free = len(steps) - 1 + need
+                if own: calm = 2 * S
             steps += [([0] * S, 0)] * (free - len(steps) + 2 if r.random() < .8 else r.randint(1, 8)); piece = [(v[h], l) for v, l in steps for h in range(S)]
         k = r.randrange(4)
         for t, (v, l) in enumerate(piece):
-            w = [[num(r, k) for _ in range(N)] for _ in range(R + C)]
-            if r.random() < .01: w[r.randrange(R + C)][0] = 0x7f80 | r.getrandbits(1)
-            if t >= S and r.random() < .25: w = [[z ^ 0x8000 for z in x] if g < R else x for g, x in enumerate(old[t - S])]          # the same products with the other sign
+            w = [[num(r, 1 if t < calm else k) for _ in range(N)] for _ in range(R + C)]
+            if r.random() < .01 and t >= calm: w[r.randrange(R + C)][0] = 0x7f80 | r.getrandbits(1)
+            if t >= S and r.random() < .25 and t >= calm: w = [[z ^ 0x8000 for z in x] if g < R else x for g, x in enumerate(old[t - S])]          # the same products with the other sign
             old = (old if t else []) + [w]; say(0, v, l, [word(x) for x in w] if v else junk()); now += 1
 elif m == "bench":
     R, C, S, limit = map(int, a); sb = 51; tb = (limit + 1).bit_length(); n = R * C * S; kb = (2 * S + n).bit_length(); w = dict(ready=1, room=1, o_v=1, o_bad=1, o_q=8, o_n=max(1, (n - 1).bit_length()), o_T=tb, o_r=sb, ans=17, ph=S.bit_length(), cnt=kb, bad=1, q=8, line=(R + C - 1) * S * tb)

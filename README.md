@@ -48,7 +48,7 @@ We build it from the bottom up. Stages 2 and 3 now run side by side: the softwar
 | Stage | What we build | Done when | Status |
 |---|---|---|---|
 | 1. Arithmetic | An accumulator proved never to be wrong without saying so | Proof, Verilog and measured area are public | done December 30, 2026: [version 1.0](https://github.com/Edward388/compute-spec/releases/tag/v1.0), [measurements](synth/RESULTS.md); [version 1.1](https://github.com/Edward388/compute-spec/releases/tag/v1.1), [measurements](synth/UNITS_V11.md) |
-| 2. Matrix unit | Many accumulators working as one unit | A matrix product runs in simulation, then on an FPGA | first step proved December 30, 2026: a tile of accumulators, [`KC/Tile.lean`](KC/Tile.lean). Whole unit in simulation: not yet. FPGA: not yet |
+| 2. Matrix unit | Many accumulators working as one unit | A matrix product runs in simulation, then on an FPGA | first step proved December 30, 2026: a tile of accumulators, [`KC/Tile.lean`](KC/Tile.lean). With one output circuit for all results, everything read in the same clock: [`KC/Whole.lean`](KC/Whole.lean), its Verilog compared by simulation up to 4 x 4. Computing "not sure" results again: not yet. FPGA: not yet. Circuit work waits; the software comes first |
 | 3. Software | A connection from PyTorch to the unit, through an existing open compiler | A small language model runs with its code unchanged | [first result December 30, 2026](pytorch/README.md): Qwen3-0.6B runs unchanged through **a software model that equals the circuit**; no hardware yet |
 | 4. Many chips | The same connection for NVIDIA and AMD | One program, several chips, each answer with its certificate | begun: [the same bits on a CPU and an A100](pytorch/README.md), in software, December 30, 2026. AMD: not tried. Certificates: not yet |
 | 5. Community | Chips and operations added by others | Someone outside the project adds one | planned |
@@ -271,6 +271,7 @@ All `R C S` results of a matrix are read by one output circuit, one per clock. T
 
 If the next matrix ends before all results have been read, or a mark is in the wrong place, the warning comes on and stays until a reset: every answer from then on is "not sure". Its result number `n` and matrix number `q` (modulo 256) tell from where to compute again.
 Left as assumptions: at least one pipeline stage; one clock of reset after power-on, and `F` clocks of waiting, `F` at least rows + columns + stages (the circuit counts them itself); the inputs are 16-bit bf16 patterns. The theorem is about the circuit in Lean; the printed Verilog is compared with it by simulation (`stage2/unit_test.sh`). **There is no circuit yet that computes "not sure" results again.**
+Simulation: 48 runs of the right circuit, 591,856 of 591,856 values equal, no wrong answer; 12 circuits broken on purpose, each noticed where it had to be. Records: `stage2/results/unit_run1.txt`, `unit_run2.txt`; `stage2/unit_numbers.py` makes the tables of the web page from them.
 
 ### The last step: from the register to a bf16 number (`KC/Out.lean`, `KC/OutProof.lean`, `KC/OutUnit.lean`)
 
