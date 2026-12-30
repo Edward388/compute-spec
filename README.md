@@ -264,7 +264,8 @@ All `R C S` results of a matrix are read by one output circuit, one per clock. T
 
 | Theorem | Statement |
 |---|---|
-| `KC.Hw.unit_right` | **Every answer given without "not sure" is the exact sum of the valid products of its own row, column, turn and matrix, rounded once to bf16.** Nothing is assumed about the marks or the valid bits: the two assumptions of `tile_right`, about the marks and about reading at different times, are gone. |
+| `KC.Hw.unit_right` | **Every answer given without "not sure" is the exact sum of the valid products of its own row, column, turn and matrix, rounded once to bf16; its matrix number counts the matrices up to the end of this very one, so a mark that comes later cannot shift it.** Nothing is assumed about the marks or the valid bits: the two assumptions of `tile_right`, about the marks and about reading at different times, are gone. |
+| `KC.Hw.every_answer_once` | Whoever marks whole steps and waits for the signal `room` before a last step gets, for every matrix, all its results: one per clock, each exactly once, in order, with its result number and matrix number. A result that is "not sure" has its place too. |
 | `KC.Hw.room_enough` | Whoever waits for the signal `room` before a last step, and marks whole steps, never sets the warning. |
 | `KC.Hw.empty_is_zero` | A matrix without a single valid step gives exactly 0, and says so with certainty. |
 

@@ -83,3 +83,4 @@
 'KC.Hw.room_enough' depends on axioms: [propext, Quot.sound]
 'KC.Hw.empty_is_zero' depends on axioms: [propext]
 'KC.Hw.unit_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KC.Hw.every_answer_once' depends on axioms: [propext, Classical.choice, Quot.sound]

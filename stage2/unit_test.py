@@ -2,7 +2,7 @@
 usage: unit_test.py stim KIND SEED T R C S limit        > words, one line per clock: reset valid last wa0 .. wb0 ..
          polite: the next last step waits until all results are read, as the signal `room` tells; long matrices followed at once by matrices of ONE step, matrices without any valid step, pauses, resets in the middle
          rude:   the same without waiting: a last step comes while results of the matrix before are still being read, or right after another one
-         mixed:  between two resets: two matrices as they should be, then ONE fault in the marks (too early, one place missing, or one clock late), then two matrices as they should be
+         mixed:  between two resets: two matrices as they should be, then ONE fault in the marks (in the clock of the last answer, too early, one place missing, or one step late, in turn), then two matrices as they should be
          wild:   marks and valid bits anywhere
        unit_test.py bench R C S limit                   > tb.v
        unit_test.py check STIM LEAN SIM R C S limit NAME same|must|may
@@ -16,7 +16,7 @@ m, a = sys.argv[1], sys.argv[2:]; NAMES = "ready room v bad n_matrix n_result T 
 def num(r, k): e = (lambda: r.randint(0, 254), lambda: 127 + r.randint(-3, 3), lambda: r.choice([0, 0, 1, 127, 254]), lambda: 100 + r.randint(0, 40))[k](); return r.getrandbits(1) << 15 | e << 7 | r.getrandbits(7)
 if m == "stim":
     kind, seed, T, R, C, S, limit = a[0], *map(int, a[1:]); r = random.Random(f"{kind}{seed}"); word = lambda v: sum(z << (16 * i) for i, z in enumerate(v)); say = lambda rst, v, l, w: print(rst, int(v), int(l), " ".join(f"{z:x}" for z in w)); junk = lambda: [r.getrandbits(W) for _ in range(R + C)]
-    results = R * C * S; now = 0
+    results = R * C * S; now = turn = 0
     while now < T:
         for z in range(R + C + S + 1): say(int(z == 0), r.getrandbits(1), r.getrandbits(1), junk()); now += 1
         steps = []; free = 0          # steps: (valid bit per place, mark); free: first step that may be a last one
@@ -27,8 +27,9 @@ if m == "stim":
                 for s in range(r.choice([1, 4, 9]) - 1): steps.append(([int(r.random() < .9) for _ in range(S)], 0))
                 while len(steps) < free: steps.append(([0] * S, 0))
                 steps.append(([1] * S, 1)); free = len(steps) - 1 + need
-            piece = [(v[h], l) for v, l in steps + [([0] * S, 0)] * (need + 1) for h in range(S)]; first = [u for u in range(0, len(piece), S) if piece[u][1]]; f = lambda u, l: piece.__setitem__(u, (piece[u][0], l)); z = r.choice(["early", "missing", "late"] if S > 1 else ["early"])
-            if z == "early": [f(first[1] + S * r.randint(1, need - 1) + h, 1) for h in range(1)]
+            piece = [(v[h], l) for v, l in steps + [([0] * S, 0)] * (need + 1) for h in range(S)]; first = [u for u in range(0, len(piece), S) if piece[u][1]]; f = lambda u, l: piece.__setitem__(u, (piece[u][0], l)); kinds = ["edge", "early", "missing", "late"] if S > 1 else ["edge", "early"]; z = kinds[(seed + turn) % len(kinds)]; turn += 1          # edge: a mark in the very clock in which the last answer of a matrix is taken, one clock too early
+            if z == "edge": f(first[1] + 2 * S + results - 1, 1)
+            elif z == "early": f(first[1] + S * r.randint(1, need - 1), 1)
             elif z == "missing": f(first[2] + r.randrange(S), 0)
             else: f(first[2], 0); f(first[2] + S, 1)
         else:
@@ -85,7 +86,7 @@ else:
             if not bad:
                 if len(ms) == 0: c["wrong: no matrix"] += 1; continue
                 lo, hi = (ms[-2] if len(ms) > 1 else -1), ms[-1]; use = [u for u in range(s, hi + 1, S) if u > lo and st[t0 + u][1] == "1"]
-                c["wrong: number of steps"] += T != min(len(use), limit + 1); c["wrong: number of the matrix"] += q_ != len(ms) % 256
+                c["wrong: number of steps"] += T != min(len(use), limit + 1); c["wrong: number of the matrix"] += q_ != len([u for u in marks if u % S == 0 and u <= now - 2 * S - k]) % 256; c["wrong: place in time"] += now - 2 * S - k not in marks
                 if z & 1: c["not sure"] += 1; c["no products, not sure"] += not use
                 else:
                     ww = [[int(st[t0 + u][3 + g], 16) for g in (i, R + j)] for u in use]; pr = [(p >> 16 * h & 65535, q >> 16 * h & 65535) for p, q in ww for h in range(8)]; g = z >> 1
@@ -93,8 +94,15 @@ else:
                     else: e = rounded(sum((val(p) * val(q) for p, q in pr), Q(0))); c["sure and right" if (g & 32767 == 0 if e is None else g == e) else "wrong: answer"] += 1; c["of these no products, exactly 0"] += not use; pieces[-1][0] += bool(use) and e is not False; c["sure with products"] += bool(use)
             elif not z & 1: c["wrong: bad but sure"] += 1
         if x[2] == "1": marks.append(t - t0)
+    # how often the next mark came in the clock of the last answer, or in the first clock allowed
+    last = None; A = collections.Counter()
+    for t, x in enumerate(st):
+        if x[0] == "1": last = None; continue
+        if x[2] == "1" and si[t - 1][0] == "1":
+            if last is not None and t - last == 2 * S + R * C * S - 1: A["a mark in the clock of the last answer"] += 1
+            if last is None or t - last >= 2 * S + R * C * S: A["the next matrix in the first clock allowed"] += last is not None and t - last == 2 * S + R * C * S; last = t
     bad = sum(d.values()); w = sum(v for k, v in c.items() if k.startswith("wrong")); full = cmp_ == exp > 0 and len(le) == len(si) == len(st); kind = name.split()[1]; done = pieces[1:-1]          # the last piece may be cut off
     enough = {"polite": c["sure with products"] >= 40 and c["with the warning"] == 0, "rude": c["sure with products"] >= 1 and c["with the warning"] >= 1, "wild": True, "mixed": len(done) >= 2 and all(x[0] > 0 and x[1] > 0 and x[2] == 0 for x in done)}[kind]
     if want == "same": word = "PASS" if full and bad == 0 and undefined == 0 and w == 0 and enough else "FAIL"
     else: word = ("CAUGHT" if full and bad + w > 0 else "NOT CAUGHT") + (" (has to be)" if want == "must" else "")
-    print(f"UNIT {name}: compared {cmp_} / expected {exp} / different {bad} / undefined {undefined} | first {first} {dict(d) if bad else ''} | answers: {dict((k, v) for k, v in sorted(c.items()) if v)} | pieces {len(done)} | wrong {w} | {word}"); sys.exit(word == "FAIL" or word.startswith("NOT") and want == "must" or not full)
+    print(f"UNIT {name}: compared {cmp_} / expected {exp} / different {bad} / undefined {undefined} | first {first} {dict(d) if bad else ''} | answers: {dict((k, v) for k, v in sorted(c.items()) if v)} | {dict(A)} | pieces {len(done)} | wrong {w} | {word}"); sys.exit(word == "FAIL" or word.startswith("NOT") and want == "must" or not full)

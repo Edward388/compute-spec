@@ -193,6 +193,18 @@ theorem room_enough {S N : ℕ} (hS : 0 < S) (m : ℕ → Bool) (whole : ∀ q, 
           exact c0 this
         · rw [rest _ (by omega) le] at mt; exact absurd mt (by simp)
 
+/-- Clocks without a mark add nothing to the number of matrices. -/
+theorem count_upto {S A t : ℕ} (m : ℕ → Bool) (h : A ≤ t) (none : ∀ q, A ≤ q → q < t → m q = false) :
+    ((List.range t).filter fun q => m q && decide (q % S = 0)).length = ((List.range A).filter fun q => m q && decide (q % S = 0)).length := by
+  obtain ⟨d, rfl⟩ : ∃ d, t = A + d := ⟨t - A, by omega⟩
+  have e : ((List.range d).map (A + ·)).filter (fun q => m q && decide (q % S = 0)) = [] := by
+    rw [List.filter_eq_nil_iff]
+    intro q hq
+    obtain ⟨e, he, rfl⟩ := List.mem_map.mp hq
+    rw [List.mem_range] at he
+    simp [none (A + e) (by omega) (by omega)]
+  rw [List.range_add, List.filter_append, List.length_append, e]; rfl
+
 /-- What stands in the output register: a sum, its number of steps, `bad`, which result it is, of which matrix, and whether there is one. -/
 structure Taken where
   r : Acc ℕ × ℕ
@@ -253,13 +265,13 @@ theorem unit_tile (R C S F : ℕ) (v m : ℕ → Bool) (a b : ℕ → ℕ → Ei
 /-- **The whole unit, from power-on, with anything at all on its wires.** `x`: anything in the registers. One clock with `rst`, `F ≥ R + C + S` clocks with anything on the wires, then any words, any valid bits, any marks.
 In whatever clock the output register says that it holds a result, and the number printed from it is not marked "not sure": there is a matrix, steps `M .. M + K - 1`, that begins at the start or right after a last step
 and whose only last step is its own; its last clock was `S + n + 1` clocks before the result was taken; and the number is the exact sum of the products of its valid steps for result `n`, rounded once to bf16.
-`q` counts the matrices, this one included, modulo 256. Result `n` is row `n / (C S)`, column `n / S % C`, place `n % S`. -/
+`q` counts the marks of last steps up to the end of this very matrix, this one included, modulo 256; no later mark can shift it. Result `n` is row `n / (C S)`, column `n / S % C`, place `n % S`. -/
 theorem unit_right (R C S F : ℕ) (hF : R + C + S ≤ F) (hS : 0 < S) (x : Machine) (v0 m0 : Bool) (a0 b0 : ℕ → Eight) (v' m' : ℕ → Bool) (a' b' : ℕ → ℕ → Eight)
     (v mark : ℕ → Bool) (a b : ℕ → ℕ → Eight) (sa : ∀ i t n, Stored16 (a i t n)) (sb : ∀ j t n, Stored16 (b j t n)) (t : ℕ) {g ex fr : ℕ} :
     let o := (unitRun R C S F v mark a b (unitRun R C S F v' m' a' b' (unitStep R C S F true v0 m0 a0 b0 x) F) (t + 1)).out
     o.v = true → printOut o = [g, ex, fr, 0] →
     ∃ M K, 0 < K ∧ (M = 0 ∨ ∀ s < S, mark ((M - 1) * S + s) = true) ∧ (∀ m < K, ∀ s < S, mark ((M + m) * S + s) = decide (m + 1 = K)) ∧
-      t = (M + K) * S + S + o.n ∧ o.n < R * (C * S) ∧ o.q = ((List.range t).filter fun c => mark c && decide (c % S = 0)).length % 256 ∧
+      t = (M + K) * S + S + o.n ∧ o.n < R * (C * S) ∧ o.q = ((List.range ((M + K) * S)).filter fun c => mark c && decide (c % S = 0)).length % 256 ∧
       CorrectS 8 8 127 (((List.range K).filter fun m => v ((M + m) * S + o.n % S)).map fun m =>
         ∑ n, bf16 (a (o.n / (C * S)) ((M + m) * S + o.n % S) n) * bf16 (b (o.n / S % C) ((M + m) * S + o.n % S) n)).sum g ex fr := by
   set u0 := unitRun R C S F v' m' a' b' (unitStep R C S F true v0 m0 a0 b0 x) F with hu0
@@ -343,7 +355,7 @@ theorem unit_right (R C S F : ℕ) (hF : R + C + S ≤ F) (hS : 0 < S) (x : Mach
     have e4 := Nat.div_le_self o.n S
     rw [← e1] at e2
     omega
-  refine ⟨M, p + 1 - M, by omega, before, inside, by rw [MKS]; omega, nl, by rw [← kn.no, ← hctl]; rfl, ?_⟩
+  refine ⟨M, p + 1 - M, by omega, before, inside, by rw [MKS]; omega, nl, by rw [MKS, ← count_upto mark (show p * S + S ≤ t by omega) (fun q h1 h2 => rest q h2 h1), ← kn.no, ← hctl]; rfl, ?_⟩
   refine tile_right hS v mark a b sa sb M (p + 1 - M) (by omega) before inside (o.n - (i + j)) (fun e he => ?_) i j (o.n % S) sS (g := g) (ex := ex) (fr := fr) ?_
   · have he' : e < o.n := lt_of_lt_of_le he (Nat.sub_le _ _)
     have l1 : p * S + S + e < t := by rw [ct]; clear_value o; omega
@@ -354,9 +366,95 @@ theorem unit_right (R C S F : ℕ) (hF : R + C + S ≤ F) (hS : 0 < S) (x : Mach
     have r2 : o.T = (counters S limit16 v mark ((M + (p + 1 - M)) * S + S - 1 + (o.n - (i + j)))).h (o.n % S) := by
       have : o.T = (unitRun R C S F v mark a b u0 t).hc (i + j) (o.n % S) := rfl
       rw [this, hhc, lineRun_late, late, ite_eq_right (by omega)]
-      congr 2; congr 1; omega
+      congr 2; omega
     rw [T1, ← r1, ← r2]
     exact op
+
+/-- The control part after power-on, one reset and `F` clocks: the counter from its start, and the unit is ready. -/
+theorem unit_ctl (R C S F : ℕ) (hF : R + C + S ≤ F) (x : Machine) (v0 m0 : Bool) (a0 b0 : ℕ → Eight) (v' m' : ℕ → Bool) (a' b' : ℕ → ℕ → Eight)
+    (v mark : ℕ → Bool) (a b : ℕ → ℕ → Eight) (t : ℕ) :
+    let u := unitRun R C S F v mark a b (unitRun R C S F v' m' a' b' (unitStep R C S F true v0 m0 a0 b0 x) F) t
+    u.ctl = ctlRun S (R * (C * S)) mark t ∧ ready false u.tile = true := by
+  set u0 := unitRun R C S F v' m' a' b' (unitStep R C S F true v0 m0 a0 b0 x) F with hu0
+  have t0 : u0.tile = tileRun S F v' m' a' b' (tileStep S F true v0 m0 a0 b0 x.tile) F := unit_tile ..
+  have re := fun t => tile_restart R C S F hF x.tile v0 m0 a0 b0 v' m' a' b' v mark a b t
+  have start : u0.ctl = ctlStart := by
+    by_cases F0 : F = 0
+    · subst F0; rw [hu0]; show (if ready true x.tile = true then ctlStep S (R * (C * S)) m0 x.ctl else ctlStart) = ctlStart; rw [ite_eq_right (by simp [ready])]
+    obtain ⟨F', rfl⟩ : ∃ F', F = F' + 1 := ⟨F - 1, by omega⟩
+    have cl := clean_run S (F' + 1) v' m' a' b' _ (clean_first S (F' + 1) v0 m0 a0 b0 x.tile) F' (by omega)
+    have on : ready false (unitRun R C S (F' + 1) v' m' a' b' (unitStep R C S (F' + 1) true v0 m0 a0 b0 x) F').tile = false := by
+      rw [unit_tile]; unfold ready; rw [show (unitStep R C S (F' + 1) true v0 m0 a0 b0 x).tile = tileStep S (F' + 1) true v0 m0 a0 b0 x.tile from rfl, cl.fl]; simp
+    rw [hu0]
+    show (if ready false (unitRun R C S (F' + 1) v' m' a' b' (unitStep R C S (F' + 1) true v0 m0 a0 b0 x) F').tile = true then _ else ctlStart) = ctlStart
+    rw [ite_eq_right (by rw [on]; exact Bool.false_ne_true)]
+  have on : ∀ t, ready false (unitRun R C S F v mark a b u0 t).tile = true := fun t => by rw [unit_tile, t0]; exact (re t).2.2.1
+  intro u
+  refine ⟨?_, on t⟩
+  show (unitRun R C S F v mark a b u0 t).ctl = _
+  induction t with
+  | zero => exact start
+  | succ t ih =>
+    show (if ready false (unitRun R C S F v mark a b u0 t).tile = true then ctlStep S (R * (C * S)) (mark t) (unitRun R C S F v mark a b u0 t).ctl else ctlStart) = _
+    rw [ite_eq_left (on t), ih]; rfl
+
+/-- **Every result comes, once, in its place.** From power-on as in `unit_right`; whole steps are marked, and a last step begins only when `room` is on (`cnt = 0`).
+Then for every matrix (last step `p`) and every `n < R C S` the output register holds, `2 S + n` clocks after the last step began, a result, without the warning, with the numbers `n` and `q` of just this matrix;
+and whenever it holds a result, that is result `n` of the matrix with last step `p` for exactly one pair `(p, n)`. A result that is "not sure" has its place too. -/
+theorem every_answer_once (R C S F : ℕ) (hF : R + C + S ≤ F) (hS : 0 < S) (x : Machine) (v0 m0 : Bool) (a0 b0 : ℕ → Eight) (v' m' : ℕ → Bool) (a' b' : ℕ → ℕ → Eight)
+    (v mark : ℕ → Bool) (a b : ℕ → ℕ → Eight) :
+    let u := unitRun R C S F v mark a b (unitRun R C S F v' m' a' b' (unitStep R C S F true v0 m0 a0 b0 x) F)
+    (∀ c, mark c = mark (c / S * S)) → (∀ p, mark (p * S) = true → (u (p * S)).ctl.cnt = 0) →
+    (∀ p n, mark (p * S) = true → n < R * (C * S) → (u (p * S + 2 * S + n + 1)).out.v = true ∧ (u (p * S + 2 * S + n + 1)).out.bad = false ∧ (u (p * S + 2 * S + n + 1)).out.n = n ∧
+      (u (p * S + 2 * S + n + 1)).out.q = ((List.range ((p + 1) * S)).filter fun c => mark c && decide (c % S = 0)).length % 256) ∧
+    ∀ t, (u (t + 1)).out.v = true → ∃! pn : ℕ × ℕ, mark (pn.1 * S) = true ∧ pn.2 < R * (C * S) ∧ t = pn.1 * S + 2 * S + pn.2 := by
+  intro u whole room
+  have hc : ∀ t, (u t).ctl = ctlRun S (R * (C * S)) mark t ∧ ready false (u t).tile = true := fun t => unit_ctl R C S F hF x v0 m0 a0 b0 v' m' a' b' v mark a b t
+  have room' : ∀ p, mark (p * S) = true → (ctlRun S (R * (C * S)) mark (p * S)).cnt = 0 := fun p h => by rw [← (hc _).1]; exact room p h
+  have ok := room_enough hS mark whole room'
+  have walk : ∀ p, mark (p * S) = true → ∀ k, k + 1 < 2 * S + R * (C * S) → (ctlRun S (R * (C * S)) mark (p * S + (k + 1))).cnt = k + 1 := by
+    intro p h k
+    induction k with
+    | zero =>
+      intro _
+      show (ctlStep S (R * (C * S)) (mark (p * S)) (ctlRun S (R * (C * S)) mark (p * S))).cnt = 1
+      simp [ctlStep, room' p h, h]
+    | succ k ih =>
+      intro l
+      show (ctlStep S (R * (C * S)) (mark (p * S + (k + 1))) (ctlRun S (R * (C * S)) mark (p * S + (k + 1)))).cnt = k + 2
+      simp only [ctlStep, ih (by omega)]
+      rw [ite_eq_right (by omega), ite_eq_right (by omega)]
+  have walk' : ∀ p n, mark (p * S) = true → n < R * (C * S) → (ctlRun S (R * (C * S)) mark (p * S + 2 * S + n)).cnt = 2 * S + n := fun p n h l => by
+    have := walk p h (2 * S + n - 1) (by omega)
+    rwa [show p * S + (2 * S + n - 1 + 1) = p * S + 2 * S + n by omega, show 2 * S + n - 1 + 1 = 2 * S + n by omega] at this
+  constructor
+  · intro p n h l
+    have cn := walk' p n h l
+    refine ⟨?_, ?_, ?_, ?_⟩
+    · show (ready false (u (p * S + 2 * S + n)).tile && decide (2 * S ≤ (u (p * S + 2 * S + n)).ctl.cnt)) = true
+      rw [(hc _).2, (hc _).1, cn]; simp
+    · show (u (p * S + 2 * S + n)).ctl.bad = false
+      rw [(hc _).1]; exact ok _
+    · show (u (p * S + 2 * S + n)).ctl.cnt - 2 * S = n
+      rw [(hc _).1, cn]; omega
+    · show (u (p * S + 2 * S + n)).ctl.q = _
+      have kn := ctl_knows hS mark _ (ok (p * S + 2 * S + n))
+      obtain ⟨_, p', tp, _, rest⟩ := kn.busy (by omega)
+      rw [cn] at tp
+      rw [(hc _).1, kn.no, show (p + 1) * S = p * S + S from Nat.succ_mul _ _, count_upto mark (show p * S + S ≤ p * S + 2 * S + n by omega) (fun q h1 h2 => rest q h2 (by omega))]
+  · intro t ov
+    have : (ready false (u t).tile && decide (2 * S ≤ (u t).ctl.cnt)) = true := ov
+    rw [(hc _).2, Bool.true_and, (hc _).1] at this
+    have big := of_decide_eq_true this
+    obtain ⟨lt, p, tp, mp, _⟩ := (ctl_knows hS mark t (ok t)).busy (by omega)
+    refine ⟨(p, (ctlRun S (R * (C * S)) mark t).cnt - 2 * S), ⟨mp, by dsimp only; omega, by dsimp only; omega⟩, ?_⟩
+    rintro ⟨p2, n2⟩ ⟨h1, h2, h3⟩
+    dsimp only at h1 h2 h3
+    have cn := walk' p2 n2 h1 h2
+    rw [← h3] at cn
+    have e : p2 * S = p * S := by omega
+    rw [Nat.eq_of_mul_eq_mul_right hS e, cn]
+    simp
 
 end KC.Hw
 
@@ -364,3 +462,4 @@ end KC.Hw
 #print axioms KC.Hw.room_enough
 #print axioms KC.Hw.empty_is_zero
 #print axioms KC.Hw.unit_right
+#print axioms KC.Hw.every_answer_once
