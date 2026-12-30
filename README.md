@@ -21,6 +21,27 @@ by the order in which it adds (any binary tree that uses every term once).
 
 The rounding constants are parameters: 2^-24 describes fp32, 2^-8 describes bf16.
 
+### Units that align and cut (`KC/Block.lean`, `KC/Window.lean`, `KC/Width.lean`, `KC/Sound.lean`)
+
+A unit aligns its terms to the largest one, keeps `w` bits, cuts toward zero and adds exactly.
+
+| Theorem | Statement |
+|---|---|
+| `KC.BlockUnit.block_error` | Error bound of one aligned block, with the chip's window and cuts as parameters. Model and paper proof: Certunda, arXiv 2612.12468. |
+| `KC.width_iff` | Three or more terms of both signs, any length, any set of terms: software that sees the sum of the cut terms, the scale and one "something was lost" flag can always name the rounded exact sum if and only if the window covers the full range. |
+| `KC.format_width_out` | The same for products of a floating-point format, with an output format that has a smallest step: four or more products need `w >= 2p + 2(b-a)`. |
+| `KC.bf16_width_out` | For bf16 products and bf16 output this is 522 bits. |
+| `KC.register_fits` | Sign and carries are not in `w`: the sum of `n` cut terms is at most `n * 2^w` steps, so a register needs about `log2 n` carry bits and a sign bit more. |
+| `KC.flags_never_wrong` | If software answers only when its whole error interval rounds to one number, every answer it gives is the rounded exact sum. |
+| `KC.blocks_never_wrong` | The same for many blocks added exactly. |
+
+The width of the full range is not ours: O. Desrentes, B. Dupont de Dinechin and F. de Dinechin, "Exact Fused
+Dot Product Add Operators", ARITH 2023, [doi:10.1109/ARITH58626.2023.00016](https://doi.org/10.1109/ARITH58626.2023.00016),
+Table I, lists 522 bits for bf16. For 8-bit formats, exact accumulators are treated in O. Desrentes,
+B. Dupont de Dinechin and J. Le Maire, "Exact Dot Product Accumulate Operators for 8-bit Floating-Point
+Deep Learning", DSD 2023, [doi:10.1109/DSD60849.2023.00093](https://doi.org/10.1109/DSD60849.2023.00093). Our share is
+the machine-checked "if and only if".
+
 ## What is assumed, not proved
 
 - **Relative error for every real number.** Each rounding is assumed to have relative error
@@ -30,7 +51,13 @@ The rounding constants are parameters: 2^-24 describes fp32, 2^-8 describes bf16
 - **FMA** is assumed to round `a*b + s` once.
 - **The chip.** That a given instruction rounds this way, and that a given kernel adds in the
   stated order, is not proved here. GPU matrix units may align and truncate several products
-  together, which this model does not describe.
+  together; `KC/Matmul.lean` does not describe that, `KC/Block.lean` does for one block.
+- **Width theorems:** the unit cuts toward zero, all terms share one grid set by the largest term, and
+  software sees only the sum, the scale and one flag. A unit that reports more is not covered by the lower bound.
+- **`flags_never_wrong`:** the flags are assumed to be raised whenever something was lost from a positive or
+  a negative term, the grid and the number of terms are known, the sum of cut terms is exact, the output
+  rounding is monotone, and the interval is computed exactly. That a circuit raises its flags this way is
+  an assumption here; no circuit has been proved to do so yet.
 - NaN, infinity and signed zero are not modelled.
 
 ## Build
