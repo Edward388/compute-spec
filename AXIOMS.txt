@@ -1,0 +1,6 @@
+'KC.matmul_certified' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KC.matmul_cross_chip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KC.DotKernel.cross_chip_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KC.fma_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KC.fmaChain_certified' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KC.fmaChain_eq_rounded_ref' depends on axioms: [propext, Classical.choice, Quot.sound]
