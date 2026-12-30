@@ -5,7 +5,7 @@ All numbers: bf16, 8 products per clock step, Nangate45 open cell library, typic
 Ratios are to ordinary fp32 accumulation with the same number of stages. "Whole block" has the 8 multipliers, "accumulator only" gets the products from registers.
 
 **Undecided rate (worst case measured)**: share of outputs for which the unit says "not sure", the largest of four runs (Qwen3-0.6B and 1.7B, two seeds, 42,552 outputs each).
-It is not an error. **Among the decided answers 0 were wrong.** For the one-flag design with a safe H that is also proved, for the circuit as defined in Lean.
+It is not an error. On the models we measured, 0 decided answers were wrong (measured). For the one-flag design: with a safe H, every decided answer of the circuit as defined in Lean is the correctly rounded exact result (proved).
 
 **Two recommended settings.** Both are the one-flag design, compared with ordinary fp32 accumulation, 3 stages:
 

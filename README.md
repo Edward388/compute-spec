@@ -16,7 +16,7 @@ We build it from the bottom up, and each stage has to work before the next one s
 | 4. Many chips | The same connection for NVIDIA and AMD | One program, several chips, each answer with its certificate | planned |
 | 5. Community | Chips and operations added by others | Someone outside the project adds one | planned |
 
-Remaining work from stage 1: comparing the gates that come out of synthesis with the Verilog that goes in. Next is stage 2.
+Moved to v1.1: do the gates that come out of synthesis equal the Verilog that goes in? Six designs were tried; all timed out at 600 s, so this is not yet known. Two deliberately broken circuits were caught.
 
 ## Open to everyone
 
@@ -159,7 +159,8 @@ The break-even point is arithmetic, not a measurement. With cost counted as area
 What a recomputation really costs has not been measured yet.
 
 The main design, window 36, against ordinary fp32 accumulation, 8 products per clock step, 3 pipeline stages: 1.21 times the area, 1.05 times the clock step,
-1.27 times area x time (2 stages: 1.25, 1.13, 1.41). Undecided rate (worst case measured): 1.28 %, with 0 wrong among the decided answers. Nangate45, estimates after placement.
+1.27 times area x time (2 stages: 1.25, 1.13, 1.41). Undecided rate (worst case measured): 1.28 %. Area and time: Nangate45, estimates after placement.
+On the models we measured, 0 decided answers were wrong (measured). With a safe `H`, every decided answer of the circuit as defined in Lean is the correctly rounded exact result (proved).
 The rates come from a model of the circuit in Python, not from hardware or Verilog. It was compared step by step with the Lean definition of the unit, windows 36 and 38: 179,200 steps compared of 179,200 expected, 0 mismatches in value and flag, and 0 wrong among 4,400 final answers. The inputs were random numbers, a wide range of exponents, large terms that cancel, sums next to a rounding boundary, and real inputs and weights of both models. Four runs with a window made wrong on purpose were caught. This is a test, not a proof. The model was not compared with the Verilog directly; the Verilog has its own comparison with the reference circuit printed from Lean.
 Full table, graph data, the rule fixed beforehand, the design that lost and what went wrong on the way: [`synth/RESULTS.md`](synth/RESULTS.md).
 To repeat a run: `synth/flow.sh`. It first runs `synth/check_params.py`, which stops on settings that are too small (wrong circuit) or too large (area counted too high).
