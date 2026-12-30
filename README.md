@@ -10,6 +10,8 @@ To cite, use the DOI of the version that you read; see the end of this page.
 
 **Today: two small language models, code unchanged, give the same bits on a CPU and an NVIDIA GPU.** It is slower than ordinary PyTorch, and no chip has been built. [Figures](https://yoonsulee.org/compute#d2026-12-30-bits)
 
+How much slower, Qwen3-0.6B on an A100: 15.0 to 15.6 % of the speed of ordinary PyTorch for new tokens, measured side by side in the same job, three jobs, December 30, 2026, with a newer version that is not public yet. The figure before, from two different jobs (December 30, 2026): about 22 %. [Why, and what comes next](https://yoonsulee.org/compute#d2026-12-30-speed)
+
 PyTorch code should run unchanged on any maker's chip and give the same answer. Today it often does not: chips round and add numbers in different orders. We give every operation one exact definition, so that the answer no longer depends on the chip. The software comes first; the circuits we have proved are open blueprints for anyone to use.
 
 In this repository: that software, machine-checked error theorems for matrix products, written in Lean 4 with Mathlib, and circuits printed from them.

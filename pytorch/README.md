@@ -51,7 +51,7 @@ Other switches: `--unit` runs the integer model of the circuit instead of the qu
 # The same bits for the whole model (December 30, 2026)
 
 **In the range measured, two Qwen3 models, 8 prompts, a Xeon CPU and an A100, every operation and every final score is the same, bit for bit.** Measured, not proved; software, no chip. Tables, speed and quality: https://yoonsulee.org/compute#d2026-12-30-bits . Raw record: [`results/bits_2026-12-30.txt`](results/bits_2026-12-30.txt); `page_numbers.py` takes every figure of that page from it again. What each operation computes and where it rounds: the head of `same.py`.
-Slower than ordinary PyTorch: 4.5 times (0.6B) and 5.1 times (1.7B) on the A100, 4.8 times on the Xeon (0.6B). These come from separate runs, and speeds can differ by more than 15 % from run to run (added December 30, 2026).
+Slower than ordinary PyTorch: 4.5 times (0.6B) and 5.1 times (1.7B) on the A100, 4.8 times on the Xeon (0.6B). These come from separate runs, and speeds can differ by more than 15 % from run to run (added December 30, 2026). A newer version, not public yet, measured side by side with ordinary PyTorch in three jobs: 15.0 to 15.6 % of its speed for new tokens (0.6B), so slower than this one's figures; [record](results/speed_2026-12-30.txt), [why, and what comes next](https://yoonsulee.org/compute#d2026-12-30-speed) (added December 30, 2026).
 
 # Version 1.1: every bf16 linear layer rounded correctly
 

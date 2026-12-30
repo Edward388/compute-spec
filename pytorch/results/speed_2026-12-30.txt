@@ -1,0 +1,36 @@
+Speed on an A100, ours and ordinary PyTorch by turns in the same job. December 30, 2026. Three jobs, three rounds each after a warm-up that is not counted.
+Qwen3-0.6B and Qwen3-1.7B, bf16, torch 2.8.0+cu126. 'per cent of ordinary, 32 tokens': 32 new tokens, one at a time; 'whole model': one whole text at once.
+v1: the attention as published on December 30, 2026 (scores rounded to bf16). v2, v3: scores rounded to fp32. Every version gave the same bits in every pass.
+This is a newer version of the software than the one in this folder; it is not public yet.
+
+== job 1
+SPEED NVIDIA A100-PCIE-40GB | clock now, highest, temperature, power, memory in use: 765 MHz, 1410 MHz, 42, 39.09 W, 4855 MiB | programs on this GPU 1 (ours is 1), memory of ours 4430 MiB | load of the machine 47 on 76 cores
+SPEED round 0 | clock now, highest, temperature, power, memory in use: 1410 MHz, 1410 MHz, 50, 206.63 W, 14197 MiB | programs on this GPU 1 (ours is 1), memory of ours 13678 MiB | load of the machine 57 on 76 cores
+SPEED round 1 | clock now, highest, temperature, power, memory in use: 1410 MHz, 1410 MHz, 47, 139.98 W, 14197 MiB | programs on this GPU 1 (ours is 1), memory of ours 13678 MiB | load of the machine 61 on 76 cores
+SPEED round 2 | clock now, highest, temperature, power, memory in use: 1095 MHz, 1410 MHz, 42, 44.10 W, 14197 MiB | programs on this GPU 1 (ours is 1), memory of ours 13678 MiB | load of the machine 58 on 76 cores
+SPEED 0.6B tokens per second: ordinary 40.1, v1 6.0, v2 5.7, v3 5.7 | per cent of ordinary, 32 tokens: v1 15.0, v2 14.3, v3 14.2 | whole model: v1 16.9, v2 16.6, v3 15.5
+SPEED 1.7B tokens per second: ordinary 40.2, v1 5.8, v2 5.6, v3 5.5 | per cent of ordinary, 32 tokens: v1 14.5, v2 13.8, v3 13.8 | whole model: v1 9.7, v2 9.7, v3 9.2
+SPEED every version always the same bits, all passes there: PASS
+
+== job 2
+SPEED NVIDIA A100-PCIE-40GB | clock now, highest, temperature, power, memory in use: 765 MHz, 1410 MHz, 36, 33.21 W, 4855 MiB | programs on this GPU 1 (ours is 1), memory of ours 4430 MiB | load of the machine 1 on 56 cores
+SPEED round 0 | clock now, highest, temperature, power, memory in use: 1410 MHz, 1410 MHz, 43, 62.92 W, 14197 MiB | programs on this GPU 1 (ours is 1), memory of ours 13678 MiB | load of the machine 1 on 56 cores
+SPEED round 1 | clock now, highest, temperature, power, memory in use: 1410 MHz, 1410 MHz, 46, 156.32 W, 14197 MiB | programs on this GPU 1 (ours is 1), memory of ours 13678 MiB | load of the machine 2 on 56 cores
+SPEED round 2 | clock now, highest, temperature, power, memory in use: 1185 MHz, 1410 MHz, 42, 42.83 W, 14197 MiB | programs on this GPU 1 (ours is 1), memory of ours 13678 MiB | load of the machine 9 on 56 cores
+SPEED 0.6B tokens per second: ordinary 31.2, v1 4.8, v2 4.7, v3 4.6 | per cent of ordinary, 32 tokens: v1 15.5, v2 15.0, v3 14.8 | whole model: v1 17.7, v2 17.1, v3 17.0
+SPEED 1.7B tokens per second: ordinary 31.1, v1 4.7, v2 4.6, v3 4.6 | per cent of ordinary, 32 tokens: v1 15.2, v2 14.7, v3 14.7 | whole model: v1 12.3, v2 12.3, v3 11.7
+SPEED every version always the same bits, all passes there: PASS
+
+== job 3
+SPEED NVIDIA A100-PCIE-40GB | clock now, highest, temperature, power, memory in use: 765 MHz, 1410 MHz, 33, 32.33 W, 4855 MiB | programs on this GPU 1 (ours is 1), memory of ours 4430 MiB | load of the machine 12 on 56 cores
+SPEED round 0 | clock now, highest, temperature, power, memory in use: 1410 MHz, 1410 MHz, 49, 224.43 W, 14197 MiB | programs on this GPU 1 (ours is 1), memory of ours 13678 MiB | load of the machine 17 on 56 cores
+SPEED round 1 | clock now, highest, temperature, power, memory in use: 840 MHz, 1410 MHz, 42, 40.09 W, 14197 MiB | programs on this GPU 1 (ours is 1), memory of ours 13678 MiB | load of the machine 18 on 56 cores
+SPEED round 2 | clock now, highest, temperature, power, memory in use: 1410 MHz, 1410 MHz, 45, 64.09 W, 14197 MiB | programs on this GPU 1 (ours is 1), memory of ours 13678 MiB | load of the machine 11 on 56 cores
+SPEED 0.6B tokens per second: ordinary 31.0, v1 4.8, v2 4.7, v3 4.7 | per cent of ordinary, 32 tokens: v1 15.6, v2 15.2, v3 15.1 | whole model: v1 18.1, v2 17.5, v3 17.4
+SPEED 1.7B tokens per second: ordinary 31.2, v1 4.8, v2 4.6, v3 4.6 | per cent of ordinary, 32 tokens: v1 15.3, v2 14.7, v3 14.6 | whole model: v1 12.3, v2 12.3, v3 11.6
+SPEED every version always the same bits, all passes there: PASS
+
+== calls to the GPU by our kernels, Qwen3-0.6B, one more token after 512
+before the change: 512, and the CPU waited 271 times
+after the change: 1268, and the CPU waited 0 times
+512 tokens at once: before 1152 calls, the CPU waited 3000 times; after 1268 calls, 1 time
