@@ -84,4 +84,9 @@ Versions: Lean 4.36.0, Mathlib `fc4f59e577feb1a4956671bc04ac18aaaf8cd842`.
 
 ## License
 
-Apache License 2.0, see `LICENSE`.
+Free to use, modify and build on, including commercially. Please keep the notice and cite this project.
+
+Apache License 2.0, see `LICENSE` and `NOTICE`. To cite, see `CITATION.cff`.
+
+We hold no patents on this work and do not plan to file any. Related patents held by others exist; this license does not grant rights under them.
+Known to us: A. A. Jorgensen, US 9,817,662, US 10,540,143, US 11,023,230 and US 11,797,300. This list may be incomplete.

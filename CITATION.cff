@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "compute-spec: machine-checked error theorems for matrix products"
+type: software
+authors:
+  - family-names: Lee
+    given-names: Yoonsu
+repository-code: "https://github.com/Edward388/compute-spec"
+url: "https://yoonsulee.org/compute"
+license: Apache-2.0
+date-released: 2026-12-30
