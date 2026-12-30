@@ -6,3 +6,8 @@ https://yoonsulee.org/compute
 
 Free to use, modify and build on, including commercially. Please keep the notice and cite this project.
 Licensed under the Apache License, Version 2.0 (see LICENSE).
+
+Parts written by others:
+pytorch/cr/core-math/*.c and the functions in pytorch/cr/crmath.h that are made from them come from the
+CORE-MATH project (https://core-math.gitlabpages.inria.fr/), MIT license. The license text and the names of the
+authors stand at the top of every file; pytorch/cr/core-math/ORIGIN.md says which version was taken.

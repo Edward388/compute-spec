@@ -1,0 +1,53 @@
+name: Result from my chip
+description: What check_chip.py said on your machine, same or different
+title: "Chip result: "
+labels: ["chip result"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Copy the lines `check_chip.py` printed. DIFFERENT and NOT RUN help as much as SAME.
+        Please no names, addresses, host names or paths: we do not need them, and issues are public.
+  - type: input
+    id: chip
+    attributes:
+      label: Chip
+      description: as in the line "chip:"
+      placeholder: NVIDIA A100-PCIE-40GB
+    validations:
+      required: true
+  - type: input
+    id: driver
+    attributes:
+      label: Driver
+      description: as in the line "chip:"; for a CPU write "none"
+    validations:
+      required: true
+  - type: input
+    id: first
+    attributes:
+      label: First line of the result
+      placeholder: "SAME: 1,848 of 1,848"
+    validations:
+      required: true
+  - type: input
+    id: time
+    attributes:
+      label: Time
+      description: as in the line "test:"
+      placeholder: "60 s"
+    validations:
+      required: true
+  - type: dropdown
+    id: test
+    attributes:
+      label: Which test
+      options: ["short", "full", "full, Qwen3-1.7B", "another"]
+    validations:
+      required: true
+  - type: textarea
+    id: rest
+    attributes:
+      label: The other lines, or the error message (optional)
+      description: Look through it first and take out user names and paths.
+      render: text

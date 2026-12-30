@@ -10,6 +10,19 @@ To cite, use the DOI of the version that you read; see the end of this page.
 
 Machine-checked error theorems for matrix products, written in Lean 4 with Mathlib.
 
+## Try it on your chip
+
+Does your CPU or GPU give the same bits as ours, for a whole language model with its code unchanged? One command, about a minute after the download:
+
+```
+pip install torch==2.8.0 transformers==4.57.1
+git clone https://github.com/Edward388/compute-spec && cd compute-spec/pytorch
+python check_chip.py
+```
+
+The first line says `SAME: 1,848 of 1,848` or where the first difference is. No CUDA is needed. Then [tell us which chip it was](https://github.com/Edward388/compute-spec/issues/new?template=chip-result.yml), same or different.
+[More: the full test, AMD, what is compared](pytorch/README.md#try-it-on-your-chip).
+
 ## Version 1.1 in short
 
 - **No number `H` any more.** The error bound comes from the unit's own register. Nothing has to be supplied by software.

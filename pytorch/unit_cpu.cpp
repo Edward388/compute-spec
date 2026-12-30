@@ -14,6 +14,9 @@ void unit_matmul(const u16 *x, const u16 *w, u16 *out, long M, long N, long K, c
 void exact_matmul(const u16 *x, const u16 *w, u16 *out, long M, long N, long K) {
 #pragma omp parallel for collapse(2) schedule(static)
   for (long i = 0; i < M; i++) for (long j = 0; j < N; j++) out[i * N + j] = cell_exact(x + i * K, w + j * K, K); }
+void exact_cells(const u16 *x, const u16 *w, const i64 *at, int *o, long N, long K, long n) {
+#pragma omp parallel for
+  for (long t = 0; t < n; t++) o[t] = cell_exact(x + at[t] / N * K, w + at[t] % N * K, K); }
 void refused_rows(const u16 *a, long M, long K, unsigned char *b) {
 #pragma omp parallel for schedule(static)
   for (long i = 0; i < M; i++) { int r = 0; for (long k = 0; k < K; k++) r |= refused(a[i * K + k]); b[i] = r; } }

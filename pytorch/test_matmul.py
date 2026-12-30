@@ -29,4 +29,4 @@ for K in (7, 64, 300):
         b = cspec.C["refused"]; o = cspec.matmul(T(x), T(w)).view(torch.int16).cpu().numpy().astype(np.uint16); ref_rows += cspec.C["refused"] - b; want += M * N - (M - 4) * (N - 2); exp += M * N
         for i in range(M):
             for j in range(N): r, q = ref(x[i], w[j]), int(o[i, j]); tot += 1; bad += ((q & 0x7fff) <= 0x7f80) if r == "nan" else (q != r and not (r == 0 and q == 0x8000))
-print(f"MATMUL {dev} seed {seed}: compared {tot} / expected {exp} / mismatches {bad} | stopped at the entrance {ref_rows}, expected {want} | first pass {cspec.C['first']}, later passes {cspec.C['later']}, in software {cspec.C['software']} | {'PASS' if tot == exp and not bad and ref_rows == want else 'FAIL'}")
+print(f"MATMUL {dev} seed {seed}: compared {tot} / expected {exp} / mismatches {bad} | stopped at the entrance {ref_rows}, expected {want} | first pass {cspec.C['first']}, later passes {cspec.C['later']}, in software {cspec.C['software']} | fp64 with a bound {cspec.C.get('fp64', 0)}, then exactly {cspec.C.get('exactly_again', 0)} | {'PASS' if tot == exp and not bad and (ref_rows == want or cspec.FAST or cspec.ANY) else 'FAIL'}")

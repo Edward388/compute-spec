@@ -4,13 +4,13 @@ How: the operator aten::linear gets another implementation for bf16 inputs witho
 For inference only: no gradients. CSPEC_CHECK=1 also computes every output with the exact routine (cell_exact, written without the unit) and counts differences. CSPEC_REPORT=FILE gets the counts."""
 import atexit, ctypes, json, os, runpy, subprocess, sys, tempfile
 import torch
-HERE = os.path.dirname(os.path.abspath(__file__)); C = dict(calls=0, outputs=0, products=0, first=0, later=0, software=0, refused=0, most_passes=0, checked=0, wrong=0, left_to_pytorch=0); CHECK = os.environ.get("CSPEC_CHECK") == "1"
+HERE = os.path.dirname(os.path.abspath(__file__)); C = dict(calls=0, outputs=0, products=0, first=0, later=0, software=0, refused=0, most_passes=0, checked=0, wrong=0, left_to_pytorch=0); CHECK = os.environ.get("CSPEC_CHECK") == "1"; FAST = os.environ.get("CSPEC_FAST") == "1"; ANY = os.environ.get("CSPEC_ANY") == "1"      # ANY: the unit for any bf16 input (-DUNIT_ALL), no check at the entrance
 _cpu = None; _gpu = None; PER = {}      # PER: address of the weights -> [calls, rows, outputs, decided in the first pass, later passes, software, refused]
 def cpu():
     global _cpu
     if _cpu is None:
         so = os.path.join(os.environ.get("CSPEC_DIR") or tempfile.mkdtemp(prefix="cspec_"), "libunit.so")
-        subprocess.run(["g++", "-O3", "-march=native", "-fopenmp", "-shared", "-fPIC", "-o", so, HERE + "/unit_cpu.cpp"], check=True); _cpu = ctypes.CDLL(so)
+        subprocess.run(["g++", "-O3", "-march=native", "-fopenmp", "-shared", "-fPIC", *["-DUNIT_ALL"] * ANY, "-o", so, HERE + "/unit_cpu.cpp"], check=True); _cpu = ctypes.CDLL(so)
     return _cpu
 KERNELS = """
 #define FN static __device__ __forceinline__
@@ -24,9 +24,10 @@ extern "C" __global__ void exact(const u16 *x, const u16 *w, u32 *out, long N, i
 class Gpu:
     """The same text through NVIDIA's run-time compiler, which comes with PyTorch."""
     def __init__(s):
+        if torch.version.hip: import hip; hip.load(s, KERNELS, {"unit.h": open(HERE + "/unit.h").read()}, ("first", "again", "exact", "exact_at", "rows"), [b"-DUNIT_ALL"] * ANY); return
         import glob, nvidia.cuda_nvrtc as p
         rt = ctypes.CDLL(glob.glob(list(p.__path__)[0] + "/lib/libnvrtc.so*")[0]); s.cu = ctypes.CDLL("libcuda.so.1"); P = ctypes.c_void_p; pr = P(); h = open(HERE + "/unit.h", "rb").read()
-        torch.zeros(1, device="cuda"); a = torch.cuda.get_device_capability(); opt = [f"--gpu-architecture=compute_{a[0]}{a[1]}".encode(), b"-default-device"]
+        torch.zeros(1, device="cuda"); a = torch.cuda.get_device_capability(); opt = [f"--gpu-architecture=compute_{a[0]}{a[1]}".encode(), b"-default-device"] + [b"-DUNIT_ALL"] * ANY
         rt.nvrtcCreateProgram(ctypes.byref(pr), KERNELS.encode(), b"cspec.cu", 1, (ctypes.c_char_p * 1)(h), (ctypes.c_char_p * 1)(b"unit.h")); r = rt.nvrtcCompileProgram(pr, len(opt), (ctypes.c_char_p * len(opt))(*opt)); n = ctypes.c_size_t()
         if r: rt.nvrtcGetProgramLogSize(pr, ctypes.byref(n)); b = ctypes.create_string_buffer(n.value); rt.nvrtcGetProgramLog(pr, b); raise RuntimeError(b.value.decode()[:3000])
         rt.nvrtcGetPTXSize(pr, ctypes.byref(n)); b = ctypes.create_string_buffer(n.value); rt.nvrtcGetPTX(pr, b); m = P(); s.ok(s.cu.cuModuleLoadData(ctypes.byref(m), b)); s.f = {}
@@ -40,6 +41,7 @@ _seen = {}
 def entrance(A, keep):
     """The check at the entrance: which rows hold a subnormal number, an infinity or a NaN. For weights the answer is kept as long as PyTorch says that the tensor has not been changed."""
     global _gpu
+    if ANY: return torch.zeros(A.shape[0], dtype=torch.uint8, device=A.device)
     if keep:
         try: k = (A.device, A.data_ptr(), tuple(A.shape), A._version)
         except RuntimeError: k = None
@@ -51,10 +53,11 @@ def entrance(A, keep):
         _gpu.run("rows", (A, b, ctypes.c_int(K)), A.shape[0])
     if keep and k: _seen[k] = (b, lambda s=A: s)   # holds the tensor, so that its address cannot be used again
     return b
-def matmul(X, W):
+def matmul(X, W, keep=True):
     """X: M x K, W: N x K, both bf16 and contiguous. Returns M x N, every entry the exact sum rounded once."""
     global _gpu
-    M, K = X.shape; N = W.shape[0]; n = M * N; assert K <= 2 ** 20; C["calls"] += 1; C["outputs"] += n; C["products"] += n * K; x, w = X.view(torch.int16), W.view(torch.int16); bx, bw = entrance(X, False), entrance(W, True)
+    if FAST: import same; return same.fast(X[None], W[None])[0]      # the same numbers by another way: fp64 with a bound, the rest exactly
+    M, K = X.shape; N = W.shape[0]; n = M * N; assert K <= 2 ** 20; C["calls"] += 1; C["outputs"] += n; C["products"] += n * K; x, w = X.view(torch.int16), W.view(torch.int16); bx, bw = entrance(X, False), entrance(W, keep)
     if X.device.type == "cpu":
         o = torch.empty(M, N, dtype=torch.int16); p = lambda t: ctypes.c_void_p(t.data_ptr()); c = (ctypes.c_longlong * 6)(); L = ctypes.c_long; cpu().unit_matmul(p(x), p(w), p(o), L(M), L(N), L(K), p(bx), p(bw), c); C["refused"] += c[5]
         C["first"] += c[0]; C["later"] += c[1]; C["software"] += c[2]; C["most_passes"] = max(C["most_passes"], c[3])
@@ -70,6 +73,13 @@ def matmul(X, W):
         if CHECK: e = torch.empty(n, dtype=torch.int32, device=X.device); _gpu.run("exact", (x, w, e, ln, k), n); e = low(e).view(M, N)
     if CHECK: z = lambda t: torch.where(t == -32768, 0, t); C["checked"] += n; C["wrong"] += int((z(o) != z(e)).sum())
     return o.view(torch.bfloat16)
+def exact_all(X, W):
+    """every output with the exact routine"""
+    global _gpu
+    M, K = X.shape; N = W.shape[0]; x, w = X.view(torch.int16), W.view(torch.int16)
+    if X.device.type == "cpu": e = torch.empty(M, N, dtype=torch.int16); p = lambda t: ctypes.c_void_p(t.data_ptr()); L = ctypes.c_long; cpu().exact_matmul(p(x), p(w), p(e), L(M), L(N), L(K)); return e
+    if _gpu is None: _gpu = Gpu()
+    e = torch.empty(M * N, dtype=torch.int32, device=X.device); _gpu.run("exact", (x, w, e, ctypes.c_long(N), ctypes.c_int(K)), M * N); return torch.where(e >= 32768, e - 65536, e).to(torch.int16).view(M, N)
 _plain = torch._C._nn.linear
 def linear(input, weight, bias=None):
     b = [C[k] for k in ("calls", "outputs", "first", "later", "software", "refused")]; r = _linear(input, weight, bias); q = PER.setdefault(weight.data_ptr(), [0] * 7); d = [C[k] - v for k, v in zip(("calls", "outputs", "first", "later", "software", "refused"), b)]
@@ -82,6 +92,7 @@ def _linear(input, weight, bias=None):
 def install():
     lib = torch.library.Library("aten", "IMPL")
     for k in ("CPU", "CUDA"): lib.impl("linear", linear, k)
+    if os.environ.get("CSPEC_SAME"): import same; lib = (lib, same.install(os.environ["CSPEC_SAME"]))      # other operations with the same bits on every chip
     return lib
 def report():
     s = json.dumps(C); print("CSPEC " + s, file=sys.stderr)

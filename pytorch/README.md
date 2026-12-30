@@ -1,4 +1,52 @@
-# PyTorch code, unchanged, with every bf16 linear layer rounded correctly
+# PyTorch code, unchanged, with the same bits on every chip we tried
+
+## Try it on your chip
+
+Linux, Python 3.10 or newer, `g++` 11 or newer, about 4 GB of memory and 1.5 GB of disk for the model.
+
+```
+pip install torch==2.8.0 transformers==4.57.1
+python check_chip.py             # short: Qwen3-0.6B, 1 prompt, 32 new tokens. Start here
+python check_chip.py full        # 8 prompts, 14,777 operations, 224 tokens
+python check_chip.py full --model 1.7B
+```
+
+| | short | full |
+|---|---|---|
+| Xeon 6760P, 16 threads, no GPU | 17 s | 55 s |
+| A100 | @SA | @FA |
+
+Download not counted. The first line of the output is the result:
+
+```
+SAME: 1,848 of 1,848
+DIFFERENT: first at operation 700 (prompt 0: model.layers.10, neg.default)
+NOT RUN: why
+```
+
+**What is compared.** A hash of the output of every floating-point operation of one pass over each prompt, the scores of every step of the generation, and the text. The reference is in `bits/`; it was made on a Xeon 6760P. Any one bit gives another hash.
+
+**What is fixed.** The model comes from Hugging Face at one version (commit), and the hash of every file is checked before the run (`models.json`): other weights would give other results. PyTorch 2.8.0 and transformers 4.57.1: other versions may call other operations, so the program stops unless you add `--any-version`.
+
+**Compiler options that matter.** The program sets them itself.
+
+| | Needed | Why |
+|---|---|---|
+| g++ | `-ffp-contract=off`, never `-ffast-math` or `-Ofast` | `a*b+c` must round twice, except where the source writes an `fma` |
+| NVIDIA (comes with PyTorch, no CUDA toolkit needed) | `-fmad=false -ftz=false -prec-div=true -prec-sqrt=true` | the same, and subnormal numbers are kept |
+| AMD | `-ffp-contract=off -fno-fast-math -fno-gpu-flush-denormals-to-zero` | the same |
+
+With fast-math on, `cr/crmath.h` does not compile: the build stops.
+
+**No GPU:** nothing to change; `--device cpu` chooses the CPU on a machine that has a GPU.
+
+**AMD (ROCm): we have not been able to run this yet.** Install the ROCm build of the same PyTorch, for example `pip install torch==2.8.0 --index-url https://download.pytorch.org/whl/rocm6.4`, and run the same command. `hip.py` compiles the same source with HIP's run-time compiler (`libhiprtc`). It was written from the documentation and may need changes. If it stops, `--device cpu` still tests the processor, and the error message is worth an issue.
+
+**Tell us:** [chip, driver, first line, time](https://github.com/Edward388/compute-spec/issues/new?template=chip-result.yml). Please no names, host names or paths.
+
+Other switches: `--unit` runs the integer model of the circuit instead of the quicker way (same bits), `--plain` runs ordinary PyTorch against the same reference, to see that it differs.
+
+# Version 1.1: every bf16 linear layer rounded correctly
 
 December 30, 2026. **This was run with a software model that equals the circuit, not with hardware.** No chip and no FPGA has been built.
 

@@ -19,7 +19,7 @@ typedef unsigned long long u64; typedef long long i64; typedef unsigned int u32;
 #define EMAX_FIELD 255
 
 FN int bitlen(u64 x) {
-#if defined(__CUDA_ARCH__) || defined(__CUDACC_RTC__)
+#if defined(__CUDA_ARCH__) || defined(__CUDACC_RTC__) || defined(__HIP__)
   return 64 - __clzll(x);
 #else
   return x ? 64 - __builtin_clzll(x) : 0;
