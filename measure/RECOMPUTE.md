@@ -2,13 +2,18 @@
 
 Measured December 30, 2026, after version 1.0. The rule was written down before the measurement: `RECOMPUTE_RULE.md`. Version 1.0 left this open.
 
-**Result: window 36 stays the cheapest.** With recomputation on the same unit and 3 pipeline stages, one output costs 1.308 times ordinary fp32 accumulation (area x time) with
-window 36 and 1.335 times with window 38, 2.1 % more. That is above the 1.4 % we treat as a tie. With 2 stages the difference is 1.3 %, a tie.
+**Result**, recomputation on the same unit included, area x time, ordinary fp32 accumulation = 1:
+
+- **3 stages: window 36 wins.** 1.308 against 1.335 for window 38, which is 2.1 % more.
+- **2 stages: a tie.** 1.448 against 1.467, 1.3 % more, inside the 1.4 % that the rule had fixed beforehand as a tie.
+
+What the rule does: it chooses with 3 stages, so the choice is window 36. In a tie it picks neither; both windows stay recommended.
 
 ## 1. On the same unit
 
 An undecided output is computed again in passes. The first pass takes only the products with the largest exponents, as many as fit without any cut; the next takes the rest. If that does not settle the
-rounding, the rest is split again. Counted on the undecided outputs of Qwen3-0.6B and Qwen3-1.7B, two seeds each, with the Python model of the unit.
+rounding, the rest is split again. Counted with the Python model of the unit, on the same sample as the undecided
+rates of version 1.0: Qwen3-0.6B and Qwen3-1.7B, bf16 inputs and weights of every linear layer, three prompts, 42,552 outputs picked at random per run, two seeds per model.
 
 | Window | Undecided rate (worst case measured) | Passes, mean | Passes, worst run | Passes, most | Total cost, 3 stages | 2 stages | 1 stage |
 |---|---|---|---|---|---|---|---|
@@ -18,7 +23,10 @@ rounding, the rest is split again. Counted on the undecided outputs of Qwen3-0.6
 | 40 | 0.045 % | 2.00 | 2.00 | 2 | 1.430 | 1.510 | 1.471 |
 | 42 | 0.0094 % | 2.00 | 2.00 | 2 | 1.424 | 1.610 | not measured |
 
-All 7,741 undecided outputs (over all windows and runs) were settled this way, and 0 of the answers were wrong (measured). One recomputation with window 36 costs 2.7 times ordinary fp32 accumulation, below the break-even of 5.3.
+**Window 36, the four runs:** mean passes 2.017 and 2.018 (0.6B), 2.108 and 2.127 (1.7B).
+
+**Was anything left undecided?** No. Of 1,366 undecided outputs with window 36, 1,241 were settled after 2 passes, 125 were still open and needed a third, and 0 were left after that. With window 38: 266, of which 261
+after 2 passes and 5 after 3. An output that is still open has its rest split again, until it is settled or nothing is left to split; then the sum is exact. Over all windows and runs 7,741 outputs were settled, and 0 of the answers were wrong (measured). One recomputation with window 36 costs 2.7 times ordinary fp32 accumulation, below the break-even of 5.3.
 Total cost = AT + p * passes * AT, with the worst rate and the worst mean number of passes.
 
 **Not included:** picking products by exponent needs a small gate in front of the aligner that the unit of version 1.0 does not have. Its area, the control around it, and reading the row and column again
