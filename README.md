@@ -2,7 +2,27 @@
 
 Machine-checked error theorems for matrix products, written in Lean 4 with Mathlib.
 
-**This is a reference specification and a set of theorems. No kernel on any real chip has
+## The goal
+
+An open alternative to CUDA: PyTorch code that runs unchanged on chips from any maker, with answers that carry a proof. No one owns it, and anyone can use it.
+
+We build it from the bottom up, and each stage has to work before the next one starts.
+
+| Stage | What we build | Done when | Status |
+|---|---|---|---|
+| 1. Arithmetic | An accumulator proved never to be wrong without saying so | Proof, Verilog and measured area are public | in progress |
+| 2. Matrix unit | Many accumulators working as one unit | A matrix product runs in simulation, then on an FPGA | planned |
+| 3. Software | A connection from PyTorch to the unit, through an existing open compiler | A small language model runs with its code unchanged | planned |
+| 4. Many chips | The same connection for NVIDIA and AMD | One program, several chips, each answer with its certificate | planned |
+| 5. Community | Chips and operations added by others | Someone outside the project adds one | planned |
+
+Left in stage 1: the circuit theorem for many blocks, checking the bf16 Verilog, and synthesis to measure area.
+
+Free to use, modify and build on, including commercially. Please keep the notice and cite this project. If you want to work on a stage, or think one is wrong, open an issue on GitHub.
+
+## Where this repository stands
+
+**So far this is a reference specification, a set of theorems and a circuit for one block, written in Lean. No kernel on any real chip has
 been certified with it.**
 
 ## What is proved
