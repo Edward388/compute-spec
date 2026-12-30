@@ -17,3 +17,7 @@
 'KC.certify_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
 'KC.flags_never_wrong' depends on axioms: [propext, Classical.choice, Quot.sound]
 'KC.blocks_never_wrong' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KC.run_never_wrong' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KC.Hw.block_never_wrong' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KC.Hw.block_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KC.Hw.prod_val' depends on axioms: [propext, Classical.choice, Quot.sound]

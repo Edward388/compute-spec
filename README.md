@@ -34,6 +34,24 @@ A unit aligns its terms to the largest one, keeps `w` bits, cuts toward zero and
 | `KC.register_fits` | Sign and carries are not in `w`: the sum of `n` cut terms is at most `n * 2^w` steps, so a register needs about `log2 n` carry bits and a sign bit more. |
 | `KC.flags_never_wrong` | If software answers only when its whole error interval rounds to one number, every answer it gives is the rounded exact sum. |
 | `KC.blocks_never_wrong` | The same for many blocks added exactly. |
+| `KC.run_never_wrong` | The same for block after block into an accumulator that is itself cut, when two running bounds, one per direction, are kept next to it. About the arithmetic, not about a circuit. |
+
+### A circuit for one block (`KC/Circuit.lean`)
+
+The circuit is defined from adders, shifters, comparators and multiplexers with stated bit widths.
+
+| Theorem | Statement |
+|---|---|
+| `KC.Hw.block_never_wrong` | One block of products: the circuit's sum is the exact sum of the cut products, its two flags are raised whenever the assumption of `flags_never_wrong` needs them, so an answer that is given is the rounded exact sum. Any format, window and block size that fits the stated widths. |
+| `KC.Hw.block_exact` | If the window covers all exponents, the circuit's output is the exact sum. |
+| `KC.Hw.prod_val` | The multiplier in front of it is exact. |
+
+**The circuit proof covers one block.** Taking over an earlier sum, moving the scale and passing the flag on
+from block to block are not covered by a circuit theorem yet.
+
+`Emit.lean` prints the same definition as Verilog. **The printing is not proved.** It was checked by comparing the
+Lean definition with the simulated Verilog on every input of four small configurations: `check/compare.sh`,
+results in `check/RESULTS.txt`. The Verilog for bf16 and FP8 sizes has not been checked.
 
 The width of the full range is not ours: O. Desrentes, B. Dupont de Dinechin and F. de Dinechin, "Exact Fused
 Dot Product Add Operators", ARITH 2023, [doi:10.1109/ARITH58626.2023.00016](https://doi.org/10.1109/ARITH58626.2023.00016),
@@ -63,8 +81,10 @@ about this kind of test, not a claim to the idea.
   software sees only the sum, the scale and one flag. A unit that reports more is not covered by the lower bound.
 - **`flags_never_wrong`:** the flags are assumed to be raised whenever something was lost from a positive or
   a negative term, the grid and the number of terms are known, the sum of cut terms is exact, the output
-  rounding is monotone, and the interval is computed exactly. That a circuit raises its flags this way is
-  an assumption here; no circuit has been proved to do so yet.
+  rounding is monotone, and the interval is computed exactly. `KC.Hw.flags_ok` proves
+  that the circuit in `KC/Circuit.lean` raises its flags this way, for one block.
+- **The circuit:** `natOps` is taken to say what the gates do, and inputs are taken to fit their widths. Timing, resets
+  and physical faults are outside the model.
 - NaN, infinity and signed zero are not modelled.
 
 ## Build

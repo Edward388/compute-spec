@@ -1,0 +1,11 @@
+December 30, 2026. Lean 4.36.0, Icarus Verilog 13.0 (devel) (0_8-6897-g58dcf39db-dirty).
+Lean circuit against the Verilog printed from it, all inputs. n products, p significand bits, x exponent bits, w window, c carry bits.
+n p x w c   compared   expected   mismatches   inputs with a flag   result
+2 2 2 6 1    1048576    1048576            0                59040   PASS
+3 2 1 4 2   16777216   16777216            0              4064256   PASS
+3 2 1 5 2   16777216   16777216            0               794880   PASS
+3 2 1 6 2   16777216   16777216            0                    0   PASS   (w=6 covers the full range: no flag, as block_exact says)
+One bit broken on purpose, to test the comparison itself:
+2 2 2 6 1    1048576    1048576        40032                59040   FAIL, as it should
+3 2 1 4 2   16777216   16777216      4611904              4064256   FAIL, as it should
+Not checked: bf16 and FP8 sizes.
