@@ -258,6 +258,19 @@ Stage 2, first step. Operands move, sums stay: cell `(i, j)` adds up entry `(i, 
 What the theorems take as given is how the tile is driven: the mark "last step" comes with the last step of each matrix, for all `S` columns in turn, and not before. Pauses are not counted; in a clock that is not valid the circuit itself puts zeros in. More than 131,072 steps (2^20 products) turn on "not sure".
 In Lean the loop register of a cell is one value; how the printed Verilog spreads it over its pipeline registers is compared by simulation, not proved.
 
+### The tile with one output circuit (`KC/Whole.lean`)
+
+All `R C S` results of a matrix are read by one output circuit, one per clock. The number of steps travels through registers and arrives together with its sum; sum, number of steps, warning, result number and matrix number are read from one register in one clock.
+
+| Theorem | Statement |
+|---|---|
+| `KC.Hw.unit_right` | **Every answer given without "not sure" is the exact sum of the valid products of its own row, column, turn and matrix, rounded once to bf16.** Nothing is assumed about the marks or the valid bits: the two assumptions of `tile_right`, about the marks and about reading at different times, are gone. |
+| `KC.Hw.room_enough` | Whoever waits for the signal `room` before a last step, and marks whole steps, never sets the warning. |
+| `KC.Hw.empty_is_zero` | A matrix without a single valid step gives exactly 0, and says so with certainty. |
+
+If the next matrix ends before all results have been read, or a mark is in the wrong place, the warning comes on and stays until a reset: every answer from then on is "not sure". Its result number `n` and matrix number `q` (modulo 256) tell from where to compute again.
+Left as assumptions: at least one pipeline stage; one clock of reset after power-on, and `F` clocks of waiting, `F` at least rows + columns + stages (the circuit counts them itself); the inputs are 16-bit bf16 patterns. The theorem is about the circuit in Lean; the printed Verilog is compared with it by simulation (`stage2/unit_test.sh`). **There is no circuit yet that computes "not sure" results again.**
+
 ### The last step: from the register to a bf16 number (`KC/Out.lean`, `KC/OutProof.lean`, `KC/OutUnit.lean`)
 
 This circuit builds the interval, rounds both ends, and prints a bf16 number with one more bit, "not sure".

@@ -22,9 +22,9 @@ if r.returncode: bad.append("not plain logic: "+(r.stdout+r.stderr).strip()[-90:
 head=re.search(rf"module {top}\s*\((.*?)\);",code,re.S)[1]
 P=[(m[1],int(m[2] or 0)+1,m[3]) for m in re.finditer(r"(input|output)(?:\s+(?:reg|wire))?(?:\s*\[(\d+):0\])?\s+(\w+)",head)]
 I=[(n,w) for k,w,n in P if k=="input" and n not in("clk","rst")]; O=[(n,w) for k,w,n in P if k=="output"]; C=any(n=="clk" for _,_,n in P); R=any(n=="rst" for _,_,n in P); N=200; random.seed(1)
-tb="module tb;\n reg clk=0,rst=1; integer k,bad=0,seen=0;\n"+"".join(f" reg [{w-1}:0] {n}=0;\n" for n,w in I)+"".join(f" wire [{w-1}:0] {n};\n" for n,w in O)
-tb+=f" {top} d("+",".join(f".{n}({n})" for _,_,n in P)+");\n task put; begin "+"".join(f"{n}={{{','.join(['$random']*((w+31)//32))}}}; " if not n.endswith("sel") else f"{n}=k; " for n,w in I)+"end endtask\n"
-tb+=" initial begin\n  for(k=0;k<40;k=k+1) begin put; #1 clk=1; #1 clk=0; end rst=0;\n"+f"  for(k=0;k<{N};k=k+1) begin put; #1 clk=1; #1 clk=0; #1 seen=seen+1; if(^{{{','.join(n for n,_ in O)}}}===1'bx) bad=bad+1; end\n  $display(\"RUN %0d %0d\",seen,bad); $finish; end\nendmodule\n"
+tb="module tb;\n reg clk=0,rst=1; integer nox_k,nox_bad=0,nox_seen=0;\n"+"".join(f" reg [{w-1}:0] {n}=0;\n" for n,w in I)+"".join(f" wire [{w-1}:0] {n};\n" for n,w in O)
+tb+=f" {top} d("+",".join(f".{n}({n})" for _,_,n in P)+");\n task put; begin "+"".join(f"{n}={{{','.join(['$random']*((w+31)//32))}}}; " if not n.endswith("sel") else f"{n}=nox_k; " for n,w in I)+"end endtask\n"
+tb+=" initial begin\n  for(nox_k=0;nox_k<40;nox_k=nox_k+1) begin put; #1 clk=1; #1 clk=0; end rst=0;\n"+f"  for(nox_k=0;nox_k<{N};nox_k=nox_k+1) begin put; #1 clk=1; #1 clk=0; #1 nox_seen=nox_seen+1; if(^{{{','.join(n for n,_ in O)}}}===1'bx) nox_bad=nox_bad+1; end\n  $display(\"RUN %0d %0d\",nox_seen,nox_bad); $finish; end\nendmodule\n"
 open("tb.v","w").write(tb); q=subprocess.run("iverilog -g2012 -o s tb.v "+f+" && vvp s",shell=True,capture_output=True,text=True); m=re.search(r"RUN (\d+) (\d+)",q.stdout)
 if not m or int(m[1])!=N: bad.append("did not run: "+q.stderr.strip()[-90:].replace("\n"," "))
 elif int(m[2]): bad.append("x while running")

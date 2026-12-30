@@ -7,6 +7,7 @@ import KC.Grid
 import KC.Cell
 import KC.Tile
 import KC.Restart
+import KC.Whole
 import KC.Check
 import KC.Unit
 
@@ -436,6 +437,74 @@ partial def gridLines (R C S n p x w c ew J start limit : Nat) : IO Unit := do
       ⟨fun k => cq[k]!, fun k => ch[k]!⟩ dn' fl'
   go ⟨fun _ _ => (0, false), fun _ _ => 0, fun _ _ => heldStart init⟩ (fun _ _ => (0, false)) (fun _ _ => 0) (heldStart 0) 0 0
 
+/-- The registers around the tile of KC/Whole.lean (`unitStep`): line of the numbers of steps, `ctlStep`, output register, output circuit (module `answer`). `R C S` results, one per clock. -/
+def wholeV (R C S n p x w ew limit : Nat) : String :=
+  let b := n * (p + x)
+  let sb := 3 + w + ew
+  let tb := Nat.log2 (limit + 1) + 1
+  let N := R * C * S
+  let kb := Nat.log2 (2 * S + N) + 1
+  let nb := max 1 (Nat.log2 (N - 1) + 1)
+  let pb := Nat.log2 S + 1
+  let all := (List.range R).flatMap fun i => (List.range C).map fun j => (i, j)
+  let D := R + C - 1
+  let pick := fun (wd : Nat) (src : Nat → Nat → Nat → String) => " |\n    ".intercalate (all.flatMap fun (i, j) => (List.range S).map fun s => s!"(\{{wd}\{at_{(i * C + j) * S + s}}} & {src i j s})")
+  s!"// Printed by Emit.lean: unitStep (KC/Whole.lean), {R} x {C} cells, {S} stages, limit {limit}\nmodule whole(\n  input clk, input rst, input valid, input last,\n" ++
+    String.join ((List.range R).map (fun i => s!"  input [{b-1}:0] wa{i},\n") ++ (List.range C).map (fun j => s!"  input [{b-1}:0] wb{j},\n")) ++
+    s!"  output ready, output room, output reg o_v, output reg o_bad, output reg [7:0] o_q, output reg [{nb-1}:0] o_n, output reg [{tb-1}:0] o_T, output reg [{sb-1}:0] o_r, output [16:0] ans,\n" ++
+    s!"  output reg [{pb-1}:0] ph, output reg [{kb-1}:0] cnt, output reg bad, output reg [7:0] q, output [{D*S*tb-1}:0] line);\n" ++
+    String.join (all.map fun (i, j) => s!"  wire [{sb-1}:0] r{i}_{j}; wire [{S*sb-1}:0] h{i}_{j};\n") ++ s!"  wire [{tb-1}:0] now; wire [{S*tb-1}:0] count; wire [{R*C-1}:0] done;\n  tile t(.clk(clk), .rst(rst), .valid(valid), .last(last), " ++
+    String.join ((List.range R).map (fun i => s!".wa{i}(wa{i}), ") ++ (List.range C).map (fun j => s!".wb{j}(wb{j}), ") ++ all.map fun (i, j) => s!".r{i}_{j}(r{i}_{j}), .h{i}_{j}(h{i}_{j}), ") ++
+    ".now(now), .count(count), .done(done), .ready(ready));\n" ++
+    String.join ((List.range D).map fun k => s!"  reg [{S*tb-1}:0] hc{k}; always @(posedge clk) hc{k} <= ready ? {if k == 0 then "count" else s!"hc{k-1}"} : {S*tb}'d0;\n") ++
+    "  assign line = {" ++ ", ".intercalate ((List.range D).reverse.map fun k => s!"hc{k}") ++ "};\n" ++
+    s!"  wire idle = (cnt == {kb}'d0); assign room = idle & ready;\n  wire wrong = idle ? (last & (ph != {pb}'d0)) : (cnt < {kb}'d{S}) ? ~last : last;\n" ++
+    s!"  always @(posedge clk) ph <= (~ready | (ph == {pb}'d{S-1})) ? {pb}'d0 : ph + {pb}'d1;\n" ++
+    s!"  always @(posedge clk) cnt <= ~ready ? {kb}'d0 : idle ? \{{kb-1}'d0, last} : (cnt == {kb}'d{2*S+N-1}) ? {kb}'d0 : cnt + {kb}'d1;\n" ++
+    "  always @(posedge clk) bad <= ready & (bad | wrong);\n  always @(posedge clk) q <= ~ready ? 8'd0 : (idle & last) ? q + 8'd1 : q;\n" ++
+    s!"  wire scan = (cnt >= {kb}'d{2*S}); wire [{kb-1}:0] n_ = scan ? cnt - {kb}'d{2*S} : {kb}'d0;\n" ++
+    String.join ((List.range N).map fun k => s!"  wire at_{k} = (n_ == {kb}'d{k});\n") ++
+    s!"  always @(posedge clk) o_r <= {pick sb fun i j s => s!"h{i}_{j}[{(s+1)*sb-1}:{s*sb}]"};\n  always @(posedge clk) o_T <= {pick tb fun i j s => s!"hc{i+j}[{(s+1)*tb-1}:{s*tb}]"};\n" ++
+    s!"  always @(posedge clk) o_n <= n_[{nb-1}:0];\n  always @(posedge clk) o_bad <= bad;\n  always @(posedge clk) o_q <= q;\n  always @(posedge clk) o_v <= ready & scan;\n" ++
+    s!"  wire [20:0] T_ = \{{21-tb}'d0, o_T};\n  answer a(.rs(o_r[{sb-1}]), .rm(o_r[{sb-2}:{ew+2}]), .re(o_r[{ew+1}:2]), .rf(o_r[1]), .K((T_ << 3) + (T_ << 1)), .rp(o_r[0] | (o_T > {tb}'d{limit}) | o_bad), .out(ans));\nendmodule\n"
+
+/-- The registers of KC/Whole.lean around the tile, by Lean. One line per clock: the words of the wires, then the line that `tilelines` prints for the same clock.
+Answer, all as they stand after the clock: ready room v bad q n T r ans ph cnt bad q line. -/
+partial def wholeLines (R C S w ew limit : Nat) : IO Unit := do
+  let h ← IO.getStdin
+  let out ← IO.getStdout
+  let hex := fun (l : String) => l.foldl (fun a ch => a * 16 + (if ch.isDigit then ch.toNat - 48 else ch.toNat - 87)) 0
+  let sb := 3 + w + ew
+  let tb := Nat.log2 (limit + 1) + 1
+  let D := R + C - 1
+  let str := fun (v : Nat) => String.ofList (Nat.toDigits 16 v)
+  let rec go (held : Array Nat) (count fl : Nat) (hc : Array Nat) (c : Ctl) : IO Unit := do
+    let l ← h.getLine
+    if l.isEmpty then return
+    let z := ((l.trimAscii.toString.splitOn " ").map hex).toArray
+    let rst := z[0]! == 1
+    let on := !rst && fl == 0
+    let fl' := if rst then R + C + S else fl - 1
+    let n := c.cnt - 2 * S
+    let i := n / (C * S)
+    let j := n / S % C
+    let r := held[i * C + j]! / 2 ^ (n % S * sb) % 2 ^ sb
+    let T := hc[i + j]! / 2 ^ (n % S * tb) % 2 ^ tb
+    let v := on && decide (2 * S ≤ c.cnt)
+    let hc' := (Array.range D).map fun k => if on then lineStep count (fun k => hc[k]!) k else 0
+    let c' := if on then ctlStep S (R * (C * S)) (z[2]! == 1) c else ctlStart
+    let rp := or1 natOps (or1 natOps (r % 2) (natOps.lt limit T)) (if c.bad then 1 else 0)
+    let g := outputFull natOps w ew 21 8 8 6 5 3971 fun s => if s = "rp" then rp else regIn (⟨r / 2 ^ (sb - 1), r / 2 ^ (ew + 2) % 2 ^ w, r / 4 % 2 ^ ew, r / 2 % 2⟩ : Acc Nat) (fun _ => T * 10) s
+    let ans := match g with
+      | [s, e, f, u] => ((s * 256 + e) * 128 + f) * 2 + u
+      | _ => 0
+    let b := fun (x : Bool) => if x then "1" else "0"
+    let rdy := !rst && fl' == 0
+    out.putStrLn (" ".intercalate [b rdy, b (rdy && c'.cnt == 0), b v, b c.bad, str c.q, str n, str T, str r, str ans, str c'.ph, str c'.cnt, b c'.bad, str c'.q, str ((List.range D).foldl (fun a k => a + hc'[k]! * 2 ^ (k * (S * tb))) 0)])
+    let base := 3 + R + C
+    go ((Array.range (R * C)).map fun k => z[base + 2 * k + 1]!) z[base + 2 * (R * C) + 1]! fl' hc' c'
+  go (Array.replicate (R * C) 0) 0 0 (Array.replicate D 0) ctlStart
+
 def main (args : List String) : IO Unit := do
   match args with
   | "verilog" :: name :: rest => match rest.map String.toNat! with
@@ -483,6 +552,12 @@ def main (args : List String) : IO Unit := do
   | "tile" :: rest => match rest.map String.toNat! with
     | [R, C, S, n, p, x, w, ew, limit] => IO.print (stepsV S limit ++ gridV "grid" R C S n p x w ew ++ tileV R C S n p x w ew limit)
     | _ => throw (IO.userError "usage: emit tile R C S n p x w ew limit")
+  | "whole" :: rest => match rest.map String.toNat! with
+    | [R, C, S, n, p, x, w, ew, limit] => IO.print (stepsV S limit ++ gridV "grid" R C S n p x w ew ++ tileV R C S n p x w ew limit ++ outV false "upx" "answer" w ew 21 8 8 6 5 3971 ++ wholeV R C S n p x w ew limit)
+    | _ => throw (IO.userError "usage: emit whole R C S n p x w ew limit")
+  | "wholelines" :: rest => match rest.map String.toNat! with
+    | [R, C, S, w, ew, limit] => wholeLines R C S w ew limit
+    | _ => throw (IO.userError "usage: emit wholelines R C S w ew limit < wires and tilelines")
   | "tilelines" :: rest => match rest.map String.toNat! with
     | [R, C, S, n, p, x, w, c, ew, J, start, limit] => gridLines R C S n p x w c ew J start limit
     | _ => throw (IO.userError "usage: emit tilelines R C S n p x w c ew J start limit < inputs")
