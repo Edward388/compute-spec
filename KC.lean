@@ -13,3 +13,6 @@ import KC.Bound
 import KC.Order
 import KC.Safe
 import KC.Safe64
+import KC.Peak
+import KC.Passes
+import KC.Up

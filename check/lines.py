@@ -19,6 +19,10 @@ for l in body(r).split("\n"):
 assert order==[n for _,n,_ in gl],"different wires"
 tail=lambda t:[l for l in body(t).split("\n") if re.match(r"  (wire \[\d+:0\] q\d+|assign)",l)]
 assert tail(g)==tail(r) and tail(g),"outputs differ"
+# no line may be left out: whatever is neither a value line nor an output line stops the comparison
+val={"g":r"  wire \[\d+:0\] t\d+ = .*;","r":r"  wire (?:\[\d+:0\] )?t\d+(_\w+)? = .*;"}
+for k,t in(("g",g),("r",r)):
+    left=[l for l in body(t).split("\n") if l.strip() not in("","endmodule") and not re.fullmatch(val[k],l) and l not in tail(t)]; assert not left,("line not covered",left[:2])
 forms={}
 for w,n,e in gl:
     w=int(w)+1; b="\n".join(gold[n]); ops=re.findall(rf"^  wire \[(\d+):0\] {n}_(\d+) = (.*);$",b,re.M); ops=[(int(a)+1,v) for a,i,v in ops]
@@ -38,4 +42,5 @@ for i,((ws,w,G,B),ns) in enumerate(forms.items()):
     if ty=="mul":
         t=sum(ws); assert len(ws)==2
         open(f"{d}/{i:03d}_mul.tb","w").write(f"module m; reg [{t}:0] k; wire [{w-1}:0] a,b; integer n=0,bad=0; gold u(.A0(k[{ws[0]-1}:0]),.A1(k[{t-1}:{ws[0]}]),.Z(a)); gate v(.A0(k[{ws[0]-1}:0]),.A1(k[{t-1}:{ws[0]}]),.Z(b)); initial begin for(k=0;k<{1<<t};k=k+1) begin #1 n=n+1; if(a!==b) bad=bad+1; end $display(\"compared %0d / expected {1<<t} / mismatches %0d\",n,bad); $finish; end endmodule\n")
-print(f"lines {len(gl)} forms {len(forms)}")
+assert sum(map(len,forms.values()))==len(gl)
+print(f"lines {len(gl)} of {len(gl)}, bits {sum(int(w)+1 for w,_,_ in gl)}, output lines {len(tail(g))}, forms {len(forms)}")

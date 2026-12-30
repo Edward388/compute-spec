@@ -135,6 +135,21 @@ overflows or underflows, and that at most 83,883 roundings follow each other in 
 (There were no subnormal inputs in the models we measured.) Any larger `H` is safe too.
 Not proved: that a given program follows these steps, and that it computes the interval itself without rounding errors. How `H` changes the undecided rate is in `synth/RESULTS.md`.
 
+### Towards version 1.1: no number `H` needed, and computing again always ends (`KC/Peak.lean`, `KC/Up.lean`, `KC/Passes.lean`)
+
+Not part of version 1.0. Proved for circuits defined in Lean; their Verilog has not been compared or synthesized yet, and version 1.0 stays the recommended unit until it has.
+
+| Theorem | Statement |
+|---|---|
+| `KC.Hw.never_wrong_peak` | The unit of version 1.0 with one more exponent in the register, the largest scale used so far. Software takes the error to be 0 if the flag is 0 and `T * (n + 2)` steps of that scale if it is 1. Every answer it gives is the rounded exact sum. Nothing has to be supplied from outside. |
+| `KC.Hw.never_wrong_up` | The same for a unit whose scale only moves up. The exponent in the register is then the largest scale itself, so no second exponent is stored. |
+| `KC.Hw.bf16_sizesUp` | The conditions hold for bf16, 8 products per step, windows of 24 to 40 bits, up to 2^20 (1,048,576) products. |
+| `KC.Hw.passes_exact` | An undecided output is computed again in passes, each taking the products whose exponents are within `D` of the largest one left. If `2^D * products < 2^(w - 15)` for bf16, no pass raises the flag, after a fixed number of passes nothing is left, and the registers of the passes add up to the exact sum. |
+| `KC.Hw.bf16_passes36` | bf16, window 36, fewer than 8,192 products: `D = 8`, and 64 passes always suffice. This is the worst case; on the models we measured 3 passes were the most. |
+
+**Assumptions left.** `H` is gone for `never_wrong_peak` and `never_wrong_up`; `passes_exact` does not use it, because the flag stays off. The condition on inputs is still there for all of them: no subnormals, infinities or NaN.
+Also as before: up to 2^20 (1,048,576) products, and software computes the interval from the registers without rounding errors of its own (not proved). For the passes, choosing the products of each pass happens outside the unit.
+
 ### 8-bit formats on a fixed grid (`KC/Fixed.lean`)
 
 For E4M3 the grid can stay at the smallest product, 2^-18, and nothing is cut. Then only the number of products matters.

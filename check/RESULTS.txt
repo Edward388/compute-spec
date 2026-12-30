@@ -82,3 +82,41 @@ plain 24 1      -          7f30b5c2dc4eb1cb          DIFFERENT            0 s   
 Open: do the gates that come out of synthesis equal the Verilog that goes in? Six designs were tried; all timed out at 600 s, so this is not yet known. Two deliberately broken circuits were caught.
 ABC cec, multipliers included: plain w=24, flag w=36 and w=38, loss w=24 with 1 stage; flag w=36 with 2 stages, flag w=38 with 3.
 In the pipelined netlists all registers except the state were read as wires, which needs the registers to stay where they were; the flow does not move them (no retiming).
+
+Recount, December 30, 2026: were all bits really compared? Found no gap; nothing above changes.
+Occasion: in a newer script, not used for anything above, a name pattern matched fewer registers than meant. So the 28 comparisons of synthesized files were counted again, and the equivalence check itself (ABC cec) was run again on all 28, with every bit paired by name:
+next register values without the flag, the flag bit, and the inputs, on the Verilog side (V) and on the reference side (r), against the number the format asks for. "no partner": bits with no bit of the same name on the other side.
+"registers": all register bits in the synthesized file as Yosys reads it, against operands + pipeline + state. "inverted seen": every output bit was inverted, one at a time, and ABC noticed.
+design   st file                    next register values        flag            inputs no partner       registers inverted seen  again
+                            Verilog  reference  expected  V  r  exp     V    r    exp              file expected
+flag 34   2 3071db37e4edff3f        45       45       45     1  1  1     446  446  446        0       590   590       46/46  no difference, 16 s
+flag 34   3 6c0bf862d8f62bac        45       45       45     1  1  1     446  446  446        0       689   689       46/46  no difference, 17 s
+flag 36   1 bda6b79a9f691ae7        47       47       47     1  1  1     448  448  448        0       320   320       48/48  no difference, 18 s
+flag 36   2 9757b41be17f10f7        47       47       47     1  1  1     448  448  448        0       594   594       48/48  no difference, 18 s
+flag 36   3 206fb660a6af7beb        47       47       47     1  1  1     448  448  448        0       697   697       48/48  no difference, 17 s
+flag 38   1 415015a53f989824        49       49       49     1  1  1     450  450  450        0       322   322       50/50  no difference, 19 s
+flag 38   2 3026edebecbe330a        49       49       49     1  1  1     450  450  450        0       598   598       50/50  no difference, 19 s
+flag 38   3 3180293269027172        49       49       49     1  1  1     450  450  450        0       705   705       50/50  no difference, 19 s
+flag 40   1 bc4c6f8ea9290d97        51       51       51     1  1  1     452  452  452        0       324   324       52/52  no difference, 19 s
+flag 40   2 366522b15f5afe30        51       51       51     1  1  1     452  452  452        0       602   602       52/52  no difference, 20 s
+flag 40   3 5e93116002da2397        51       51       51     1  1  1     452  452  452        0       713   713       52/52  no difference, 19 s
+flag 42   2 c206eb8d7ae1a9f8        53       53       53     1  1  1     454  454  454        0       606   606       54/54  no difference, 23 s
+flag 42   3 3f7ac618044ae062        53       53       53     1  1  1     454  454  454        0       721   721       54/54  no difference, 23 s
+loss 22   2 afa2cc66b43ab1e9        69       69       69     0  0  0     469  469  469        0       474   474       69/69  no difference, 10 s
+loss 22   3 e72b70bd5773cc86        69       69       69     0  0  0     469  469  469        0       744   744       69/69  no difference, 10 s
+loss 24   1 f2b737207c3b68cf        71       71       71     0  0  0     471  471  471        0       343   343       71/71  no difference, 20 s
+loss 24   2 7580158c17ea0918        71       71       71     0  0  0     471  471  471        0       480   480       71/71  no difference, 20 s
+loss 24   3 37642ea048445fc3        71       71       71     0  0  0     471  471  471        0       745   745       71/71  no difference, 20 s
+loss 26   2 5e6f615ae50be1f9        73       73       73     0  0  0     473  473  473        0       488   488       73/73  no difference, 21 s
+loss 26   3 d3afdc24b28d3787        73       73       73     0  0  0     473  473  473        0       751   751       73/73  no difference, 22 s
+loss 28   1 1a7d69eafed1130a        75       75       75     0  0  0     475  475  475        0       347   347       75/75  no difference, 24 s
+loss 28   2 1e9233ff9596272c        75       75       75     0  0  0     475  475  475        0       494   494       75/75  no difference, 23 s
+loss 28   3 2e353bd0734f3445        75       75       75     0  0  0     475  475  475        0       761   761       75/75  no difference, 24 s
+loss 30   2 d317ea73ccdc59c8        77       77       77     0  0  0     477  477  477        0       499   499       77/77  no difference, 27 s
+loss 30   3 328d66df2c6f7960        77       77       77     0  0  0     477  477  477        0       763   763       77/77  no difference, 27 s
+plain 24  1 7f30b5c2dc4eb1cb        35       35       35     0  0  0     435  435  435        0       307   307       35/35  no difference, 7 s
+plain 24  2 e27b6e0971e01793        35       35       35     0  0  0     435  435  435        0       568   568       35/35  no difference, 7 s
+plain 24  3 80f910de4e56cc59        35       35       35     0  0  0     435  435  435        0       814   814       35/35  no difference, 8 s
+complete 28 of 28
+Four circuits broken on purpose were again reported DIFFERENT with all bits paired. With the flag left out on one side, or a register renamed, the count itself fails, as it should.
+check/equivalence.sh now ends with FAIL if the bits compared are not the expected number on both sides, or if any line of either text is not covered.

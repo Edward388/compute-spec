@@ -18,6 +18,9 @@ if [ $WAY = lines ]; then I=$(python3 $H/lines.py g.v r.v d $([ $B = broken ] &&
 else python3 $H/cut.py g.v r.v $2 $1 $B && cp g.v.mul mul.v && iverilog -g2012 -o mul.sim mul.v || { echo "RESULT FAIL"; exit 1; }
  M=$(vvp -n mul.sim | grep MUL); cp g.v.cut gc.v; cp r.v.cut rc.v; [ "$(grep -E '^  (in|out)put' gc.v)" = "$(grep -E '^  (in|out)put' rc.v)" ] || { echo "ports differ"; echo "RESULT FAIL"; exit 1; }
  yosys -q -p "read_verilog rc.v; synth -flatten -top gold; aigmap; write_aiger gold.aig" > y1 2>&1; yosys -q -p "read_verilog gc.v; synth -flatten -top gate; aigmap; write_aiger gate.aig" > y2 2>&1
+ # bits really compared, counted on both sides, against the number the formats ask for: inputs = 2n operands + registers + n products, outputs = registers
+ RB=$($EM fields $K $4 $6 | awk '{s+=$2} END{print s}'); WI=$((2*$1*(1+$2+$3)+RB+2*$1*$2)); CG=$(head -1 gate.aig | tr -d '\0' | awk '{print $3,$5}'); CR=$(head -1 gold.aig | tr -d '\0' | awk '{print $3,$5}')
+ echo "inputs and outputs compared: printed $CG, reference $CR, expected $WI $RB"; [ "$CG" = "$WI $RB" ] && [ "$CR" = "$WI $RB" ] || { echo "not all bits were compared"; echo "RESULT FAIL"; exit 1; }
  timeout $LIM yosys-abc -c "cec gold.aig gate.aig" > abc.log 2>&1; rc=$?; if [ $rc = 124 ]; then R=TIMEOUT; elif grep -q "NOT EQUIVALENT" abc.log; then R=DIFFERENT; elif grep -q "are equivalent" abc.log; then R=NO_DIFFERING_INPUT; else R=UNDECIDED; fi
  echo "$M | rest: $R"; echo "$M" | awk '{exit !($3==$6 && $9==0)}' && [ $R = NO_DIFFERING_INPUT ] && echo "RESULT PASS" || echo "RESULT FAIL"; fi
 rm -r $T
