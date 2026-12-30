@@ -18,7 +18,18 @@ We build it from the bottom up, and each stage has to work before the next one s
 
 Left in stage 1: the circuit theorem for many blocks, checking the bf16 Verilog, and synthesis to measure area.
 
-Free to use, modify and build on, including commercially. Please keep the notice and cite this project. If you want to work on a stage, or think one is wrong, open an issue on GitHub.
+## Open to everyone
+
+This project is not run for profit. It is pure research: we want to know what a machine must do for its answers to be trusted, and to share whatever we find.
+
+- **Everything is open source.** Proofs, circuits, code, measurements and mistakes are all published.
+- **No monopoly.** We hold no patents on this work and do not plan to file any. No one, including us, should be able to lock others in.
+- **Use it for anything.** Study it, change it, build on it, sell what you build. Please keep the notice and cite this project.
+- **Work with us.** Students, researchers, engineers and companies are all welcome. No affiliation or degree is needed. Take a stage, add a chip, check a proof, or tell us where we are wrong.
+
+To start, open an issue on [GitHub](https://github.com/Edward388/compute-spec). See `CONTRIBUTING.md`.
+
+Related patents held by others exist, and our license does not grant rights under them.
 
 ## Where this repository stands
 
@@ -130,3 +141,9 @@ Apache License 2.0, see `LICENSE` and `NOTICE`. To cite, see `CITATION.cff`.
 
 We hold no patents on this work and do not plan to file any. Related patents held by others exist; this license does not grant rights under them.
 Known to us: A. A. Jorgensen, US 9,817,662, US 10,540,143, US 11,023,230 and US 11,797,300. This list may be incomplete.
+
+## Contributors
+
+- Yoonsu Lee
+
+Names are added here when a contribution is merged.
