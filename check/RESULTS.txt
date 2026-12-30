@@ -79,6 +79,6 @@ flag  36 1      -          bda6b79a9f691ae7          DIFFERENT            0 s   
 flag  38 3      .33,.62    3180293269027172          DIFFERENT            0 s   one bit broken on purpose, as it should
 loss  24 3      .2,.46     37642ea048445fc3          DIFFERENT            0 s   one bit broken on purpose, as it should
 plain 24 1      -          7f30b5c2dc4eb1cb          DIFFERENT            0 s   one bit broken on purpose, as it should
-Open: the gates that come out of synthesis against the Verilog that goes in. Tried with ABC cec, multipliers included, for six netlists (plain w=24, flag w=36 and w=38, loss w=24 with 1 stage;
-flag w=36 with 2 stages, flag w=38 with 3): all six TIMEOUT after 600 s, no result. Two netlists with one gate changed on purpose were reported DIFFERENT.
+Open: do the gates that come out of synthesis equal the Verilog that goes in? Six designs were tried; all timed out at 600 s, so this is not yet known. Two deliberately broken circuits were caught.
+ABC cec, multipliers included: plain w=24, flag w=36 and w=38, loss w=24 with 1 stage; flag w=36 with 2 stages, flag w=38 with 3.
 In the pipelined netlists all registers except the state were read as wires, which needs the registers to stay where they were; the flow does not move them (no retiming).
