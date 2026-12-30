@@ -22,3 +22,7 @@ import KC.OutUnit
 import KC.Subnormal
 import KC.Full
 import KC.Check
+import KC.Grid
+import KC.Cell
+import KC.Tile
+import KC.Restart

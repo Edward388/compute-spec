@@ -3,6 +3,10 @@ import KC.Up
 import KC.Out
 import KC.Subnormal
 import KC.Full
+import KC.Grid
+import KC.Cell
+import KC.Tile
+import KC.Restart
 import KC.Check
 import KC.Unit
 
@@ -318,6 +322,120 @@ partial def outLines (k : String) (w ew kb q x cb J off : Nat) : IO Unit := do
     go
   go
 
+/-! The grid of KC/Grid.lean with the cells of KC/Cell.lean. Operands of a row or a column travel as one word of `n` stored numbers, number 0 lowest, each as sign, exponent, fraction from the top.
+The word of a row has one bit more on top: the mark of the last step of a matrix. -/
+
+/-- The wrapper: what `gridStep` connects. Every cell is one module `pe` (stage2/pipe.py) which holds its operand registers and shows them. -/
+def gridV (name : String) (R C S n p x w ew : Nat) : String :=
+  let b := n * (p + x)
+  let sb := 3 + w + ew
+  let cell := fun (i, j) =>
+    let l := if j == 0 then s!"ia{i}" else s!"a{i}_{j-1}"
+    let u := if i == 0 then s!"ib{j}" else s!"b{i-1}_{j}"
+    let pins := (List.range n).flatMap fun k => [("a", l, s!"a{i}_{j}"), ("b", u, s!"b{i}_{j}")].flatMap fun (z, src, dst) =>
+      let q := k * (p + x)
+      [("m", q + p - 2, q), ("e", q + p - 1 + x - 1, q + p - 1), ("s", q + p + x - 1, q + p + x - 1)].flatMap fun (f, hi, lo) =>
+        [s!".i_{z}{f}{k}({src}[{hi}:{lo}])", s!".o_{z}{f}{k}({dst}[{hi}:{lo}])"]
+    s!"  wire [{b}:0] a{i}_{j}; wire [{b-1}:0] b{i}_{j};\n  pe c{i}_{j}(.clk(clk), .rst(rst), .i_last({l}[{b}]), .o_last(a{i}_{j}[{b}]), " ++ ", ".intercalate pins ++
+      s!", .rs(r{i}_{j}[{sb-1}]), .rm(r{i}_{j}[{sb-2}:{ew+2}]), .re(r{i}_{j}[{ew+1}:2]), .rf(r{i}_{j}[1]), .rp(r{i}_{j}[0]), .held(h{i}_{j}));\n"
+  let all := (List.range R).flatMap fun i => (List.range C).map fun j => (i, j)
+  s!"// Printed by Emit.lean: gridStep (KC/Grid.lean) with heldStep (KC/Cell.lean), {R} x {C} cells, {S} stages, {n} products each\nmodule {name}(\n  input clk, input rst,\n" ++
+    ",\n".intercalate ((List.range R).map (fun i => s!"  input [{b}:0] ia{i}") ++ (List.range C).map (fun j => s!"  input [{b-1}:0] ib{j}") ++
+      all.flatMap fun (i, j) => [s!"  output [{sb-1}:0] r{i}_{j}", s!"  output [{S*sb-1}:0] h{i}_{j}"]) ++ ");\n" ++
+    String.join (all.map cell) ++ "endmodule\n"
+
+/-- The step counters of KC/Tile.lean: `S` numbers in turn, and the ones handed over (place 0 lowest). -/
+def stepsV (S limit : Nat) : String :=
+  let b := Nat.log2 (limit + 1) + 1
+  let zero := s!"{b}'d0"
+  let head := s!"// Printed by Emit.lean: counters (KC/Tile.lean), {S} in turn, limit {limit}\nmodule steps(input clk, input rst, input valid, input last, output [{b-1}:0] now, output [{S*b-1}:0] held);\n"
+  let q := (List.range S).map fun k => s!"  reg [{b-1}:0] c{k};" ++ (if k == 0 then "" else s!" reg m{k};") ++ s!" reg [{b-1}:0] h{k};\n"
+  let next := s!"  wire [{b-1}:0] up = (valid & (c0 <= {b}'d{limit})) ? c0 + {b}'d1 : c0;\n"
+  let arr := if S == 1 then ("up", "last") else ("c1", "m1")
+  let mid := (List.range S).filterMap fun k => if k == 0 then none else
+    let (v, m) := if k + 1 == S then ("up", "last") else (s!"c{k+1}", s!"m{k+1}")
+    some s!"  always @(posedge clk) c{k} <= rst ? {zero} : {v};\n  always @(posedge clk) m{k} <= rst ? 1'd0 : {m};\n"
+  let hs := (List.range S).map fun k => s!"  always @(posedge clk) h{k} <= rst ? {zero} : {arr.2} ? {if k + 1 == S then arr.1 else s!"h{k+1}"} : h{k};\n"
+  head ++ String.join q ++ next ++ s!"  always @(posedge clk) c0 <= (rst | {arr.2}) ? {zero} : {arr.1};\n" ++ String.join mid ++ String.join hs ++
+    "  assign now = c0;\n  assign held = {" ++ ", ".intercalate ((List.range S).reverse.map fun k => s!"h{k}") ++ "};\nendmodule\n"
+
+/-- The tile of KC/Restart.lean (`tileStep`, `done`): reset counter, gate, delays, step counters, line of marks, grid. All words of one clock come together; what stands on them in a clock that is not valid does not matter. -/
+def tileV (R C S n p x w ew limit : Nat) : String :=
+  let b := n * (p + x)
+  let sb := 3 + w + ew
+  let cb := S * (Nat.log2 (limit + 1) + 1)
+  let F := R + C + S
+  let fb := Nat.log2 F + 1
+  let D := S + R + C - 1
+  let line := fun (z : String) (i wd : Nat) (src : String) =>
+    s!"  wire [{wd-1}:0] {z}{i}_0 = {src};\n" ++ String.join ((List.range i).map fun k => s!"  reg [{wd-1}:0] {z}{i}_{k+1}; always @(posedge clk) {z}{i}_{k+1} <= {z}{i}_{k};\n")
+  let rows := (List.range R).map fun i => line "a" i (b + 1) (s!"\{on_last, wa{i} & " ++ s!"\{{b}\{on}}}")
+  let cols := (List.range C).map fun j => line "b" j b (s!"wb{j} & " ++ s!"\{{b}\{on}}")
+  let all := (List.range R).flatMap fun i => (List.range C).map fun j => (i, j)
+  let outs := all.flatMap fun (i, j) => [(s!"r{i}_{j}", sb), (s!"h{i}_{j}", S * sb)]
+  s!"// Printed by Emit.lean: tile16 (KC/Tile.lean), {R} x {C} cells, {S} stages, {n} products each, limit {limit}\nmodule tile(\n  input clk, input rst, input valid, input last,\n" ++
+    ",\n".intercalate ((List.range R).map (fun i => s!"  input [{b-1}:0] wa{i}") ++ (List.range C).map (fun j => s!"  input [{b-1}:0] wb{j}") ++
+      outs.map (fun (s, k) => s!"  output [{k-1}:0] {s}") ++ [s!"  output [{cb/S-1}:0] now", s!"  output [{cb-1}:0] count", s!"  output [{R*C-1}:0] done", "  output ready"]) ++ ");\n" ++
+    s!"  reg [{fb-1}:0] fl; always @(posedge clk) fl <= rst ? {fb}'d{F} : (fl == {fb}'d0) ? {fb}'d0 : fl - {fb}'d1;\n  assign ready = ~rst & (fl == {fb}'d0); wire off = ~ready;\n" ++
+    s!"  wire on = valid & ready; wire on_last = last & ready;\n  reg [{D-1}:0] dn; always @(posedge clk) dn <= \{dn[{D-2}:0], on_last};\n  assign done = \{" ++
+    ", ".intercalate (all.reverse.map fun (i, j) => s!"dn[{S+i+j}]") ++ s!"} & \{{R*C}\{ready}};\n" ++ String.join rows ++ String.join cols ++
+    "  steps t(.clk(clk), .rst(off), .valid(on), .last(on_last), .now(now), .held(count));\n  grid g(.clk(clk), .rst(off), " ++
+    ", ".intercalate ((List.range R).map (fun i => s!".ia{i}(a{i}_{i})") ++ (List.range C).map (fun j => s!".ib{j}(b{j}_{j})") ++ outs.map fun (s, _) => s!".{s}({s})") ++ ");\nendmodule\n"
+
+instance : Inhabited (Acc Nat) := ⟨⟨0, 0, 0, 0⟩⟩
+
+/-- The tile computed by Lean, clock by clock. One line of hexadecimal words per clock: reset valid last wa0 .. wb0 .. ; in a clock with reset nothing comes in.
+Answer: for every cell place 0 of the loop and the second register, then place 0 of the counters, the numbers handed over, `done` (cell 0 0 lowest) and `ready`; place 0 lowest. -/
+partial def gridLines (R C S n p x w c ew J start limit : Nat) : IO Unit := do
+  let h ← IO.getStdin
+  let out ← IO.getStdout
+  let hex := fun (l : String) => l.foldl (fun a ch => a * 16 + (if ch.isDigit then ch.toNat - 48 else ch.toNat - 87)) 0
+  let init : Acc Nat × Nat := (⟨0, 0, start, 0⟩, 0)
+  let cb := Nat.log2 (limit + 1) + 1
+  let f : Acc Nat × Nat → Nat → Nat → Acc Nat × Nat := fun r u v =>
+    fullStep natOps p x w c ew (J + 1) J r fun i : Fin n =>
+      let rd := fun (q : Nat) => let z := q / 2 ^ (i.val * (p + x)); (z / 2 ^ (p + x - 1) % 2, z / 2 ^ (p - 1) % 2 ^ x, z % 2 ^ (p - 1))
+      (rd u, rd v)
+  let pack := fun (y : Acc Nat × Nat) => (((y.1.s * 2 ^ w + y.1.m) * 2 ^ ew + y.1.e) * 2 + y.1.flag) * 2 + y.2
+  let str := fun (v : Nat) => String.ofList (Nat.toDigits 16 v)
+  let rec go (g : Grid (Held (Acc Nat × Nat)) (Nat × Bool) Nat) (la : Nat → Nat → Nat × Bool) (lb : Nat → Nat → Nat) (ct : Held Nat) (dn : Nat) (fl : Nat) : IO Unit := do
+    let l ← h.getLine
+    if l.isEmpty then return
+    let q := ((l.trimAscii.toString.splitOn " ").map hex).toArray
+    let rst := q[0]! == 1
+    let on := !rst && fl == 0
+    let v := q[1]! == 1 && on
+    let m := q[2]! == 1 && on
+    let fl' := if rst then R + C + S else fl - 1
+    let dn' := (dn * 2 + (if m then 1 else 0)) % 2 ^ (R + C + S)
+    let rdy := !rst && fl' == 0
+    let wa := fun i => (if v then q[i + 3]! else 0, m)
+    let wb := fun j => if v then q[R + 3 + j]! else 0
+    let ia := fun i => if i = 0 then wa i else la i (i - 1)
+    let ib := fun j => if j = 0 then wb j else lb j (j - 1)
+    let g' := if on then gridStep (heldStep S f init) ia ib g else gridReset (heldStart init) ia ib g
+    let ct' := if on then heldStep S (fun n (x : Bool) (_ : Unit) => countTo limit n x) 0 ct (v, m) () else heldStart 0
+    -- the same values, kept as numbers
+    let la' := (Array.range R).map fun i => (Array.range R).map fun k => lineStep (wa i) (la i) k
+    let lb' := (Array.range C).map fun j => (Array.range C).map fun k => lineStep (wb j) (lb j) k
+    let a := (Array.range R).map fun i => (Array.range C).map fun j => g'.a i j
+    let bb := (Array.range R).map fun i => (Array.range C).map fun j => g'.b i j
+    let rh := (Array.range R).map fun i => (Array.range C).map fun j => let z := g'.c i j; ((Array.range S).map fun k => z.q k, (Array.range S).map fun k => z.h k)
+    let r := rh.map fun u => u.map (·.1)
+    let hh := rh.map fun u => u.map (·.2)
+    let cq := (Array.range S).map fun k => ct'.q k
+    let ch := (Array.range S).map fun k => ct'.h k
+    let rr := fun (i j k : Nat) => let u := r[i]!; let w := u[j]!; w[k]!
+    let hr := fun (i j k : Nat) => let u := hh[i]!; let w := u[j]!; w[k]!
+    let two := fun {γ : Type} [Inhabited γ] (z : Array (Array γ)) (i j : Nat) => let u := z[i]!; u[j]!
+    out.putStrLn (" ".intercalate (((List.range R).flatMap fun i => (List.range C).flatMap fun j =>
+      [str (pack (rr i j 0).1), str ((List.range S).foldl (fun acc k => acc + pack (hr i j k) * 2 ^ (k * (3 + w + ew))) 0)]) ++
+      [str (cq[0]!).1, str ((List.range S).foldl (fun acc k => acc + ch[k]! * 2 ^ (k * cb)) 0),
+        str (((List.range R).flatMap fun i => (List.range C).map fun j => if rdy && dn' / 2 ^ (S + i + j) % 2 == 1 then 2 ^ (i * C + j) else 0).sum), if rdy then "1" else "0"]))
+    go ⟨fun i j => two a i j, fun i j => two bb i j, fun i j => ⟨fun k => rr i j k, fun k => hr i j k⟩⟩ (fun i k => two la' i k) (fun j k => two lb' j k)
+      ⟨fun k => cq[k]!, fun k => ch[k]!⟩ dn' fl'
+  go ⟨fun _ _ => (0, false), fun _ _ => 0, fun _ _ => heldStart init⟩ (fun _ _ => (0, false)) (fun _ _ => 0) (heldStart 0) 0 0
+
 def main (args : List String) : IO Unit := do
   match args with
   | "verilog" :: name :: rest => match rest.map String.toNat! with
@@ -359,6 +477,15 @@ def main (args : List String) : IO Unit := do
   | "part" :: k :: name :: rest => match rest.map String.toNat! with
     | [n, p, x, w, c, ew, J] => IO.print (partV k name n p x w c ew J)
     | _ => throw (IO.userError "usage: emit part KIND NAME n p x w c ew J")
+  | "grid" :: name :: rest => match rest.map String.toNat! with
+    | [R, C, S, n, p, x, w, ew] => IO.print (gridV name R C S n p x w ew)
+    | _ => throw (IO.userError "usage: emit grid NAME R C S n p x w ew")
+  | "tile" :: rest => match rest.map String.toNat! with
+    | [R, C, S, n, p, x, w, ew, limit] => IO.print (stepsV S limit ++ gridV "grid" R C S n p x w ew ++ tileV R C S n p x w ew limit)
+    | _ => throw (IO.userError "usage: emit tile R C S n p x w ew limit")
+  | "tilelines" :: rest => match rest.map String.toNat! with
+    | [R, C, S, n, p, x, w, c, ew, J, start, limit] => gridLines R C S n p x w c ew J start limit
+    | _ => throw (IO.userError "usage: emit tilelines R C S n p x w c ew J start limit < inputs")
   | "table" :: rest => match rest.map String.toNat! with
     | [n, p, x, w, c, lo, hi] => table n p x w c lo hi
     | _ => throw (IO.userError "usage")

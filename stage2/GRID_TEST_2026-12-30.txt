@@ -1,0 +1,151 @@
+SOURCE commit: 7968a4f, files changed since: 0
+SOURCE Lean files together: 479db7402aaea67c
+SOURCE printer: d790c2c1088c3ffc
+SOURCE now: commit: 7968a4f, files changed since: 0
+SOURCE all Verilog is printed anew into an empty directory of this job
+GRID small_S2 circuit files: cell.v 9e7fc42fd0b74653 grid.v ac71f64380146963
+GRID bf16_S1 circuit files: cell.v 7f11fbf8b6ee22e6 grid.v 17bb087b652f2d1d
+GRID bf16_S2_limit6 circuit files: cell.v 428c4e60af4173c8 grid.v 6d30ad5cadd489f6
+GRID bf16_S3 circuit files: cell.v e9171ddd23c456a6 grid.v f3d11235ed87e16f
+GRID bf16_S2 circuit files: cell.v 428c4e60af4173c8 grid.v 382366d72f53cb05
+GRID small_S2 NOX all.v | text 0, constants 0, $shiftx 0, no driver 0, clocks 200 of 200, with x 0 | PASS
+GRID bf16_S2 NOX all.v | text 0, constants 0, $shiftx 0, no driver 0, clocks 200 of 200, with x 0 | PASS
+GRID bf16_S1 NOX all.v | text 0, constants 0, $shiftx 0, no driver 0, clocks 200 of 200, with x 0 | PASS
+GRID bf16_S2_limit6 NOX all.v | text 0, constants 0, $shiftx 0, no driver 0, clocks 200 of 200, with x 0 | PASS
+GRID bf16_S3 NOX all.v | text 0, constants 0, $shiftx 0, no driver 0, clocks 200 of 200, with x 0 | PASS
+GRID bf16_S1 twin 1 reference by Lean: clocks 773 of 773
+GRID small_S2 any 1 reference by Lean: clocks 900 of 900
+GRID small_S2 any 2 reference by Lean: clocks 900 of 900
+GRID bf16_S1 twin 2 reference by Lean: clocks 817 of 817
+GRID small_S2 mat 1 reference by Lean: clocks 962 of 962
+GRID small_S2 mat 2 reference by Lean: clocks 935 of 935
+GRID small_S2 twin 1 reference by Lean: clocks 889 of 889
+GRID small_S2 twin 2 reference by Lean: clocks 809 of 809
+GRID bf16_S2_limit6 twin 1 reference by Lean: clocks 793 of 793
+GRID bf16_S2 twin 1 reference by Lean: clocks 793 of 793
+GRID bf16_S3 twin 2 reference by Lean: clocks 854 of 854
+GRID bf16_S1 mat 1 reference by Lean: clocks 932 of 932
+GRID bf16_S2 twin 2 reference by Lean: clocks 849 of 849
+GRID bf16_S2_limit6 twin 2 reference by Lean: clocks 849 of 849
+GRID bf16_S1 mat 2 reference by Lean: clocks 919 of 919
+GRID bf16_S2_limit6 mat 1 reference by Lean: clocks 922 of 922
+GRID bf16_S2 mat 1 reference by Lean: clocks 922 of 922
+GRID bf16_S2 mat 2 reference by Lean: clocks 922 of 922
+GRID bf16_S2_limit6 mat 2 reference by Lean: clocks 922 of 922
+GRID bf16_S3 twin 1 reference by Lean: clocks 940 of 940
+GRID bf16_S3 mat 1 reference by Lean: clocks 978 of 978
+GRID bf16_S3 any 1 reference by Lean: clocks 900 of 900
+GRID bf16_S3 any 2 reference by Lean: clocks 900 of 900
+GRID bf16_S2 any 2 reference by Lean: clocks 900 of 900
+GRID bf16_S1 any 2 reference by Lean: clocks 900 of 900
+GRID bf16_S2_limit6 any 2 reference by Lean: clocks 900 of 900
+GRID bf16_S2_limit6 any 1 reference by Lean: clocks 900 of 900
+GRID bf16_S2 any 1 reference by Lean: clocks 900 of 900
+GRID bf16_S1 any 1 reference by Lean: clocks 900 of 900
+GRID bf16_S3 mat 2 reference by Lean: clocks 1077 of 1077
+COUNT 2 in turn, limit 6: numbers compared 10 / expected 10 / different 0 PASS
+COUNT 2 in turn, limit 131072: numbers compared 10 / expected 10 / different 0 PASS
+COUNT 3 in turn, limit 131072: numbers compared 15 / expected 15 / different 0 PASS
+EXACT bf16_S1 2x2 mat 1 ok: held results looked at 601 | flag off and equal to the exact sum 106 | flag on and inside the bound 187 | infinity or NaN marked 180 | numbers of steps 128, over the limit 36 | wrong 0 | as it should be (same)
+EXACT bf16_S1 2x2 mat 2 ok: held results looked at 606 | flag off and equal to the exact sum 126 | flag on and inside the bound 196 | infinity or NaN marked 160 | numbers of steps 124, over the limit 44 | wrong 0 | as it should be (same)
+EXACT bf16_S1 2x2 twin 1 ok: held results looked at 418 | flag off and equal to the exact sum 52 | flag on and inside the bound 146 | infinity or NaN marked 130 | numbers of steps 90, over the limit 34 | wrong 0 | as it should be (same)
+EXACT bf16_S1 2x2 twin 2 ok: held results looked at 360 | flag off and equal to the exact sum 74 | flag on and inside the bound 120 | infinity or NaN marked 92 | numbers of steps 74, over the limit 36 | wrong 0 | as it should be (same)
+EXACT bf16_S2 2x2 mat 1 ok: held results looked at 592 | flag off and equal to the exact sum 172 | flag on and inside the bound 188 | infinity or NaN marked 112 | numbers of steps 120, over the limit 0 | wrong 0 | as it should be (same)
+EXACT bf16_S2 2x2 mat 2 ok: held results looked at 640 | flag off and equal to the exact sum 128 | flag on and inside the bound 248 | infinity or NaN marked 136 | numbers of steps 128, over the limit 0 | wrong 0 | as it should be (same)
+EXACT bf16_S2 2x2 twin 1 ok: held results looked at 464 | flag off and equal to the exact sum 160 | flag on and inside the bound 112 | infinity or NaN marked 96 | numbers of steps 96, over the limit 0 | wrong 0 | as it should be (same)
+EXACT bf16_S2 2x2 twin 2 ok: held results looked at 440 | flag off and equal to the exact sum 72 | flag on and inside the bound 184 | infinity or NaN marked 96 | numbers of steps 88, over the limit 0 | wrong 0 | as it should be (same)
+EXACT bf16_S2_limit6 2x2 mat 1 b1: held results looked at 592 | flag off and equal to the exact sum 173 | flag on and inside the bound 181 | infinity or NaN marked 104 | numbers of steps 120, over the limit 42 | wrong 65 | as it should be (broken)
+EXACT bf16_S2_limit6 2x2 mat 1 b2: held results looked at 592 | flag off and equal to the exact sum 176 | flag on and inside the bound 184 | infinity or NaN marked 112 | numbers of steps 120, over the limit 42 | wrong 140 | as it should be (broken)
+EXACT bf16_S2_limit6 2x2 mat 1 b4: held results looked at 592 | flag off and equal to the exact sum 88 | flag on and inside the bound 272 | infinity or NaN marked 112 | numbers of steps 120, over the limit 42 | wrong 24 | as it should be (broken)
+EXACT bf16_S2_limit6 2x2 mat 1 ok: held results looked at 592 | flag off and equal to the exact sum 172 | flag on and inside the bound 188 | infinity or NaN marked 112 | numbers of steps 120, over the limit 42 | wrong 0 | as it should be (same)
+EXACT bf16_S2_limit6 2x2 mat 2 ok: held results looked at 640 | flag off and equal to the exact sum 128 | flag on and inside the bound 248 | infinity or NaN marked 136 | numbers of steps 128, over the limit 66 | wrong 0 | as it should be (same)
+EXACT bf16_S2_limit6 2x2 twin 1 ok: held results looked at 464 | flag off and equal to the exact sum 160 | flag on and inside the bound 112 | infinity or NaN marked 96 | numbers of steps 96, over the limit 40 | wrong 0 | as it should be (same)
+EXACT bf16_S2_limit6 2x2 twin 2 ok: held results looked at 440 | flag off and equal to the exact sum 72 | flag on and inside the bound 184 | infinity or NaN marked 96 | numbers of steps 88, over the limit 48 | wrong 0 | as it should be (same)
+EXACT bf16_S3 2x2 mat 1 ok: held results looked at 948 | flag off and equal to the exact sum 282 | flag on and inside the bound 272 | infinity or NaN marked 202 | numbers of steps 192, over the limit 48 | wrong 0 | as it should be (same)
+EXACT bf16_S3 2x2 mat 2 ok: held results looked at 846 | flag off and equal to the exact sum 192 | flag on and inside the bound 274 | infinity or NaN marked 206 | numbers of steps 174, over the limit 32 | wrong 0 | as it should be (same)
+EXACT bf16_S3 2x2 twin 1 ok: held results looked at 780 | flag off and equal to the exact sum 256 | flag on and inside the bound 200 | infinity or NaN marked 168 | numbers of steps 156, over the limit 32 | wrong 0 | as it should be (same)
+EXACT bf16_S3 2x2 twin 2 ok: held results looked at 486 | flag off and equal to the exact sum 112 | flag on and inside the bound 168 | infinity or NaN marked 104 | numbers of steps 102, over the limit 12 | wrong 0 | as it should be (same)
+EXACT small_S2 2x2 mat 1 b1: held results looked at 704 | flag off and equal to the exact sum 189 | flag on and inside the bound 215 | infinity or NaN marked 129 | numbers of steps 144, over the limit 48 | wrong 75 | as it should be (broken)
+EXACT small_S2 2x2 mat 1 b2: held results looked at 704 | flag off and equal to the exact sum 202 | flag on and inside the bound 214 | infinity or NaN marked 144 | numbers of steps 144, over the limit 48 | wrong 118 | as it should be (broken)
+EXACT small_S2 2x2 mat 1 b4: held results looked at 704 | flag off and equal to the exact sum 150 | flag on and inside the bound 266 | infinity or NaN marked 144 | numbers of steps 144, over the limit 48 | wrong 66 | as it should be (broken)
+EXACT small_S2 2x2 mat 1 ok: held results looked at 704 | flag off and equal to the exact sum 182 | flag on and inside the bound 234 | infinity or NaN marked 144 | numbers of steps 144, over the limit 48 | wrong 0 | as it should be (same)
+EXACT small_S2 2x2 mat 2 ok: held results looked at 784 | flag off and equal to the exact sum 248 | flag on and inside the bound 217 | infinity or NaN marked 159 | numbers of steps 160, over the limit 41 | wrong 0 | as it should be (same)
+EXACT small_S2 2x2 twin 1 ok: held results looked at 520 | flag off and equal to the exact sum 148 | flag on and inside the bound 164 | infinity or NaN marked 104 | numbers of steps 104, over the limit 44 | wrong 0 | as it should be (same)
+EXACT small_S2 2x2 twin 2 ok: held results looked at 484 | flag off and equal to the exact sum 136 | flag on and inside the bound 132 | infinity or NaN marked 116 | numbers of steps 100, over the limit 34 | wrong 0 | as it should be (same)
+GRID bf16_S1 2x2 any 1 ok power-on random(56 registers): registers compared 10800 / expected 10800 / different 0 / undefined 0 | different values seen 1946 | none differs | as it should be (same)
+GRID bf16_S1 2x2 any 2 ok power-on undefined: registers compared 10800 / expected 10800 / different 0 / undefined 0 | different values seen 1872 | none differs | as it should be (same)
+GRID bf16_S1 2x2 mat 1 ok power-on random(56 registers): registers compared 11184 / expected 11184 / different 0 / undefined 0 | different values seen 1063 | none differs | as it should be (same)
+GRID bf16_S1 2x2 mat 2 ok power-on undefined: registers compared 11028 / expected 11028 / different 0 / undefined 0 | different values seen 1192 | none differs | as it should be (same)
+GRID bf16_S1 2x2 twin 1 ok power-on random(56 registers): registers compared 9276 / expected 9276 / different 0 / undefined 0 | different values seen 537 | none differs | as it should be (same)
+GRID bf16_S1 2x2 twin 2 ok power-on undefined: registers compared 9804 / expected 9804 / different 0 / undefined 0 | different values seen 654 | none differs | as it should be (same)
+GRID bf16_S2 2x2 any 1 ok power-on random(94 registers): registers compared 10800 / expected 10800 / different 0 / undefined 0 | different values seen 2158 | none differs | as it should be (same)
+GRID bf16_S2 2x2 any 2 ok power-on undefined: registers compared 10800 / expected 10800 / different 0 / undefined 0 | different values seen 2049 | none differs | as it should be (same)
+GRID bf16_S2 2x2 mat 1 ok power-on random(94 registers): registers compared 11064 / expected 11064 / different 0 / undefined 0 | different values seen 1311 | none differs | as it should be (same)
+GRID bf16_S2 2x2 mat 2 ok power-on undefined: registers compared 11064 / expected 11064 / different 0 / undefined 0 | different values seen 1245 | none differs | as it should be (same)
+GRID bf16_S2 2x2 twin 1 ok power-on random(94 registers): registers compared 9516 / expected 9516 / different 0 / undefined 0 | different values seen 743 | none differs | as it should be (same)
+GRID bf16_S2 2x2 twin 2 ok power-on undefined: registers compared 10188 / expected 10188 / different 0 / undefined 0 | different values seen 709 | none differs | as it should be (same)
+GRID bf16_S2_limit6 2x2 any 1 ok power-on random(94 registers): registers compared 10800 / expected 10800 / different 0 / undefined 0 | different values seen 2090 | none differs | as it should be (same)
+GRID bf16_S2_limit6 2x2 any 2 ok power-on undefined: registers compared 10800 / expected 10800 / different 0 / undefined 0 | different values seen 1983 | none differs | as it should be (same)
+GRID bf16_S2_limit6 2x2 mat 1 b10 power-on random(94 registers): registers compared 11064 / expected 11064 / different 318 / undefined 0 | different values seen 1291 | first at clock, cell (4 = counter), register (14, 2, 'loop') | as it should be (broken)
+GRID bf16_S2_limit6 2x2 mat 1 b11 power-on random(94 registers): registers compared 11064 / expected 11064 / different 604 / undefined 0 | different values seen 1291 | first at clock, cell (4 = counter), register (38, 4, 'loop') | as it should be (broken)
+GRID bf16_S2_limit6 2x2 mat 1 b12 power-on random(94 registers): registers compared 11064 / expected 11064 / different 847 / undefined 0 | different values seen 1291 | first at clock, cell (4 = counter), register (8, 4, 'loop') | as it should be (broken)
+GRID bf16_S2_limit6 2x2 mat 1 b13 power-on random(94 registers): registers compared 11064 / expected 11064 / different 275 / undefined 0 | different values seen 1291 | first at clock, cell (4 = counter), register (34, 4, 'loop') | as it should be (broken)
+GRID bf16_S2_limit6 2x2 mat 1 b14 power-on random(94 registers): registers compared 11064 / expected 11064 / different 2084 / undefined 0 | different values seen 1291 | first at clock, cell (4 = counter), register (1, 5, 'held') | as it should be (broken)
+GRID bf16_S2_limit6 2x2 mat 1 b15 power-on random(94 registers): registers compared 11064 / expected 11064 / different 1 / undefined 0 | different values seen 1291 | first at clock, cell (4 = counter), register (260, 5, 'loop') | as it should be (broken)
+GRID bf16_S2_limit6 2x2 mat 1 b16 power-on random(94 registers): registers compared 11064 / expected 11064 / different 60 / undefined 0 | different values seen 1291 | first at clock, cell (4 = counter), register (14, 5, 'loop') | as it should be (broken)
+GRID bf16_S2_limit6 2x2 mat 1 b17 power-on random(94 registers): registers compared 11064 / expected 11064 / different 565 / undefined 96 | different values seen 1291 | first at clock, cell (4 = counter), register (0, 0, 'loop') | as it should be (broken)
+GRID bf16_S2_limit6 2x2 mat 1 b1 power-on random(95 registers): registers compared 11064 / expected 11064 / different 869 / undefined 0 | different values seen 1291 | first at clock, cell (4 = counter), register (19, 3, 'loop') | as it should be (broken)
+GRID bf16_S2_limit6 2x2 mat 1 b2 power-on random(94 registers): registers compared 11064 / expected 11064 / different 2038 / undefined 0 | different values seen 1291 | first at clock, cell (4 = counter), register (18, 2, 'loop') | as it should be (broken)
+GRID bf16_S2_limit6 2x2 mat 1 b3 power-on random(94 registers): registers compared 11064 / expected 11064 / different 869 / undefined 0 | different values seen 1291 | first at clock, cell (4 = counter), register (19, 3, 'loop') | as it should be (broken)
+GRID bf16_S2_limit6 2x2 mat 1 b4 power-on random(94 registers): registers compared 11064 / expected 11064 / different 1886 / undefined 0 | different values seen 1291 | first at clock, cell (4 = counter), register (39, 0, 'loop') | as it should be (broken)
+GRID bf16_S2_limit6 2x2 mat 1 b5 power-on random(94 registers): registers compared 11064 / expected 11064 / different 1910 / undefined 0 | different values seen 1291 | first at clock, cell (4 = counter), register (53, 0, 'loop') | as it should be (broken)
+GRID bf16_S2_limit6 2x2 mat 1 b6 power-on random(94 registers): registers compared 11064 / expected 11064 / different 70 / undefined 0 | different values seen 1291 | first at clock, cell (4 = counter), register (57, 2, 'loop') | as it should be (broken)
+GRID bf16_S2_limit6 2x2 mat 1 b7 power-on random(94 registers): registers compared 11064 / expected 11064 / different 2361 / undefined 0 | different values seen 1291 | first at clock, cell (4 = counter), register (0, 0, 'loop') | as it should be (broken)
+GRID bf16_S2_limit6 2x2 mat 1 b8 power-on random(94 registers): registers compared 11064 / expected 11064 / different 647 / undefined 0 | different values seen 1291 | first at clock, cell (4 = counter), register (39, 1, 'loop') | as it should be (broken)
+GRID bf16_S2_limit6 2x2 mat 1 b9 power-on random(94 registers): registers compared 11064 / expected 11064 / different 2594 / undefined 0 | different values seen 1291 | first at clock, cell (4 = counter), register (17, 0, 'held') | as it should be (broken)
+GRID bf16_S2_limit6 2x2 mat 1 ok power-on random(94 registers): registers compared 11064 / expected 11064 / different 0 / undefined 0 | different values seen 1291 | none differs | as it should be (same)
+GRID bf16_S2_limit6 2x2 mat 2 ok power-on undefined: registers compared 11064 / expected 11064 / different 0 / undefined 0 | different values seen 1219 | none differs | as it should be (same)
+GRID bf16_S2_limit6 2x2 twin 1 b17 power-on random(94 registers): registers compared 9516 / expected 9516 / different 461 / undefined 96 | different values seen 730 | first at clock, cell (4 = counter), register (0, 0, 'loop') | as it should be (broken)
+GRID bf16_S2_limit6 2x2 twin 1 ok power-on random(94 registers): registers compared 9516 / expected 9516 / different 0 / undefined 0 | different values seen 730 | none differs | as it should be (same)
+GRID bf16_S2_limit6 2x2 twin 2 ok power-on undefined: registers compared 10188 / expected 10188 / different 0 / undefined 0 | different values seen 691 | none differs | as it should be (same)
+GRID bf16_S3 2x2 any 1 ok power-on random(305 registers): registers compared 10800 / expected 10800 / different 0 / undefined 0 | different values seen 2044 | none differs | as it should be (same)
+GRID bf16_S3 2x2 any 2 ok power-on undefined: registers compared 10800 / expected 10800 / different 0 / undefined 0 | different values seen 2024 | none differs | as it should be (same)
+GRID bf16_S3 2x2 mat 1 ok power-on random(305 registers): registers compared 11736 / expected 11736 / different 0 / undefined 0 | different values seen 1665 | none differs | as it should be (same)
+GRID bf16_S3 2x2 mat 2 ok power-on undefined: registers compared 12924 / expected 12924 / different 0 / undefined 0 | different values seen 1474 | none differs | as it should be (same)
+GRID bf16_S3 2x2 twin 1 ok power-on random(305 registers): registers compared 11280 / expected 11280 / different 0 / undefined 0 | different values seen 906 | none differs | as it should be (same)
+GRID bf16_S3 2x2 twin 2 ok power-on undefined: registers compared 10248 / expected 10248 / different 0 / undefined 0 | different values seen 857 | none differs | as it should be (same)
+GRID small_S2 2x2 any 1 ok power-on random(40 registers): registers compared 10800 / expected 10800 / different 0 / undefined 0 | different values seen 2203 | none differs | as it should be (same)
+GRID small_S2 2x2 any 2 ok power-on undefined: registers compared 10800 / expected 10800 / different 0 / undefined 0 | different values seen 2206 | none differs | as it should be (same)
+GRID small_S2 2x2 mat 1 b10 power-on random(40 registers): registers compared 11544 / expected 11544 / different 1598 / undefined 0 | different values seen 1508 | first at clock, cell (4 = counter), register (7, 3, 'loop') | as it should be (broken)
+GRID small_S2 2x2 mat 1 b11 power-on random(40 registers): registers compared 11544 / expected 11544 / different 719 / undefined 0 | different values seen 1508 | first at clock, cell (4 = counter), register (72, 4, 'loop') | as it should be (broken)
+GRID small_S2 2x2 mat 1 b12 power-on random(40 registers): registers compared 11544 / expected 11544 / different 1013 / undefined 0 | different values seen 1508 | first at clock, cell (4 = counter), register (11, 4, 'loop') | as it should be (broken)
+GRID small_S2 2x2 mat 1 b13 power-on random(40 registers): registers compared 11544 / expected 11544 / different 424 / undefined 0 | different values seen 1508 | first at clock, cell (4 = counter), register (52, 4, 'loop') | as it should be (broken)
+GRID small_S2 2x2 mat 1 b14 power-on random(40 registers): registers compared 11544 / expected 11544 / different 1738 / undefined 0 | different values seen 1508 | first at clock, cell (4 = counter), register (1, 5, 'held') | as it should be (broken)
+GRID small_S2 2x2 mat 1 b15 power-on random(40 registers): registers compared 11544 / expected 11544 / different 6 / undefined 0 | different values seen 1508 | first at clock, cell (4 = counter), register (543, 5, 'loop') | as it should be (broken)
+GRID small_S2 2x2 mat 1 b16 power-on random(40 registers): registers compared 11544 / expected 11544 / different 72 / undefined 0 | different values seen 1508 | first at clock, cell (4 = counter), register (72, 5, 'loop') | as it should be (broken)
+GRID small_S2 2x2 mat 1 b17 power-on random(40 registers): registers compared 11544 / expected 11544 / different 705 / undefined 0 | different values seen 1508 | first at clock, cell (4 = counter), register (16, 0, 'loop') | as it should be (broken)
+GRID small_S2 2x2 mat 1 b1 power-on random(41 registers): registers compared 11544 / expected 11544 / different 997 / undefined 0 | different values seen 1508 | first at clock, cell (4 = counter), register (11, 3, 'loop') | as it should be (broken)
+GRID small_S2 2x2 mat 1 b2 power-on random(40 registers): registers compared 11544 / expected 11544 / different 2250 / undefined 0 | different values seen 1508 | first at clock, cell (4 = counter), register (10, 2, 'loop') | as it should be (broken)
+GRID small_S2 2x2 mat 1 b3 power-on random(40 registers): registers compared 11544 / expected 11544 / different 1024 / undefined 0 | different values seen 1508 | first at clock, cell (4 = counter), register (12, 3, 'loop') | as it should be (broken)
+GRID small_S2 2x2 mat 1 b4 power-on random(40 registers): registers compared 11544 / expected 11544 / different 2765 / undefined 0 | different values seen 1508 | first at clock, cell (4 = counter), register (73, 0, 'loop') | as it should be (broken)
+GRID small_S2 2x2 mat 1 b5 power-on random(40 registers): registers compared 11544 / expected 11544 / different 1863 / undefined 0 | different values seen 1508 | first at clock, cell (4 = counter), register (73, 0, 'loop') | as it should be (broken)
+GRID small_S2 2x2 mat 1 b6 power-on random(40 registers): registers compared 11544 / expected 11544 / different 2694 / undefined 0 | different values seen 1508 | first at clock, cell (4 = counter), register (11, 0, 'loop') | as it should be (broken)
+GRID small_S2 2x2 mat 1 b7 power-on random(40 registers): registers compared 11544 / expected 11544 / different 2959 / undefined 0 | different values seen 1508 | first at clock, cell (4 = counter), register (0, 0, 'loop') | as it should be (broken)
+GRID small_S2 2x2 mat 1 b8 power-on random(40 registers): registers compared 11544 / expected 11544 / different 783 / undefined 0 | different values seen 1508 | first at clock, cell (4 = counter), register (73, 1, 'loop') | as it should be (broken)
+GRID small_S2 2x2 mat 1 b9 power-on random(40 registers): registers compared 11544 / expected 11544 / different 2634 / undefined 0 | different values seen 1508 | first at clock, cell (4 = counter), register (9, 0, 'held') | as it should be (broken)
+GRID small_S2 2x2 mat 1 ok power-on random(40 registers): registers compared 11544 / expected 11544 / different 0 / undefined 0 | different values seen 1508 | none differs | as it should be (same)
+GRID small_S2 2x2 mat 2 ok power-on undefined: registers compared 11220 / expected 11220 / different 0 / undefined 0 | different values seen 1423 | none differs | as it should be (same)
+GRID small_S2 2x2 twin 1 b17 power-on random(40 registers): registers compared 10668 / expected 10668 / different 760 / undefined 0 | different values seen 858 | first at clock, cell (4 = counter), register (16, 0, 'loop') | as it should be (broken)
+GRID small_S2 2x2 twin 1 ok power-on random(40 registers): registers compared 10668 / expected 10668 / different 0 / undefined 0 | different values seen 858 | none differs | as it should be (same)
+GRID small_S2 2x2 twin 2 ok power-on undefined: registers compared 9708 / expected 9708 / different 0 / undefined 0 | different values seen 730 | none differs | as it should be (same)
+TWIN bf16_S1 2x2 twin 1 ok power-on random(56 registers): after power-on and after a reset in the middle: registers compared 3684 / expected 3684 / different 0 / undefined 0 | as it should be (same)
+TWIN bf16_S1 2x2 twin 2 ok power-on undefined: after power-on and after a reset in the middle: registers compared 3828 / expected 3828 / different 0 / undefined 0 | as it should be (same)
+TWIN bf16_S2 2x2 twin 1 ok power-on random(94 registers): after power-on and after a reset in the middle: registers compared 3648 / expected 3648 / different 0 / undefined 0 | as it should be (same)
+TWIN bf16_S2 2x2 twin 2 ok power-on undefined: after power-on and after a reset in the middle: registers compared 3828 / expected 3828 / different 0 / undefined 0 | as it should be (same)
+TWIN bf16_S2_limit6 2x2 twin 1 ok power-on random(94 registers): after power-on and after a reset in the middle: registers compared 3648 / expected 3648 / different 0 / undefined 0 | as it should be (same)
+TWIN bf16_S2_limit6 2x2 twin 2 ok power-on undefined: after power-on and after a reset in the middle: registers compared 3828 / expected 3828 / different 0 / undefined 0 | as it should be (same)
+TWIN bf16_S3 2x2 twin 1 ok power-on random(305 registers): after power-on and after a reset in the middle: registers compared 4524 / expected 4524 / different 0 / undefined 0 | as it should be (same)
+TWIN bf16_S3 2x2 twin 2 ok power-on undefined: after power-on and after a reset in the middle: registers compared 3912 / expected 3912 / different 0 / undefined 0 | as it should be (same)
+TWIN small_S2 2x2 twin 1 ok power-on random(40 registers): after power-on and after a reset in the middle: registers compared 4332 / expected 4332 / different 0 / undefined 0 | as it should be (same)
+TWIN small_S2 2x2 twin 2 ok power-on undefined: after power-on and after a reset in the middle: registers compared 3780 / expected 3780 / different 0 / undefined 0 | as it should be (same)
+GRID runs 66

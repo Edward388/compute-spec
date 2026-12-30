@@ -48,7 +48,7 @@ We build it from the bottom up. Stages 2 and 3 now run side by side: the softwar
 | Stage | What we build | Done when | Status |
 |---|---|---|---|
 | 1. Arithmetic | An accumulator proved never to be wrong without saying so | Proof, Verilog and measured area are public | done December 30, 2026: [version 1.0](https://github.com/Edward388/compute-spec/releases/tag/v1.0), [measurements](synth/RESULTS.md); [version 1.1](https://github.com/Edward388/compute-spec/releases/tag/v1.1), [measurements](synth/UNITS_V11.md) |
-| 2. Matrix unit | Many accumulators working as one unit | A matrix product runs in simulation, then on an FPGA | design written, not built |
+| 2. Matrix unit | Many accumulators working as one unit | A matrix product runs in simulation, then on an FPGA | first step proved December 30, 2026: a tile of accumulators, [`KC/Tile.lean`](KC/Tile.lean). Whole unit in simulation: not yet. FPGA: not yet |
 | 3. Software | A connection from PyTorch to the unit, through an existing open compiler | A small language model runs with its code unchanged | [first result December 30, 2026](pytorch/README.md): Qwen3-0.6B runs unchanged through **a software model that equals the circuit**; no hardware yet |
 | 4. Many chips | The same connection for NVIDIA and AMD | One program, several chips, each answer with its certificate | begun: [the same bits on a CPU and an A100](pytorch/README.md), in software, December 30, 2026. AMD: not tried. Certificates: not yet |
 | 5. Community | Chips and operations added by others | Someone outside the project adds one | planned |
@@ -72,10 +72,10 @@ Related patents held by others exist, and our license does not grant rights unde
 
 | Kind | What |
 |---|---|
-| **Proved in Lean** | - If the unit is sure, the printed number is the exact sum rounded once: recommended unit with normal or zero inputs, and the variant for any bf16 input<br>- No number from outside is needed for the error bound<br>- The order of additions does not change a fixed-width sum |
+| **Proved in Lean** | - If the unit is sure, the printed number is the exact sum rounded once: recommended unit with normal or zero inputs, and the variant for any bf16 input<br>- No number from outside is needed for the error bound<br>- The order of additions does not change a fixed-width sum<br>- A tile of many accumulators, from any state after one clock of reset |
 | **Compared by tools, no differing input** | - Lean's reference, Verilog, gates after placement, gates after routing: eight circuits<br>- Output circuit with its selector: Lean's reference and Verilog, and down to the gates after placement |
-| **Tested or measured** | - The software unit against Lean (140,000 steps) and against the Verilog (112,000 steps)<br>- Adding up the passes, and the exact routine in software<br>- Two models with unchanged code, every linear output checked on the GPU<br>- Area, time and undecided rates |
-| **Not there yet** | - Proof that computing again always ends for the recommended unit<br>- Proof for adding up the passes<br>- Proof of the printer from Lean to Verilog<br>- The input check at the entrance of a matrix unit, and the matrix unit<br>- The whole model equal bit for bit on more than two kinds of chip<br>- FPGA, chip, power |
+| **Tested or measured** | - The tile 2 x 2 in Verilog against Lean, clock by clock: 322,284 of 322,284 register values, 0 different; 17 kinds of broken circuits noticed ([record](stage2/GRID_TEST_2026-12-30.txt), `stage2/grid_test.sh`)<br>- The software unit against Lean (140,000 steps) and against the Verilog (112,000 steps)<br>- Adding up the passes, and the exact routine in software<br>- Two models with unchanged code, every linear output checked on the GPU<br>- Area, time and undecided rates |
+| **Not there yet** | - Proof that computing again always ends for the recommended unit<br>- Proof for adding up the passes<br>- Proof of the printer from Lean to Verilog<br>- The rest of the matrix unit: shared output circuit, computing again, input check at the entrance<br>- The whole model equal bit for bit on more than two kinds of chip<br>- FPGA, chip, power |
 
 ## What this project is about
 
@@ -237,6 +237,22 @@ Costs: [`synth/UNITS_V11.md`](synth/UNITS_V11.md).
 | **sums made hard on purpose** | 28,000 | 6,298 | 4,718 | **1,580** | 7, then software |
 
 In the four orders and on both models every undecided output was settled on the unit. In the sums made hard on purpose it was not: 1,580 of 28,000 went to exact software. All answers in the table that were compared with exact arithmetic were right; for the two whole runs that was done on the GPU. The four orders were measured with the Python model of the unit, the rest with the software unit in `pytorch/`. `passes_exact` and `bf16_passes36` above are about the unit of version 1.0.
+
+### Many accumulators together: the tile (`KC/Grid.lean`, `KC/Cell.lean`, `KC/Tile.lean`, `KC/Restart.lean`)
+
+Stage 2, first step. Operands move, sums stay: cell `(i, j)` adds up entry `(i, j)` of the matrix product. With `S` pipeline stages `S` sums take turns in every cell, so nothing waits. No computing again and no shared output circuit yet.
+
+| Theorem | Statement |
+|---|---|
+| `KC.Hw.tile_right_after_reset` | **Whatever is in the registers when the power comes on: after one clock of reset, every number the tile gives without "not sure" is the exact sum of its products, rounded once to bf16.** |
+| `KC.Hw.tile_right` | The same from a clean start. Any number of rows, columns and stages, any bf16 inputs, any length, pauses anywhere, other matrices directly before and after. |
+| `KC.Hw.tile_restart` | One clock of reset and `F` clocks of waiting (`F` at least rows + columns + stages; the tile counts them itself) give exactly the clean start, whatever stood in the registers and on the wires. |
+| `KC.Hw.count_exact` | The step counter hands over the number of valid steps of its own column, or "more than 131,072". It is never too small without saying so, and starts again with every matrix. |
+| `KC.Hw.ring_turns`, `KC.Hw.held_result` | Sums that take turns in one cell do not mix; a finished sum goes to a second register and the next matrix starts from the beginning. |
+| `KC.Hw.up_idle` | A pause (zeros coming in) changes no register: scale, sign, significand, flag; also with the flag on and with sum 0. |
+
+What the theorems take as given is how the tile is driven: the mark "last step" comes with the last step of each matrix, for all `S` columns in turn, and not before. Pauses are not counted; in a clock that is not valid the circuit itself puts zeros in. More than 131,072 steps (2^20 products) turn on "not sure".
+In Lean the loop register of a cell is one value; how the printed Verilog spreads it over its pipeline registers is compared by simulation, not proved.
 
 ### The last step: from the register to a bf16 number (`KC/Out.lean`, `KC/OutProof.lean`, `KC/OutUnit.lean`)
 
