@@ -238,6 +238,10 @@ Costs: [`synth/UNITS_V11.md`](synth/UNITS_V11.md).
 
 In the four orders and on both models every undecided output was settled on the unit. In the sums made hard on purpose it was not: 1,580 of 28,000 went to exact software. All answers in the table that were compared with exact arithmetic were right; for the two whole runs that was done on the GPU. The four orders were measured with the Python model of the unit, the rest with the software unit in `pytorch/`. `passes_exact` and `bf16_passes36` above are about the unit of version 1.0.
 
+### The same unit with an fp32 output (`KC/Out32.lean`)
+
+`sure_is_right32`: for any bf16 inputs, up to 2^20 products, windows 30 to 40, 8 products per step: if the unit with the fp32 output does not say "not sure", its answer is the exact sum rounded once to fp32. Subnormal results and results too large for fp32 are included. This is a theorem about the circuit defined in Lean; its Verilog has not been printed or compared yet.
+
 ### Many accumulators together: the tile (`KC/Grid.lean`, `KC/Cell.lean`, `KC/Tile.lean`, `KC/Restart.lean`)
 
 Stage 2, first step. Operands move, sums stay: cell `(i, j)` adds up entry `(i, j)` of the matrix product. With `S` pipeline stages `S` sums take turns in every cell, so nothing waits. No computing again and no shared output circuit yet.

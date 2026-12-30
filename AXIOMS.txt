@@ -77,3 +77,5 @@
 'KC.Hw.tile_right' depends on axioms: [propext, Classical.choice, Quot.sound]
 'KC.Hw.tile_restart' depends on axioms: [propext, Classical.choice, Quot.sound]
 'KC.Hw.tile_right_after_reset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KC.Hw.fp32_out' depends on axioms: [propext, Quot.sound]
+'KC.Hw.sure_is_right32' depends on axioms: [propext, Classical.choice, Quot.sound]

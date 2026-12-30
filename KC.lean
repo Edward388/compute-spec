@@ -26,3 +26,4 @@ import KC.Grid
 import KC.Cell
 import KC.Tile
 import KC.Restart
+import KC.Out32
