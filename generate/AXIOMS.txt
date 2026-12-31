@@ -4,7 +4,7 @@
 'One.Gpu.gpu_letters_right' depends on axioms: [propext, Classical.choice, Quot.sound]
 'One.Gpu.kernel_right' depends on axioms: [propext, Classical.choice, Quot.sound]
 'One.Gpu.plan_once' depends on axioms: [propext, Quot.sound]
-'One.Gpu.plan_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'One.Gpu.plan_small' depends on axioms: [propext, Quot.sound]
 'One.Gpu.readGpu_letters' depends on axioms: [propext, Classical.choice, Quot.sound]
 'One.Gpu.starts_plan' depends on axioms: [propext, Classical.choice, Quot.sound]
 'One.answer_exists_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
