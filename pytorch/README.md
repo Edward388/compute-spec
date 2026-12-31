@@ -131,6 +131,29 @@ The theorems take as a condition that fp64 arithmetic rounds to nearest, as IEEE
 
 `speed_new.py` measures against ordinary PyTorch in the same process: `CSPEC_SAME=all CSPEC_ANY=1 CSPEC_FAST=1 python speed_new.py MODEL_FOLDER TEXT.txt 3 1`.
 
+## One token at a time, recorded and joined (December 31, 2026)
+
+For generating with one text and the most likely token, on an NVIDIA GPU: the work for one token is recorded once and then played, and 8 kernels a layer do the work of many small ones. The bits stay the same. `replay.install(model)` keeps the loop of `generate()` as it is; with `loop=True` the choice of the token is recorded too.
+
+```
+import cspec, same, replay
+lib = cspec.install(); same.ATTENTION = "2"
+replay.install(model, loop=True)          # then model.generate(...) as always
+```
+
+Run with `CSPEC_ANY=1 CSPEC_FAST=1 CSPEC_SAME=all CSPEC_ATTENTION=2`.
+
+| what | command |
+|---|---|
+| speed, by turns with ordinary PyTorch, also compiled | `python win.py Qwen/Qwen3-0.6B 5 3 compile` |
+| long texts | `python long_now.py Qwen/Qwen3-0.6B SOME_TEXT.txt 5 1` |
+| bits against the records | `BITS_REPLAY=1 BITS_LOOP=1 python bits.py Qwen/Qwen3-0.6B cuda got.json`, then `python records.py 0.6B 2 got.json` |
+| every joined kernel against the single operations | `python test_joined.py Qwen/Qwen3-0.6B` |
+| the loop against the untouched `generate()` | `python test_loop.py Qwen/Qwen3-0.6B` |
+| inputs made to break the bounds | `JOINED_COUNT=1 python test_first.py 1024`, `python test_worst.py` |
+
+The joined kernels (`joined.py`) are written by hand and tested. They are not proved and not printed from the definition. Figures and what is not done: [the entry](https://yoonsulee.org/compute#d2026-12-31-token), records in `results/token_a100_sxm_2026-12-31/`.
+
 # The same bits for the whole model (December 30, 2026)
 
 **In the range measured, two Qwen3 models, 8 prompts, a Xeon CPU and an A100, every operation and every final score is the same, bit for bit.** Measured, not proved; software, no chip. Tables, speed and quality: https://yoonsulee.org/compute#d2026-12-30-bits . Raw record: [`results/bits_2026-12-30.txt`](results/bits_2026-12-30.txt); `page_numbers.py` takes every figure of that page from it again. What each operation computes and where it rounds: the head of `same.py`.

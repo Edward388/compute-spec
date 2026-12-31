@@ -1,0 +1,211 @@
+603a14a
+CODE 6807d4f854ed3a15
+== l1.log
+SETTING commit 603a14a | code 245c0c0cf0b2 | attention version 2 | fp64 first; undecided outputs: small products everything in one kernel, else: one list of 4096 on the GPU; test for exact fp64 sums: scores on, second product and linear layers off
+LOOP 240 tokens, tokens: compared 258 different 0 | PASS
+LOOP 240 tokens, scores: compared 36,464,640 different 0 | PASS
+LOOP 240 tokens, cache: compared 14,737,408 different 0 | PASS
+LOOP 240 tokens, streamer: compared 241 different 0 | PASS
+LOOP end by the end token at 1, tokens: compared 20 different 0 | PASS
+LOOP end by the end token at 1, scores: compared 303,872 different 0 | PASS
+LOOP end by the end token at 1, cache: compared 1,089,536 different 0 | PASS
+LOOP end by the end token at 1, streamer: compared 3 different 0 | PASS
+LOOP end by the end token at 2, tokens: compared 21 different 0 | PASS
+LOOP end by the end token at 2, scores: compared 455,808 different 0 | PASS
+LOOP end by the end token at 2, cache: compared 1,146,880 different 0 | PASS
+LOOP end by the end token at 2, streamer: compared 4 different 0 | PASS
+LOOP end by the end token at 3, tokens: compared 22 different 0 | PASS
+LOOP end by the end token at 3, scores: compared 607,744 different 0 | PASS
+LOOP end by the end token at 3, cache: compared 1,204,224 different 0 | PASS
+LOOP end by the end token at 3, streamer: compared 5 different 0 | PASS
+LOOP end by the end token at 40, tokens: compared 59 different 0 | PASS
+LOOP end by the end token at 40, scores: compared 6,229,376 different 0 | PASS
+LOOP end by the end token at 40, cache: compared 3,325,952 different 0 | PASS
+LOOP end by the end token at 40, streamer: compared 42 different 0 | PASS
+LOOP end by the end token at 41, tokens: compared 60 different 0 | PASS
+LOOP end by the end token at 41, scores: compared 6,381,312 different 0 | PASS
+LOOP end by the end token at 41, cache: compared 3,383,296 different 0 | PASS
+LOOP end by the end token at 41, streamer: compared 43 different 0 | PASS
+LOOP end by the end token at 151, tokens: compared 170 different 0 | PASS
+LOOP end by the end token at 151, scores: compared 23,094,272 different 0 | PASS
+LOOP end by the end token at 151, cache: compared 9,691,136 different 0 | PASS
+LOOP end by the end token at 151, streamer: compared 153 different 0 | PASS
+LOOP end by length 1, tokens: compared 19 different 0 | PASS
+LOOP end by length 1, scores: compared 151,936 different 0 | PASS
+LOOP end by length 1, cache: compared 1,032,192 different 0 | PASS
+LOOP end by length 1, streamer: compared 2 different 0 | PASS
+LOOP end by length 2, tokens: compared 20 different 0 | PASS
+LOOP end by length 2, scores: compared 303,872 different 0 | PASS
+LOOP end by length 2, cache: compared 1,089,536 different 0 | PASS
+LOOP end by length 2, streamer: compared 3 different 0 | PASS
+LOOP end by length 3, tokens: compared 21 different 0 | PASS
+LOOP end by length 3, scores: compared 455,808 different 0 | PASS
+LOOP end by length 3, cache: compared 1,146,880 different 0 | PASS
+LOOP end by length 3, streamer: compared 4 different 0 | PASS
+LOOP end by length 46, tokens: compared 64 different 0 | PASS
+LOOP end by length 46, scores: compared 6,989,056 different 0 | PASS
+LOOP end by length 46, cache: compared 3,612,672 different 0 | PASS
+LOOP end by length 46, streamer: compared 47 different 0 | PASS
+LOOP end by length 47, tokens: compared 65 different 0 | PASS
+LOOP end by length 47, scores: compared 7,140,992 different 0 | PASS
+LOOP end by length 47, cache: compared 3,670,016 different 0 | PASS
+LOOP end by length 47, streamer: compared 48 different 0 | PASS
+LOOP end by length 48, tokens: compared 66 different 0 | PASS
+LOOP end by length 48, scores: compared 7,292,928 different 0 | PASS
+LOOP end by length 48, cache: compared 3,727,360 different 0 | PASS
+LOOP end by length 48, streamer: compared 49 different 0 | PASS
+LOOP runs that went through the loop: compared 13 different 0 | PASS
+LOOP steps thrown away at an end token: compared 6 different 0 | PASS
+LOOP another talk after it, tokens: compared 116 different 0 | PASS
+LOOP another talk after it, scores: compared 15,193,600 different 0 | PASS
+LOOP another talk after it, cache: compared 6,594,560 different 0 | PASS
+LOOP another talk after it, streamer: compared 101 different 0 | PASS
+LOOP the first cache afterwards: compared 14,737,408 different 0 | PASS
+LOOP sampling (the old way), tokens: compared 38 different 0 | PASS
+LOOP sampling (the old way), scores: compared 3,038,720 different 0 | PASS
+LOOP sampling (the old way), cache: compared 2,121,728 different 0 | PASS
+LOOP sampling (the old way), streamer: compared 21 different 0 | PASS
+LOOP sampling did not use the loop: compared 1 different 0 | PASS
+LOOP spoilt: position one too far: compared 3,038,720 different 2,733,406 | PASS (has to differ)
+LOOP {'recorded': 5, 'played': 994, 'passed_on': 17, 'moved_in': 26, 'moved_out': 0, 'seconds': 9.499626561067998, 'joined': 5, 'thrown_away': 6, 'loops': 16}
+LOOP ALL PASSED
+== l2.log
+SETTING commit 603a14a | code 245c0c0cf0b2 | attention version 2 | fp64 first; undecided outputs: small products everything in one kernel, else: one list of 4096 on the GPU; test for exact fp64 sums: scores on, second product and linear layers off
+LOOP 240 tokens, tokens: compared 258 different 0 | PASS
+LOOP 240 tokens, scores: compared 36,464,640 different 0 | PASS
+LOOP 240 tokens, cache: compared 14,737,408 different 0 | PASS
+LOOP 240 tokens, streamer: compared 241 different 0 | PASS
+LOOP end by the end token at 1, tokens: compared 20 different 0 | PASS
+LOOP end by the end token at 1, scores: compared 303,872 different 0 | PASS
+LOOP end by the end token at 1, cache: compared 1,089,536 different 0 | PASS
+LOOP end by the end token at 1, streamer: compared 3 different 0 | PASS
+LOOP end by the end token at 2, tokens: compared 21 different 0 | PASS
+LOOP end by the end token at 2, scores: compared 455,808 different 0 | PASS
+LOOP end by the end token at 2, cache: compared 1,146,880 different 0 | PASS
+LOOP end by the end token at 2, streamer: compared 4 different 0 | PASS
+LOOP end by the end token at 3, tokens: compared 22 different 0 | PASS
+LOOP end by the end token at 3, scores: compared 607,744 different 0 | PASS
+LOOP end by the end token at 3, cache: compared 1,204,224 different 0 | PASS
+LOOP end by the end token at 3, streamer: compared 5 different 0 | PASS
+LOOP end by the end token at 40, tokens: compared 59 different 0 | PASS
+LOOP end by the end token at 40, scores: compared 6,229,376 different 0 | PASS
+LOOP end by the end token at 40, cache: compared 3,325,952 different 0 | PASS
+LOOP end by the end token at 40, streamer: compared 42 different 0 | PASS
+LOOP end by the end token at 41, tokens: compared 60 different 0 | PASS
+LOOP end by the end token at 41, scores: compared 6,381,312 different 0 | PASS
+LOOP end by the end token at 41, cache: compared 3,383,296 different 0 | PASS
+LOOP end by the end token at 41, streamer: compared 43 different 0 | PASS
+LOOP end by the end token at 153, tokens: compared 172 different 0 | PASS
+LOOP end by the end token at 153, scores: compared 23,398,144 different 0 | PASS
+LOOP end by the end token at 153, cache: compared 9,805,824 different 0 | PASS
+LOOP end by the end token at 153, streamer: compared 155 different 0 | PASS
+LOOP end by length 1, tokens: compared 19 different 0 | PASS
+LOOP end by length 1, scores: compared 151,936 different 0 | PASS
+LOOP end by length 1, cache: compared 1,032,192 different 0 | PASS
+LOOP end by length 1, streamer: compared 2 different 0 | PASS
+LOOP end by length 2, tokens: compared 20 different 0 | PASS
+LOOP end by length 2, scores: compared 303,872 different 0 | PASS
+LOOP end by length 2, cache: compared 1,089,536 different 0 | PASS
+LOOP end by length 2, streamer: compared 3 different 0 | PASS
+LOOP end by length 3, tokens: compared 21 different 0 | PASS
+LOOP end by length 3, scores: compared 455,808 different 0 | PASS
+LOOP end by length 3, cache: compared 1,146,880 different 0 | PASS
+LOOP end by length 3, streamer: compared 4 different 0 | PASS
+LOOP end by length 46, tokens: compared 64 different 0 | PASS
+LOOP end by length 46, scores: compared 6,989,056 different 0 | PASS
+LOOP end by length 46, cache: compared 3,612,672 different 0 | PASS
+LOOP end by length 46, streamer: compared 47 different 0 | PASS
+LOOP end by length 47, tokens: compared 65 different 0 | PASS
+LOOP end by length 47, scores: compared 7,140,992 different 0 | PASS
+LOOP end by length 47, cache: compared 3,670,016 different 0 | PASS
+LOOP end by length 47, streamer: compared 48 different 0 | PASS
+LOOP end by length 48, tokens: compared 66 different 0 | PASS
+LOOP end by length 48, scores: compared 7,292,928 different 0 | PASS
+LOOP end by length 48, cache: compared 3,727,360 different 0 | PASS
+LOOP end by length 48, streamer: compared 49 different 0 | PASS
+LOOP runs that went through the loop: compared 13 different 0 | PASS
+LOOP steps thrown away at an end token: compared 6 different 0 | PASS
+LOOP another talk after it, tokens: compared 116 different 0 | PASS
+LOOP another talk after it, scores: compared 15,193,600 different 0 | PASS
+LOOP another talk after it, cache: compared 6,594,560 different 0 | PASS
+LOOP another talk after it, streamer: compared 101 different 0 | PASS
+LOOP the first cache afterwards: compared 14,737,408 different 0 | PASS
+LOOP sampling (the old way), tokens: compared 38 different 0 | PASS
+LOOP sampling (the old way), scores: compared 3,038,720 different 0 | PASS
+LOOP sampling (the old way), cache: compared 2,121,728 different 0 | PASS
+LOOP sampling (the old way), streamer: compared 21 different 0 | PASS
+LOOP sampling did not use the loop: compared 1 different 0 | PASS
+LOOP spoilt: position one too far: compared 3,038,720 different 2,731,271 | PASS (has to differ)
+LOOP {'recorded': 5, 'played': 996, 'passed_on': 17, 'moved_in': 26, 'moved_out': 0, 'seconds': 9.595351672032848, 'joined': 5, 'thrown_away': 6, 'loops': 16}
+LOOP ALL PASSED
+== l3.log
+SETTING commit 603a14a | code 245c0c0cf0b2 | attention version 2 | fp64 first; undecided outputs: small products everything in one kernel, else: one list of 4096 on the GPU; test for exact fp64 sums: scores on, second product and linear layers off
+LOOP 240 tokens, tokens: compared 258 different 0 | PASS
+LOOP 240 tokens, scores: compared 36,464,640 different 0 | PASS
+LOOP 240 tokens, cache: compared 14,737,408 different 0 | PASS
+LOOP 240 tokens, streamer: compared 241 different 0 | PASS
+LOOP end by the end token at 1, tokens: compared 20 different 0 | PASS
+LOOP end by the end token at 1, scores: compared 303,872 different 0 | PASS
+LOOP end by the end token at 1, cache: compared 1,089,536 different 0 | PASS
+LOOP end by the end token at 1, streamer: compared 3 different 0 | PASS
+LOOP end by the end token at 2, tokens: compared 21 different 0 | PASS
+LOOP end by the end token at 2, scores: compared 455,808 different 0 | PASS
+LOOP end by the end token at 2, cache: compared 1,146,880 different 0 | PASS
+LOOP end by the end token at 2, streamer: compared 4 different 0 | PASS
+LOOP end by the end token at 3, tokens: compared 22 different 0 | PASS
+LOOP end by the end token at 3, scores: compared 607,744 different 0 | PASS
+LOOP end by the end token at 3, cache: compared 1,204,224 different 0 | PASS
+LOOP end by the end token at 3, streamer: compared 5 different 0 | PASS
+LOOP end by the end token at 40, tokens: compared 59 different 0 | PASS
+LOOP end by the end token at 40, scores: compared 6,229,376 different 0 | PASS
+LOOP end by the end token at 40, cache: compared 3,325,952 different 0 | PASS
+LOOP end by the end token at 40, streamer: compared 42 different 0 | PASS
+LOOP end by the end token at 41, tokens: compared 60 different 0 | PASS
+LOOP end by the end token at 41, scores: compared 6,381,312 different 0 | PASS
+LOOP end by the end token at 41, cache: compared 3,383,296 different 0 | PASS
+LOOP end by the end token at 41, streamer: compared 43 different 0 | PASS
+LOOP end by the end token at 151, tokens: compared 170 different 0 | PASS
+LOOP end by the end token at 151, scores: compared 23,094,272 different 0 | PASS
+LOOP end by the end token at 151, cache: compared 9,691,136 different 0 | PASS
+LOOP end by the end token at 151, streamer: compared 153 different 0 | PASS
+LOOP end by length 1, tokens: compared 19 different 0 | PASS
+LOOP end by length 1, scores: compared 151,936 different 0 | PASS
+LOOP end by length 1, cache: compared 1,032,192 different 0 | PASS
+LOOP end by length 1, streamer: compared 2 different 0 | PASS
+LOOP end by length 2, tokens: compared 20 different 0 | PASS
+LOOP end by length 2, scores: compared 303,872 different 0 | PASS
+LOOP end by length 2, cache: compared 1,089,536 different 0 | PASS
+LOOP end by length 2, streamer: compared 3 different 0 | PASS
+LOOP end by length 3, tokens: compared 21 different 0 | PASS
+LOOP end by length 3, scores: compared 455,808 different 0 | PASS
+LOOP end by length 3, cache: compared 1,146,880 different 0 | PASS
+LOOP end by length 3, streamer: compared 4 different 0 | PASS
+LOOP end by length 46, tokens: compared 64 different 0 | PASS
+LOOP end by length 46, scores: compared 6,989,056 different 0 | PASS
+LOOP end by length 46, cache: compared 3,612,672 different 0 | PASS
+LOOP end by length 46, streamer: compared 47 different 0 | PASS
+LOOP end by length 47, tokens: compared 65 different 0 | PASS
+LOOP end by length 47, scores: compared 7,140,992 different 0 | PASS
+LOOP end by length 47, cache: compared 3,670,016 different 0 | PASS
+LOOP end by length 47, streamer: compared 48 different 0 | PASS
+LOOP end by length 48, tokens: compared 66 different 0 | PASS
+LOOP end by length 48, scores: compared 7,292,928 different 0 | PASS
+LOOP end by length 48, cache: compared 3,727,360 different 0 | PASS
+LOOP end by length 48, streamer: compared 49 different 0 | PASS
+LOOP runs that went through the loop: compared 13 different 0 | PASS
+LOOP steps thrown away at an end token: compared 6 different 0 | PASS
+LOOP another talk after it, tokens: compared 116 different 0 | PASS
+LOOP another talk after it, scores: compared 15,193,600 different 0 | PASS
+LOOP another talk after it, cache: compared 6,594,560 different 0 | PASS
+LOOP another talk after it, streamer: compared 101 different 0 | PASS
+LOOP the first cache afterwards: compared 14,737,408 different 0 | PASS
+LOOP sampling (the old way), tokens: compared 38 different 0 | PASS
+LOOP sampling (the old way), scores: compared 3,038,720 different 0 | PASS
+LOOP sampling (the old way), cache: compared 2,121,728 different 0 | PASS
+LOOP sampling (the old way), streamer: compared 21 different 0 | PASS
+LOOP sampling did not use the loop: compared 1 different 0 | PASS
+LOOP spoilt: position one too far: compared 3,038,720 different 2,733,125 | PASS (has to differ)
+LOOP {'recorded': 9, 'played': 1730, 'passed_on': 32, 'moved_in': 47, 'moved_out': 10, 'seconds': 3.2466789728496224, 'thrown_away': 6, 'loops': 16}
+LOOP ALL PASSED
+THREE OF THREE PASS
+STEP_EXIT 0

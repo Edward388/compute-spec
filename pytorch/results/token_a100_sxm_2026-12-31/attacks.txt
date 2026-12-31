@@ -1,0 +1,332 @@
+64f5535
+CODE 6807d4f854ed3a15
+== f2.1000.log
+FIRST exact routine against fractions, K 1000, products around the smallest of fp32: compared 24 different 0
+FIRST K 1000, products around the smallest of fp32: 4096 places each, different (left by fp32 / by fp64): lin 0 (0/4096), three 0 (0/4096), addlin 0 (0/4096), values 0 (0/4096), gate 0 (8192/8192), scores 0 (0/4096), scores bf16 0 (0/4096)
+FIRST exact routine against fractions, K 1000, all products too small for fp32: compared 24 different 0
+FIRST K 1000, all products too small for fp32: 4096 places each, different (left by fp32 / by fp64): lin 0 (0/4096), three 0 (0/4096), addlin 0 (0/4096), values 0 (0/4096), gate 0 (8192/8192), scores 0 (0/4096), scores bf16 0 (0/4096)
+FIRST exact routine against fractions, K 1000, products too large for fp32: compared 24 different 0
+FIRST K 1000, products too large for fp32: 4096 places each, different (left by fp32 / by fp64): lin 0 (0/4096), three 0 (0/4096), addlin 0 (0/4096), values 0 (0/4096), gate 0 (8192/8192), scores 0 (0/4096), scores bf16 0 (0/4096)
+FIRST exact routine against fractions, K 1000, too large, but they cancel: compared 24 different 0
+FIRST K 1000, too large, but they cancel: 4096 places each, different (left by fp32 / by fp64): lin 0 (0/4096), three 0 (0/4096), addlin 0 (0/4096), values 0 (0/4096), gate 0 (8192/8192), scores 0 (0/4096), scores bf16 0 (0/4096)
+FIRST exact routine against fractions, K 1000, large ones cancel, a small one stays: compared 24 different 0
+FIRST K 1000, large ones cancel, a small one stays: 4096 places each, different (left by fp32 / by fp64): lin 0 (0/0), three 0 (0/0), addlin 0 (0/0), values 0 (0/0), gate 0 (0/0), scores 0 (0/0), scores bf16 0 (0/0)
+FIRST exact routine against fractions, K 1000, the middle, and beside it by 2^-9 to 2^-68: compared 24 different 0
+FIRST K 1000, the middle, and beside it by 2^-9 to 2^-68: 4096 places each, different (left by fp32 / by fp64): lin 0 (0/1360), three 0 (0/1360), addlin 0 (0/1360), values 0 (0/1360), gate 0 (5996/2720), scores 0 (0/0), scores bf16 0 (0/1360)
+FIRST exact routine against fractions, K 1000, beside the middle by what fp32 loses: compared 24 different 0
+FIRST K 1000, beside the middle by what fp32 loses: 4096 places each, different (left by fp32 / by fp64): lin 0 (0/0), three 0 (0/0), addlin 0 (0/0), values 0 (0/0), gate 0 (0/0), scores 0 (0/0), scores bf16 0 (0/0)
+FIRST exact routine against fractions, K 1000, beside the middle by what fp64 loses: compared 24 different 0
+FIRST K 1000, beside the middle by what fp64 loses: 4096 places each, different (left by fp32 / by fp64): lin 0 (0/4096), three 0 (0/4096), addlin 0 (0/4096), values 0 (0/4096), gate 0 (8192/8192), scores 0 (0/0), scores bf16 0 (0/4096)
+FIRST exact routine against fractions, K 1000, ordinary: compared 24 different 0
+FIRST K 1000, ordinary: 4096 places each, different (left by fp32 / by fp64): lin 0 (0/0), three 0 (0/0), addlin 0 (0/0), values 0 (0/0), gate 0 (0/0), scores 0 (0/0), scores bf16 0 (0/0)
+FIRST exact routine against fractions, K 1000, zeros, -0, infinite, NaN: compared 24 different 0
+FIRST K 1000, zeros, -0, infinite, NaN: 4096 places each, different (left by fp32 / by fp64): lin 0 (0/1755), three 0 (0/1755), addlin 0 (0/1755), values 0 (0/1755), gate 0 (5852/3510), scores 0 (0/1755), scores bf16 0 (0/1755)
+FIRST as it is: compared 286,720 different 0 | PASS
+FIRST spoilt, fp64 bound times 0.5: different 0 | PASS (NOT noticed: so much room is left) | 
+FIRST spoilt, fp64 bound times 0.1: different 0 | PASS (NOT noticed: so much room is left) | 
+FIRST spoilt, fp64 bound times 0.03: different 0 | PASS (NOT noticed: so much room is left) | 
+FIRST spoilt, fp64 bound times 0.01: different 0 | PASS (NOT noticed: so much room is left) | 
+FIRST spoilt, fp64 bound times 1e-30: different 18,559 | PASS (has to be noticed) | lin 1840, products around the smallest of fp32 3237, three 1840, addlin 1840, values 1840, gate 2328, scores 7031, scores bf16 1840, all products too small for fp32 3794, the middle, and beside it by 2^-9 to 2^-68 3930, beside the middle by what fp64 loses 7598
+FIRST spoilt, fp64 bound times 0.0: different 0 | PASS (every place is passed on to the exact routine: has to stay right) | 
+FIRST spoilt, no room for products too small for fp32: different 7,126 | PASS (has to be noticed) | products around the smallest of fp32 3237, scores 7126, all products too small for fp32 3889
+FIRST ALL PASSED
+== f2.1024.log
+FIRST exact routine against fractions, K 1024, products around the smallest of fp32: compared 24 different 0
+FIRST K 1024, products around the smallest of fp32: 4096 places each, different (left by fp32 / by fp64): lin 0 (0/4096), three 0 (0/4096), addlin 0 (0/4096), values 0 (0/4096), gate 0 (8192/8192), scores 0 (0/4096), scores bf16 0 (0/4096)
+FIRST exact routine against fractions, K 1024, all products too small for fp32: compared 24 different 0
+FIRST K 1024, all products too small for fp32: 4096 places each, different (left by fp32 / by fp64): lin 0 (0/4096), three 0 (0/4096), addlin 0 (0/4096), values 0 (0/4096), gate 0 (8192/8192), scores 0 (0/4096), scores bf16 0 (0/4096)
+FIRST exact routine against fractions, K 1024, products too large for fp32: compared 24 different 0
+FIRST K 1024, products too large for fp32: 4096 places each, different (left by fp32 / by fp64): lin 0 (0/4096), three 0 (0/4096), addlin 0 (0/4096), values 0 (0/4096), gate 0 (8192/8192), scores 0 (0/4096), scores bf16 0 (0/4096)
+FIRST exact routine against fractions, K 1024, too large, but they cancel: compared 24 different 0
+FIRST K 1024, too large, but they cancel: 4096 places each, different (left by fp32 / by fp64): lin 0 (0/4096), three 0 (0/4096), addlin 0 (0/4096), values 0 (0/4096), gate 0 (8192/8192), scores 0 (0/4096), scores bf16 0 (0/4096)
+FIRST exact routine against fractions, K 1024, large ones cancel, a small one stays: compared 24 different 0
+FIRST K 1024, large ones cancel, a small one stays: 4096 places each, different (left by fp32 / by fp64): lin 0 (0/0), three 0 (0/0), addlin 0 (0/0), values 0 (0/0), gate 0 (8/0), scores 0 (0/0), scores bf16 0 (0/0)
+FIRST exact routine against fractions, K 1024, the middle, and beside it by 2^-9 to 2^-68: compared 24 different 0
+FIRST K 1024, the middle, and beside it by 2^-9 to 2^-68: 4096 places each, different (left by fp32 / by fp64): lin 0 (0/1360), three 0 (0/1360), addlin 0 (0/1360), values 0 (0/1360), gate 0 (5996/2720), scores 0 (0/0), scores bf16 0 (0/1360)
+FIRST exact routine against fractions, K 1024, beside the middle by what fp32 loses: compared 24 different 0
+FIRST K 1024, beside the middle by what fp32 loses: 4096 places each, different (left by fp32 / by fp64): lin 0 (0/0), three 0 (0/0), addlin 0 (0/0), values 0 (0/0), gate 0 (0/0), scores 0 (0/0), scores bf16 0 (0/0)
+FIRST exact routine against fractions, K 1024, beside the middle by what fp64 loses: compared 24 different 0
+FIRST K 1024, beside the middle by what fp64 loses: 4096 places each, different (left by fp32 / by fp64): lin 0 (0/4096), three 0 (0/4096), addlin 0 (0/4096), values 0 (0/4096), gate 0 (8192/8192), scores 0 (0/0), scores bf16 0 (0/4096)
+FIRST exact routine against fractions, K 1024, ordinary: compared 24 different 0
+FIRST K 1024, ordinary: 4096 places each, different (left by fp32 / by fp64): lin 0 (0/0), three 0 (0/0), addlin 0 (0/0), values 0 (0/0), gate 0 (0/0), scores 0 (0/0), scores bf16 0 (0/0)
+FIRST exact routine against fractions, K 1024, zeros, -0, infinite, NaN: compared 24 different 0
+FIRST K 1024, zeros, -0, infinite, NaN: 4096 places each, different (left by fp32 / by fp64): lin 0 (0/1755), three 0 (0/1755), addlin 0 (0/1755), values 0 (0/1755), gate 0 (5852/3510), scores 0 (0/1755), scores bf16 0 (0/1755)
+FIRST as it is: compared 286,720 different 0 | PASS
+FIRST spoilt, fp64 bound times 0.5: different 0 | PASS (NOT noticed: so much room is left) | 
+FIRST spoilt, fp64 bound times 0.1: different 0 | PASS (NOT noticed: so much room is left) | 
+FIRST spoilt, fp64 bound times 0.03: different 0 | PASS (NOT noticed: so much room is left) | 
+FIRST spoilt, fp64 bound times 0.01: different 0 | PASS (NOT noticed: so much room is left) | 
+FIRST spoilt, fp64 bound times 1e-30: different 18,247 | PASS (has to be noticed) | lin 1783, products around the smallest of fp32 3229, three 1783, addlin 1782, values 1783, gate 2256, scores 7077, scores bf16 1783, all products too small for fp32 3848, the middle, and beside it by 2^-9 to 2^-68 3675, beside the middle by what fp64 loses 7495
+FIRST spoilt, fp64 bound times 0.0: different 0 | PASS (every place is passed on to the exact routine: has to stay right) | 
+FIRST spoilt, no room for products too small for fp32: different 7,160 | PASS (has to be noticed) | products around the smallest of fp32 3229, scores 7160, all products too small for fp32 3931
+FIRST ALL PASSED
+== f2.128.log
+FIRST exact routine against fractions, K 128, products around the smallest of fp32: compared 80 different 0
+FIRST K 128, products around the smallest of fp32: 4096 places each, different (left by fp32 / by fp64): lin 0 (0/4096), three 0 (0/4096), addlin 0 (0/4096), values 0 (0/4096), gate 0 (8184/8192), scores 0 (0/4096), scores bf16 0 (0/4096)
+FIRST exact routine against fractions, K 128, all products too small for fp32: compared 80 different 0
+FIRST K 128, all products too small for fp32: 4096 places each, different (left by fp32 / by fp64): lin 0 (0/4096), three 0 (0/4096), addlin 0 (0/4096), values 0 (0/4096), gate 0 (8192/8192), scores 0 (0/4096), scores bf16 0 (0/4096)
+FIRST exact routine against fractions, K 128, products too large for fp32: compared 80 different 0
+FIRST K 128, products too large for fp32: 4096 places each, different (left by fp32 / by fp64): lin 0 (0/4096), three 0 (0/4096), addlin 0 (0/4096), values 0 (0/4096), gate 0 (8192/8192), scores 0 (0/4096), scores bf16 0 (0/4096)
+FIRST exact routine against fractions, K 128, too large, but they cancel: compared 80 different 0
+FIRST K 128, too large, but they cancel: 4096 places each, different (left by fp32 / by fp64): lin 0 (0/3867), three 0 (0/3867), addlin 0 (0/3867), values 0 (0/3867), gate 0 (8184/7734), scores 0 (0/3946), scores bf16 0 (0/3867)
+FIRST exact routine against fractions, K 128, large ones cancel, a small one stays: compared 80 different 0
+FIRST K 128, large ones cancel, a small one stays: 4096 places each, different (left by fp32 / by fp64): lin 0 (0/0), three 0 (0/0), addlin 0 (0/0), values 0 (0/0), gate 0 (6/0), scores 0 (0/0), scores bf16 0 (0/0)
+FIRST exact routine against fractions, K 128, the middle, and beside it by 2^-9 to 2^-68: compared 80 different 0
+FIRST K 128, the middle, and beside it by 2^-9 to 2^-68: 4096 places each, different (left by fp32 / by fp64): lin 0 (0/1225), three 0 (0/1225), addlin 0 (0/1225), values 0 (0/1225), gate 0 (5630/2450), scores 0 (0/0), scores bf16 0 (0/1225)
+FIRST exact routine against fractions, K 128, beside the middle by what fp32 loses: compared 80 different 0
+FIRST K 128, beside the middle by what fp32 loses: 4096 places each, different (left by fp32 / by fp64): lin 0 (0/0), three 0 (0/0), addlin 0 (0/0), values 0 (0/0), gate 0 (0/0), scores 0 (0/0), scores bf16 0 (0/0)
+FIRST exact routine against fractions, K 128, beside the middle by what fp64 loses: compared 80 different 0
+FIRST K 128, beside the middle by what fp64 loses: 4096 places each, different (left by fp32 / by fp64): lin 0 (0/3043), three 0 (0/3043), addlin 0 (0/3043), values 0 (0/3043), gate 0 (8192/6086), scores 0 (0/0), scores bf16 0 (0/3043)
+FIRST exact routine against fractions, K 128, ordinary: compared 80 different 0
+FIRST K 128, ordinary: 4096 places each, different (left by fp32 / by fp64): lin 0 (0/0), three 0 (0/0), addlin 0 (0/0), values 0 (0/0), gate 0 (0/0), scores 0 (0/0), scores bf16 0 (0/0)
+FIRST exact routine against fractions, K 128, zeros, -0, infinite, NaN: compared 80 different 0
+FIRST K 128, zeros, -0, infinite, NaN: 4096 places each, different (left by fp32 / by fp64): lin 0 (0/1755), three 0 (0/1755), addlin 0 (0/1755), values 0 (0/1755), gate 0 (5852/3510), scores 0 (0/1755), scores bf16 0 (0/1755)
+FIRST as it is: compared 286,720 different 0 | PASS
+FIRST spoilt, fp64 bound times 0.5: different 0 | PASS (NOT noticed: so much room is left) | 
+FIRST spoilt, fp64 bound times 0.1: different 0 | PASS (NOT noticed: so much room is left) | 
+FIRST spoilt, fp64 bound times 0.03: different 0 | PASS (NOT noticed: so much room is left) | 
+FIRST spoilt, fp64 bound times 0.01: different 0 | PASS (NOT noticed: so much room is left) | 
+FIRST spoilt, fp64 bound times 1e-30: different 16,248 | PASS (has to be noticed) | lin 1509, products around the smallest of fp32 3189, three 1509, addlin 1509, values 1509, gate 2184, scores 6519, scores bf16 1509, all products too small for fp32 3330, the middle, and beside it by 2^-9 to 2^-68 3646, beside the middle by what fp64 loses 6083
+FIRST spoilt, fp64 bound times 0.0: different 0 | PASS (every place is passed on to the exact routine: has to stay right) | 
+FIRST spoilt, no room for products too small for fp32: different 6,725 | PASS (has to be noticed) | products around the smallest of fp32 3189, scores 6725, all products too small for fp32 3536
+FIRST ALL PASSED
+== f2.2048.log
+FIRST exact routine against fractions, K 2048, products around the smallest of fp32: compared 24 different 0
+FIRST K 2048, products around the smallest of fp32: 4096 places each, different (left by fp32 / by fp64): lin 0 (0/4096), three 0 (0/4096), addlin 0 (0/4096), values 0 (0/4096), gate 0 (8192/8192), scores 0 (0/4096), scores bf16 0 (0/4096)
+FIRST exact routine against fractions, K 2048, all products too small for fp32: compared 24 different 0
+FIRST K 2048, all products too small for fp32: 4096 places each, different (left by fp32 / by fp64): lin 0 (0/4096), three 0 (0/4096), addlin 0 (0/4096), values 0 (0/4096), gate 0 (8192/8192), scores 0 (0/4096), scores bf16 0 (0/4096)
+FIRST exact routine against fractions, K 2048, products too large for fp32: compared 24 different 0
+FIRST K 2048, products too large for fp32: 4096 places each, different (left by fp32 / by fp64): lin 0 (0/4096), three 0 (0/4096), addlin 0 (0/4096), values 0 (0/4096), gate 0 (8192/8192), scores 0 (0/4096), scores bf16 0 (0/4096)
+FIRST exact routine against fractions, K 2048, too large, but they cancel: compared 24 different 0
+FIRST K 2048, too large, but they cancel: 4096 places each, different (left by fp32 / by fp64): lin 0 (0/4096), three 0 (0/4096), addlin 0 (0/4096), values 0 (0/4096), gate 0 (8192/8192), scores 0 (0/4096), scores bf16 0 (0/4096)
+FIRST exact routine against fractions, K 2048, large ones cancel, a small one stays: compared 24 different 0
+FIRST K 2048, large ones cancel, a small one stays: 4096 places each, different (left by fp32 / by fp64): lin 0 (0/0), three 0 (0/0), addlin 0 (0/0), values 0 (0/0), gate 0 (0/0), scores 0 (0/0), scores bf16 0 (0/0)
+FIRST exact routine against fractions, K 2048, the middle, and beside it by 2^-9 to 2^-68: compared 24 different 0
+FIRST K 2048, the middle, and beside it by 2^-9 to 2^-68: 4096 places each, different (left by fp32 / by fp64): lin 0 (0/1428), three 0 (0/1428), addlin 0 (0/1428), values 0 (0/1428), gate 0 (6132/2856), scores 0 (0/0), scores bf16 0 (0/1428)
+FIRST exact routine against fractions, K 2048, beside the middle by what fp32 loses: compared 24 different 0
+FIRST K 2048, beside the middle by what fp32 loses: 4096 places each, different (left by fp32 / by fp64): lin 0 (0/0), three 0 (0/0), addlin 0 (0/0), values 0 (0/0), gate 0 (0/0), scores 0 (0/0), scores bf16 0 (0/0)
+FIRST exact routine against fractions, K 2048, beside the middle by what fp64 loses: compared 24 different 0
+FIRST K 2048, beside the middle by what fp64 loses: 4096 places each, different (left by fp32 / by fp64): lin 0 (0/4096), three 0 (0/4096), addlin 0 (0/4096), values 0 (0/4096), gate 0 (8192/8192), scores 0 (0/0), scores bf16 0 (0/4096)
+FIRST exact routine against fractions, K 2048, ordinary: compared 24 different 0
+FIRST K 2048, ordinary: 4096 places each, different (left by fp32 / by fp64): lin 0 (0/0), three 0 (0/0), addlin 0 (0/0), values 0 (0/0), gate 0 (0/0), scores 0 (0/0), scores bf16 0 (0/0)
+FIRST exact routine against fractions, K 2048, zeros, -0, infinite, NaN: compared 24 different 0
+FIRST K 2048, zeros, -0, infinite, NaN: 4096 places each, different (left by fp32 / by fp64): lin 0 (0/1755), three 0 (0/1755), addlin 0 (0/1755), values 0 (0/1755), gate 0 (5852/3510), scores 0 (0/1755), scores bf16 0 (0/1755)
+FIRST as it is: compared 286,720 different 0 | PASS
+FIRST spoilt, fp64 bound times 0.5: different 0 | PASS (NOT noticed: so much room is left) | 
+FIRST spoilt, fp64 bound times 0.1: different 0 | PASS (NOT noticed: so much room is left) | 
+FIRST spoilt, fp64 bound times 0.03: different 0 | PASS (NOT noticed: so much room is left) | 
+FIRST spoilt, fp64 bound times 0.01: different 0 | PASS (NOT noticed: so much room is left) | 
+FIRST spoilt, fp64 bound times 1e-30: different 18,911 | PASS (has to be noticed) | lin 1899, products around the smallest of fp32 3248, three 1899, addlin 1899, values 1899, gate 2272, scores 7144, scores bf16 1899, all products too small for fp32 3901, the middle, and beside it by 2^-9 to 2^-68 3764, beside the middle by what fp64 loses 7998
+FIRST spoilt, fp64 bound times 0.0: different 0 | PASS (every place is passed on to the exact routine: has to stay right) | 
+FIRST spoilt, no room for products too small for fp32: different 7,213 | PASS (has to be noticed) | lin 1, products around the smallest of fp32 3248, three 1, addlin 1, values 1, scores 7208, scores bf16 1, all products too small for fp32 3965
+FIRST ALL PASSED
+== f3.1000.log
+FIRST exact routine against fractions, K 1000, products around the smallest of fp32: compared 24 different 0
+FIRST K 1000, products around the smallest of fp32: 4096 places each, different (left by fp32 / by fp64): lin 0 (4096/4096), three 0 (4096/4096), addlin 0 (4096/4096), values 0 (4096/4096), gate 0 (8192/8192), scores 0 (0/4096), scores bf16 0 (4096/4096)
+FIRST exact routine against fractions, K 1000, all products too small for fp32: compared 24 different 0
+FIRST K 1000, all products too small for fp32: 4096 places each, different (left by fp32 / by fp64): lin 0 (4096/4096), three 0 (4096/4096), addlin 0 (4096/4096), values 0 (4096/4096), gate 0 (8192/8192), scores 0 (0/4096), scores bf16 0 (4096/4096)
+FIRST exact routine against fractions, K 1000, products too large for fp32: compared 24 different 0
+FIRST K 1000, products too large for fp32: 4096 places each, different (left by fp32 / by fp64): lin 0 (4096/4096), three 0 (4096/4096), addlin 0 (4096/4096), values 0 (4096/4096), gate 0 (8192/8192), scores 0 (0/4096), scores bf16 0 (4096/4096)
+FIRST exact routine against fractions, K 1000, too large, but they cancel: compared 24 different 0
+FIRST K 1000, too large, but they cancel: 4096 places each, different (left by fp32 / by fp64): lin 0 (4096/4096), three 0 (4096/4096), addlin 0 (4096/4096), values 0 (4096/4096), gate 0 (8192/8192), scores 0 (0/4096), scores bf16 0 (4096/4096)
+FIRST exact routine against fractions, K 1000, large ones cancel, a small one stays: compared 24 different 0
+FIRST K 1000, large ones cancel, a small one stays: 4096 places each, different (left by fp32 / by fp64): lin 0 (3423/0), three 0 (3423/0), addlin 0 (3118/0), values 0 (3423/0), gate 0 (6846/0), scores 0 (0/0), scores bf16 0 (3423/0)
+FIRST exact routine against fractions, K 1000, the middle, and beside it by 2^-9 to 2^-68: compared 24 different 0
+FIRST K 1000, the middle, and beside it by 2^-9 to 2^-68: 4096 places each, different (left by fp32 / by fp64): lin 0 (4096/1360), three 0 (4096/1360), addlin 0 (4096/1360), values 0 (4096/1360), gate 0 (8192/2720), scores 0 (0/0), scores bf16 0 (4096/1360)
+FIRST exact routine against fractions, K 1000, beside the middle by what fp32 loses: compared 24 different 0
+FIRST K 1000, beside the middle by what fp32 loses: 4096 places each, different (left by fp32 / by fp64): lin 0 (4096/0), three 0 (4096/0), addlin 0 (4096/0), values 0 (4096/0), gate 0 (8192/0), scores 0 (0/0), scores bf16 0 (4096/0)
+FIRST exact routine against fractions, K 1000, beside the middle by what fp64 loses: compared 24 different 0
+FIRST K 1000, beside the middle by what fp64 loses: 4096 places each, different (left by fp32 / by fp64): lin 0 (4096/4096), three 0 (4096/4096), addlin 0 (4096/4096), values 0 (4096/4096), gate 0 (8192/8192), scores 0 (0/0), scores bf16 0 (4096/4096)
+FIRST exact routine against fractions, K 1000, ordinary: compared 24 different 0
+FIRST K 1000, ordinary: 4096 places each, different (left by fp32 / by fp64): lin 0 (180/0), three 0 (180/0), addlin 0 (136/0), values 0 (180/0), gate 0 (360/0), scores 0 (0/0), scores bf16 0 (180/0)
+FIRST exact routine against fractions, K 1000, zeros, -0, infinite, NaN: compared 24 different 0
+FIRST K 1000, zeros, -0, infinite, NaN: 4096 places each, different (left by fp32 / by fp64): lin 0 (2997/1755), three 0 (2997/1755), addlin 0 (2980/1755), values 0 (2997/1755), gate 0 (5994/3510), scores 0 (0/1755), scores bf16 0 (2997/1755)
+FIRST decided by the fp32 stage: 40,182 of 286,720 places, left to fp64: 246,538 | PASS (both have to happen)
+FIRST as it is: compared 286,720 different 0 | PASS
+FIRST spoilt, fp32 bound times 0.5: different 0 | PASS (NOT noticed: so much room is left) | 
+FIRST spoilt, fp32 bound times 0.1: different 0 | PASS (NOT noticed: so much room is left) | 
+FIRST spoilt, fp32 bound times 0.03: different 0 | PASS (NOT noticed: so much room is left) | 
+FIRST spoilt, fp32 bound times 0.01: different 0 | PASS (NOT noticed: so much room is left) | 
+FIRST spoilt, fp32 bound times 0.0: different 29,493 | PASS (has to be noticed) | lin 4882, three 4882, addlin 4751, values 4882, gate 5214, scores bf16 4882, large ones cancel, a small one stays 106, the middle, and beside it by 2^-9 to 2^-68 7495, beside the middle by what fp32 loses 9345, beside the middle by what fp64 loses 12539, ordinary 8
+FIRST spoilt, no room for products too small for fp32: different 7,126 | PASS (has to be noticed) | products around the smallest of fp32 3237, scores 7126, all products too small for fp32 3889
+FIRST ALL PASSED
+== f3.1024.log
+FIRST exact routine against fractions, K 1024, products around the smallest of fp32: compared 24 different 0
+FIRST K 1024, products around the smallest of fp32: 4096 places each, different (left by fp32 / by fp64): lin 0 (4096/4096), three 0 (4096/4096), addlin 0 (4096/4096), values 0 (4096/4096), gate 0 (8192/8192), scores 0 (0/4096), scores bf16 0 (4096/4096)
+FIRST exact routine against fractions, K 1024, all products too small for fp32: compared 24 different 0
+FIRST K 1024, all products too small for fp32: 4096 places each, different (left by fp32 / by fp64): lin 0 (4096/4096), three 0 (4096/4096), addlin 0 (4096/4096), values 0 (4096/4096), gate 0 (8192/8192), scores 0 (0/4096), scores bf16 0 (4096/4096)
+FIRST exact routine against fractions, K 1024, products too large for fp32: compared 24 different 0
+FIRST K 1024, products too large for fp32: 4096 places each, different (left by fp32 / by fp64): lin 0 (4096/4096), three 0 (4096/4096), addlin 0 (4096/4096), values 0 (4096/4096), gate 0 (8192/8192), scores 0 (0/4096), scores bf16 0 (4096/4096)
+FIRST exact routine against fractions, K 1024, too large, but they cancel: compared 24 different 0
+FIRST K 1024, too large, but they cancel: 4096 places each, different (left by fp32 / by fp64): lin 0 (4096/4096), three 0 (4096/4096), addlin 0 (4096/4096), values 0 (4096/4096), gate 0 (8192/8192), scores 0 (0/4096), scores bf16 0 (4096/4096)
+FIRST exact routine against fractions, K 1024, large ones cancel, a small one stays: compared 24 different 0
+FIRST K 1024, large ones cancel, a small one stays: 4096 places each, different (left by fp32 / by fp64): lin 0 (3047/0), three 0 (3047/0), addlin 0 (2790/0), values 0 (3047/0), gate 0 (6094/0), scores 0 (0/0), scores bf16 0 (3047/0)
+FIRST exact routine against fractions, K 1024, the middle, and beside it by 2^-9 to 2^-68: compared 24 different 0
+FIRST K 1024, the middle, and beside it by 2^-9 to 2^-68: 4096 places each, different (left by fp32 / by fp64): lin 0 (4096/1360), three 0 (4096/1360), addlin 0 (4096/1360), values 0 (4096/1360), gate 0 (8192/2720), scores 0 (0/0), scores bf16 0 (4096/1360)
+FIRST exact routine against fractions, K 1024, beside the middle by what fp32 loses: compared 24 different 0
+FIRST K 1024, beside the middle by what fp32 loses: 4096 places each, different (left by fp32 / by fp64): lin 0 (4096/0), three 0 (4096/0), addlin 0 (4096/0), values 0 (4096/0), gate 0 (8192/0), scores 0 (0/0), scores bf16 0 (4096/0)
+FIRST exact routine against fractions, K 1024, beside the middle by what fp64 loses: compared 24 different 0
+FIRST K 1024, beside the middle by what fp64 loses: 4096 places each, different (left by fp32 / by fp64): lin 0 (4096/4096), three 0 (4096/4096), addlin 0 (4096/4096), values 0 (4096/4096), gate 0 (8192/8192), scores 0 (0/0), scores bf16 0 (4096/4096)
+FIRST exact routine against fractions, K 1024, ordinary: compared 24 different 0
+FIRST K 1024, ordinary: 4096 places each, different (left by fp32 / by fp64): lin 0 (190/0), three 0 (190/0), addlin 0 (145/0), values 0 (190/0), gate 0 (380/0), scores 0 (0/0), scores bf16 0 (190/0)
+FIRST exact routine against fractions, K 1024, zeros, -0, infinite, NaN: compared 24 different 0
+FIRST K 1024, zeros, -0, infinite, NaN: 4096 places each, different (left by fp32 / by fp64): lin 0 (2994/1755), three 0 (2994/1755), addlin 0 (2973/1755), values 0 (2994/1755), gate 0 (5988/3510), scores 0 (0/1755), scores bf16 0 (2994/1755)
+FIRST decided by the fp32 stage: 42,722 of 286,720 places, left to fp64: 243,998 | PASS (both have to happen)
+FIRST as it is: compared 286,720 different 0 | PASS
+FIRST spoilt, fp32 bound times 0.5: different 0 | PASS (NOT noticed: so much room is left) | 
+FIRST spoilt, fp32 bound times 0.1: different 0 | PASS (NOT noticed: so much room is left) | 
+FIRST spoilt, fp32 bound times 0.03: different 0 | PASS (NOT noticed: so much room is left) | 
+FIRST spoilt, fp32 bound times 0.01: different 0 | PASS (NOT noticed: so much room is left) | 
+FIRST spoilt, fp32 bound times 0.0: different 28,551 | PASS (has to be noticed) | lin 4671, three 4671, addlin 4647, values 4671, gate 5220, scores bf16 4671, large ones cancel, a small one stays 68, the middle, and beside it by 2^-9 to 2^-68 7283, beside the middle by what fp32 loses 9039, beside the middle by what fp64 loses 12161
+FIRST spoilt, no room for products too small for fp32: different 7,160 | PASS (has to be noticed) | products around the smallest of fp32 3229, scores 7160, all products too small for fp32 3931
+FIRST ALL PASSED
+== f3.128.log
+FIRST exact routine against fractions, K 128, products around the smallest of fp32: compared 80 different 0
+FIRST K 128, products around the smallest of fp32: 4096 places each, different (left by fp32 / by fp64): lin 0 (4096/4096), three 0 (4096/4096), addlin 0 (4096/4096), values 0 (4096/4096), gate 0 (8192/8192), scores 0 (0/4096), scores bf16 0 (4096/4096)
+FIRST exact routine against fractions, K 128, all products too small for fp32: compared 80 different 0
+FIRST K 128, all products too small for fp32: 4096 places each, different (left by fp32 / by fp64): lin 0 (4096/4096), three 0 (4096/4096), addlin 0 (4096/4096), values 0 (4096/4096), gate 0 (8192/8192), scores 0 (0/4096), scores bf16 0 (4096/4096)
+FIRST exact routine against fractions, K 128, products too large for fp32: compared 80 different 0
+FIRST K 128, products too large for fp32: 4096 places each, different (left by fp32 / by fp64): lin 0 (4096/4096), three 0 (4096/4096), addlin 0 (4096/4096), values 0 (4096/4096), gate 0 (8192/8192), scores 0 (0/4096), scores bf16 0 (4096/4096)
+FIRST exact routine against fractions, K 128, too large, but they cancel: compared 80 different 0
+FIRST K 128, too large, but they cancel: 4096 places each, different (left by fp32 / by fp64): lin 0 (4096/3867), three 0 (4096/3867), addlin 0 (4096/3867), values 0 (4096/3867), gate 0 (8192/7734), scores 0 (0/3946), scores bf16 0 (4096/3867)
+FIRST exact routine against fractions, K 128, large ones cancel, a small one stays: compared 80 different 0
+FIRST K 128, large ones cancel, a small one stays: 4096 places each, different (left by fp32 / by fp64): lin 0 (1278/0), three 0 (1278/0), addlin 0 (1249/0), values 0 (1278/0), gate 0 (2556/0), scores 0 (0/0), scores bf16 0 (1278/0)
+FIRST exact routine against fractions, K 128, the middle, and beside it by 2^-9 to 2^-68: compared 80 different 0
+FIRST K 128, the middle, and beside it by 2^-9 to 2^-68: 4096 places each, different (left by fp32 / by fp64): lin 0 (4096/1225), three 0 (4096/1225), addlin 0 (4096/1225), values 0 (4096/1225), gate 0 (8192/2450), scores 0 (0/0), scores bf16 0 (4096/1225)
+FIRST exact routine against fractions, K 128, beside the middle by what fp32 loses: compared 80 different 0
+FIRST K 128, beside the middle by what fp32 loses: 4096 places each, different (left by fp32 / by fp64): lin 0 (4096/0), three 0 (4096/0), addlin 0 (4096/0), values 0 (4096/0), gate 0 (8192/0), scores 0 (0/0), scores bf16 0 (4096/0)
+FIRST exact routine against fractions, K 128, beside the middle by what fp64 loses: compared 80 different 0
+FIRST K 128, beside the middle by what fp64 loses: 4096 places each, different (left by fp32 / by fp64): lin 0 (4096/3043), three 0 (4096/3043), addlin 0 (4096/3043), values 0 (4096/3043), gate 0 (8192/6086), scores 0 (0/0), scores bf16 0 (4096/3043)
+FIRST exact routine against fractions, K 128, ordinary: compared 80 different 0
+FIRST K 128, ordinary: 4096 places each, different (left by fp32 / by fp64): lin 0 (26/0), three 0 (26/0), addlin 0 (25/0), values 0 (26/0), gate 0 (52/0), scores 0 (0/0), scores bf16 0 (26/0)
+FIRST exact routine against fractions, K 128, zeros, -0, infinite, NaN: compared 80 different 0
+FIRST K 128, zeros, -0, infinite, NaN: 4096 places each, different (left by fp32 / by fp64): lin 0 (2940/1755), three 0 (2940/1755), addlin 0 (2938/1755), values 0 (2940/1755), gate 0 (5880/3510), scores 0 (0/1755), scores bf16 0 (2940/1755)
+FIRST decided by the fp32 stage: 56,340 of 286,720 places, left to fp64: 230,380 | PASS (both have to happen)
+FIRST as it is: compared 286,720 different 0 | PASS
+FIRST spoilt, fp32 bound times 0.5: different 0 | PASS (NOT noticed: so much room is left) | 
+FIRST spoilt, fp32 bound times 0.1: different 0 | PASS (NOT noticed: so much room is left) | 
+FIRST spoilt, fp32 bound times 0.03: different 2 | PASS (noticed) | addlin 2, beside the middle by what fp64 loses 2
+FIRST spoilt, fp32 bound times 0.01: different 1,727 | PASS (noticed) | lin 254, three 254, addlin 277, values 254, gate 434, scores bf16 254, beside the middle by what fp32 loses 600, beside the middle by what fp64 loses 1120, ordinary 7
+FIRST spoilt, fp32 bound times 0.0: different 26,371 | PASS (has to be noticed) | lin 4277, three 4277, addlin 4277, values 4277, gate 4986, scores bf16 4277, too large, but they cancel 10, large ones cancel, a small one stays 7, the middle, and beside it by 2^-9 to 2^-68 7402, beside the middle by what fp32 loses 6751, beside the middle by what fp64 loses 12194, ordinary 7
+FIRST spoilt, no room for products too small for fp32: different 6,725 | PASS (has to be noticed) | products around the smallest of fp32 3189, scores 6725, all products too small for fp32 3536
+FIRST ALL PASSED
+== f3.2048.log
+FIRST exact routine against fractions, K 2048, products around the smallest of fp32: compared 24 different 0
+FIRST K 2048, products around the smallest of fp32: 4096 places each, different (left by fp32 / by fp64): lin 0 (4096/4096), three 0 (4096/4096), addlin 0 (4096/4096), values 0 (4096/4096), gate 0 (8192/8192), scores 0 (0/4096), scores bf16 0 (4096/4096)
+FIRST exact routine against fractions, K 2048, all products too small for fp32: compared 24 different 0
+FIRST K 2048, all products too small for fp32: 4096 places each, different (left by fp32 / by fp64): lin 0 (4096/4096), three 0 (4096/4096), addlin 0 (4096/4096), values 0 (4096/4096), gate 0 (8192/8192), scores 0 (0/4096), scores bf16 0 (4096/4096)
+FIRST exact routine against fractions, K 2048, products too large for fp32: compared 24 different 0
+FIRST K 2048, products too large for fp32: 4096 places each, different (left by fp32 / by fp64): lin 0 (4096/4096), three 0 (4096/4096), addlin 0 (4096/4096), values 0 (4096/4096), gate 0 (8192/8192), scores 0 (0/4096), scores bf16 0 (4096/4096)
+FIRST exact routine against fractions, K 2048, too large, but they cancel: compared 24 different 0
+FIRST K 2048, too large, but they cancel: 4096 places each, different (left by fp32 / by fp64): lin 0 (4096/4096), three 0 (4096/4096), addlin 0 (4096/4096), values 0 (4096/4096), gate 0 (8192/8192), scores 0 (0/4096), scores bf16 0 (4096/4096)
+FIRST exact routine against fractions, K 2048, large ones cancel, a small one stays: compared 24 different 0
+FIRST K 2048, large ones cancel, a small one stays: 4096 places each, different (left by fp32 / by fp64): lin 0 (4096/0), three 0 (4096/0), addlin 0 (4091/0), values 0 (4096/0), gate 0 (8192/0), scores 0 (0/0), scores bf16 0 (4096/0)
+FIRST exact routine against fractions, K 2048, the middle, and beside it by 2^-9 to 2^-68: compared 24 different 0
+FIRST K 2048, the middle, and beside it by 2^-9 to 2^-68: 4096 places each, different (left by fp32 / by fp64): lin 0 (4096/1428), three 0 (4096/1428), addlin 0 (4096/1428), values 0 (4096/1428), gate 0 (8192/2856), scores 0 (0/0), scores bf16 0 (4096/1428)
+FIRST exact routine against fractions, K 2048, beside the middle by what fp32 loses: compared 24 different 0
+FIRST K 2048, beside the middle by what fp32 loses: 4096 places each, different (left by fp32 / by fp64): lin 0 (4096/0), three 0 (4096/0), addlin 0 (4096/0), values 0 (4096/0), gate 0 (8192/0), scores 0 (0/0), scores bf16 0 (4096/0)
+FIRST exact routine against fractions, K 2048, beside the middle by what fp64 loses: compared 24 different 0
+FIRST K 2048, beside the middle by what fp64 loses: 4096 places each, different (left by fp32 / by fp64): lin 0 (4096/4096), three 0 (4096/4096), addlin 0 (4096/4096), values 0 (4096/4096), gate 0 (8192/8192), scores 0 (0/0), scores bf16 0 (4096/4096)
+FIRST exact routine against fractions, K 2048, ordinary: compared 24 different 0
+FIRST K 2048, ordinary: 4096 places each, different (left by fp32 / by fp64): lin 0 (422/0), three 0 (422/0), addlin 0 (282/0), values 0 (422/0), gate 0 (844/0), scores 0 (0/0), scores bf16 0 (422/0)
+FIRST exact routine against fractions, K 2048, zeros, -0, infinite, NaN: compared 24 different 0
+FIRST K 2048, zeros, -0, infinite, NaN: 4096 places each, different (left by fp32 / by fp64): lin 0 (3070/1755), three 0 (3070/1755), addlin 0 (3023/1755), values 0 (3070/1755), gate 0 (6140/3510), scores 0 (0/1755), scores bf16 0 (3070/1755)
+FIRST decided by the fp32 stage: 33,092 of 286,720 places, left to fp64: 253,628 | PASS (both have to happen)
+FIRST as it is: compared 286,720 different 0 | PASS
+FIRST spoilt, fp32 bound times 0.5: different 0 | PASS (NOT noticed: so much room is left) | 
+FIRST spoilt, fp32 bound times 0.1: different 0 | PASS (NOT noticed: so much room is left) | 
+FIRST spoilt, fp32 bound times 0.03: different 0 | PASS (NOT noticed: so much room is left) | 
+FIRST spoilt, fp32 bound times 0.01: different 0 | PASS (NOT noticed: so much room is left) | 
+FIRST spoilt, fp32 bound times 0.0: different 29,643 | PASS (has to be noticed) | lin 4922, products around the smallest of fp32 5, three 4922, addlin 4865, values 4922, gate 5090, scores bf16 4922, large ones cancel, a small one stays 288, the middle, and beside it by 2^-9 to 2^-68 7287, beside the middle by what fp32 loses 9976, beside the middle by what fp64 loses 12067, ordinary 20
+FIRST spoilt, no room for products too small for fp32: different 7,213 | PASS (has to be noticed) | lin 1, products around the smallest of fp32 3248, three 1, addlin 1, values 1, scores 7208, scores bf16 1, all products too small for fp32 3965
+FIRST ALL PASSED
+== w2.0.log
+WORST way 2 | expected counts, file 05b9ddaca55a1e78 | NVIDIA A100-SXM4-80GB
+WORST answers of the file against the exact routine of the card: 160 different 0
+WORST way 2, bound of the fp64 stage times 1.0, inputs against fp32: wrong 0 (j_lin), 0 (j_gate) of 80, expected 0 | PASS
+WORST way 2, bound of the fp64 stage times 1.0, inputs against fp64: wrong 0 (j_lin), 0 (j_gate) of 80, expected 0 | PASS
+WORST way 2, bound of the fp64 stage times 0.98, inputs against fp32: wrong 0 (j_lin), 0 (j_gate) of 80, expected 0 | PASS
+WORST way 2, bound of the fp64 stage times 0.98, inputs against fp64: wrong 0 (j_lin), 0 (j_gate) of 80, expected 0 | PASS
+WORST way 2, bound of the fp64 stage times 0.9, inputs against fp32: wrong 0 (j_lin), 0 (j_gate) of 80, expected 0 | PASS
+WORST way 2, bound of the fp64 stage times 0.9, inputs against fp64: wrong 32 (j_lin), 32 (j_gate) of 80, expected 32 | PASS
+WORST way 2, bound of the fp64 stage times 0.5, inputs against fp32: wrong 0 (j_lin), 0 (j_gate) of 80, expected 0 | PASS
+WORST way 2, bound of the fp64 stage times 0.5, inputs against fp64: wrong 64 (j_lin), 64 (j_gate) of 80, expected 64 | PASS
+WORST way 2, bound of the fp64 stage times 0.1, inputs against fp32: wrong 0 (j_lin), 0 (j_gate) of 80, expected 0 | PASS
+WORST way 2, bound of the fp64 stage times 0.1, inputs against fp64: wrong 80 (j_lin), 80 (j_gate) of 80, expected 80 | PASS
+WORST way 2, bound of the fp64 stage times 1e-30, inputs against fp32: wrong 0 (j_lin), 0 (j_gate) of 80, expected 0 | PASS
+WORST way 2, bound of the fp64 stage times 1e-30, inputs against fp64: wrong 80 (j_lin), 80 (j_gate) of 80, expected 80 | PASS
+WORST ALL PASSED | lines 12
+== w2.8.log
+WORST way 2 | expected counts, file 05b9ddaca55a1e78 | NVIDIA A100-SXM4-80GB
+WORST answers of the file against the exact routine of the card: 160 different 0
+WORST way 2, bound of the fp64 stage times 1.0, inputs against fp32: wrong 0 (j_lin), 0 (j_gate) of 80, expected 0 | PASS
+WORST way 2, bound of the fp64 stage times 1.0, inputs against fp64: wrong 0 (j_lin), 0 (j_gate) of 80, expected 0 | PASS
+WORST way 2, bound of the fp64 stage times 0.98, inputs against fp32: wrong 0 (j_lin), 0 (j_gate) of 80, expected 0 | PASS
+WORST way 2, bound of the fp64 stage times 0.98, inputs against fp64: wrong 0 (j_lin), 0 (j_gate) of 80, expected 0 | PASS
+WORST way 2, bound of the fp64 stage times 0.9, inputs against fp32: wrong 0 (j_lin), 0 (j_gate) of 80, expected 0 | PASS
+WORST way 2, bound of the fp64 stage times 0.9, inputs against fp64: wrong 32 (j_lin), 32 (j_gate) of 80, expected 32 | PASS
+WORST way 2, bound of the fp64 stage times 0.5, inputs against fp32: wrong 0 (j_lin), 0 (j_gate) of 80, expected 0 | PASS
+WORST way 2, bound of the fp64 stage times 0.5, inputs against fp64: wrong 64 (j_lin), 64 (j_gate) of 80, expected 64 | PASS
+WORST way 2, bound of the fp64 stage times 0.1, inputs against fp32: wrong 0 (j_lin), 0 (j_gate) of 80, expected 0 | PASS
+WORST way 2, bound of the fp64 stage times 0.1, inputs against fp64: wrong 80 (j_lin), 80 (j_gate) of 80, expected 80 | PASS
+WORST way 2, bound of the fp64 stage times 1e-30, inputs against fp32: wrong 0 (j_lin), 0 (j_gate) of 80, expected 0 | PASS
+WORST way 2, bound of the fp64 stage times 1e-30, inputs against fp64: wrong 80 (j_lin), 80 (j_gate) of 80, expected 80 | PASS
+WORST ALL PASSED | lines 12
+== w3.0.log
+WORST way 3 | expected counts, file 05b9ddaca55a1e78 | NVIDIA A100-SXM4-80GB
+WORST answers of the file against the exact routine of the card: 160 different 0
+WORST way 3, bound of the fp32 stage times 1.0, inputs against fp32: wrong 0 (j_lin), 0 (j_gate) of 80, expected 0 | PASS
+WORST way 3, bound of the fp32 stage times 1.0, inputs against fp64: wrong 0 (j_lin), 0 (j_gate) of 80, expected 0 | PASS
+WORST way 3, bound of the fp32 stage times 0.98, inputs against fp32: wrong 0 (j_lin), 0 (j_gate) of 80, expected 0 | PASS
+WORST way 3, bound of the fp32 stage times 0.98, inputs against fp64: wrong 0 (j_lin), 0 (j_gate) of 80, expected 0 | PASS
+WORST way 3, bound of the fp32 stage times 0.9, inputs against fp32: wrong 32 (j_lin), 32 (j_gate) of 80, expected 32 | PASS
+WORST way 3, bound of the fp32 stage times 0.9, inputs against fp64: wrong 0 (j_lin), 0 (j_gate) of 80, expected 0 | PASS
+WORST way 3, bound of the fp32 stage times 0.5, inputs against fp32: wrong 64 (j_lin), 64 (j_gate) of 80, expected 64 | PASS
+WORST way 3, bound of the fp32 stage times 0.5, inputs against fp64: wrong 0 (j_lin), 0 (j_gate) of 80, expected 0 | PASS
+WORST way 3, bound of the fp32 stage times 0.1, inputs against fp32: wrong 80 (j_lin), 80 (j_gate) of 80, expected 80 | PASS
+WORST way 3, bound of the fp32 stage times 0.1, inputs against fp64: wrong 0 (j_lin), 0 (j_gate) of 80, expected 0 | PASS
+WORST way 3, bound of the fp32 stage times 1e-30, inputs against fp32: wrong 80 (j_lin), 80 (j_gate) of 80, expected 80 | PASS
+WORST way 3, bound of the fp32 stage times 1e-30, inputs against fp64: wrong 40 (j_lin), 40 (j_gate) of 80, expected 40 | PASS
+WORST way 3, bound of the fp64 stage times 1.0, inputs against fp32: wrong 0 (j_lin), 0 (j_gate) of 80, expected 0 | PASS
+WORST way 3, bound of the fp64 stage times 1.0, inputs against fp64: wrong 0 (j_lin), 0 (j_gate) of 80, expected 0 | PASS
+WORST way 3, bound of the fp64 stage times 0.98, inputs against fp32: wrong 0 (j_lin), 0 (j_gate) of 80, expected 0 | PASS
+WORST way 3, bound of the fp64 stage times 0.98, inputs against fp64: wrong 0 (j_lin), 0 (j_gate) of 80, expected 0 | PASS
+WORST way 3, bound of the fp64 stage times 0.9, inputs against fp32: wrong 0 (j_lin), 0 (j_gate) of 80, expected 0 | PASS
+WORST way 3, bound of the fp64 stage times 0.9, inputs against fp64: wrong 32 (j_lin), 32 (j_gate) of 80, expected 32 | PASS
+WORST way 3, bound of the fp64 stage times 0.5, inputs against fp32: wrong 0 (j_lin), 0 (j_gate) of 80, expected 0 | PASS
+WORST way 3, bound of the fp64 stage times 0.5, inputs against fp64: wrong 64 (j_lin), 64 (j_gate) of 80, expected 64 | PASS
+WORST way 3, bound of the fp64 stage times 0.1, inputs against fp32: wrong 0 (j_lin), 0 (j_gate) of 80, expected 0 | PASS
+WORST way 3, bound of the fp64 stage times 0.1, inputs against fp64: wrong 80 (j_lin), 80 (j_gate) of 80, expected 80 | PASS
+WORST way 3, bound of the fp64 stage times 1e-30, inputs against fp32: wrong 0 (j_lin), 0 (j_gate) of 80, expected 0 | PASS
+WORST way 3, bound of the fp64 stage times 1e-30, inputs against fp64: wrong 80 (j_lin), 80 (j_gate) of 80, expected 80 | PASS
+WORST ALL PASSED | lines 24
+== w3.8.log
+WORST way 3 | expected counts, file 05b9ddaca55a1e78 | NVIDIA A100-SXM4-80GB
+WORST answers of the file against the exact routine of the card: 160 different 0
+WORST way 3, bound of the fp32 stage times 1.0, inputs against fp32: wrong 0 (j_lin), 0 (j_gate) of 80, expected 0 | PASS
+WORST way 3, bound of the fp32 stage times 1.0, inputs against fp64: wrong 0 (j_lin), 0 (j_gate) of 80, expected 0 | PASS
+WORST way 3, bound of the fp32 stage times 0.98, inputs against fp32: wrong 0 (j_lin), 0 (j_gate) of 80, expected 0 | PASS
+WORST way 3, bound of the fp32 stage times 0.98, inputs against fp64: wrong 0 (j_lin), 0 (j_gate) of 80, expected 0 | PASS
+WORST way 3, bound of the fp32 stage times 0.9, inputs against fp32: wrong 32 (j_lin), 32 (j_gate) of 80, expected 32 | PASS
+WORST way 3, bound of the fp32 stage times 0.9, inputs against fp64: wrong 0 (j_lin), 0 (j_gate) of 80, expected 0 | PASS
+WORST way 3, bound of the fp32 stage times 0.5, inputs against fp32: wrong 64 (j_lin), 64 (j_gate) of 80, expected 64 | PASS
+WORST way 3, bound of the fp32 stage times 0.5, inputs against fp64: wrong 0 (j_lin), 0 (j_gate) of 80, expected 0 | PASS
+WORST way 3, bound of the fp32 stage times 0.1, inputs against fp32: wrong 80 (j_lin), 80 (j_gate) of 80, expected 80 | PASS
+WORST way 3, bound of the fp32 stage times 0.1, inputs against fp64: wrong 0 (j_lin), 0 (j_gate) of 80, expected 0 | PASS
+WORST way 3, bound of the fp32 stage times 1e-30, inputs against fp32: wrong 80 (j_lin), 80 (j_gate) of 80, expected 80 | PASS
+WORST way 3, bound of the fp32 stage times 1e-30, inputs against fp64: wrong 40 (j_lin), 40 (j_gate) of 80, expected 40 | PASS
+WORST way 3, bound of the fp64 stage times 1.0, inputs against fp32: wrong 0 (j_lin), 0 (j_gate) of 80, expected 0 | PASS
+WORST way 3, bound of the fp64 stage times 1.0, inputs against fp64: wrong 0 (j_lin), 0 (j_gate) of 80, expected 0 | PASS
+WORST way 3, bound of the fp64 stage times 0.98, inputs against fp32: wrong 0 (j_lin), 0 (j_gate) of 80, expected 0 | PASS
+WORST way 3, bound of the fp64 stage times 0.98, inputs against fp64: wrong 0 (j_lin), 0 (j_gate) of 80, expected 0 | PASS
+WORST way 3, bound of the fp64 stage times 0.9, inputs against fp32: wrong 0 (j_lin), 0 (j_gate) of 80, expected 0 | PASS
+WORST way 3, bound of the fp64 stage times 0.9, inputs against fp64: wrong 32 (j_lin), 32 (j_gate) of 80, expected 32 | PASS
+WORST way 3, bound of the fp64 stage times 0.5, inputs against fp32: wrong 0 (j_lin), 0 (j_gate) of 80, expected 0 | PASS
+WORST way 3, bound of the fp64 stage times 0.5, inputs against fp64: wrong 64 (j_lin), 64 (j_gate) of 80, expected 64 | PASS
+WORST way 3, bound of the fp64 stage times 0.1, inputs against fp32: wrong 0 (j_lin), 0 (j_gate) of 80, expected 0 | PASS
+WORST way 3, bound of the fp64 stage times 0.1, inputs against fp64: wrong 80 (j_lin), 80 (j_gate) of 80, expected 80 | PASS
+WORST way 3, bound of the fp64 stage times 1e-30, inputs against fp32: wrong 0 (j_lin), 0 (j_gate) of 80, expected 0 | PASS
+WORST way 3, bound of the fp64 stage times 1e-30, inputs against fp64: wrong 80 (j_lin), 80 (j_gate) of 80, expected 80 | PASS
+WORST ALL PASSED | lines 24
+EIGHT OF EIGHT AND FOUR OF FOUR PASS
+STEP_EXIT 0

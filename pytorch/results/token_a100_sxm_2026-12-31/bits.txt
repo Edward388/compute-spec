@@ -1,0 +1,210 @@
+603a14a
+CODE 6807d4f854ed3a15
+== b_0.6B_1_0.log
+NVIDIA A100-SXM4-80GB
+SETTING commit 603a14a | code 245c0c0cf0b2 | attention version 1 | fp64 first; undecided outputs: small products everything in one kernel, else: one list of 4096 on the GPU; test for exact fp64 sums: scores on, second product and linear layers off
+BITS tokens recorded and played: {'recorded': 2, 'played': 216, 'passed_on': 17, 'moved_in': 8, 'moved_out': 0, 'seconds': 3.9365932231303304, 'joined': 2} | steps 224
+BITS joined kernels in all 2 of 2 recordings | launches of joined kernels while recording 1356
+BITS left over by fp64 [undecided, lists too short, most in one, not all computed]: {'exact_at': [15338, 0, 58, 0], 'mean': [86, 0, 0, 0], 'joined': [36, 0, 0, 0]}
+BITS Qwen/Qwen3-0.6B, ours, fp64 first, NVIDIA A100-SXM4-80GB, torch 2.8.0+cu128, threads 8: prompts 8, operations 14777, steps 224, hash of everything dda5612267554df4
+BITS attention 1 {'outputs': 0, 'fp64': -122, 'exactly_again': 122, 'unit_outputs': 0, 'unit_first': 0, 'unit_later': 0, 'unit_software': 0, 'unit_most_passes': 0, 'unit_different': 0}
+BITS counts {'calls': 17490, 'outputs': 255824898, 'products': 269168934928, 'first': 0, 'later': 0, 'software': 0, 'refused': 0, 'most_passes': 0, 'checked': 0, 'wrong': 0, 'left_to_pytorch': 0, 'fp64': 255809560, 'exactly_again': 15338}
+BITS text "The sky appears blue because of the way light interacts with the Earth's atmosphere, where shorter wavelength
+BITS text 'To find the product of 17 and 23:\n\n$$\n17 \\times 23 = 391\n$$\n\nSo,'
+BITS text 'The sea whispers secrets to the shore.'
+BITS text 'Three metals and their symbols are:\n\n1. **Iron (Fe)**  \n2. **Silver (Ag)**  \n3. **Gold (Au)**  \n\nThe'
+BITS text '서울에서 부산까지 기차로 **1시간 10분** 걸릴 수 있습니다. 하지만 이는 일반적으로 **버스**로'
+BITS text "Here's a simple Python function that returns the **n-th Fibonacci number**:\n\n```python\ndef fibonacci(n):\n
+BITS text "Le musée ferme les vendredis, mais le parc reste ouvert jusqu'à la fin du jour."
+BITS text 'We are given:\n\n- A train leaves at **9:40** and arrives at **13:05**.\n- It stops for **1'
+RECORDS 0.6B attention 1 | SAME: 14,777 of 14,777 | operations the same 14,777 of 14,777 (yours: 14,777) | steps of the generation with the same scores 224 of 224 (yours: 224) | texts the same 8 of 8
+EXIT 0.6B attention 1 loop 0: 0
+== b_0.6B_1_1.log
+NVIDIA A100-SXM4-80GB
+SETTING commit 603a14a | code 245c0c0cf0b2 | attention version 1 | fp64 first; undecided outputs: small products everything in one kernel, else: one list of 4096 on the GPU; test for exact fp64 sums: scores on, second product and linear layers off
+BITS tokens recorded and played: {'recorded': 2, 'played': 216, 'passed_on': 17, 'moved_in': 8, 'moved_out': 6, 'seconds': 5.110444465070032, 'joined': 2, 'thrown_away': 2, 'loops': 8} | steps 224
+BITS joined kernels in all 2 of 2 recordings | launches of joined kernels while recording 1356
+BITS left over by fp64 [undecided, lists too short, most in one, not all computed]: {'exact_at': [15338, 0, 58, 0], 'mean': [86, 0, 0, 0], 'joined': [38, 0, 0, 0]}
+BITS Qwen/Qwen3-0.6B, ours, fp64 first, NVIDIA A100-SXM4-80GB, torch 2.8.0+cu128, threads 8: prompts 8, operations 14777, steps 224, hash of everything dda5612267554df4
+BITS attention 1 {'outputs': 0, 'fp64': -124, 'exactly_again': 124, 'unit_outputs': 0, 'unit_first': 0, 'unit_later': 0, 'unit_software': 0, 'unit_most_passes': 0, 'unit_different': 0}
+BITS counts {'calls': 17490, 'outputs': 255824898, 'products': 269168934928, 'first': 0, 'later': 0, 'software': 0, 'refused': 0, 'most_passes': 0, 'checked': 0, 'wrong': 0, 'left_to_pytorch': 0, 'fp64': 255809560, 'exactly_again': 15338}
+BITS text "The sky appears blue because of the way light interacts with the Earth's atmosphere, where shorter wavelength
+BITS text 'To find the product of 17 and 23:\n\n$$\n17 \\times 23 = 391\n$$\n\nSo,'
+BITS text 'The sea whispers secrets to the shore.'
+BITS text 'Three metals and their symbols are:\n\n1. **Iron (Fe)**  \n2. **Silver (Ag)**  \n3. **Gold (Au)**  \n\nThe'
+BITS text '서울에서 부산까지 기차로 **1시간 10분** 걸릴 수 있습니다. 하지만 이는 일반적으로 **버스**로'
+BITS text "Here's a simple Python function that returns the **n-th Fibonacci number**:\n\n```python\ndef fibonacci(n):\n
+BITS text "Le musée ferme les vendredis, mais le parc reste ouvert jusqu'à la fin du jour."
+BITS text 'We are given:\n\n- A train leaves at **9:40** and arrives at **13:05**.\n- It stops for **1'
+RECORDS 0.6B attention 1 | SAME: 14,777 of 14,777 | operations the same 14,777 of 14,777 (yours: 14,777) | steps of the generation with the same scores 224 of 224 (yours: 224) | texts the same 8 of 8
+EXIT 0.6B attention 1 loop 1: 0
+== b_0.6B_2_0.log
+NVIDIA A100-SXM4-80GB
+SETTING commit 603a14a | code 245c0c0cf0b2 | attention version 2 | fp64 first; undecided outputs: small products everything in one kernel, else: one list of 4096 on the GPU; test for exact fp64 sums: scores on, second product and linear layers off
+BITS tokens recorded and played: {'recorded': 2, 'played': 216, 'passed_on': 17, 'moved_in': 8, 'moved_out': 0, 'seconds': 4.1171427050139755, 'joined': 2} | steps 224
+BITS joined kernels in all 2 of 2 recordings | launches of joined kernels while recording 1356
+BITS left over by fp64 [undecided, lists too short, most in one, not all computed]: {'exact_at': [15764, 0, 65, 0], 's_bb32': [126617, 0, 4, 0], 'mean': [102, 0, 0, 0], 'joined': [546, 0, 0, 0]}
+BITS Qwen/Qwen3-0.6B, ours, fp64 first, NVIDIA A100-SXM4-80GB, torch 2.8.0+cu128, threads 8: prompts 8, operations 14777, steps 224, hash of everything b7ee307ea6cdfc1a
+BITS attention 2 {'outputs': 10194688, 'fp64': 10067423, 'exactly_again': 127265, 'unit_outputs': 0, 'unit_first': 0, 'unit_later': 0, 'unit_software': 0, 'unit_most_passes': 0, 'unit_different': 0}
+BITS counts {'calls': 10322, 'outputs': 245632002, 'products': 267864244240, 'first': 0, 'later': 0, 'software': 0, 'refused': 0, 'most_passes': 0, 'checked': 0, 'wrong': 0, 'left_to_pytorch': 0, 'fp64': 245616238, 'exactly_again': 15764}
+BITS text "The sky appears blue because of the way light interacts with the Earth's atmosphere, where shorter wavelength
+BITS text 'To find the product of 17 and 23:\n\n$$\n17 \\times 23 = 391\n$$\n\nSo,'
+BITS text 'The sea whispers secrets to the shore.'
+BITS text 'Three metals and their symbols are:\n\n1. **Iron (Fe)**  \n2. **Silver (Ag)**  \n3. **Gold (Au)**  \n\nThe'
+BITS text '서울에서 부산까지 기차로 **1시간 10분** 걸릴 수 있습니다. 하지만 이는 일반적으로 **버스**로'
+BITS text "Here's a simple Python function that returns the **n-th Fibonacci number**:\n\n```python\ndef fibonacci(n):\n
+BITS text "Le musée ferme les vendredis, mais le parc reste ouvert jusqu'à la fin du jour."
+BITS text 'We are given:\n\n- A train leaves at **9:40** and arrives at **13:05**.\n- It stops for **1'
+RECORDS 0.6B attention 2 | SAME: 14,777 of 14,777 | operations the same 14,777 of 14,777 (yours: 14,777) | steps of the generation with the same scores 224 of 224 (yours: 224) | texts the same 8 of 8
+EXIT 0.6B attention 2 loop 0: 0
+== b_0.6B_2_1.log
+NVIDIA A100-SXM4-80GB
+SETTING commit 603a14a | code 245c0c0cf0b2 | attention version 2 | fp64 first; undecided outputs: small products everything in one kernel, else: one list of 4096 on the GPU; test for exact fp64 sums: scores on, second product and linear layers off
+BITS tokens recorded and played: {'recorded': 2, 'played': 216, 'passed_on': 17, 'moved_in': 8, 'moved_out': 6, 'seconds': 3.917144941049628, 'joined': 2, 'thrown_away': 2, 'loops': 8} | steps 224
+BITS joined kernels in all 2 of 2 recordings | launches of joined kernels while recording 1356
+BITS left over by fp64 [undecided, lists too short, most in one, not all computed]: {'exact_at': [15764, 0, 65, 0], 's_bb32': [126617, 0, 4, 0], 'mean': [102, 0, 0, 0], 'joined': [546, 0, 0, 0]}
+BITS Qwen/Qwen3-0.6B, ours, fp64 first, NVIDIA A100-SXM4-80GB, torch 2.8.0+cu128, threads 8: prompts 8, operations 14777, steps 224, hash of everything b7ee307ea6cdfc1a
+BITS attention 2 {'outputs': 10194688, 'fp64': 10067423, 'exactly_again': 127265, 'unit_outputs': 0, 'unit_first': 0, 'unit_later': 0, 'unit_software': 0, 'unit_most_passes': 0, 'unit_different': 0}
+BITS counts {'calls': 10322, 'outputs': 245632002, 'products': 267864244240, 'first': 0, 'later': 0, 'software': 0, 'refused': 0, 'most_passes': 0, 'checked': 0, 'wrong': 0, 'left_to_pytorch': 0, 'fp64': 245616238, 'exactly_again': 15764}
+BITS text "The sky appears blue because of the way light interacts with the Earth's atmosphere, where shorter wavelength
+BITS text 'To find the product of 17 and 23:\n\n$$\n17 \\times 23 = 391\n$$\n\nSo,'
+BITS text 'The sea whispers secrets to the shore.'
+BITS text 'Three metals and their symbols are:\n\n1. **Iron (Fe)**  \n2. **Silver (Ag)**  \n3. **Gold (Au)**  \n\nThe'
+BITS text '서울에서 부산까지 기차로 **1시간 10분** 걸릴 수 있습니다. 하지만 이는 일반적으로 **버스**로'
+BITS text "Here's a simple Python function that returns the **n-th Fibonacci number**:\n\n```python\ndef fibonacci(n):\n
+BITS text "Le musée ferme les vendredis, mais le parc reste ouvert jusqu'à la fin du jour."
+BITS text 'We are given:\n\n- A train leaves at **9:40** and arrives at **13:05**.\n- It stops for **1'
+RECORDS 0.6B attention 2 | SAME: 14,777 of 14,777 | operations the same 14,777 of 14,777 (yours: 14,777) | steps of the generation with the same scores 224 of 224 (yours: 224) | texts the same 8 of 8
+EXIT 0.6B attention 2 loop 1: 0
+== b_1.7B_1_0.log
+NVIDIA A100-SXM4-80GB
+SETTING commit 603a14a | code 245c0c0cf0b2 | attention version 1 | fp64 first; undecided outputs: small products everything in one kernel, else: one list of 4096 on the GPU; test for exact fp64 sums: scores on, second product and linear layers off
+BITS tokens recorded and played: {'recorded': 2, 'played': 229, 'passed_on': 17, 'moved_in': 8, 'moved_out': 0, 'seconds': 4.012879740912467, 'joined': 2} | steps 237
+BITS joined kernels in all 2 of 2 recordings | launches of joined kernels while recording 1356
+BITS left over by fp64 [undecided, lists too short, most in one, not all computed]: {'exact_at': [16099, 0, 56, 0], 'mean': [90, 0, 0, 0], 'joined': [49, 0, 0, 0]}
+BITS Qwen/Qwen3-1.7B, ours, fp64 first, NVIDIA A100-SXM4-80GB, torch 2.8.0+cu128, threads 8: prompts 8, operations 14777, steps 237, hash of everything 20c3989fab2437f3
+BITS attention 1 {'outputs': 0, 'fp64': -139, 'exactly_again': 139, 'unit_outputs': 0, 'unit_first': 0, 'unit_later': 0, 'unit_software': 0, 'unit_most_passes': 0, 'unit_different': 0}
+BITS counts {'calls': 17490, 'outputs': 373265410, 'products': 806311428112, 'first': 0, 'later': 0, 'software': 0, 'refused': 0, 'most_passes': 0, 'checked': 0, 'wrong': 0, 'left_to_pytorch': 0, 'fp64': 373249311, 'exactly_again': 16099}
+BITS text 'The sky appears blue because scattered sunlight interacts with molecules and small particles in the atmospher
+BITS text 'To find $ 17 \\times 23 $, we can use the distributive property:\n\n$$\n17 \\times 23 = '
+BITS text 'The sea whispers secrets to the shore, cradling the world in its endless embrace.'
+BITS text 'Here are three metals and their symbols:\n\n1. **Aluminum** – Symbol: **Al**  \n2. **Iron** – Symbol: **Fe**'
+BITS text '서울에서 부산까지 **기차로**는 약 **4시간**~**5시간** 정도 걸립니다. 이는 일반적으로'
+BITS text "Sure! Here's a Python function that returns the **n-th Fibonacci number**:\n\n```python\ndef fibonacci(n):\n 
+BITS text "Le musée est fermé le lundi, mais le jardin reste ouvert jusqu'au coucher du soleil."
+BITS text 'We are given:\n\n- **Departure time**: 9:40\n- **Arrival time**: 13:05\n- **Stop'
+RECORDS 1.7B attention 1 | SAME: 14,777 of 14,777 | operations the same 14,777 of 14,777 (yours: 14,777) | steps of the generation with the same scores 237 of 237 (yours: 237) | texts the same 8 of 8
+EXIT 1.7B attention 1 loop 0: 0
+== b_1.7B_1_1.log
+NVIDIA A100-SXM4-80GB
+SETTING commit 603a14a | code 245c0c0cf0b2 | attention version 1 | fp64 first; undecided outputs: small products everything in one kernel, else: one list of 4096 on the GPU; test for exact fp64 sums: scores on, second product and linear layers off
+BITS tokens recorded and played: {'recorded': 2, 'played': 229, 'passed_on': 17, 'moved_in': 8, 'moved_out': 6, 'seconds': 3.900208438979462, 'joined': 2, 'thrown_away': 2, 'loops': 8} | steps 237
+BITS joined kernels in all 2 of 2 recordings | launches of joined kernels while recording 1356
+BITS left over by fp64 [undecided, lists too short, most in one, not all computed]: {'exact_at': [16099, 0, 56, 0], 'mean': [90, 0, 0, 0], 'joined': [50, 0, 0, 0]}
+BITS Qwen/Qwen3-1.7B, ours, fp64 first, NVIDIA A100-SXM4-80GB, torch 2.8.0+cu128, threads 8: prompts 8, operations 14777, steps 237, hash of everything 20c3989fab2437f3
+BITS attention 1 {'outputs': 0, 'fp64': -140, 'exactly_again': 140, 'unit_outputs': 0, 'unit_first': 0, 'unit_later': 0, 'unit_software': 0, 'unit_most_passes': 0, 'unit_different': 0}
+BITS counts {'calls': 17490, 'outputs': 373265410, 'products': 806311428112, 'first': 0, 'later': 0, 'software': 0, 'refused': 0, 'most_passes': 0, 'checked': 0, 'wrong': 0, 'left_to_pytorch': 0, 'fp64': 373249311, 'exactly_again': 16099}
+BITS text 'The sky appears blue because scattered sunlight interacts with molecules and small particles in the atmospher
+BITS text 'To find $ 17 \\times 23 $, we can use the distributive property:\n\n$$\n17 \\times 23 = '
+BITS text 'The sea whispers secrets to the shore, cradling the world in its endless embrace.'
+BITS text 'Here are three metals and their symbols:\n\n1. **Aluminum** – Symbol: **Al**  \n2. **Iron** – Symbol: **Fe**'
+BITS text '서울에서 부산까지 **기차로**는 약 **4시간**~**5시간** 정도 걸립니다. 이는 일반적으로'
+BITS text "Sure! Here's a Python function that returns the **n-th Fibonacci number**:\n\n```python\ndef fibonacci(n):\n 
+BITS text "Le musée est fermé le lundi, mais le jardin reste ouvert jusqu'au coucher du soleil."
+BITS text 'We are given:\n\n- **Departure time**: 9:40\n- **Arrival time**: 13:05\n- **Stop'
+RECORDS 1.7B attention 1 | SAME: 14,777 of 14,777 | operations the same 14,777 of 14,777 (yours: 14,777) | steps of the generation with the same scores 237 of 237 (yours: 237) | texts the same 8 of 8
+EXIT 1.7B attention 1 loop 1: 0
+== b_1.7B_2_0.log
+NVIDIA A100-SXM4-80GB
+SETTING commit 603a14a | code 245c0c0cf0b2 | attention version 2 | fp64 first; undecided outputs: small products everything in one kernel, else: one list of 4096 on the GPU; test for exact fp64 sums: scores on, second product and linear layers off
+BITS tokens recorded and played: {'recorded': 2, 'played': 229, 'passed_on': 17, 'moved_in': 8, 'moved_out': 0, 'seconds': 4.0716844100970775, 'joined': 2} | steps 237
+BITS joined kernels in all 2 of 2 recordings | launches of joined kernels while recording 1356
+BITS left over by fp64 [undecided, lists too short, most in one, not all computed]: {'exact_at': [16767, 0, 49, 0], 's_bb32': [123710, 0, 7, 0], 'mean': [90, 0, 0, 0], 'joined': [805, 0, 0, 0]}
+BITS Qwen/Qwen3-1.7B, ours, fp64 first, NVIDIA A100-SXM4-80GB, torch 2.8.0+cu128, threads 8: prompts 8, operations 14777, steps 237, hash of everything 52b9ee39fc6c69b5
+BITS attention 2 {'outputs': 10194688, 'fp64': 10070083, 'exactly_again': 124605, 'unit_outputs': 0, 'unit_first': 0, 'unit_later': 0, 'unit_software': 0, 'unit_most_passes': 0, 'unit_different': 0}
+BITS counts {'calls': 10322, 'outputs': 363072514, 'products': 805006737424, 'first': 0, 'later': 0, 'software': 0, 'refused': 0, 'most_passes': 0, 'checked': 0, 'wrong': 0, 'left_to_pytorch': 0, 'fp64': 363055747, 'exactly_again': 16767}
+BITS text 'The sky appears blue because scattered sunlight interacts with molecules and small particles in the atmospher
+BITS text 'To find $ 17 \\times 23 $, we can use the distributive property:\n\n$$\n17 \\times 23 = '
+BITS text 'The sea whispers secrets to the shore, cradling the world in its endless embrace.'
+BITS text 'Here are three metals and their symbols:\n\n1. **Aluminum** – Symbol: **Al**  \n2. **Iron** – Symbol: **Fe**'
+BITS text '서울에서 부산까지 **기차로**는 약 **4시간**~**5시간** 정도 걸립니다. 이는 일반적으로'
+BITS text "Sure! Here's a Python function that returns the **n-th Fibonacci number**:\n\n```python\ndef fibonacci(n):\n 
+BITS text "Le musée est fermé le lundi, mais le jardin reste ouvert jusqu'au coucher du soleil."
+BITS text 'We are given:\n\n- **Departure time**: 9:40\n- **Arrival time**: 13:05\n- **Stop'
+RECORDS 1.7B attention 2 | SAME: 14,777 of 14,777 | operations the same 14,777 of 14,777 (yours: 14,777) | steps of the generation with the same scores 237 of 237 (yours: 237) | texts the same 8 of 8
+EXIT 1.7B attention 2 loop 0: 0
+== b_1.7B_2_1.log
+NVIDIA A100-SXM4-80GB
+SETTING commit 603a14a | code 245c0c0cf0b2 | attention version 2 | fp64 first; undecided outputs: small products everything in one kernel, else: one list of 4096 on the GPU; test for exact fp64 sums: scores on, second product and linear layers off
+BITS tokens recorded and played: {'recorded': 2, 'played': 229, 'passed_on': 17, 'moved_in': 8, 'moved_out': 6, 'seconds': 4.174864548025653, 'joined': 2, 'thrown_away': 2, 'loops': 8} | steps 237
+BITS joined kernels in all 2 of 2 recordings | launches of joined kernels while recording 1356
+BITS left over by fp64 [undecided, lists too short, most in one, not all computed]: {'exact_at': [16767, 0, 49, 0], 's_bb32': [123710, 0, 7, 0], 'mean': [90, 0, 0, 0], 'joined': [806, 0, 0, 0]}
+BITS Qwen/Qwen3-1.7B, ours, fp64 first, NVIDIA A100-SXM4-80GB, torch 2.8.0+cu128, threads 8: prompts 8, operations 14777, steps 237, hash of everything 52b9ee39fc6c69b5
+BITS attention 2 {'outputs': 10194688, 'fp64': 10070082, 'exactly_again': 124606, 'unit_outputs': 0, 'unit_first': 0, 'unit_later': 0, 'unit_software': 0, 'unit_most_passes': 0, 'unit_different': 0}
+BITS counts {'calls': 10322, 'outputs': 363072514, 'products': 805006737424, 'first': 0, 'later': 0, 'software': 0, 'refused': 0, 'most_passes': 0, 'checked': 0, 'wrong': 0, 'left_to_pytorch': 0, 'fp64': 363055747, 'exactly_again': 16767}
+BITS text 'The sky appears blue because scattered sunlight interacts with molecules and small particles in the atmospher
+BITS text 'To find $ 17 \\times 23 $, we can use the distributive property:\n\n$$\n17 \\times 23 = '
+BITS text 'The sea whispers secrets to the shore, cradling the world in its endless embrace.'
+BITS text 'Here are three metals and their symbols:\n\n1. **Aluminum** – Symbol: **Al**  \n2. **Iron** – Symbol: **Fe**'
+BITS text '서울에서 부산까지 **기차로**는 약 **4시간**~**5시간** 정도 걸립니다. 이는 일반적으로'
+BITS text "Sure! Here's a Python function that returns the **n-th Fibonacci number**:\n\n```python\ndef fibonacci(n):\n 
+BITS text "Le musée est fermé le lundi, mais le jardin reste ouvert jusqu'au coucher du soleil."
+BITS text 'We are given:\n\n- **Departure time**: 9:40\n- **Arrival time**: 13:05\n- **Stop'
+RECORDS 1.7B attention 2 | SAME: 14,777 of 14,777 | operations the same 14,777 of 14,777 (yours: 14,777) | steps of the generation with the same scores 237 of 237 (yours: 237) | texts the same 8 of 8
+EXIT 1.7B attention 2 loop 1: 0
+REPLAY attention with unused masked places: compared 307,200 different 0 | PASS
+REPLAY spoilt: one unused place not masked: compared 307,200 different 47,412 | PASS (has to differ)
+REPLAY spoilt: an unused place holds infinity: compared 307,200 different 49,152 | PASS (has to differ)
+REPLAY 240 new tokens, scores: compared 36,464,640 different 0 | PASS
+REPLAY the whole cache afterwards: compared 14,737,408 different 0 | PASS
+REPLAY two conversations by turns, scores: compared 18,232,320 different 0 | PASS
+REPLAY the cache of the second one: compared 4,300,800 different 0 | PASS
+REPLAY {'recorded': 4, 'played': 357, 'passed_on': 3, 'moved_in': 118, 'moved_out': 112, 'seconds': 6.557526100077666, 'joined': 4}
+REPLAY ALL PASSED
+EXIT test_replay: 0
+ELEVEN OF ELEVEN PASS
+JOINED 0.6B 2 Q, K, V: compared 344,064 different 0 | PASS
+JOINED 0.6B 3 norms, rotation, cache: compared 6,279,168 different 0 | PASS
+JOINED 0.6B 4 scores: compared 31,808 different 0 | PASS
+JOINED 0.6B 5 softmax: compared 31,808 different 0 | PASS
+JOINED 0.6B 6 softmax x V: compared 172,032 different 0 | PASS
+JOINED 0.6B 7 output layer, add: compared 86,016 different 0 | PASS
+JOINED 0.6B 9 gate, up, silu, product: compared 258,048 different 0 | PASS
+JOINED 0.6B 10 down, add: compared 86,016 different 0 | PASS
+JOINED 0.6B last norm: compared 3,072 different 0 | PASS
+JOINED 0.6B last layer: compared 455,808 different 0 | PASS
+JOINED 0.6B spoilt: compared 2,350,848 different 506,492 | PASS | first: layer 0, 2 Q, K, V, 20 places in use before, place 195: joined ffffbda0, single ffffbd9f
+JOINED 0.6B time j_nthree, 512 places of 256 threads: 0.0506 ms
+JOINED 0.6B time j_qk, 24 places of 128 threads: 0.0480 ms
+JOINED 0.6B time j_scores, 1024 places of 32 threads: 0.0429 ms
+JOINED 0.6B time j_soft, 16 places of 64 threads: 0.0286 ms
+JOINED 0.6B time j_values, 2048 places of 32 threads: 0.0579 ms
+JOINED 0.6B time j_addlin, 512 places of 128 threads: 0.0336 ms
+JOINED 0.6B time j_ngate, 384 places of 256 threads: 0.0380 ms
+JOINED 0.6B time j_norm, 1 places of 256 threads: 0.0304 ms
+JOINED 0.6B time j_lin, 75968 places of 64 threads: 0.6593 ms
+JOINED ALL PASSED
+EXIT test_joined 0.6B: 0
+JOINED 1.7B 2 Q, K, V: compared 344,064 different 0 | PASS
+JOINED 1.7B 3 norms, rotation, cache: compared 6,279,168 different 0 | PASS
+JOINED 1.7B 4 scores: compared 31,808 different 0 | PASS
+JOINED 1.7B 5 softmax: compared 31,808 different 0 | PASS
+JOINED 1.7B 6 softmax x V: compared 172,032 different 0 | PASS
+JOINED 1.7B 7 output layer, add: compared 172,032 different 0 | PASS
+JOINED 1.7B 9 gate, up, silu, product: compared 516,096 different 0 | PASS
+JOINED 1.7B 10 down, add: compared 172,032 different 0 | PASS
+JOINED 1.7B last norm: compared 6,144 different 0 | PASS
+JOINED 1.7B last layer: compared 455,808 different 0 | PASS
+JOINED 1.7B spoilt: compared 2,495,232 different 628,867 | PASS | first: layer 0, 2 Q, K, V, 20 places in use before, place 22: joined ffffbcd9, single ffffbcda
+JOINED 1.7B time j_nthree, 512 places of 256 threads: 0.0546 ms
+JOINED 1.7B time j_qk, 24 places of 128 threads: 0.2390 ms
+JOINED 1.7B time j_scores, 1024 places of 32 threads: 0.0531 ms
+JOINED 1.7B time j_soft, 16 places of 64 threads: 0.0286 ms
+JOINED 1.7B time j_values, 2048 places of 32 threads: 0.0284 ms
+JOINED 1.7B time j_addlin, 1024 places of 128 threads: 0.2865 ms
+JOINED 1.7B time j_ngate, 768 places of 256 threads: 0.1893 ms
+JOINED 1.7B time j_norm, 1 places of 256 threads: 0.1828 ms
+JOINED 1.7B time j_lin, 75968 places of 64 threads: 0.9819 ms
+JOINED ALL PASSED
+EXIT test_joined 1.7B: 0
+STEP_EXIT 0

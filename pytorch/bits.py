@@ -1,6 +1,6 @@
 """The bits of whole runs, to be compared between machines later. For each prompt: a hash of the output of every operation of one pass over the prompt, and of the scores of every step of the generation.
 usage: bits.py MODEL cpu|cuda OUT.json     (CSPEC_SAME=all: ours; CSPEC_ANY=1 / CSPEC_FAST=1: other ways to the same bits; PLAIN=1: ordinary PyTorch; BITS_PROMPTS=1: only the first prompt). check_chip.py calls it.   Compare: hashes.py compare"""
-import hashlib, json, os, platform, sys, torch, check_chip, cspec
+import functools, hashlib, json, os, platform, sys, torch, check_chip, cspec
 from transformers import AutoModelForCausalLM, AutoTokenizer
 from torch.utils._python_dispatch import TorchDispatchMode
 _, name, dev, out = sys.argv; plain = os.environ.get("PLAIN") == "1"; lib = None if plain else cspec.install(); H = check_chip.tensor_hash; FLIP = int(os.environ.get("BITS_FLIP", -1))
@@ -20,12 +20,24 @@ P = ["Explain in two sentences why the sky is blue.", "What is 17 times 23?", "W
 chip = torch.cuda.get_device_name() if dev == "cuda" else next((l.split(":")[1].strip() for l in open("/proc/cpuinfo") if "model name" in l), platform.machine())
 what = f"{'ordinary PyTorch' if plain else 'ours, ' + ('fp64 first' if cspec.FAST else 'unit for any input' if cspec.ANY else 'recommended unit')}, {chip}"
 P = P[:int(os.environ.get("BITS_PROMPTS", 99))]
+REPLAY = os.environ.get("BITS_REPLAY") == "1"; LOOP = os.environ.get("BITS_LOOP") == "1"      # LOOP: with the choice of the token recorded as well
+if REPLAY: import replay; replay.install(model, loop=LOOP)
 with torch.no_grad():
     model(tok("a b", return_tensors="pt")["input_ids"].to(dev)); ops.append(("model made", "inv_freq", H(model.model.rotary_emb.inv_freq))); cspec.C.update({k: 0 for k in cspec.C})
     for j, p in enumerate(P):
         x = tok.apply_chat_template([{"role": "user", "content": p}], add_generation_prompt=True, enable_thinking=False, return_tensors="pt", return_dict=True)["input_ids"].to(dev)
         with Rec(): model(x)
-        h = model.lm_head.register_forward_hook(lambda m, i, o: steps.append(H(o))); g = model.generate(x, attention_mask=torch.ones_like(x), max_new_tokens=32, do_sample=False); h.remove(); texts.append(g[0, x.shape[1]:].tolist())
+        if REPLAY and LOOP: q = model.generate(x, attention_mask=torch.ones_like(x), max_new_tokens=32, do_sample=False, output_logits=True, return_dict_in_generate=True); g = q.sequences; steps += [H(z.to(torch.bfloat16)[None]) for z in q.logits]
+        elif REPLAY:      # the scores the program gets back, also those of a token that was played: no hook runs then
+            f = model.forward; model.forward = functools.wraps(f)(lambda *a, **k: (lambda o: (steps.append(H(o.logits)), o)[1])(f(*a, **k))); g = model.generate(x, attention_mask=torch.ones_like(x), max_new_tokens=32, do_sample=False); model.forward = f
+        else: h = model.lm_head.register_forward_hook(lambda m, i, o: steps.append(H(o))); g = model.generate(x, attention_mask=torch.ones_like(x), max_new_tokens=32, do_sample=False); h.remove()
+        texts.append(g[0, x.shape[1]:].tolist())
+if REPLAY:
+    print("BITS tokens recorded and played:", replay.SAID, "| steps", len(steps))
+    if replay.SAID["played"] != len(steps) - len(P): sys.exit("BITS FAIL: not every token after the first was played")
+    if LOOP and replay.SAID.get("loops", 0) != len(P): sys.exit("BITS FAIL: generate did not go through the recorded loop: this is not the code whose speed is measured")
+    import joined; print(f"BITS joined kernels in all {replay.SAID.get('joined', 0)} of {replay.SAID['recorded']} recordings | launches of joined kernels while recording {joined.LAUNCHED}")
+    if replay.SAID.get("joined", 0) != replay.SAID["recorded"] or not joined.LAUNCHED: sys.exit("BITS FAIL: the joined kernels were not used: this is not the code whose speed is measured")
 print("BITS left over by fp64 [undecided, lists too short, most in one, not all computed]:", __import__("same").settle())      # stops if an answer was left out
 S = __import__("same"); print(f"BITS computed by the new kernel {S.WAYS['one kernel']:,}, the old way {S.WAYS['long way']:,}, new kernel up to {S.ONE_M} rows")
 if not plain and dev == "cuda" and S.COUNT_ONE and S.WAY["one"] and not S.WAYS["one kernel"]: sys.exit("BITS FAIL: the new kernel computed nothing")

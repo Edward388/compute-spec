@@ -1,0 +1,6 @@
+36f4d95
+CODE 6807d4f854ed3a15
+LONG 0.6B | NVIDIA A100-SXM4-80GB | 8 texts of 512 tokens | ordinary PyTorch 274 ms (272 to 282), 5 times | ours 1460 ms (1458 to 1476), 5 times | 18.8 % of ordinary | scores every time the same: ours True
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00, 70.27it/s]
+LONG 1.7B | NVIDIA A100-SXM4-80GB | 8 texts of 512 tokens | ordinary PyTorch 266 ms (265 to 269), 5 times | ours 1748 ms (1747 to 1749), 5 times | 15.2 % of ordinary | scores every time the same: ours True
+STEP_EXIT 0

@@ -1,0 +1,32 @@
+6c40a9e
+CODE 08643b37bd5d3938
+SETTING commit 6c40a9e | code 245c0c0cf0b2 | attention version 2 | fp64 first; undecided outputs: small products everything in one kernel, else: one list of 4096 on the GPU; test for exact fp64 sums: scores on, second product and linear layers off
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00, 71.24it/s]
+WIN 1.7B | card NVIDIA A100-SXM4-80GB | torch 2.8.0+cu128 | SETTING commit 6c40a9e | code 245c0c0cf0b2 | attention version 2 | fp64 first; undecided outputs: small products everything in one kernel, else: one list of 4096 on the GPU; test for exact fp64 sums: scores on, second product and linear layers off
+WIN 1.7B warm: ordinary PyTorch: 6.4 s for two runs, recordings and compiling included
+WIN 1.7B warm: ordinary PyTorch, recorded and played: 2.1 s for two runs, recordings and compiling included
+WIN 1.7B warm: ours, before: 12.7 s for two runs, recordings and compiling included
+WIN 1.7B warm: ours, recorded and played: 3.7 s for two runs, recordings and compiling included
+WIN 1.7B warm: ours, joined, recorded and played: 4.3 s for two runs, recordings and compiling included
+WIN 1.7B warm: ordinary PyTorch, cache of fixed length: 7.0 s for two runs, recordings and compiling included
+WIN 1.7B warm: ordinary PyTorch, torch.compile alone (cache of fixed length): 28.1 s for two runs, recordings and compiling included
+WIN 1.7B warm: ordinary PyTorch, torch.compile as transformers does it (reduce-overhead: with CUDA graphs): 33.3 s for two runs, recordings and compiling included
+WIN 1.7B warm: ordinary PyTorch, torch.compile, recorded and played: 14.7 s for two runs, recordings and compiling included
+WIN 1.7B warm: ours, joined, recorded and played + next token chosen in the recording: 1.9 s for two runs, recordings and compiling included
+WIN 1.7B warm: ordinary PyTorch, recorded and played + next token chosen in the recording: 2.4 s for two runs, recordings and compiling included
+WIN 1.7B warm: ordinary PyTorch, torch.compile, recorded and played + next token chosen in the recording: 10.0 s for two runs, recordings and compiling included
+WIN 1.7B ordinary PyTorch: 100.0 % of ordinary | 28.62 ms for a token (28.50 to 28.77), 5 times | clock 1410 MHz, power 129 W | scores 25d3b09449030eb9
+WIN 1.7B ordinary PyTorch, recorded and played: 392.5 % of ordinary | 7.29 ms for a token (7.28 to 7.47), 5 times | clock 1410 MHz, power 190 W | scores 3b074fde599d8a5b
+WIN 1.7B ours, before: 54.0 % of ordinary | 52.99 ms for a token (52.26 to 53.11), 5 times | clock 1155 MHz, power 103 W | scores 3b6b7d73f2ebcd2a
+WIN 1.7B ours, recorded and played: 202.4 % of ordinary | 14.14 ms for a token (14.14 to 14.18), 5 times | clock 1410 MHz, power 201 W | scores 3b6b7d73f2ebcd2a
+WIN 1.7B ours, joined, recorded and played: 661.3 % of ordinary | 4.33 ms for a token (4.32 to 4.42), 5 times | clock 1410 MHz, power 251 W | scores 3b6b7d73f2ebcd2a
+WIN 1.7B ordinary PyTorch, cache of fixed length: 83.4 % of ordinary | 34.33 ms for a token (34.16 to 34.50), 5 times | clock 1155 MHz, power 96 W | scores 84c63aa308e80462
+WIN 1.7B ordinary PyTorch, torch.compile alone (cache of fixed length): 247.3 % of ordinary | 11.57 ms for a token (11.55 to 11.68), 5 times | clock 1410 MHz, power 157 W | scores 009a461d24032317
+WIN 1.7B ordinary PyTorch, torch.compile as transformers does it (reduce-overhead: with CUDA graphs): 421.2 % of ordinary | 6.80 ms for a token (6.70 to 6.82), 5 times | clock 1410 MHz, power 188 W | scores 009a461d24032317
+WIN 1.7B ordinary PyTorch, torch.compile, recorded and played: 644.6 % of ordinary | 4.44 ms for a token (4.43 to 4.55), 5 times | clock 1410 MHz, power 236 W | scores a6e32f5adc90a680
+WIN 1.7B ours, joined, recorded and played + next token chosen in the recording: 760.3 % of ordinary | 3.76 ms for a token (3.76 to 3.77), 5 times | clock 1410 MHz, power 262 W | scores 3b6b7d73f2ebcd2a
+WIN 1.7B ordinary PyTorch, recorded and played + next token chosen in the recording: 431.5 % of ordinary | 6.63 ms for a token (6.63 to 6.87), 5 times | clock 1410 MHz, power 197 W | scores 3b074fde599d8a5b
+WIN 1.7B ordinary PyTorch, torch.compile, recorded and played + next token chosen in the recording: 740.1 % of ordinary | 3.87 ms for a token (3.86 to 3.87), 5 times | clock 1410 MHz, power 259 W | scores 0401cdd0f47a23f4
+WIN 1.7B fastest ordinary way: ordinary PyTorch, torch.compile, recorded and played + next token chosen in the recording | ours, joined, recorded and played + next token chosen in the recording: 102.7 % of it
+WIN 1.7B ours, all ways: the same scores of all 100 steps and the same tokens: PASS | {'recorded': 14, 'played': 4851, 'passed_on': 49, 'moved_in': 98, 'moved_out': 0, 'seconds': 28.68746356596239, 'joined': 4, 'thrown_away': 0, 'loops': 21}
+STEP_EXIT 0
