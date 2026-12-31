@@ -1,0 +1,15 @@
+SETTING commit not recorded | code 245c0c0cf0b2 | attention version 1 | integer model of the circuit, recommended unit
+CARD Tesla T4 | torch 2.14.1+cu130
+SPEED 128 x 2048, 2048 products | printed from the definition | 53.138 ms (37.375 to 66.319) | 10.10 thousand million products a second | places that differ from the printed one 0 of 262144
+SPEED 128 x 2048, 2048 products | by hand, exact sum | 65.943 ms (37.039 to 98.406) | 8.14 thousand million products a second | places that differ from the printed one 0 of 262144
+SPEED 128 x 2048, 2048 products | by hand, fp64 with a bound, then exact | 9.091 ms (7.672 to 15.772) | 59.05 thousand million products a second | places that differ from the printed one 0 of 262144
+SPEED 1 x 2048, 2048 products | printed from the definition | 0.546 ms (0.528 to 1.029) | 7.68 thousand million products a second | places that differ from the printed one 0 of 2048
+SPEED 1 x 2048, 2048 products | by hand, exact sum | 0.493 ms (0.470 to 0.499) | 8.51 thousand million products a second | places that differ from the printed one 0 of 2048
+SPEED 1 x 2048, 2048 products | by hand, fp64 with a bound, then exact | 0.587 ms (0.511 to 0.611) | 7.14 thousand million products a second | places that differ from the printed one 0 of 2048
+SPEED 128 x 128, 128 products | printed from the definition | 0.186 ms (0.181 to 0.199) | 11.30 thousand million products a second | places that differ from the printed one 0 of 16384
+SPEED 128 x 128, 128 products | by hand, exact sum | 0.168 ms (0.161 to 0.183) | 12.47 thousand million products a second | places that differ from the printed one 0 of 16384
+SPEED 128 x 128, 128 products | by hand, fp64 with a bound, then exact | 1.059 ms (1.025 to 1.080) | 1.98 thousand million products a second | places that differ from the printed one 0 of 16384
+SPEED 64 x 6144, 2048 products | printed from the definition | 158.538 ms (157.903 to 160.643) | 5.08 thousand million products a second | places that differ from the printed one 0 of 393216
+SPEED 64 x 6144, 2048 products | by hand, exact sum | 355.711 ms (355.017 to 357.095) | 2.26 thousand million products a second | places that differ from the printed one 0 of 393216
+SPEED 64 x 6144, 2048 products | by hand, fp64 with a bound, then exact | 11.662 ms (11.551 to 11.765) | 69.05 thousand million products a second | places that differ from the printed one 0 of 393216
+SPEED DONE

@@ -1,0 +1,42 @@
+answer.cu: OK
+small/answer.cu: OK
+test_gpu.cpp: OK
+test_gpu.sh: OK
+speed_gpu.py: OK
+ref.c: OK
+cases.py: OK
+unit.h: OK
+CARD RECEIVED: Tesla T4, 580.82.07, 15360 MiB
+Cuda compilation tools, release 13.0, V13.0.88
+2
+Mem:              12           1           8           0           3          11
+3c0b6eac2321b779ec2789921e07b99c52f6cef9e32d27cf85f082486b0a2c8e  answer.cu
+2badb140d24683f0d82560fdfcd730d8603df834c6f4a4d12a7bd7b2ea6ed9bb  small/answer.cu
+b895e454e7b83f30a405ca3bd0252631abe78cd46982a61f5b3d4263f20a8bd2  test_gpu.cpp
+9280ffd0213c61c78dd4b7d935f66abeb67acc734c6500e3bf78cb2150790344  ref.c
+24bc23a57b8ce36142db2dedebaad296c391a000f66324056412634cb1165040  unit.h
+the reference on the CPU: compiled by gcc (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0
+COMPILED cuda 3c0b6eac2321b779 gen
+COMPILED cuda 2badb140d24683f0 small
+COMPILED spoilt files 10 of 10
+file compared 10000 different 0 | matrices 10000 | never written 0 | touched past the end 0 | kernel 0.139 s
+file compared 10000 different 0 | matrices 10000 | never written 0 | touched past the end 0 | kernel 0.124 s
+file compared 10000 different 0 | matrices 10000 | never written 0 | touched past the end 0 | kernel 0.114 s
+file compared 10000 different 0 | matrices 10000 | never written 0 | touched past the end 0 | kernel 0.112 s
+file compared 10000 different 0 | matrices 10000 | never written 0 | touched past the end 0 | kernel 0.130 s
+right: random compared 9167824 different 0 | matrices 1000 | never written 0 | touched past the end 0 | kernel 0.141 s
+small: random compared 9167824 different 0 | matrices 1000 | never written 0 | touched past the end 0 | kernel 1.380 s
+large compared 2160900000 different 0 | matrices 1 | never written 0 | touched past the end 0 | kernel 3.001 s
+NOTICED BY COMPARING spoilt 1 (every launch starts at place 0): random compared 483106 different 477768 | never written 477768 | touched past the end 0 
+NOTICED BY COMPARING spoilt 2 (the loop leaves a gap): random compared 483106 different 34321 | never written 34321 | touched past the end 0 
+NOTICED BY COMPARING spoilt 3 (the last, incomplete block is forgotten): random compared 483106 different 166 | never written 166 | touched past the end 0 
+NOTICED BY COMPARING spoilt 4 (too few blocks in a launch): random compared 483106 different 36969 | never written 36969 | touched past the end 0 
+NOTICED BY COMPARING spoilt 5 (row and column exchanged): random compared 483106 different 278892 | never written 0 | touched past the end 0 
+NOTICED BY COMPARING spoilt 6 (one place past the end): random compared 483106 different 0 | never written 0 | touched past the end 44 
+NOTICED BY COMPARING spoilt 7 (the number of the thread is not used): random compared 483106 different 414071 | never written 414071 | touched past the end 0 
+SHOWN BY AN ERROR spoilt 8 (a launch with 0 blocks, the card refuses it): STOPPED: call failed with 1 at line 31
+NOTICED BY COMPARING spoilt 9 (a tie always goes up): random compared 483106 different 968 | never written 0 | touched past the end 0 
+NOTICED BY COMPARING spoilt 10 (the bits below the cut are forgotten): random compared 483106 different 93 | never written 0 | touched past the end 0 
+SPOILT noticed by comparing 9 of 9, shown by an error 1 of 1
+GPU ALL PASSED
+JOB_EXIT 0 | 256 s

@@ -1,0 +1,16 @@
+SETTING commit 976590e29cbe758dfb309f80c4f19ab4ce2521e0 | code 245c0c0cf0b2 | attention version 1 | integer model of the circuit, recommended unit
+CARD AMD Instinct MI300X VF | torch 2.8.0+rocm7.2.4.git6bea3e0b
+SPEED 128 x 2048, 2048 products | printed from the definition | 5.323 ms (5.201 to 5.717) | 100.87 thousand million products a second | places that differ from the printed one 0 of 262144
+SPEED 128 x 2048, 2048 products | by hand, exact sum | 5.125 ms (5.051 to 5.195) | 104.76 thousand million products a second | places that differ from the printed one 0 of 262144
+SPEED 128 x 2048, 2048 products | by hand, fp64 with a bound, then exact | 0.448 ms (0.438 to 0.805) | 1198.81 thousand million products a second | places that differ from the printed one 0 of 262144
+SPEED 1 x 2048, 2048 products | printed from the definition | 0.919 ms (0.918 to 0.926) | 4.56 thousand million products a second | places that differ from the printed one 0 of 2048
+SPEED 1 x 2048, 2048 products | by hand, exact sum | 1.018 ms (1.001 to 1.021) | 4.12 thousand million products a second | places that differ from the printed one 0 of 2048
+SPEED 1 x 2048, 2048 products | by hand, fp64 with a bound, then exact | 0.066 ms (0.065 to 0.079) | 63.39 thousand million products a second | places that differ from the printed one 0 of 2048
+SPEED 128 x 128, 128 products | printed from the definition | 0.080 ms (0.080 to 0.092) | 26.07 thousand million products a second | places that differ from the printed one 0 of 16384
+SPEED 128 x 128, 128 products | by hand, exact sum | 0.090 ms (0.089 to 0.093) | 23.20 thousand million products a second | places that differ from the printed one 0 of 16384
+SPEED 128 x 128, 128 products | by hand, fp64 with a bound, then exact | 0.062 ms (0.059 to 0.065) | 33.63 thousand million products a second | places that differ from the printed one 0 of 16384
+SPEED 64 x 6144, 2048 products | printed from the definition | 9.206 ms (9.095 to 9.380) | 87.48 thousand million products a second | places that differ from the printed one 0 of 393216
+SPEED 64 x 6144, 2048 products | by hand, exact sum | 8.865 ms (8.824 to 8.899) | 90.84 thousand million products a second | places that differ from the printed one 0 of 393216
+SPEED 64 x 6144, 2048 products | by hand, fp64 with a bound, then exact | 0.434 ms (0.411 to 0.476) | 1857.58 thousand million products a second | places that differ from the printed one 0 of 393216
+SPEED DONE
+exit 0

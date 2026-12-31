@@ -1,0 +1,40 @@
+402c5bd8b1cd33231ff3981925351eef3af47ce550bcafb1fda3901790926d85  answer.hip
+5e4e46d7edd6d4bb3e62ebccb875b7e470ceeb7939ceb541f03646a899c94f41  small/answer.hip
+7bcdc4305e34dd21967f8759c68972270fa2df8074bcd6b669b3bd98dcf66bcc  test_gpu.cpp
+9280ffd0213c61c78dd4b7d935f66abeb67acc734c6500e3bf78cb2150790344  ref.c
+24bc23a57b8ce36142db2dedebaad296c391a000f66324056412634cb1165040  unit.h
+the reference on the CPU: compiled by gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+COMPILED hip 402c5bd8b1cd3323 kit
+COMPILED hip 5e4e46d7edd6d4bb small
+COMPILED spoilt files 10 of 10
+file compared 10000 different 0 | matrices 10000 | never written 0 | touched past the end 0 | kernel 0.178 s
+file compared 10000 different 0 | matrices 10000 | never written 0 | touched past the end 0 | kernel 0.175 s
+file compared 10000 different 0 | matrices 10000 | never written 0 | touched past the end 0 | kernel 0.187 s
+file compared 10000 different 0 | matrices 10000 | never written 0 | touched past the end 0 | kernel 0.172 s
+file compared 10000 different 0 | matrices 10000 | never written 0 | touched past the end 0 | kernel 0.174 s
+right: random compared 9167824 different 0 | matrices 1000 | never written 0 | touched past the end 0 | kernel 0.089 s
+small: random compared 9167824 different 0 | matrices 1000 | never written 0 | touched past the end 0 | kernel 1.779 s
+large compared 2160900000 different 0 | matrices 1 | never written 0 | touched past the end 0 | kernel 0.158 s
+WRITTEN 2160900000 of 2160900000 places | memory: card 9.3 of 205.8 GB in use, this program at most 1.09 GB on the CPU side
+large compared 4300800000 different 0 | matrices 1 | never written 0 | touched past the end 0 | kernel 0.311 s
+WRITTEN 4300800000 of 4300800000 places | memory: card 17.8 of 205.8 GB in use, this program at most 1.09 GB on the CPU side
+COMPILED hip 3b77bec48638d508 u
+EXPECTED before it is run, if the card counts threads in 32 bits: WRITTEN 5832704 of 4300800000 places, no error
+  without splitting: FIRST DIFFERENT 65536 x 65625 of 1, place 5832704: card aaaa and 5555, right 0000
+  without splitting: large compared 4300800000 different 4294967296 | matrices 1 | never written 4294967296 | touched past the end 0 | kernel 0.003 s
+  without splitting: WRITTEN 5832704 of 4300800000 places | memory: card 17.8 of 205.8 GB in use, this program at most 1.09 GB on the CPU side
+WRITTEN without splitting: expected 5832704, found 5832704: as expected
+WITHOUT SPLITTING noticed by comparing, no error from the card
+NOTICED BY COMPARING spoilt 1 (every launch starts at place 0): random compared 483106 different 477768 | never written 477768 | touched past the end 0  | FIRST DIFFERENT 56 x 153 of 0, place 91: card aaaa and 5555, right 0000
+NOTICED BY COMPARING spoilt 2 (the loop leaves a gap): random compared 483106 different 34321 | never written 34321 | touched past the end 0  | FIRST DIFFERENT 56 x 153 of 0, place 91: card aaaa and 5555, right 0000
+NOTICED BY COMPARING spoilt 3 (the last, incomplete block is forgotten): random compared 483106 different 166 | never written 166 | touched past the end 0  | FIRST DIFFERENT 9 x 10 of 5907, place 84: card aaaa and 5555, right 7f80
+NOTICED BY COMPARING spoilt 4 (too few blocks in a launch): random compared 483106 different 36969 | never written 36969 | touched past the end 0  | FIRST DIFFERENT 9 x 10 of 5907, place 84: card aaaa and 5555, right 7f80
+NOTICED BY COMPARING spoilt 5 (row and column exchanged): random compared 483106 different 278892 | never written 0 | touched past the end 0  | FIRST DIFFERENT 9 x 10 of 5907, place 9: card ff80 and ff80, right 7f80
+NOTICED BY COMPARING spoilt 6 (one place past the end): random compared 483106 different 0 | never written 0 | touched past the end 44  | no place inside the matrix differs
+NOTICED BY COMPARING spoilt 7 (the number of the thread is not used): random compared 483106 different 414071 | never written 414071 | touched past the end 0  | FIRST DIFFERENT 9 x 10 of 5907, place 1: card aaaa and 5555, right 7f80
+SHOWN BY AN ERROR spoilt 8 (a launch with 0 blocks, the card refuses it): LAUNCH REFUSED by the card | before that: FIRST DIFFERENT 9 x 10 of 5907, place 84: card aaaa and 5555, right 7f80
+NOTICED BY COMPARING spoilt 9 (a tie always goes up): random compared 483106 different 968 | never written 0 | touched past the end 0  | FIRST DIFFERENT 187 x 11 of 2, place 101: card 8001 and 8001, right 8000
+NOTICED BY COMPARING spoilt 10 (the bits below the cut are forgotten): random compared 483106 different 93 | never written 0 | touched past the end 0  | FIRST DIFFERENT 54 x 79 of 7, place 716: card 7f00 and 7f00, right 7f01
+SPOILT noticed by comparing 9 of 9, shown by an error 1 of 1
+GPU ALL PASSED
+exit 0

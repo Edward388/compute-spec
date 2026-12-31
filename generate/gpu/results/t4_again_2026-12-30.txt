@@ -1,0 +1,9 @@
+T4 (Colab, 580.82.07, 15,360 MiB), December 30, 2026, test program 7bcdc4305e34dd21, script ea69b871397813b8. Lines copied from the notebook; sha256 of the whole output as printed there: 853552a5645a7016d5ea2f6b735c8e5952204aa764bf76d32d8d387b5ed84517 (6949 letters)
+right: random compared 9167824 different 0 | small: random compared 9167824 different 0 | large compared 2160900000 different 0, WRITTEN 2160900000 of 2160900000
+4,300,800,000 places: NOT RUN, the card has too little memory (STOPPED: call failed with 2), therefore GPU FAILED, JOB_EXIT 1
+SHOWN BY AN ERROR spoilt 8 (a launch with 0 blocks, the card refuses it): LAUNCH REFUSED by the card
+SPOILT noticed by comparing 9 of 9, shown by an error 1 of 1
+SPEED 64 x 6144, 2048 products | printed 158.676 ms | by hand, exact sum 356.008 ms | by hand, fp64 with a bound, then exact 12.008 ms | bits equal
+SPEED 128 x 2048, 2048 products | printed 56.474 ms (50.5 to 66.2) | 114.752 ms (60.5 to 130.1) | 7.729 ms
+SPEED 1 x 2048, 2048 products | printed 0.550 ms | 0.507 ms | 0.558 ms
+SPEED 128 x 128, 128 products | printed 0.222 ms | 0.192 ms | 1.066 ms

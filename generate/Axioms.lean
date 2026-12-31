@@ -8,3 +8,9 @@ import One
 #print axioms One.C.ofProg_right
 #print axioms One.C.readBack_letters
 #print axioms One.C.letters_right
+#print axioms One.Gpu.plan_once
+#print axioms One.Gpu.starts_plan
+#print axioms One.Gpu.plan_small
+#print axioms One.Gpu.kernel_right
+#print axioms One.Gpu.readGpu_letters
+#print axioms One.Gpu.gpu_letters_right
