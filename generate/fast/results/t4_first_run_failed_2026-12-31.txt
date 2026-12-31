@@ -1,0 +1,98 @@
+fast.cu: OK
+fast.hip: OK
+small/fast.cu: OK
+small/fast.hip: OK
+test_fast.cpp: OK
+test_fast.sh: OK
+ref.c: OK
+unit.h: OK
+cases.py: OK
+worst.py: OK
+speed_fast.py: OK
+CARD RECEIVED: Tesla T4, 580.82.07, 15360 MiB
+Cuda compilation tools, release 13.0, V13.0.88
+2
+Mem:              12           1           8           0           3          11
+5d0ba0df21111f13207a814f5b9622443dccccf51dd232eff38155d01feb9acb  fast.cu
+78f5300f220e5e3538c6d28eab968f2f2a6e5adc5a569775f1f3f1d930c21941  small/fast.cu
+c6c6a12d4b30fe3ca5dd9e310f94fff350a252b79f1b2efa089075d3a6711657  test_fast.cpp
+9280ffd0213c61c78dd4b7d935f66abeb67acc734c6500e3bf78cb2150790344  ref.c
+24bc23a57b8ce36142db2dedebaad296c391a000f66324056412634cb1165040  unit.h
+28bacc3c7fc67930736f06bfcadf48df068dbecf7779a30a65e43671c31af521  cases.py
+636ca308ce9aa453a4f20f1cf33e176cfd3cfa2e8c99245ff1128bc06fe07b5e  worst.py
+COMPILED cuda: the kernel, the small card, the counting one, the one with fused operations allowed, 18 spoilt
+WORST INPUTS 40, the nearest: T 4096 K 1048476 side -1 sign -1 scale 0: error 0.9846 of the bound; noticed if 1.01 becomes less than 0.9942
+-- right
+file compared 40 different 0 | matrices 40 | never written 0 | touched past the end 0 | kernel 1.005 s
+file compared 10000 different 0 | matrices 10000 | never written 0 | touched past the end 0 | kernel 0.125 s
+file compared 10000 different 0 | matrices 10000 | never written 0 | touched past the end 0 | kernel 0.125 s
+file compared 10000 different 0 | matrices 10000 | never written 0 | touched past the end 0 | kernel 0.129 s
+file compared 10000 different 0 | matrices 10000 | never written 0 | touched past the end 0 | kernel 0.129 s
+-- joined
+file compared 40 different 0 | matrices 40 | never written 0 | touched past the end 0 | kernel 0.917 s
+file compared 10000 different 0 | matrices 10000 | never written 0 | touched past the end 0 | kernel 0.124 s
+file compared 10000 different 0 | matrices 10000 | never written 0 | touched past the end 0 | kernel 0.147 s
+file compared 10000 different 0 | matrices 10000 | never written 0 | touched past the end 0 | kernel 0.287 s
+file compared 10000 different 0 | matrices 10000 | never written 0 | touched past the end 0 | kernel 0.159 s
+-- small
+file compared 10000 different 0 | matrices 10000 | never written 0 | touched past the end 0 | kernel 0.143 s
+-- counting
+file compared 40 different 0 | matrices 40 | never written 0 | touched past the end 0 | kernel 0.930 s
+FAST KERNEL COMPUTED 80 places, of these 80 asked the exact function (every place is computed twice)
+file compared 10000 different 0 | matrices 10000 | never written 0 | touched past the end 0 | kernel 0.126 s
+FAST KERNEL COMPUTED 20000 places, of these 9598 asked the exact function (every place is computed twice)
+right: random compared 9292410 different 0 | matrices 1000 | never written 0 | touched past the end 0 | kernel 0.891 s
+joined: random compared 9292410 different 0 | matrices 1000 | never written 0 | touched past the end 0 | kernel 0.888 s
+small: random compared 9292410 different 0 | matrices 1000 | never written 0 | touched past the end 0 | kernel 6.654 s
+count: random compared 9292410 different 0 | matrices 1000 | never written 0 | touched past the end 0 | kernel 1.090 s
+FAST KERNEL COMPUTED 18584820 places, of these 9270726 asked the exact function (every place is computed twice)
+large compared 19600000 different 0 | matrices 1 | never written 0 | touched past the end 0 | kernel 0.849 s
+WRITTEN 19600000 of 19600000 places | memory: card 0.2 of 15.6 GB in use, this program at most 0.18 GB on the CPU side
+-- SPOILT
+SPOILT 1 (bound times 0.995): ordinary matrices random compared 483106 different 0 | never written 0 | touched past the end 0  | cases 0 of 10000 | worst inputs 0 of 40 (expected 0) | no other place | worst: none
+NOT NOTICED spoilt 1 (bound times 0.995): the bound has at least this much room
+SPOILT 2 (bound times 0.98): ordinary matrices random compared 483106 different 0 | never written 0 | touched past the end 0  | cases 0 of 10000 | worst inputs 4 of 40 (expected 4) | no other place | worst: FIRST DIFFERENT 1 x 1 of 1048476, place 0: card 3f80 and 3f80, right 3f81
+SPOILT 3 (bound times 0.9): ordinary matrices random compared 483106 different 0 | never written 0 | touched past the end 0  | cases 0 of 10000 | worst inputs 12 of 40 (expected 12) | no other place | worst: FIRST DIFFERENT 1 x 1 of 51100, place 0: card 2180 and 2180, right 2181
+SPOILT 4 (bound times 0.5): ordinary matrices random compared 483106 different 0 | never written 0 | touched past the end 0  | cases 0 of 10000 | worst inputs 36 of 40 (expected 32) | no other place | worst: FIRST DIFFERENT 1 x 1 of 924, place 0: card 2180 and 2180, right 2181
+OTHER THAN EXPECTED
+SPOILT 5 (bound times 0.1): ordinary matrices random compared 483106 different 0 | never written 0 | touched past the end 0  | cases 0 of 10000 | worst inputs 40 of 40 (expected 40) | no other place | worst: FIRST DIFFERENT 1 x 1 of 924, place 0: card 2180 and 2180, right 2181
+SPOILT 6 (bound times 0): ordinary matrices random compared 483106 different 386 | never written 0 | touched past the end 0  | cases 396 of 10000 | worst inputs 40 of 40 (expected 40) | FIRST DIFFERENT 54 x 79 of 7, place 716: card 7f00 and 7f00, right 7f01 | worst: FIRST DIFFERENT 1 x 1 of 924, place 0: card 2180 and 2180, right 2181
+SPOILT 7 (one thread left out: thread 5 adds nothing): ordinary matrices random compared 483106 different 63667 | never written 0 | touched past the end 0  | cases 775 of 10000 | worst inputs 0 of 40  | FIRST DIFFERENT 9 x 10 of 5907, place 7: card 7f80 and 7f80, right ff80 | worst: none
+SPOILT 8 (half of the threads left out): ordinary matrices random compared 483106 different 12098 | never written 0 | touched past the end 0  | cases 0 of 10000 | worst inputs 0 of 40  | FIRST DIFFERENT 9 x 10 of 5907, place 1: card ff80 and ff80, right 7f80 | worst: none
+SPOILT 9 (the lower end taken for both): ordinary matrices random compared 483106 different 27278 | never written 0 | touched past the end 0  | cases 1523 of 10000 | worst inputs 20 of 40  | FIRST DIFFERENT 9 x 10 of 5907, place 71: card ff80 and ff80, right 7b81 | worst: FIRST DIFFERENT 1 x 1 of 924, place 0: card 2180 and 2180, right 2181
+SPOILT 10 (the signs of the products kept in the second sum): ordinary matrices random compared 483106 different 198 | never written 0 | touched past the end 0  | cases 8 of 10000 | worst inputs 0 of 40  | FIRST DIFFERENT 85 x 99 of 8, place 154: card 407d and 407d, right 40fd | worst: none
+SPOILT 11 (infinity and NaN not looked for): ordinary matrices random compared 483106 different 66283 | never written 0 | touched past the end 0  | cases 721 of 10000 | worst inputs 0 of 40  | FIRST DIFFERENT 1 x 68 of 12, place 0: card ff80 and ff80, right 7fc0 | worst: none
+SPOILT 12 (row and column exchanged): ordinary matrices random compared 483106 different 278892 | never written 0 | touched past the end 0  | cases 0 of 10000 | worst inputs 0 of 40  | FIRST DIFFERENT 9 x 10 of 5907, place 9: card ff80 and ff80, right 7f80 | worst: none
+SPOILT 13 (every launch starts at place 0): ordinary matrices random compared 483106 different 482326 | never written 482326 | touched past the end 0  | cases 0 of 10000 | worst inputs 0 of 40  | FIRST DIFFERENT 9 x 10 of 5907, place 13: card aaaa and 5555, right ff80 | worst: none
+SPOILT 14 (the loop leaves a gap): ordinary matrices random compared 483106 different 34483 | never written 34483 | touched past the end 0  | cases 0 of 10000 | worst inputs 0 of 40  | FIRST DIFFERENT 9 x 10 of 5907, place 13: card aaaa and 5555, right ff80 | worst: none
+SPOILT 15 (too few blocks in a launch): ordinary matrices random compared 483106 different 37133 | never written 37133 | touched past the end 0  | cases 0 of 10000 | worst inputs 0 of 40  | FIRST DIFFERENT 9 x 10 of 5907, place 12: card aaaa and 5555, right 7f80 | worst: none
+SPOILT NOTICED 14 of 15 (expected 14: 0.995 lies inside the room of the bound)
+BARRIER 16 (one barrier left out, before the round h = 64): wrong in 28 of 30 runs, 5260 places together | FIRST DIFFERENT 92 x 129 of 258, place 196: card 47a8 and 47ad, right 47a8
+BARRIER 17 (one barrier left out, before the round h = 128): wrong in 30 of 30 runs, 242293 places together | FIRST DIFFERENT 137 x 113 of 182, place 8: card c686 and c637, right c637
+BARRIER 18 (all barriers left out): wrong in 30 of 30 runs, 1730001 places together | FIRST DIFFERENT 8 x 1 of 5701, place 0: card ff80 and 7f80, right ff80
+FAST FAILED
+JOB_EXIT 1 | 281 s
+SETTING commit not recorded | code 245c0c0cf0b2 | attention version 1 | integer model of the circuit, recommended unit
+CARD Tesla T4 | torch 2.14.1+cu130
+SPEED 1 x 3072, 1024 products | printed, fast | 0.7427 ms (0.7413 to 0.7432) | places compared 3072 different 0
+SPEED 1 x 3072, 1024 products | by hand, fast (s_one) | 0.9433 ms (0.9395 to 0.9437) | places compared 3072 different 0
+SPEED 1 x 3072, 1024 products | printed, simple | 0.7196 ms (0.3647 to 0.7239) | places compared 3072 different 0
+EXACT 1 x 3072, 1024 products | the printed kernel asked the exact function for 0 of 3072 places, the one by hand for 0 of 3072 | clock, memory clock, temperature, use: 1350 MHz, 5000 MHz, 62, 92 %
+SPEED 1 x 151936, 1024 products | printed, fast | 15.3417 ms (15.1059 to 15.7247) | places compared 151936 different 0
+SPEED 1 x 151936, 1024 products | by hand, fast (s_one) | 19.9835 ms (19.1065 to 20.1443) | places compared 151936 different 0
+SPEED 1 x 151936, 1024 products | printed, simple | 29.6444 ms (29.3975 to 30.0225) | places compared 151936 different 0
+EXACT 1 x 151936, 1024 products | the printed kernel asked the exact function for 1 of 151936 places, the one by hand for 1 of 151936 | clock, memory clock, temperature, use: 1500 MHz, 5000 MHz, 64, 94 %
+SPEED 1 x 6144, 2048 products | printed, fast | 0.8478 ms (0.8373 to 0.9028) | places compared 6144 different 0
+SPEED 1 x 6144, 2048 products | by hand, fast (s_one) | 1.1042 ms (1.0961 to 1.1150) | places compared 6144 different 0
+SPEED 1 x 6144, 2048 products | printed, simple | 0.8789 ms (0.8739 to 0.9204) | places compared 6144 different 0
+EXACT 1 x 6144, 2048 products | the printed kernel asked the exact function for 0 of 6144 places, the one by hand for 0 of 6144 | clock, memory clock, temperature, use: 1590 MHz, 5000 MHz, 64, 87 %
+SPEED 128 x 2048, 2048 products | printed, fast | 49.1987 ms (47.8906 to 50.8464) | places compared 262144 different 0
+SPEED 128 x 2048, 2048 products | by hand, fast (s_one) | 50.3690 ms (50.2740 to 51.3571) | places compared 262144 different 0
+SPEED 128 x 2048, 2048 products | printed, simple | 45.7592 ms (40.9382 to 45.8307) | places compared 262144 different 0
+EXACT 128 x 2048, 2048 products | the printed kernel asked the exact function for 0 of 262144 places, the one by hand for 0 of 262144 | clock, memory clock, temperature, use: 1575 MHz, 5000 MHz, 65, 97 %
+SPEED 64 x 6144, 2048 products | printed, fast | 64.1756 ms (63.5580 to 65.1546) | places compared 393216 different 0
+SPEED 64 x 6144, 2048 products | by hand, fast (s_one) | 71.6796 ms (71.6396 to 71.9843) | places compared 393216 different 0
+SPEED 64 x 6144, 2048 products | printed, simple | 158.8306 ms (157.3037 to 159.8322) | places compared 393216 different 0
+EXACT 64 x 6144, 2048 products | the printed kernel asked the exact function for 0 of 393216 places, the one by hand for 0 of 393216 | clock, memory clock, temperature, use: 1575 MHz, 5000 MHz, 66, 99 %
+SPEED DONE
+SPEED_EXIT 0 | 20 s

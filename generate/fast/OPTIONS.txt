@@ -1,0 +1,2 @@
+CUDA: nvcc -fmad=false -ftz=false -prec-div=true -prec-sqrt=true      (never -use_fast_math)
+HIP: hipcc -ffp-contract=off -fno-gpu-flush-denormals-to-zero      (never -ffast-math)

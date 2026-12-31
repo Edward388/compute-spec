@@ -1,0 +1,199 @@
+{
+ "card": "NVIDIA A100-SXM4-80GB",
+ "fp64": true,
+ "record_sha256": "7490840d2471f815701ab75f18927fa8959196b5e51212526e6c1cfe2071cf6b",
+ "measured": [
+  {
+   "rows": 1,
+   "cols": 1024,
+   "products": 16,
+   "fast_ms": 0.0275,
+   "simple_ms": 0.0266,
+   "take": "simple"
+  },
+  {
+   "rows": 1,
+   "cols": 1024,
+   "products": 64,
+   "fast_ms": 0.0279,
+   "simple_ms": 0.0386,
+   "take": "fast"
+  },
+  {
+   "rows": 1,
+   "cols": 1024,
+   "products": 128,
+   "fast_ms": 0.028,
+   "simple_ms": 0.0544,
+   "take": "fast"
+  },
+  {
+   "rows": 1,
+   "cols": 1024,
+   "products": 256,
+   "fast_ms": 0.0283,
+   "simple_ms": 0.0851,
+   "take": "fast"
+  },
+  {
+   "rows": 1,
+   "cols": 1024,
+   "products": 512,
+   "fast_ms": 0.0286,
+   "simple_ms": 0.1475,
+   "take": "fast"
+  },
+  {
+   "rows": 1,
+   "cols": 1024,
+   "products": 1024,
+   "fast_ms": 0.0294,
+   "simple_ms": 0.2728,
+   "take": "fast"
+  },
+  {
+   "rows": 1,
+   "cols": 1024,
+   "products": 2048,
+   "fast_ms": 0.031,
+   "simple_ms": 0.5239,
+   "take": "fast"
+  },
+  {
+   "rows": 1,
+   "cols": 1024,
+   "products": 8192,
+   "fast_ms": 0.0406,
+   "simple_ms": 1.6689,
+   "take": "fast"
+  },
+  {
+   "rows": 1,
+   "cols": 16384,
+   "products": 16,
+   "fast_ms": 0.0837,
+   "simple_ms": 0.0275,
+   "take": "simple"
+  },
+  {
+   "rows": 1,
+   "cols": 16384,
+   "products": 64,
+   "fast_ms": 0.0852,
+   "simple_ms": 0.0437,
+   "take": "simple"
+  },
+  {
+   "rows": 1,
+   "cols": 16384,
+   "products": 128,
+   "fast_ms": 0.0858,
+   "simple_ms": 0.0638,
+   "take": "simple"
+  },
+  {
+   "rows": 1,
+   "cols": 16384,
+   "products": 256,
+   "fast_ms": 0.0879,
+   "simple_ms": 0.1037,
+   "take": "fast"
+  },
+  {
+   "rows": 1,
+   "cols": 16384,
+   "products": 512,
+   "fast_ms": 0.0924,
+   "simple_ms": 0.1847,
+   "take": "fast"
+  },
+  {
+   "rows": 1,
+   "cols": 16384,
+   "products": 1024,
+   "fast_ms": 0.1086,
+   "simple_ms": 0.3556,
+   "take": "fast"
+  },
+  {
+   "rows": 1,
+   "cols": 16384,
+   "products": 2048,
+   "fast_ms": 0.1507,
+   "simple_ms": 0.6955,
+   "take": "fast"
+  },
+  {
+   "rows": 1,
+   "cols": 16384,
+   "products": 8192,
+   "fast_ms": 0.3363,
+   "simple_ms": 2.6737,
+   "take": "fast"
+  },
+  {
+   "rows": 64,
+   "cols": 4096,
+   "products": 16,
+   "fast_ms": 1.0047,
+   "simple_ms": 0.0792,
+   "take": "simple"
+  },
+  {
+   "rows": 64,
+   "cols": 4096,
+   "products": 64,
+   "fast_ms": 1.0358,
+   "simple_ms": 0.2078,
+   "take": "simple"
+  },
+  {
+   "rows": 64,
+   "cols": 4096,
+   "products": 128,
+   "fast_ms": 1.0477,
+   "simple_ms": 0.3917,
+   "take": "simple"
+  },
+  {
+   "rows": 64,
+   "cols": 4096,
+   "products": 256,
+   "fast_ms": 1.0853,
+   "simple_ms": 0.7394,
+   "take": "simple"
+  },
+  {
+   "rows": 64,
+   "cols": 4096,
+   "products": 512,
+   "fast_ms": 1.152,
+   "simple_ms": 1.4293,
+   "take": "fast"
+  },
+  {
+   "rows": 64,
+   "cols": 4096,
+   "products": 1024,
+   "fast_ms": 1.3275,
+   "simple_ms": 2.8206,
+   "take": "fast"
+  },
+  {
+   "rows": 64,
+   "cols": 4096,
+   "products": 2048,
+   "fast_ms": 1.7099,
+   "simple_ms": 5.5909,
+   "take": "fast"
+  },
+  {
+   "rows": 64,
+   "cols": 4096,
+   "products": 8192,
+   "fast_ms": 4.8244,
+   "simple_ms": 22.2222,
+   "take": "fast"
+  }
+ ]
+}

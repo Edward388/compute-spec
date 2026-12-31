@@ -1,0 +1,138 @@
+===== card
+  Marketing Name:          Intel(R) Xeon(R) Platinum 8470     
+  Name:                    gfx942                             
+  Marketing Name:          AMD Instinct MI300X VF             
+HIP version: 7.2.53211-97f5574fe2
+               total        used        free      shared  buff/cache   available
+Mem:             215           6         170           0          40         209
+13
+===== test
+62a6714c4fa054a8abe884cd0e96a1591dc50eac2c22edaed88038994a534885  fast.hip
+682012400c258698766f0d918a40412611e4019d03cc9c3b4d861ed2f22ed923  small/fast.hip
+c6c6a12d4b30fe3ca5dd9e310f94fff350a252b79f1b2efa089075d3a6711657  test_fast.cpp
+9280ffd0213c61c78dd4b7d935f66abeb67acc734c6500e3bf78cb2150790344  ref.c
+24bc23a57b8ce36142db2dedebaad296c391a000f66324056412634cb1165040  unit.h
+28bacc3c7fc67930736f06bfcadf48df068dbecf7779a30a65e43671c31af521  cases.py
+636ca308ce9aa453a4f20f1cf33e176cfd3cfa2e8c99245ff1128bc06fe07b5e  worst.py
+10a7b97201d9ac96a15753071384ca971cfc58c71c1dd6d9ad30a74a5be03acd  worst_expect.py
+2ad8cf04c7f45d7f73ce8130d2e2093dab81d8d0419e28c7fda9caa5d4c14075  expected.txt
+COMPILED hip: the kernel, the small card, the counting one, the one with fused operations allowed, 18 spoilt
+WORST INPUTS 40, the nearest: T 4096 K 1048476 side -1 sign -1 scale 0: error 0.9846 of the bound; noticed if 1.01 becomes less than 0.9942
+-- right
+file compared 40 different 0 | matrices 40 | never written 0 | touched past the end 0 | kernel 2.121 s
+file compared 10000 different 0 | matrices 10000 | never written 0 | touched past the end 0 | kernel 0.174 s
+file compared 10000 different 0 | matrices 10000 | never written 0 | touched past the end 0 | kernel 0.169 s
+file compared 10000 different 0 | matrices 10000 | never written 0 | touched past the end 0 | kernel 0.175 s
+file compared 10000 different 0 | matrices 10000 | never written 0 | touched past the end 0 | kernel 0.168 s
+-- joined
+file compared 40 different 0 | matrices 40 | never written 0 | touched past the end 0 | kernel 2.184 s
+file compared 10000 different 0 | matrices 10000 | never written 0 | touched past the end 0 | kernel 0.171 s
+file compared 10000 different 0 | matrices 10000 | never written 0 | touched past the end 0 | kernel 0.170 s
+file compared 10000 different 0 | matrices 10000 | never written 0 | touched past the end 0 | kernel 0.170 s
+file compared 10000 different 0 | matrices 10000 | never written 0 | touched past the end 0 | kernel 0.169 s
+-- small
+file compared 10000 different 0 | matrices 10000 | never written 0 | touched past the end 0 | kernel 0.171 s
+-- counting
+file compared 40 different 0 | matrices 40 | never written 0 | touched past the end 0 | kernel 2.169 s
+FAST KERNEL COMPUTED 80 places, of these 80 asked the exact function (every place is computed twice)
+file compared 10000 different 0 | matrices 10000 | never written 0 | touched past the end 0 | kernel 0.172 s
+FAST KERNEL COMPUTED 20000 places, of these 9598 asked the exact function (every place is computed twice)
+right: random compared 9292410 different 0 | matrices 1000 | never written 0 | touched past the end 0 | kernel 0.101 s
+joined: random compared 9292410 different 0 | matrices 1000 | never written 0 | touched past the end 0 | kernel 0.100 s
+small: random compared 9292410 different 0 | matrices 1000 | never written 0 | touched past the end 0 | kernel 10.329 s
+count: random compared 9292410 different 0 | matrices 1000 | never written 0 | touched past the end 0 | kernel 0.133 s
+FAST KERNEL COMPUTED 18584820 places, of these 9270726 asked the exact function (every place is computed twice)
+large compared 19600000 different 0 | matrices 1 | never written 0 | touched past the end 0 | kernel 0.021 s
+WRITTEN 19600000 of 19600000 places | memory: card 0.7 of 205.8 GB in use, this program at most 0.90 GB on the CPU side
+-- SPOILT
+SPOILT 1 (bound times 0.995): ordinary matrices random compared 483106 different 0 | never written 0 | touched past the end 0  | cases 0 of 10000 | worst inputs 0 of 40 (expected 0) | no other place | worst: none
+NOT NOTICED spoilt 1 (bound times 0.995): our inputs do not show an error; that is no assurance that it is right, only the original bound has a proof
+SPOILT 2 (bound times 0.98): ordinary matrices random compared 483106 different 0 | never written 0 | touched past the end 0  | cases 0 of 10000 | worst inputs 4 of 40 (expected 4) | no other place | worst: FIRST DIFFERENT 1 x 1 of 1048476, place 0: card 3f80 and 3f80, right 3f81
+SPOILT 3 (bound times 0.9): ordinary matrices random compared 483106 different 0 | never written 0 | touched past the end 0  | cases 0 of 10000 | worst inputs 12 of 40 (expected 12) | no other place | worst: FIRST DIFFERENT 1 x 1 of 51100, place 0: card 2180 and 2180, right 2181
+SPOILT 4 (bound times 0.5): ordinary matrices random compared 483106 different 0 | never written 0 | touched past the end 0  | cases 0 of 10000 | worst inputs 36 of 40 (expected 36) | no other place | worst: FIRST DIFFERENT 1 x 1 of 924, place 0: card 2180 and 2180, right 2181
+SPOILT 5 (bound times 0.1): ordinary matrices random compared 483106 different 0 | never written 0 | touched past the end 0  | cases 0 of 10000 | worst inputs 40 of 40 (expected 40) | no other place | worst: FIRST DIFFERENT 1 x 1 of 924, place 0: card 2180 and 2180, right 2181
+SPOILT 6 (bound times 0): ordinary matrices random compared 483106 different 386 | never written 0 | touched past the end 0  | cases 396 of 10000 | worst inputs 40 of 40 (expected 40) | FIRST DIFFERENT 54 x 79 of 7, place 716: card 7f00 and 7f00, right 7f01 | worst: FIRST DIFFERENT 1 x 1 of 924, place 0: card 2180 and 2180, right 2181
+SPOILT 7 (one thread left out: thread 5 adds nothing): ordinary matrices random compared 483106 different 63667 | never written 0 | touched past the end 0  | cases 775 of 10000 | worst inputs 0 of 40  | FIRST DIFFERENT 9 x 10 of 5907, place 7: card 7f80 and 7f80, right ff80 | worst: none
+SPOILT 8 (half of the threads left out): ordinary matrices random compared 483106 different 12098 | never written 0 | touched past the end 0  | cases 0 of 10000 | worst inputs 0 of 40  | FIRST DIFFERENT 9 x 10 of 5907, place 1: card ff80 and ff80, right 7f80 | worst: none
+SPOILT 9 (the lower end taken for both): ordinary matrices random compared 483106 different 27278 | never written 0 | touched past the end 0  | cases 1523 of 10000 | worst inputs 20 of 40  | FIRST DIFFERENT 9 x 10 of 5907, place 71: card ff80 and ff80, right 7b81 | worst: FIRST DIFFERENT 1 x 1 of 924, place 0: card 2180 and 2180, right 2181
+SPOILT 10 (the signs of the products kept in the second sum): ordinary matrices random compared 483106 different 198 | never written 0 | touched past the end 0  | cases 8 of 10000 | worst inputs 0 of 40  | FIRST DIFFERENT 85 x 99 of 8, place 154: card 407d and 407d, right 40fd | worst: none
+SPOILT 11 (infinity and NaN not looked for): ordinary matrices random compared 483106 different 66283 | never written 0 | touched past the end 0  | cases 721 of 10000 | worst inputs 0 of 40  | FIRST DIFFERENT 1 x 68 of 12, place 0: card ff80 and ff80, right 7fc0 | worst: none
+SPOILT 12 (row and column exchanged): ordinary matrices random compared 483106 different 278892 | never written 0 | touched past the end 0  | cases 0 of 10000 | worst inputs 0 of 40  | FIRST DIFFERENT 9 x 10 of 5907, place 9: card ff80 and ff80, right 7f80 | worst: none
+SPOILT 13 (every launch starts at place 0): ordinary matrices random compared 483106 different 482326 | never written 482326 | touched past the end 0  | cases 0 of 10000 | worst inputs 0 of 40  | FIRST DIFFERENT 9 x 10 of 5907, place 13: card aaaa and 5555, right ff80 | worst: none
+SPOILT 14 (the loop leaves a gap): ordinary matrices random compared 483106 different 34483 | never written 34483 | touched past the end 0  | cases 0 of 10000 | worst inputs 0 of 40  | FIRST DIFFERENT 9 x 10 of 5907, place 13: card aaaa and 5555, right ff80 | worst: none
+SPOILT 15 (too few blocks in a launch): ordinary matrices random compared 483106 different 37133 | never written 37133 | touched past the end 0  | cases 0 of 10000 | worst inputs 0 of 40  | FIRST DIFFERENT 9 x 10 of 5907, place 12: card aaaa and 5555, right 7f80 | worst: none
+SPOILT NOTICED 14 of 15 (expected 14: by expected.txt 1 smaller bound is not noticed by our inputs)
+BARRIER 16 (one barrier left out, before the round h = 64): wrong in 19 of 30 runs, 1589 places together | FIRST DIFFERENT 134 x 181 of 237, place 3785: card 7fc0 and 7f80, right 7fc0
+BARRIER 17 (one barrier left out, before the round h = 128): wrong in 30 of 30 runs, 119121 places together | FIRST DIFFERENT 137 x 113 of 182, place 538: card c732 and c72d, right c72d
+BARRIER 18 (all barriers left out): wrong in 30 of 30 runs, 388233 places together | FIRST DIFFERENT 132 x 96 of 123, place 213: card 7f80 and ff80, right ff80
+FAST ALL PASSED
+exit 0
+===== choose
+CHOICE CARD AMD Instinct MI300X VF
+CHOICE 1 1024 16 | fast 0.0206 (0.0200 to 0.0217) | simple 0.0268 (0.0266 to 0.0270) | fast | compared 1024 different 0
+CHOICE 1 1024 64 | fast 0.0204 (0.0200 to 0.0212) | simple 0.0456 (0.0453 to 0.0460) | fast | compared 1024 different 0
+CHOICE 1 1024 128 | fast 0.0201 (0.0198 to 0.0207) | simple 0.0720 (0.0717 to 0.0722) | fast | compared 1024 different 0
+CHOICE 1 1024 256 | fast 0.0203 (0.0201 to 0.0207) | simple 0.1329 (0.1324 to 0.1333) | fast | compared 1024 different 0
+CHOICE 1 1024 512 | fast 0.0204 (0.0202 to 0.0209) | simple 0.2446 (0.2434 to 0.2447) | fast | compared 1024 different 0
+CHOICE 1 1024 1024 | fast 0.0208 (0.0204 to 0.0214) | simple 0.4687 (0.4667 to 0.4697) | fast | compared 1024 different 0
+CHOICE 1 1024 2048 | fast 0.0218 (0.0211 to 0.0219) | simple 0.9108 (0.9099 to 0.9116) | fast | compared 1024 different 0
+CHOICE 1 1024 8192 | fast 0.0259 (0.0254 to 0.0261) | simple 3.5351 (3.5341 to 3.5374) | fast | compared 1024 different 0
+CHOICE 1 16384 16 | fast 0.0314 (0.0306 to 0.0317) | simple 0.0285 (0.0279 to 0.0347) | no clear difference | compared 16384 different 0
+CHOICE 1 16384 64 | fast 0.0549 (0.0547 to 0.0552) | simple 0.0472 (0.0470 to 0.0476) | simple | compared 16384 different 0
+CHOICE 1 16384 128 | fast 0.0309 (0.0308 to 0.0314) | simple 0.0739 (0.0736 to 0.0744) | fast | compared 16384 different 0
+CHOICE 1 16384 256 | fast 0.0319 (0.0316 to 0.0323) | simple 0.1507 (0.1505 to 0.1511) | fast | compared 16384 different 0
+CHOICE 1 16384 512 | fast 0.0340 (0.0330 to 0.0340) | simple 0.2763 (0.2756 to 0.2772) | fast | compared 16384 different 0
+CHOICE 1 16384 1024 | fast 0.0373 (0.0369 to 0.0374) | simple 0.4850 (0.4849 to 0.4860) | fast | compared 16384 different 0
+CHOICE 1 16384 2048 | fast 0.0577 (0.0567 to 0.0630) | simple 0.9790 (0.9674 to 0.9821) | fast | compared 16384 different 0
+CHOICE 1 16384 8192 | fast 0.1310 (0.1306 to 0.1336) | simple 3.8597 (3.8306 to 3.9412) | fast | compared 16384 different 0
+CHOICE 64 4096 16 | fast 0.2038 (0.2033 to 0.2043) | simple 0.0577 (0.0571 to 0.0578) | simple | compared 262144 different 0
+CHOICE 64 4096 64 | fast 0.2253 (0.2241 to 0.2265) | simple 0.1357 (0.1349 to 0.1361) | simple | compared 262144 different 0
+CHOICE 64 4096 128 | fast 0.2103 (0.2060 to 0.2125) | simple 0.2654 (0.2642 to 0.2686) | fast | compared 262144 different 0
+CHOICE 64 4096 256 | fast 0.2127 (0.2123 to 0.2151) | simple 0.6670 (0.6610 to 0.6711) | fast | compared 262144 different 0
+CHOICE 64 4096 512 | fast 0.2357 (0.2307 to 0.2404) | simple 1.3413 (1.3151 to 1.3426) | fast | compared 262144 different 0
+CHOICE 64 4096 1024 | fast 0.2797 (0.2768 to 0.2844) | simple 2.6000 (2.5872 to 2.6328) | fast | compared 262144 different 0
+CHOICE 64 4096 2048 | fast 0.3843 (0.3759 to 0.3868) | simple 5.4176 (5.4095 to 5.4674) | fast | compared 262144 different 0
+CHOICE 64 4096 8192 | fast 1.5805 (1.5628 to 1.7494) | simple 24.5120 (24.2370 to 24.5433) | fast | compared 262144 different 0
+CHOICE DONE
+exit 0
+===== speed
+SETTING commit 75d892e files a3aa3905 | code 245c0c0cf0b2 | attention version 1 | fp64 first; undecided outputs: small products everything in one kernel, else: one list of 4096 on the GPU; test for exact fp64 sums: scores on, second product and linear layers off
+CARD AMD Instinct MI300X VF | torch 2.8.0+rocm7.2.4.git6bea3e0b
+SPEED 1 x 3072, 1024 products | printed, fast | 0.0231 ms (0.0226 to 0.0252) | places compared 3072 different 0
+SPEED 1 x 3072, 1024 products | by hand, fast (s_one) | 0.0273 ms (0.0258 to 0.0293) | places compared 3072 different 0
+SPEED 1 x 3072, 1024 products | printed, simple | 0.4773 ms (0.4752 to 0.4840) | places compared 3072 different 0
+EXACT 1 x 3072, 1024 products | the printed kernel asked the exact function for 0 of 3072 places, the one by hand for 0 of 3072 | their places [] sha256 4f53cda18c2baa0c | clock, memory clock, temperature, use: not read
+SPEED 1 x 151936, 1024 products | printed, fast | 0.2352 ms (0.2305 to 0.2472) | places compared 151936 different 0
+SPEED 1 x 151936, 1024 products | by hand, fast (s_one) | 0.3157 ms (0.3123 to 0.3242) | places compared 151936 different 0
+SPEED 1 x 151936, 1024 products | printed, simple | 3.4051 ms (3.3582 to 3.4416) | places compared 151936 different 0
+EXACT 1 x 151936, 1024 products | the printed kernel asked the exact function for 0 of 151936 places, the one by hand for 0 of 151936 | their places [] sha256 4f53cda18c2baa0c | clock, memory clock, temperature, use: not read
+SPEED 1 x 6144, 2048 products | printed, fast | 0.0288 ms (0.0286 to 0.0300) | places compared 6144 different 0
+SPEED 1 x 6144, 2048 products | by hand, fast (s_one) | 0.0278 ms (0.0276 to 0.0284) | places compared 6144 different 0
+SPEED 1 x 6144, 2048 products | printed, simple | 0.9233 ms (0.9214 to 0.9273) | places compared 6144 different 0
+EXACT 1 x 6144, 2048 products | the printed kernel asked the exact function for 0 of 6144 places, the one by hand for 0 of 6144 | their places [] sha256 4f53cda18c2baa0c | clock, memory clock, temperature, use: not read
+SPEED 128 x 2048, 2048 products | printed, fast | 0.3886 ms (0.3871 to 0.3894) | places compared 262144 different 0
+SPEED 128 x 2048, 2048 products | by hand, fast (s_one) | 0.4599 ms (0.4589 to 0.4675) | places compared 262144 different 0
+SPEED 128 x 2048, 2048 products | printed, simple | 5.2352 ms (5.1447 to 5.3430) | places compared 262144 different 0
+EXACT 128 x 2048, 2048 products | the printed kernel asked the exact function for 0 of 262144 places, the one by hand for 0 of 262144 | their places [] sha256 4f53cda18c2baa0c | clock, memory clock, temperature, use: not read
+SPEED 64 x 6144, 2048 products | printed, fast | 0.5613 ms (0.5560 to 0.5637) | places compared 393216 different 0
+SPEED 64 x 6144, 2048 products | by hand, fast (s_one) | 0.6658 ms (0.6644 to 0.6690) | places compared 393216 different 0
+SPEED 64 x 6144, 2048 products | printed, simple | 9.5152 ms (9.3429 to 9.6646) | places compared 393216 different 0
+EXACT 64 x 6144, 2048 products | the printed kernel asked the exact function for 0 of 393216 places, the one by hand for 0 of 393216 | their places [] sha256 4f53cda18c2baa0c | clock, memory clock, temperature, use: not read
+SPEED DONE
+exit 0
+===== model_0.6B
+SETTING commit 75d892e files a3aa3905 | code 245c0c0cf0b2 | attention version 1 | fp64 first; undecided outputs: small products everything in one kernel, else: one list of 4096 on the GPU; test for exact fp64 sums: scores on, second product and linear layers off
+MODEL CARD AMD Instinct MI300X VF | torch 2.8.0+rocm7.2.4.git6bea3e0b | SETTING commit 75d892e files a3aa3905 | code 245c0c0cf0b2 | attention version 2 | fp64 first; undecided outputs: up to 1073741824 rows everything in one kernel, else: one list of 4096 on the GPU; test for exact fp64 sums: scores on, second product and linear layers off
+MODEL Qwen/Qwen3-0.6B | prompt | products 225, places compared 12,726,912, different 0 | asked the exact function 958 (0.00753 %) | their places sha256 b696503f14144e563c8163d3b2626659b70eb50362e7e9e9bdda5afeea2f2a88
+MODEL Qwen/Qwen3-0.6B | 8 new tokens, one at a time | products 1,800, places compared 4,426,752, different 0 | asked the exact function 4 (0.00009 %) | their places sha256 274046da4eb850b04be4228b961e337ae3032b571acc11eeaac298e98e36a0d1
+MODEL Qwen/Qwen3-0.6B | 1 text of 512 tokens | products 229, places compared 283,312,128, different 0 | asked the exact function 1,134 (0.00040 %) | their places sha256 05b0b3a56a2030a3340c26dde6ff080b69ebb243321ec3a50431110a0de6ee3e
+MODEL DONE
+exit 0
+===== model_1.7B
+SETTING commit 75d892e files a3aa3905 | code 245c0c0cf0b2 | attention version 1 | fp64 first; undecided outputs: small products everything in one kernel, else: one list of 4096 on the GPU; test for exact fp64 sums: scores on, second product and linear layers off
+MODEL CARD AMD Instinct MI300X VF | torch 2.8.0+rocm7.2.4.git6bea3e0b | SETTING commit 75d892e files a3aa3905 | code 245c0c0cf0b2 | attention version 2 | fp64 first; undecided outputs: up to 1073741824 rows everything in one kernel, else: one list of 4096 on the GPU; test for exact fp64 sums: scores on, second product and linear layers off
+MODEL Qwen/Qwen3-1.7B | prompt | products 225, places compared 18,002,560, different 0 | asked the exact function 1,028 (0.00571 %) | their places sha256 748ea5ed6633f4e03b14e75e33f4625ddbcec159b5021a81d9ed866b9b6912d9
+MODEL Qwen/Qwen3-1.7B | 8 new tokens, one at a time | products 1,800, places compared 6,261,760, different 0 | asked the exact function 2 (0.00003 %) | their places sha256 8e8144adda02c7d9079d204d2bd2d0e46e12a44b7618b6358772b4d9db21cd3c
+MODEL Qwen/Qwen3-1.7B | 1 text of 512 tokens | products 229, places compared 400,752,640, different 0 | asked the exact function 1,187 (0.00030 %) | their places sha256 4664d7b2f9fc2cb4cfe0df037d15e828ecd1db9c6b2eb282104e2546d608baef
+MODEL DONE
+exit 0

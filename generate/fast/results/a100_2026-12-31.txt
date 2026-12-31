@@ -1,0 +1,145 @@
+FILES AS EXPECTED a3aa390501c633570dbd95f2a1cd42d64bd973cf5317c0e1a2a8694f5bb05821
+NVIDIA A100-SXM4-80GB, 595.112.07, 81920 MiB
+CODE public commit 77c2e69
+Cuda compilation tools, release 12.8, V12.8.93
+5d0ba0df21111f13207a814f5b9622443dccccf51dd232eff38155d01feb9acb  fast.cu
+78f5300f220e5e3538c6d28eab968f2f2a6e5adc5a569775f1f3f1d930c21941  small/fast.cu
+c6c6a12d4b30fe3ca5dd9e310f94fff350a252b79f1b2efa089075d3a6711657  test_fast.cpp
+9280ffd0213c61c78dd4b7d935f66abeb67acc734c6500e3bf78cb2150790344  ref.c
+24bc23a57b8ce36142db2dedebaad296c391a000f66324056412634cb1165040  unit.h
+28bacc3c7fc67930736f06bfcadf48df068dbecf7779a30a65e43671c31af521  cases.py
+636ca308ce9aa453a4f20f1cf33e176cfd3cfa2e8c99245ff1128bc06fe07b5e  worst.py
+10a7b97201d9ac96a15753071384ca971cfc58c71c1dd6d9ad30a74a5be03acd  worst_expect.py
+2ad8cf04c7f45d7f73ce8130d2e2093dab81d8d0419e28c7fda9caa5d4c14075  expected.txt
+nvcc warning : Support for offline compilation for architectures prior to '<compute/sm/lto>_75' will be removed in a future release (Use -Wno-deprecated-gpu-targets to suppress warning).
+COMPILED cuda: the kernel, the small card, the counting one, the one with fused operations allowed, 18 spoilt
+WORST INPUTS 40, the nearest: T 4096 K 1048476 side -1 sign -1 scale 0: error 0.9846 of the bound; noticed if 1.01 becomes less than 0.9942
+-- right
+file compared 40 different 0 | matrices 40 | never written 0 | touched past the end 0 | kernel 0.996 s
+file compared 10000 different 0 | matrices 10000 | never written 0 | touched past the end 0 | kernel 0.129 s
+file compared 10000 different 0 | matrices 10000 | never written 0 | touched past the end 0 | kernel 0.147 s
+file compared 10000 different 0 | matrices 10000 | never written 0 | touched past the end 0 | kernel 0.143 s
+file compared 10000 different 0 | matrices 10000 | never written 0 | touched past the end 0 | kernel 0.147 s
+-- joined
+file compared 40 different 0 | matrices 40 | never written 0 | touched past the end 0 | kernel 1.061 s
+file compared 10000 different 0 | matrices 10000 | never written 0 | touched past the end 0 | kernel 0.135 s
+file compared 10000 different 0 | matrices 10000 | never written 0 | touched past the end 0 | kernel 0.145 s
+file compared 10000 different 0 | matrices 10000 | never written 0 | touched past the end 0 | kernel 0.144 s
+file compared 10000 different 0 | matrices 10000 | never written 0 | touched past the end 0 | kernel 0.143 s
+-- small
+file compared 10000 different 0 | matrices 10000 | never written 0 | touched past the end 0 | kernel 0.149 s
+-- counting
+file compared 40 different 0 | matrices 40 | never written 0 | touched past the end 0 | kernel 1.073 s
+FAST KERNEL COMPUTED 80 places, of these 80 asked the exact function (every place is computed twice)
+file compared 10000 different 0 | matrices 10000 | never written 0 | touched past the end 0 | kernel 0.138 s
+FAST KERNEL COMPUTED 20000 places, of these 9598 asked the exact function (every place is computed twice)
+right: random compared 9292410 different 0 | matrices 1000 | never written 0 | touched past the end 0 | kernel 0.141 s
+joined: random compared 9292410 different 0 | matrices 1000 | never written 0 | touched past the end 0 | kernel 0.124 s
+small: random compared 9292410 different 0 | matrices 1000 | never written 0 | touched past the end 0 | kernel 6.385 s
+count: random compared 9292410 different 0 | matrices 1000 | never written 0 | touched past the end 0 | kernel 0.126 s
+FAST KERNEL COMPUTED 18584820 places, of these 9270726 asked the exact function (every place is computed twice)
+large compared 19600000 different 0 | matrices 1 | never written 0 | touched past the end 0 | kernel 0.076 s
+WRITTEN 19600000 of 19600000 places | memory: card 0.5 of 85.1 GB in use, this program at most 0.27 GB on the CPU side
+-- SPOILT
+SPOILT 1 (bound times 0.995): ordinary matrices random compared 483106 different 0 | never written 0 | touched past the end 0  | cases 0 of 10000 | worst inputs 0 of 40 (expected 0) | no other place | worst: none
+NOT NOTICED spoilt 1 (bound times 0.995): our inputs do not show an error; that is no assurance that it is right, only the original bound has a proof
+SPOILT 2 (bound times 0.98): ordinary matrices random compared 483106 different 0 | never written 0 | touched past the end 0  | cases 0 of 10000 | worst inputs 4 of 40 (expected 4) | no other place | worst: FIRST DIFFERENT 1 x 1 of 1048476, place 0: card 3f80 and 3f80, right 3f81
+SPOILT 3 (bound times 0.9): ordinary matrices random compared 483106 different 0 | never written 0 | touched past the end 0  | cases 0 of 10000 | worst inputs 12 of 40 (expected 12) | no other place | worst: FIRST DIFFERENT 1 x 1 of 51100, place 0: card 2180 and 2180, right 2181
+SPOILT 4 (bound times 0.5): ordinary matrices random compared 483106 different 0 | never written 0 | touched past the end 0  | cases 0 of 10000 | worst inputs 36 of 40 (expected 36) | no other place | worst: FIRST DIFFERENT 1 x 1 of 924, place 0: card 2180 and 2180, right 2181
+SPOILT 5 (bound times 0.1): ordinary matrices random compared 483106 different 0 | never written 0 | touched past the end 0  | cases 0 of 10000 | worst inputs 40 of 40 (expected 40) | no other place | worst: FIRST DIFFERENT 1 x 1 of 924, place 0: card 2180 and 2180, right 2181
+SPOILT 6 (bound times 0): ordinary matrices random compared 483106 different 386 | never written 0 | touched past the end 0  | cases 396 of 10000 | worst inputs 40 of 40 (expected 40) | FIRST DIFFERENT 54 x 79 of 7, place 716: card 7f00 and 7f00, right 7f01 | worst: FIRST DIFFERENT 1 x 1 of 924, place 0: card 2180 and 2180, right 2181
+SPOILT 7 (one thread left out: thread 5 adds nothing): ordinary matrices random compared 483106 different 63667 | never written 0 | touched past the end 0  | cases 775 of 10000 | worst inputs 0 of 40  | FIRST DIFFERENT 9 x 10 of 5907, place 7: card 7f80 and 7f80, right ff80 | worst: none
+SPOILT 8 (half of the threads left out): ordinary matrices random compared 483106 different 12098 | never written 0 | touched past the end 0  | cases 0 of 10000 | worst inputs 0 of 40  | FIRST DIFFERENT 9 x 10 of 5907, place 1: card ff80 and ff80, right 7f80 | worst: none
+SPOILT 9 (the lower end taken for both): ordinary matrices random compared 483106 different 27278 | never written 0 | touched past the end 0  | cases 1523 of 10000 | worst inputs 20 of 40  | FIRST DIFFERENT 9 x 10 of 5907, place 71: card ff80 and ff80, right 7b81 | worst: FIRST DIFFERENT 1 x 1 of 924, place 0: card 2180 and 2180, right 2181
+SPOILT 10 (the signs of the products kept in the second sum): ordinary matrices random compared 483106 different 198 | never written 0 | touched past the end 0  | cases 8 of 10000 | worst inputs 0 of 40  | FIRST DIFFERENT 85 x 99 of 8, place 154: card 407d and 407d, right 40fd | worst: none
+SPOILT 11 (infinity and NaN not looked for): ordinary matrices random compared 483106 different 66283 | never written 0 | touched past the end 0  | cases 721 of 10000 | worst inputs 0 of 40  | FIRST DIFFERENT 1 x 68 of 12, place 0: card ff80 and ff80, right 7fc0 | worst: none
+SPOILT 12 (row and column exchanged): ordinary matrices random compared 483106 different 278892 | never written 0 | touched past the end 0  | cases 0 of 10000 | worst inputs 0 of 40  | FIRST DIFFERENT 9 x 10 of 5907, place 9: card ff80 and ff80, right 7f80 | worst: none
+SPOILT 13 (every launch starts at place 0): ordinary matrices random compared 483106 different 482326 | never written 482326 | touched past the end 0  | cases 0 of 10000 | worst inputs 0 of 40  | FIRST DIFFERENT 9 x 10 of 5907, place 13: card aaaa and 5555, right ff80 | worst: none
+SPOILT 14 (the loop leaves a gap): ordinary matrices random compared 483106 different 34483 | never written 34483 | touched past the end 0  | cases 0 of 10000 | worst inputs 0 of 40  | FIRST DIFFERENT 9 x 10 of 5907, place 13: card aaaa and 5555, right ff80 | worst: none
+SPOILT 15 (too few blocks in a launch): ordinary matrices random compared 483106 different 37133 | never written 37133 | touched past the end 0  | cases 0 of 10000 | worst inputs 0 of 40  | FIRST DIFFERENT 9 x 10 of 5907, place 12: card aaaa and 5555, right 7f80 | worst: none
+SPOILT NOTICED 14 of 15 (expected 14: by expected.txt 1 smaller bound is not noticed by our inputs)
+BARRIER 16 (one barrier left out, before the round h = 64): wrong in 0 of 30 runs, 0 places together | no other place
+NOT NOTICED BY TESTING spoilt 16 (one barrier left out, before the round h = 64); the theorem forbids it, the test does not see it
+BARRIER 17 (one barrier left out, before the round h = 128): wrong in 30 of 30 runs, 50810 places together | FIRST DIFFERENT 137 x 113 of 182, place 3: card c5d9 and 452d, right c5d9
+BARRIER 18 (all barriers left out): wrong in 30 of 30 runs, 1750976 places together | FIRST DIFFERENT 8 x 1 of 5701, place 1: card 7f80 and ff80, right ff80
+FAST ALL PASSED
+JOB_EXIT 0 | 239 s
+SETTING commit not recorded | code 245c0c0cf0b2 | attention version 1 | integer model of the circuit, recommended unit
+nvcc warning : Support for offline compilation for architectures prior to '<compute/sm/lto>_75' will be removed in a future release (Use -Wno-deprecated-gpu-targets to suppress warning).
+nvcc warning : Support for offline compilation for architectures prior to '<compute/sm/lto>_75' will be removed in a future release (Use -Wno-deprecated-gpu-targets to suppress warning).
+nvcc warning : Support for offline compilation for architectures prior to '<compute/sm/lto>_75' will be removed in a future release (Use -Wno-deprecated-gpu-targets to suppress warning).
+nvcc warning : Support for offline compilation for architectures prior to '<compute/sm/lto>_75' will be removed in a future release (Use -Wno-deprecated-gpu-targets to suppress warning).
+CARD NVIDIA A100-SXM4-80GB | torch 2.8.0+cu128
+SPEED 1 x 3072, 1024 products | printed, fast | 0.0423 ms (0.0421 to 0.0478) | places compared 3072 different 0
+SPEED 1 x 3072, 1024 products | by hand, fast (s_one) | 0.0466 ms (0.0463 to 0.0528) | places compared 3072 different 0
+SPEED 1 x 3072, 1024 products | printed, simple | 0.2914 ms (0.2902 to 0.2971) | places compared 3072 different 0
+EXACT 1 x 3072, 1024 products | the printed kernel asked the exact function for 0 of 3072 places, the one by hand for 0 of 3072 | their places [] sha256 4f53cda18c2baa0c | clock, memory clock, temperature, use: 1155 MHz, 1593 MHz, 33, 4 %
+SPEED 1 x 151936, 1024 products | printed, fast | 1.0244 ms (1.0223 to 1.0273) | places compared 151936 different 0
+SPEED 1 x 151936, 1024 products | by hand, fast (s_one) | 1.0177 ms (1.0170 to 1.0244) | places compared 151936 different 0
+SPEED 1 x 151936, 1024 products | printed, simple | 2.2399 ms (2.2351 to 2.2477) | places compared 151936 different 0
+EXACT 1 x 151936, 1024 products | the printed kernel asked the exact function for 0 of 151936 places, the one by hand for 0 of 151936 | their places [] sha256 4f53cda18c2baa0c | clock, memory clock, temperature, use: 1155 MHz, 1593 MHz, 34, 4 %
+SPEED 1 x 6144, 2048 products | printed, fast | 0.0820 ms (0.0814 to 0.0847) | places compared 6144 different 0
+SPEED 1 x 6144, 2048 products | by hand, fast (s_one) | 0.0766 ms (0.0760 to 0.0774) | places compared 6144 different 0
+SPEED 1 x 6144, 2048 products | printed, simple | 0.5861 ms (0.5851 to 0.5894) | places compared 6144 different 0
+EXACT 1 x 6144, 2048 products | the printed kernel asked the exact function for 0 of 6144 places, the one by hand for 0 of 6144 | their places [] sha256 4f53cda18c2baa0c | clock, memory clock, temperature, use: 1155 MHz, 1593 MHz, 34, 4 %
+SPEED 128 x 2048, 2048 products | printed, fast | 2.1149 ms (2.1044 to 2.1217) | places compared 262144 different 0
+SPEED 128 x 2048, 2048 products | by hand, fast (s_one) | 2.0508 ms (2.0214 to 2.0664) | places compared 262144 different 0
+SPEED 128 x 2048, 2048 products | printed, simple | 6.8964 ms (6.8640 to 6.9112) | places compared 262144 different 0
+EXACT 128 x 2048, 2048 products | the printed kernel asked the exact function for 0 of 262144 places, the one by hand for 0 of 262144 | their places [] sha256 4f53cda18c2baa0c | clock, memory clock, temperature, use: 1155 MHz, 1593 MHz, 34, 30 %
+SPEED 64 x 6144, 2048 products | printed, fast | 3.1956 ms (3.1942 to 3.1976) | places compared 393216 different 0
+SPEED 64 x 6144, 2048 products | by hand, fast (s_one) | 2.9894 ms (2.9884 to 2.9928) | places compared 393216 different 0
+SPEED 64 x 6144, 2048 products | printed, simple | 10.3743 ms (10.2211 to 10.3907) | places compared 393216 different 0
+EXACT 64 x 6144, 2048 products | the printed kernel asked the exact function for 0 of 393216 places, the one by hand for 0 of 393216 | their places [] sha256 4f53cda18c2baa0c | clock, memory clock, temperature, use: 1155 MHz, 1593 MHz, 36, 30 %
+SPEED DONE
+SPEED_EXIT 0 | 8 s
+nvcc warning : Support for offline compilation for architectures prior to '<compute/sm/lto>_75' will be removed in a future release (Use -Wno-deprecated-gpu-targets to suppress warning).
+nvcc warning : Support for offline compilation for architectures prior to '<compute/sm/lto>_75' will be removed in a future release (Use -Wno-deprecated-gpu-targets to suppress warning).
+CHOICE CARD NVIDIA A100-SXM4-80GB
+CHOICE 1 1024 16 | fast 0.0275 (0.0273 to 0.0277) | simple 0.0266 (0.0261 to 0.0267) | simple | compared 1024 different 0
+CHOICE 1 1024 64 | fast 0.0279 (0.0274 to 0.0283) | simple 0.0386 (0.0385 to 0.0403) | fast | compared 1024 different 0
+CHOICE 1 1024 128 | fast 0.0280 (0.0274 to 0.0283) | simple 0.0544 (0.0540 to 0.0547) | fast | compared 1024 different 0
+CHOICE 1 1024 256 | fast 0.0283 (0.0278 to 0.0285) | simple 0.0851 (0.0850 to 0.0855) | fast | compared 1024 different 0
+CHOICE 1 1024 512 | fast 0.0286 (0.0283 to 0.0386) | simple 0.1475 (0.1471 to 0.1479) | fast | compared 1024 different 0
+CHOICE 1 1024 1024 | fast 0.0294 (0.0290 to 0.0296) | simple 0.2728 (0.2726 to 0.2736) | fast | compared 1024 different 0
+CHOICE 1 1024 2048 | fast 0.0310 (0.0308 to 0.0312) | simple 0.5239 (0.5230 to 0.5332) | fast | compared 1024 different 0
+CHOICE 1 1024 8192 | fast 0.0406 (0.0402 to 0.0453) | simple 1.6689 (1.6673 to 1.9144) | fast | compared 1024 different 0
+CHOICE 1 16384 16 | fast 0.0837 (0.0836 to 0.0839) | simple 0.0275 (0.0274 to 0.0278) | simple | compared 16384 different 0
+CHOICE 1 16384 64 | fast 0.0852 (0.0850 to 0.0856) | simple 0.0437 (0.0437 to 0.0442) | simple | compared 16384 different 0
+CHOICE 1 16384 128 | fast 0.0858 (0.0856 to 0.0860) | simple 0.0638 (0.0637 to 0.0639) | simple | compared 16384 different 0
+CHOICE 1 16384 256 | fast 0.0879 (0.0879 to 0.0881) | simple 0.1037 (0.1036 to 0.1044) | fast | compared 16384 different 0
+CHOICE 1 16384 512 | fast 0.0924 (0.0923 to 0.0928) | simple 0.1847 (0.1845 to 0.1850) | fast | compared 16384 different 0
+CHOICE 1 16384 1024 | fast 0.1086 (0.1085 to 0.1088) | simple 0.3556 (0.3556 to 0.3588) | fast | compared 16384 different 0
+CHOICE 1 16384 2048 | fast 0.1507 (0.1496 to 0.1530) | simple 0.6955 (0.6947 to 0.6964) | fast | compared 16384 different 0
+CHOICE 1 16384 8192 | fast 0.3363 (0.3360 to 0.3379) | simple 2.6737 (2.6734 to 2.6754) | fast | compared 16384 different 0
+CHOICE 64 4096 16 | fast 1.0047 (1.0046 to 1.0052) | simple 0.0792 (0.0790 to 0.0793) | simple | compared 262144 different 0
+CHOICE 64 4096 64 | fast 1.0358 (1.0354 to 1.1026) | simple 0.2078 (0.2075 to 0.2084) | simple | compared 262144 different 0
+CHOICE 64 4096 128 | fast 1.0477 (1.0461 to 1.0479) | simple 0.3917 (0.3908 to 0.3933) | simple | compared 262144 different 0
+CHOICE 64 4096 256 | fast 1.0853 (1.0849 to 1.1149) | simple 0.7394 (0.7373 to 0.7486) | simple | compared 262144 different 0
+CHOICE 64 4096 512 | fast 1.1520 (1.1515 to 1.1526) | simple 1.4293 (1.4289 to 1.4314) | fast | compared 262144 different 0
+CHOICE 64 4096 1024 | fast 1.3275 (1.3266 to 1.3276) | simple 2.8206 (2.8153 to 2.8246) | fast | compared 262144 different 0
+CHOICE 64 4096 2048 | fast 1.7099 (1.7089 to 1.7101) | simple 5.5909 (5.5888 to 5.5923) | fast | compared 262144 different 0
+CHOICE 64 4096 8192 | fast 4.8244 (4.8241 to 4.8272) | simple 22.2222 (22.2172 to 22.2304) | fast | compared 262144 different 0
+CHOICE DONE
+CHOICE_EXIT 0 | 5 s
+SETTING commit not recorded | code 245c0c0cf0b2 | attention version 1 | fp64 first; undecided outputs: small products everything in one kernel, else: one list of 4096 on the GPU; test for exact fp64 sums: scores on, second product and linear layers off
+nvcc warning : Support for offline compilation for architectures prior to '<compute/sm/lto>_75' will be removed in a future release (Use -Wno-deprecated-gpu-targets to suppress warning).
+nvcc warning : Support for offline compilation for architectures prior to '<compute/sm/lto>_75' will be removed in a future release (Use -Wno-deprecated-gpu-targets to suppress warning).
+nvcc warning : Support for offline compilation for architectures prior to '<compute/sm/lto>_75' will be removed in a future release (Use -Wno-deprecated-gpu-targets to suppress warning).
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+MODEL CARD NVIDIA A100-SXM4-80GB | torch 2.8.0+cu128 | SETTING commit not recorded | code 245c0c0cf0b2 | attention version 2 | fp64 first; undecided outputs: up to 1073741824 rows everything in one kernel, else: one list of 4096 on the GPU; test for exact fp64 sums: scores on, second product and linear layers off
+MODEL Qwen/Qwen3-0.6B | prompt | products 225, places compared 12,726,912, different 0 | asked the exact function 958 (0.00753 %) | their places sha256 b696503f14144e563c8163d3b2626659b70eb50362e7e9e9bdda5afeea2f2a88
+MODEL Qwen/Qwen3-0.6B | 8 new tokens, one at a time | products 1,800, places compared 4,426,752, different 0 | asked the exact function 4 (0.00009 %) | their places sha256 274046da4eb850b04be4228b961e337ae3032b571acc11eeaac298e98e36a0d1
+MODEL Qwen/Qwen3-0.6B | 1 text of 512 tokens | products 229, places compared 283,312,128, different 0 | asked the exact function 1,134 (0.00040 %) | their places sha256 05b0b3a56a2030a3340c26dde6ff080b69ebb243321ec3a50431110a0de6ee3e
+MODEL DONE
+MODEL_EXIT 0.6B 0 | 21 s
+SETTING commit not recorded | code 245c0c0cf0b2 | attention version 1 | fp64 first; undecided outputs: small products everything in one kernel, else: one list of 4096 on the GPU; test for exact fp64 sums: scores on, second product and linear layers off
+nvcc warning : Support for offline compilation for architectures prior to '<compute/sm/lto>_75' will be removed in a future release (Use -Wno-deprecated-gpu-targets to suppress warning).
+nvcc warning : Support for offline compilation for architectures prior to '<compute/sm/lto>_75' will be removed in a future release (Use -Wno-deprecated-gpu-targets to suppress warning).
+nvcc warning : Support for offline compilation for architectures prior to '<compute/sm/lto>_75' will be removed in a future release (Use -Wno-deprecated-gpu-targets to suppress warning).
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+MODEL CARD NVIDIA A100-SXM4-80GB | torch 2.8.0+cu128 | SETTING commit not recorded | code 245c0c0cf0b2 | attention version 2 | fp64 first; undecided outputs: up to 1073741824 rows everything in one kernel, else: one list of 4096 on the GPU; test for exact fp64 sums: scores on, second product and linear layers off
+MODEL Qwen/Qwen3-1.7B | prompt | products 225, places compared 18,002,560, different 0 | asked the exact function 1,028 (0.00571 %) | their places sha256 748ea5ed6633f4e03b14e75e33f4625ddbcec159b5021a81d9ed866b9b6912d9
+MODEL Qwen/Qwen3-1.7B | 8 new tokens, one at a time | products 1,800, places compared 6,261,760, different 0 | asked the exact function 2 (0.00003 %) | their places sha256 8e8144adda02c7d9079d204d2bd2d0e46e12a44b7618b6358772b4d9db21cd3c
+MODEL Qwen/Qwen3-1.7B | 1 text of 512 tokens | products 229, places compared 400,752,640, different 0 | asked the exact function 1,187 (0.00030 %) | their places sha256 4664d7b2f9fc2cb4cfe0df037d15e828ecd1db9c6b2eb282104e2546d608baef
+MODEL DONE
+MODEL_EXIT 1.7B 0 | 30 s
