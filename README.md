@@ -8,7 +8,7 @@
 
 To cite, use the DOI of the version that you read; see the end of this page.
 
-**Today: two small language models, code unchanged, give the same bits on an Intel CPU and on NVIDIA and AMD GPUs, for the 8 prompts we tried. The smaller one also reads those prompts with the same bits on a Google TPU. For one operation, C, CUDA and HIP code now comes from one definition, with a proof up to the letters of the code.** It is slower than ordinary PyTorch, and no chip has been built. [Figures](https://yoonsulee.org/compute#d2026-12-30-one)
+**Today: two small language models, code unchanged, give the same bits on an Intel CPU and on NVIDIA and AMD GPUs, for the 8 prompts we tried. The smaller one also reads those prompts with the same bits on a Google TPU. For one operation, C, CUDA and HIP code now comes from one definition, with a proof up to the letters of the code. A fast GPU kernel now comes from it too, with a proof that covers its error bound.** It is slower than ordinary PyTorch, and no chip has been built. [Figures](https://yoonsulee.org/compute#d2026-12-30-one)
 
 How much slower, Qwen3-0.6B on an A100: 15.0 to 15.6 % of the speed of ordinary PyTorch for new tokens, measured side by side in the same job, three jobs, December 30, 2026, with a version between the first and the one here now. The figure before, from two different jobs (December 30, 2026): about 22 %. [Why, and what comes next](https://yoonsulee.org/compute#d2026-12-30-speed). On an MI300X, December 30, 2026, with the new kernel: 59.8 and 60.3 % for new tokens, 19.4 and 16.5 % for long texts (0.6B and 1.7B, each against ordinary PyTorch on the same chip). On an H100, December 30, 2026: 52.5 to 54.1 % for new tokens, 13.3 to 17.4 % for long texts (both models, both attention versions, one job). [Table](https://yoonsulee.org/compute#d2026-12-30-amd)
 
@@ -18,7 +18,7 @@ In this repository: that software, machine-checked error theorems for matrix pro
 
 ## One definition, code generated from it
 
-December 31, 2026. For multiply, add and round once, C, CUDA and HIP code now comes out of one definition in Lean, with a proof up to the letters of the program; the kernel gave the right bits in every place compared on three NVIDIA cards and an AMD MI300X: [`generate/`](generate/README.md), [the entry](https://yoonsulee.org/compute#d2026-12-31-gen). The compilers and the chips are tested, not proved. The smaller language model in whole numbers only, for a TPU: [`tpu/`](tpu/README.md). Which way of computing was compared on which chip, and what is not known yet: [the entry](https://yoonsulee.org/compute#d2026-12-30-one).
+December 31, 2026. For multiply, add and round once, C, CUDA and HIP code now comes out of one definition in Lean, with a proof up to the letters of the program; the kernel gave the right bits in every place compared on three NVIDIA cards and an AMD MI300X: [`generate/`](generate/README.md), [the entry](https://yoonsulee.org/compute#d2026-12-31-gen). A second kernel from the same definition is fast (fp64 first, with a proved error bound): [`generate/fast/`](generate/fast/README.md), [its entry](https://yoonsulee.org/compute#d2026-12-31-fast). The compilers and the chips are tested, not proved. The smaller language model in whole numbers only, for a TPU: [`tpu/`](tpu/README.md). Which way of computing was compared on which chip, and what is not known yet: [the entry](https://yoonsulee.org/compute#d2026-12-30-one).
 
 ## Try it on your chip
 
