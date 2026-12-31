@@ -59,3 +59,5 @@ python generate/gpu/speed_gpu.py generate/gpu/answer.cu pytorch    # speed besid
 If a rented machine shows more processors than it gives you, set `OMP_NUM_THREADS` to the number you really have; otherwise the comparison on the CPU hardly moves.
 
 Records: [`gpu/results/`](gpu/results/). The printed kernel is simple and not fast: one exact sum for each thread.
+
+A faster one, fp64 first with a proved bound: [`fast/`](fast/README.md).
