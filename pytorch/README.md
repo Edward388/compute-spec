@@ -42,11 +42,46 @@ With fast-math on, `cr/crmath.h` does not compile: the build stops.
 
 **No GPU:** nothing to change; `--device cpu` chooses the CPU on a machine that has a GPU.
 
-**AMD (ROCm): we have not been able to run this yet.** Install the ROCm build of the same PyTorch, for example `pip install torch==2.8.0 --index-url https://download.pytorch.org/whl/rocm6.4`, and run the same command. `hip.py` compiles the same source with HIP's run-time compiler (`libhiprtc`). It was written from the documentation and may need changes. If it stops, `--device cpu` still tests the processor, and the error message is worth an issue.
+**AMD (ROCm).** Run on an Instinct MI300X on December 30, 2026: the same bits, see below. We used AMD's own container image, fixed by its hash (ROCm 7.2.4, PyTorch 2.8.0), with driver 31.60. The machine needs only the driver and docker:
+
+```
+docker run --rm -it --device /dev/kfd --device /dev/dri --security-opt seccomp=unconfined --ipc=host \
+  docker.io/rocm/pytorch@sha256:d909ec7b7251b2882340d66c0001e77f5e7c3848566d2cf81b4c08b34683cd31 bash
+apt-get update && apt-get install -y g++ git
+pip install transformers==4.57.1
+git clone https://github.com/Edward388/compute-spec && cd compute-spec/pytorch
+python check_chip.py
+```
+
+`hip.py` compiles the same source with HIP's run-time compiler (`libhiprtc`). Our run used a script around these steps; these lines typed by hand on a new machine are not tested yet. Other AMD cards and ROCm versions: not tried.
 
 **Tell us:** [chip, driver, first line, time](https://github.com/Edward388/compute-spec/issues/new?template=chip-result.yml). Please no names, host names or paths.
 
 Other switches: `--unit` runs the integer model of the circuit instead of the quicker way (same bits), `--plain` runs ordinary PyTorch against the same reference, to see that it differs.
+
+# The same bits on an AMD MI300X (December 30, 2026)
+
+@@RESULTS@@
+
+## How the answers are made quickly
+
+Every result has a written rule. A linear layer: the exact sum of the products, rounded once to bf16. `cos`, `sin`, `exp`, reciprocal root, `silu`: the exact value of the function, rounded once. A mean: the exact sum, rounded to fp64, divided in fp64, rounded. Attention, version 2: the exact scores rounded once to fp32; scale, mask and softmax in fp32, each step rounded; the weights rounded to bf16; the last product like a linear layer.
+These are not the bits that ordinary PyTorch gives.
+
+The first pass uses fp64 and an error bound. If both ends of the interval round to the same number, that number is the answer; if not, the output is computed again exactly. So the fast way changes the time, not the bits.
+
+| | File | Status |
+|---|---|---|
+| Bound for a sum split over 256 threads | `KC/TreeSum.lean` | proved in Lean |
+| Mean, with the division | `KC/MeanOne.lean`, `KC/MeanFull.lean` (`mean_never_wrong`) | proved in Lean, up to 2^40 fp32 numbers |
+| Softmax, sum of the exponentials and division | `KC/SoftFull.lean` (`soft_never_wrong`) | proved in Lean; the kernel is **switched off** |
+| That the kernels compute what the theorems describe | `test_mean.py`, `test_list.py`, `test_many.py`, `test_soft.py` | tested, not proved |
+
+The theorems take as a condition that fp64 arithmetic rounds to nearest, as IEEE 754 says (`IEEE64`). `machine_check.py` tests that on the card with 1,678 questions whose answers were worked out in exact fractions.
+
+`launch.py` is the only place that starts a kernel. It refuses 2^32 threads or more, on every card; larger products are split before.
+
+`speed_new.py` measures against ordinary PyTorch in the same process: `CSPEC_SAME=all CSPEC_ANY=1 CSPEC_FAST=1 python speed_new.py MODEL_FOLDER TEXT.txt 3 1`.
 
 # The same bits for the whole model (December 30, 2026)
 
@@ -146,6 +181,6 @@ A software model of a circuit is slow, and this one is. Seconds for the 56 token
 
 ## Limits
 
-This section: two models, one prompt, one GPU type. A run on an H100 is waiting for a machine. Inference only. AMD has not been tried.
+This section: two models, one prompt, one GPU type. A run on an H100 is waiting for a machine. Inference only. AMD had not been tried. **Added December 30, 2026:** AMD has been tried since, see [the section on the MI300X](#the-same-bits-on-an-amd-mi300x-december-30-2026).
 
 Files: `unit.h` the unit; `unit_cpu.cpp` for the CPU; `cspec.py` the connection; `generate.py` the script; `measure.py`, `compare.py` counts and comparisons; `test_unit.py`, `test_matmul.py` the tests. `test_unit.py` expects our folder layout and is here to be read.

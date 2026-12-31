@@ -1,6 +1,7 @@
 """The matrix product as PyTorch sees it (cspec.py), with subnormal numbers, infinities and NaN planted in some rows: the entrance check must stop exactly those rows, and every output must be the exact sum
 rounded once (Python fractions; infinities and NaN by the IEEE rules). usage: test_matmul.py cpu|cuda SEED"""
 import ctypes, math, sys, numpy as np, torch, cspec
+import same      # says the setting
 from fractions import Fraction as Fr
 dev, seed = sys.argv[1], int(sys.argv[2]); rng = np.random.default_rng(seed)
 def val(v): e = v >> 7 & 255; m = v & 127; return (-1 if v >> 15 else 1) * Fr(m if e == 0 else m + 128) * Fr(2) ** (max(e, 1) - 134)

@@ -38,11 +38,13 @@ for kind in ("none", "causal", "bool", "number"):
     def ex(a, b): o = torch.empty(len(a), len(b), dtype=torch.int16); a, b = a.contiguous(), b.contiguous(); cspec.cpu().exact_matmul(P(a), P(b), P(o), L(len(a)), L(len(b)), L(a.shape[1])); return o.view(torch.bfloat16)
     for b in range(2):
         for h in range(4):
-            s = ex(q[b, h], k[b, h // 2]).float() * .17
+            s = (ex(q[b, h], k[b, h // 2]).float() if same.ATTENTION == "1" else torch.tensor([[math.fsum(x * y for x, y in zip(A, B)) for B in k[b, h // 2].double().tolist()] for A in q[b, h].double().tolist()], dtype=torch.float64).float()) * .17
             if kind == "causal": s = s.masked_fill(~torch.ones(7, Lk, dtype=torch.bool).tril(), -math.inf)
             if kind == "bool": s = s.masked_fill(~M[b, 0], -math.inf)
             if kind == "number": s = s + m[b, 0].float()
-            s = s.contiguous(); w = torch.empty(7, Lk, dtype=torch.int16); same.cpu().s_soft(P(s), P(w), I(Lk), L(7)); e = ex(w.view(torch.bfloat16), v[b, h // 2].t()); bad += int(((e + 0.0) != (y[b, h] + 0.0)).sum()); n += e.numel()
+            s = s.contiguous(); w = torch.empty(7, Lk, dtype=torch.int16); same.cpu().s_soft(P(s), P(w), I(Lk), L(7)); e = ex(w.view(torch.bfloat16), v[b, h // 2].t())
+            if same.ATTENTION == "3": z = torch.empty(7, Lk); same.cpu().s_soft32(P(s), P(z), I(Lk), L(7)); V = [[Q(c) for c in r] for r in v[b, h // 2].t().double().tolist()]; e = torch.tensor([[bf(sum(Q(x) * y for x, y in zip(r, c))) for c in V] for r in z.double().tolist()]); e = torch.where(e > 32767, e - 65536, e).to(torch.int16).view(torch.bfloat16)
+            bad += int(((e + 0.0) != (y[b, h] + 0.0)).sum()); n += e.numel()
 say("attention against its definition", n, 4 * 2 * 4 * 7 * 32, bad)
 for f in same.TABLES: t = same.table(f, dev); q = torch.arange(65536).to(torch.int16).view(torch.bfloat16).to(dev); y = same.unary(f)(q); say("table " + f + " read back", y.numel(), 65536, int((y.view(torch.int16) != t).sum()))
-y = torch.linspace(0, 1, 1001); say("pow 1e6 ** y, against the same on the CPU", 1001, 1001, int((same.pow(1e6, y.to(dev)).cpu() != same.pow(1e6, y)).sum())); print("SAME", dev, "ALL PASS" if ok else "FAILED")
+y = torch.linspace(0, 1, 1001); say("pow 1e6 ** y, against the same on the CPU", 1001, 1001, int((same.pow(1e6, y.to(dev)).cpu() != same.pow(1e6, y)).sum())); print("SAME", dev, "ALL PASS" if ok else "FAILED"); sys.exit(not ok)

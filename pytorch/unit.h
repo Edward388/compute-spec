@@ -8,7 +8,9 @@
 #define FN static inline
 #endif
 typedef unsigned long long u64; typedef long long i64; typedef unsigned int u32; typedef unsigned short u16;
+#ifndef WIN
 #define WIN 38
+#endif
 #define CARRY 4
 #define NTERM 8
 #ifdef UNIT_ALL

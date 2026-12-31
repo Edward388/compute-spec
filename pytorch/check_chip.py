@@ -58,7 +58,7 @@ def test_itself(path, prompts, expected):
     say("self-test: 7 of 7 right (one changed hash, one changed step, nothing, too little and an empty reference are not SAME)")
 def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter); p.add_argument("what", nargs="?", default="short", choices=["short", "full"]); p.add_argument("--model", default="0.6B", choices=["0.6B", "1.7B"])
-    p.add_argument("--device", choices=["cpu", "cuda"]); p.add_argument("--unit", action="store_true"); p.add_argument("--plain", action="store_true"); p.add_argument("--flip", type=int); p.add_argument("--model-dir"); p.add_argument("--any-version", action="store_true", help="go on with other versions of PyTorch or transformers"); a = p.parse_args(); t0 = time.time()
+    p.add_argument("--device", choices=["cpu", "cuda"]); p.add_argument("--unit", action="store_true"); p.add_argument("--plain", action="store_true"); p.add_argument("--flip", type=int); p.add_argument("--attention", default="1", choices=["1", "2"], help="2: the scores of the attention rounded once to fp32 instead of bf16; it has a reference of its own"); p.add_argument("--save", help="keep the hashes of this run in this file (nothing about the machine but its processor's name)"); p.add_argument("--model-dir"); p.add_argument("--any-version", action="store_true", help="go on with other versions of PyTorch or transformers"); a = p.parse_args(); t0 = time.time()
     try: import torch, transformers
     except ImportError as e: stop(f"{e}. pip install torch=={TORCH} transformers=={TRANSFORMERS}")
     have = (torch.__version__.split("+")[0], transformers.__version__)
@@ -67,7 +67,7 @@ def main():
     if dev == "cuda" and not torch.cuda.is_available(): stop("PyTorch sees no GPU")
     try: gcc = subprocess.run(["g++", "--version"], capture_output=True, text=True, check=True).stdout.splitlines()[0]
     except (OSError, subprocess.CalledProcessError): stop("g++ is needed (Linux: package g++ or build-essential)")
-    M = json.load(open(f"{HERE}/models.json"))[a.model]; prompts = 1 if a.what == "short" else 8; expected = M["expected"][a.what]; ref = f"{HERE}/{M['reference']}"; test_itself(ref, prompts, expected)
+    M = json.load(open(f"{HERE}/models.json"))[a.model]; prompts = 1 if a.what == "short" else 8; expected = M["expected"][a.what]; ref = f"{HERE}/{M['reference']}" if a.attention == "1" else f"{HERE}/{M['reference']}".replace(".json", "-attention2.json"); test_itself(ref, prompts, expected)
     if a.model_dir: d = a.model_dir
     else:
         from huggingface_hub import snapshot_download
@@ -77,11 +77,12 @@ def main():
         if file_hash(f"{d}/{f}", want) != want: stop(f"model file {f} is not the one the reference was made with")
     say(f"{len(M['files'])} model files: hashes right")
     with tempfile.TemporaryDirectory() as tmp:
-        env = {k: v for k, v in os.environ.items() if not k.startswith("CSPEC_") and k != "PLAIN"}; env.update(CSPEC_DIR=tmp, BITS_PROMPTS=str(prompts), PYTHONDONTWRITEBYTECODE="1", TRANSFORMERS_VERBOSITY="error")
+        env = {k: v for k, v in os.environ.items() if not k.startswith("CSPEC_") and k != "PLAIN"}; env.update(CSPEC_DIR=tmp, CSPEC_ATTENTION=a.attention, BITS_PROMPTS=str(prompts), PYTHONDONTWRITEBYTECODE="1", TRANSFORMERS_VERBOSITY="error")
         env.update({"PLAIN": "1"} if a.plain else {"CSPEC_SAME": "all", "CSPEC_ANY": "1", **({} if a.unit else {"CSPEC_FAST": "1"})}); env.update({} if a.flip is None else {"BITS_FLIP": str(a.flip)}); t1 = time.time()
         r = subprocess.run([sys.executable, f"{HERE}/bits.py", d, dev, f"{tmp}/got.json"], env=env, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True); say(r.stdout)
         if r.returncode: say(r.stderr[-6000:]); stop("the run ended with an error, see above")
         got = json.load(open(f"{tmp}/got.json"))
+        if a.save: json.dump(got, open(a.save, "w"))
     line, more = compare(json.load(open(ref)), got, prompts, expected); drv = ""
     if dev == "cuda":
         chip = torch.cuda.get_device_name(); q = ["rocm-smi", "--showdriverversion"] if torch.version.hip else ["nvidia-smi", "--query-gpu=driver_version", "--format=csv,noheader"]

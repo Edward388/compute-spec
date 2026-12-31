@@ -2,7 +2,7 @@
   python cspec.py SCRIPT [ARGS...]     runs SCRIPT, which does not know about this file
 How: the operator aten::linear gets another implementation for bf16 inputs without a bias (torch.library). Everything else stays as PyTorch does it, and so do linear layers of other types: both are counted.
 For inference only: no gradients. CSPEC_CHECK=1 also computes every output with the exact routine (cell_exact, written without the unit) and counts differences. CSPEC_REPORT=FILE gets the counts."""
-import atexit, ctypes, json, os, runpy, subprocess, sys, tempfile
+import atexit, ctypes, json, os, runpy, subprocess, sys, tempfile, threading
 import torch
 HERE = os.path.dirname(os.path.abspath(__file__)); C = dict(calls=0, outputs=0, products=0, first=0, later=0, software=0, refused=0, most_passes=0, checked=0, wrong=0, left_to_pytorch=0); CHECK = os.environ.get("CSPEC_CHECK") == "1"; FAST = os.environ.get("CSPEC_FAST") == "1"; ANY = os.environ.get("CSPEC_ANY") == "1"      # ANY: the unit for any bf16 input (-DUNIT_ALL), no check at the entrance
 _cpu = None; _gpu = None; PER = {}      # PER: address of the weights -> [calls, rows, outputs, decided in the first pass, later passes, software, refused]
@@ -21,6 +21,7 @@ extern "C" __global__ void rows(const u16 *a, unsigned char *b, int K, long n) {
 extern "C" __global__ void exact_at(const u16 *x, const u16 *w, const i64 *at, u32 *out, long N, int K, long n) { long t = (long)blockIdx.x * blockDim.x + threadIdx.x; if (t < n) { i64 c = at[t]; out[t] = cell_exact(x + c / N * K, w + c % N * K, K); } }
 extern "C" __global__ void exact(const u16 *x, const u16 *w, u32 *out, long N, int K, long n) { long c = (long)blockIdx.x * blockDim.x + threadIdx.x; if (c < n) out[c] = cell_exact(x + c / N * K, w + c % N * K, K); }
 """
+from launch import fits, launch
 class Gpu:
     """The same text through NVIDIA's run-time compiler, which comes with PyTorch."""
     def __init__(s):
@@ -34,10 +35,21 @@ class Gpu:
         for k in ("first", "again", "exact", "exact_at", "rows"): f = P(); s.ok(s.cu.cuModuleGetFunction(ctypes.byref(f), m, k.encode())); s.f[k] = f
     def ok(s, r):
         if r: raise RuntimeError(f"CUDA driver error {r}")
-    def run(s, k, args, n):
+    def once(s, k, args, n):      # as before: everything built for one launch. Only to measure what keeping brings
         v = [ctypes.c_void_p(a.data_ptr()) if isinstance(a, torch.Tensor) else a for a in args] + [ctypes.c_long(n)]; q = (ctypes.c_void_p * len(v))(*[ctypes.cast(ctypes.byref(a), ctypes.c_void_p) for a in v])
-        s.ok(s.cu.cuLaunchKernel(s.f[k], ctypes.c_uint((n + 255) // 256), 1, 1, 256, 1, 1, 0, ctypes.c_void_p(torch.cuda.current_stream().cuda_stream), q, None))
-_seen = {}
+        launch(s.cu, s.f[k], q, n)
+    def run(s, k, args, n):
+        if not KEPT: s.once(k, args, n); return
+        kept = s.__dict__.setdefault("kept", {}); w = (k, threading.get_ident()); c = kept.get(w)      # the driver copies the arguments at the launch, so their places can be used again; each thread has its own
+        if c is None: v = [ctypes.c_void_p() if isinstance(a, torch.Tensor) else type(a)() for a in args] + [ctypes.c_long()]; c = kept[w] = (v, (ctypes.c_void_p * len(v))(*[ctypes.cast(ctypes.byref(a), ctypes.c_void_p) for a in v]))
+        v, q = c; assert len(v) == len(args) + 1; v[-1].value = n
+        for p, a in zip(v, args): p.value = a.data_ptr() if isinstance(a, torch.Tensor) else a.value
+        launch(s.cu, s.f[k], q, n)
+KEPT = True; _seen = {}
+def I(n):
+    """A size for a kernel, 32 bits there. ctypes would cut off what does not fit without a word; the kernels also add up to 255 to it."""
+    if not -2 ** 31 <= n <= 2 ** 31 - 256: raise OverflowError(f"{n} is too large for the kernels: at most 2^31 - 256 numbers in one sum")
+    return ctypes.c_int(n)
 def entrance(A, keep):
     """The check at the entrance: which rows hold a subnormal number, an infinity or a NaN. For weights the answer is kept as long as PyTorch says that the tensor has not been changed."""
     global _gpu
@@ -50,13 +62,13 @@ def entrance(A, keep):
     if A.device.type == "cpu": cpu().refused_rows(ctypes.c_void_p(A.data_ptr()), ctypes.c_long(A.shape[0]), ctypes.c_long(K), ctypes.c_void_p(b.data_ptr()))
     else:
         if _gpu is None: _gpu = Gpu()
-        _gpu.run("rows", (A, b, ctypes.c_int(K)), A.shape[0])
+        _gpu.run("rows", (A, b, I(K)), A.shape[0])
     if keep and k: _seen[k] = (b, lambda s=A: s)   # holds the tensor, so that its address cannot be used again
     return b
 def matmul(X, W, keep=True):
     """X: M x K, W: N x K, both bf16 and contiguous. Returns M x N, every entry the exact sum rounded once."""
     global _gpu
-    if FAST: import same; return same.fast(X[None], W[None])[0]      # the same numbers by another way: fp64 with a bound, the rest exactly
+    if FAST: import same; return same.fast(X[None], W[None], keep)[0]      # the same numbers by another way: fp64 with a bound, the rest exactly
     M, K = X.shape; N = W.shape[0]; n = M * N; assert K <= 2 ** 20; C["calls"] += 1; C["outputs"] += n; C["products"] += n * K; x, w = X.view(torch.int16), W.view(torch.int16); bx, bw = entrance(X, False), entrance(W, keep)
     if X.device.type == "cpu":
         o = torch.empty(M, N, dtype=torch.int16); p = lambda t: ctypes.c_void_p(t.data_ptr()); c = (ctypes.c_longlong * 6)(); L = ctypes.c_long; cpu().unit_matmul(p(x), p(w), p(o), L(M), L(N), L(K), p(bx), p(bw), c); C["refused"] += c[5]
@@ -64,7 +76,7 @@ def matmul(X, W, keep=True):
         if CHECK: e = torch.empty_like(o); cpu().exact_matmul(p(x), p(w), p(e), L(M), L(N), L(K))
     else:
         if _gpu is None: _gpu = Gpu()
-        r = torch.empty(n, dtype=torch.int32, device=X.device); ln, k = ctypes.c_long(N), ctypes.c_int(K); _gpu.run("first", (x, w, r, ln, k), n); v = r >> 1; f = (r & 1).bool(); s = None
+        r = torch.empty(n, dtype=torch.int32, device=X.device); ln, k = ctypes.c_long(N), I(K); _gpu.run("first", (x, w, r, ln, k), n); v = r >> 1; f = (r & 1).bool(); s = None
         if bool(bx.any()) or bool(bw.any()): B = (bx[:, None] | bw).flatten().bool(); f &= ~B; s = B.nonzero().flatten(); a = torch.empty(s.numel(), dtype=torch.int32, device=X.device); _gpu.run("exact_at", (x, w, s, a, ln, k), s.numel()); v[s] = a; C["refused"] += s.numel()
         un = f.nonzero().flatten(); u = un.numel(); C["first"] += n - u - (0 if s is None else s.numel())
         if u:
@@ -79,7 +91,7 @@ def exact_all(X, W):
     M, K = X.shape; N = W.shape[0]; x, w = X.view(torch.int16), W.view(torch.int16)
     if X.device.type == "cpu": e = torch.empty(M, N, dtype=torch.int16); p = lambda t: ctypes.c_void_p(t.data_ptr()); L = ctypes.c_long; cpu().exact_matmul(p(x), p(w), p(e), L(M), L(N), L(K)); return e
     if _gpu is None: _gpu = Gpu()
-    e = torch.empty(M * N, dtype=torch.int32, device=X.device); _gpu.run("exact", (x, w, e, ctypes.c_long(N), ctypes.c_int(K)), M * N); return torch.where(e >= 32768, e - 65536, e).to(torch.int16).view(M, N)
+    e = torch.empty(M * N, dtype=torch.int32, device=X.device); _gpu.run("exact", (x, w, e, ctypes.c_long(N), I(K)), M * N); return torch.where(e >= 32768, e - 65536, e).to(torch.int16).view(M, N)
 _plain = torch._C._nn.linear
 def linear(input, weight, bias=None):
     b = [C[k] for k in ("calls", "outputs", "first", "later", "software", "refused")]; r = _linear(input, weight, bias); q = PER.setdefault(weight.data_ptr(), [0] * 7); d = [C[k] - v for k, v in zip(("calls", "outputs", "first", "later", "software", "refused"), b)]
@@ -88,6 +100,9 @@ def linear(input, weight, bias=None):
 def _linear(input, weight, bias=None):
     if input.dtype != torch.bfloat16 or weight.dtype != torch.bfloat16 or bias is not None or weight.dim() != 2 or input.dim() < 1:
         C["left_to_pytorch"] += 1; r = torch.matmul(input, weight.t()); return r if bias is None else r + bias
+    if FAST and not CHECK and input.device.type != "cpu":
+        import same; o = same.linear1(input, weight)
+        if o is not None: return o
     X = input.detach().reshape(-1, input.shape[-1]).contiguous(); return matmul(X, weight.detach().contiguous()).view(*input.shape[:-1], weight.shape[0])
 def install():
     lib = torch.library.Library("aten", "IMPL")

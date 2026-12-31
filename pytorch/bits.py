@@ -26,6 +26,9 @@ with torch.no_grad():
         x = tok.apply_chat_template([{"role": "user", "content": p}], add_generation_prompt=True, enable_thinking=False, return_tensors="pt", return_dict=True)["input_ids"].to(dev)
         with Rec(): model(x)
         h = model.lm_head.register_forward_hook(lambda m, i, o: steps.append(H(o))); g = model.generate(x, attention_mask=torch.ones_like(x), max_new_tokens=32, do_sample=False); h.remove(); texts.append(g[0, x.shape[1]:].tolist())
-print(f"BITS {name}, {what}, torch {torch.__version__}, threads {torch.get_num_threads()}: prompts {len(P)}, operations {len(ops)}, steps {len(steps)}, hash of everything {hashlib.sha256(json.dumps([ops, steps, texts]).encode()).hexdigest()[:16]}"); print("BITS counts", cspec.C)
+print("BITS left over by fp64 [undecided, lists too short, most in one, not all computed]:", __import__("same").settle())      # stops if an answer was left out
+S = __import__("same"); print(f"BITS computed by the new kernel {S.WAYS['one kernel']:,}, the old way {S.WAYS['long way']:,}, new kernel up to {S.ONE_M} rows")
+if not plain and dev == "cuda" and S.COUNT_ONE and S.WAY["one"] and not S.WAYS["one kernel"]: sys.exit("BITS FAIL: the new kernel computed nothing")
+print(f"BITS {name}, {what}, torch {torch.__version__}, threads {torch.get_num_threads()}: prompts {len(P)}, operations {len(ops)}, steps {len(steps)}, hash of everything {hashlib.sha256(json.dumps([ops, steps, texts]).encode()).hexdigest()[:16]}"); print("BITS attention", __import__("same").ATTENTION, __import__("same").A32); print("BITS counts", cspec.C)
 for t in texts: print("BITS text", repr(tok.decode(t, skip_special_tokens=True))[:110])
-json.dump({"what": what, "model": name, "ops": ops, "steps": steps, "texts": texts, "counts": cspec.C}, open(out, "w"))
+json.dump({"setting": "ordinary PyTorch" if plain else __import__("same").setting(), "what": what, "model": name, "ops": ops, "steps": steps, "texts": texts, "counts": cspec.C}, open(out, "w"))

@@ -28,3 +28,7 @@ import KC.Tile
 import KC.Restart
 import KC.Out32
 import KC.Whole
+import KC.TreeSum
+import KC.MeanOne
+import KC.MeanFull
+import KC.SoftFull
