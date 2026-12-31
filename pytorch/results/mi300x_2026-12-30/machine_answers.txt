@@ -1,0 +1,1678 @@
+subnormal numbers, fp32|fmul|800000 3f000000 0|400000|0|our kernels 400000|PyTorch 400000
+subnormal numbers, fp32|fmul|800000 bf000000 0|80400000|80000000|our kernels 80400000|PyTorch 80400000
+subnormal numbers, fp32|fmul|1 3f800000 0|1|0|our kernels 1|PyTorch 1
+subnormal numbers, fp32|fmul|3 40a00000 0|f|0|our kernels f|PyTorch f
+subnormal numbers, fp32|fmul|7fffff 3f800000 0|7fffff|0|our kernels 7fffff|PyTorch 7fffff
+subnormal numbers, fp32|fmul|1 55800000 0|b000000|0|our kernels b000000|PyTorch b000000
+subnormal numbers, fp32|fadd|c00000 80800000 0|400000|0|our kernels 400000|PyTorch 400000
+subnormal numbers, fp32|fadd|80c00000 800000 0|80400000|80000000|our kernels 80400000|PyTorch 80400000
+subnormal numbers, fp32|fadd|1 1 0|2|0|our kernels 2|PyTorch 2
+subnormal numbers, fp32|fadd|80000001 80000001 0|80000002|80000000|our kernels 80000002|PyTorch 80000002
+subnormal numbers, fp32|fadd|7fffff 80000001 0|7ffffe|0|our kernels 7ffffe|PyTorch 7ffffe
+subnormal numbers, fp32|fdiv|800000 40000000 0|400000|0|our kernels 400000|PyTorch 400000
+subnormal numbers, fp32|fdiv|5 3f800000 0|5|0|our kernels 5|PyTorch 5
+subnormal numbers, fp32|fdiv|1400000 41000000 0|300000|0|our kernels 300000|PyTorch 300000
+subnormal numbers, fp32|fmul|9d3fdc38 1cb1bac9 0|80000853|80000000|our kernels 80000853|PyTorch 80000853
+subnormal numbers, fp32|fmul|a0554285 1e5a1b0d 0|8016b626|80000000|our kernels 8016b626|PyTorch 8016b626
+subnormal numbers, fp32|fmul|1e6e1b84 1eed98c2 0|373f6|0|our kernels 373f6|PyTorch 373f6
+subnormal numbers, fp32|fmul|1c36df43 9e9a768b 0|80001b96|80000000|our kernels 80001b96|PyTorch 80001b96
+subnormal numbers, fp32|fmul|1f4c8423 9cc86267 0|8000a016|80000000|our kernels 8000a016|PyTorch 8000a016
+subnormal numbers, fp32|fmul|2014eebb 9c8c94f3 0|80014725|80000000|our kernels 80014725|PyTorch 80014725
+subnormal numbers, fp32|fmul|9df0c664 1c40e8da 0|80000b57|80000000|our kernels 80000b57|PyTorch 80000b57
+subnormal numbers, fp32|fmul|9f3f56e9 9e6e980d 0|592a4|0|our kernels 592a4|PyTorch 592a4
+subnormal numbers, fp32|fmul|1d219404 9c6c3b0f 0|800004a9|80000000|our kernels 800004a9|PyTorch 800004a9
+subnormal numbers, fp32|fmul|1e83ec47 1ffca684 0|10464d|0|our kernels 10464d|PyTorch 10464d
+subnormal numbers, fp32|fmul|1e5ed1e1 1ee9dd25 0|32e36|0|our kernels 32e36|PyTorch 32e36
+subnormal numbers, fp32|fmul|9dfcd29e 9dfdb530 0|7d48|0|our kernels 7d48|PyTorch 7d48
+subnormal numbers, fp32|fmul|a03ab2ed 9cb609c2 0|21309|0|our kernels 21309|PyTorch 21309
+subnormal numbers, fp32|fmul|9ff3e3a9 9c53e7bd 0|c9e1|0|our kernels c9e1|PyTorch c9e1
+subnormal numbers, fp32|fmul|1c9a5c86 9d5b2ec6 0|80000843|80000000|our kernels 80000843|PyTorch 80000843
+subnormal numbers, fp32|fmul|9d9a46f5 9d787f55 0|2570|0|our kernels 2570|PyTorch 2570
+subnormal numbers, fp32|fmul|9fefe485 1edb4bed 0|8019aff4|80000000|our kernels 8019aff4|PyTorch 8019aff4
+subnormal numbers, fp32|fmul|1cda6178 9d116c4f 0|800007c1|80000000|our kernels 800007c1|PyTorch 800007c1
+subnormal numbers, fp32|fmul|2025cbba 1d0bce5b 0|2d45a|0|our kernels 2d45a|PyTorch 2d45a
+subnormal numbers, fp32|fmul|1f499ade 1e98bb78 0|78479|0|our kernels 78479|PyTorch 78479
+subnormal numbers, fp32|fmul|1f555a9d 9da6952f 0|80022b54|80000000|our kernels 80022b54|PyTorch 80022b54
+subnormal numbers, fp32|fmul|1d4bd9bb 1f37155d 0|12393|0|our kernels 12393|PyTorch 12393
+subnormal numbers, fp32|fmul|1f4ad100 1eb1599e 0|8c818|0|our kernels 8c818|PyTorch 8c818
+subnormal numbers, fp32|fmul|9d660eb7 1e8c78f3 0|80007e3d|80000000|our kernels 80007e3d|PyTorch 80007e3d
+subnormal numbers, fp32|fmul|9f8e593b 9ca0d4b3 0|b2dc|0|our kernels b2dc|PyTorch b2dc
+subnormal numbers, fp32|fmul|1f011950 1e6e1494 0|3c07f|0|our kernels 3c07f|PyTorch 3c07f
+subnormal numbers, fp32|fmul|9da4785f 9c0663e9 0|565|0|our kernels 565|PyTorch 565
+subnormal numbers, fp32|fmul|1dfe75d4 1d420955 0|3038|0|our kernels 3038|PyTorch 3038
+subnormal numbers, fp32|fmul|1f176d83 1ff6e4a1 0|24829e|0|our kernels 24829e|PyTorch 24829e
+subnormal numbers, fp32|fmul|1c24b935 1e1253f1 0|bc5|0|our kernels bc5|PyTorch bc5
+subnormal numbers, fp32|fmul|1e671350 1d387b22 0|5343|0|our kernels 5343|PyTorch 5343
+subnormal numbers, fp32|fmul|1f46ec9e 9cba165d 0|80009099|80000000|our kernels 80009099|PyTorch 80009099
+subnormal numbers, fp32|fmul|1d68ce3f 1e50f9b6 0|5f05|0|our kernels 5f05|PyTorch 5f05
+subnormal numbers, fp32|fmul|1c3a3c1c 1d23c858 0|3b9|0|our kernels 3b9|PyTorch 3b9
+subnormal numbers, fp32|fmul|1f0f70d1 1dca8cc2 0|1c5f8|0|our kernels 1c5f8|PyTorch 1c5f8
+subnormal numbers, fp32|fmul|1c5bd5fc 1d25957f 0|472|0|our kernels 472|PyTorch 472
+subnormal numbers, fp32|fmul|a01f85ae 9d2e5f0b 0|36541|0|our kernels 36541|PyTorch 36541
+subnormal numbers, fp32|fmul|9c5ea4cd 9ec4dc9e 0|2ace|0|our kernels 2ace|PyTorch 2ace
+subnormal numbers, fp32|fmul|1fc1016e 1fdbf68b 0|52eb0d|0|our kernels 52eb0d|PyTorch 52eb0d
+a * b + c is not joined, fp32|fmuladd|40941fbc 3d864f67 be99c990|3b51c600|3b51c5cc|our kernels 3b51c600|PyTorch -
+a * b - c is not joined, fp32|fmulsub|40941fbc 3d864f67 3e99c990|3b51c600|3b51c5cc|our kernels 3b51c600|PyTorch -
+fma rounds once, fp32|ffma|40941fbc 3d864f67 be99c990|3b51c5cc|3b51c600|our kernels 3b51c5cc|PyTorch -
+a * b + c is not joined, fp32|fmuladd|be7b109d 3fef48fa 3eeaac14|0|b25ac2a4|our kernels 0|PyTorch -
+a * b - c is not joined, fp32|fmulsub|be7b109d 3fef48fa beeaac14|0|b25ac2a4|our kernels 0|PyTorch -
+fma rounds once, fp32|ffma|be7b109d 3fef48fa 3eeaac14|b25ac2a4|0|our kernels b25ac2a4|PyTorch -
+a * b + c is not joined, fp32|fmuladd|c111f378 c19818fc bf558a80|432c9810|432c9811|our kernels 432c9810|PyTorch -
+a * b - c is not joined, fp32|fmulsub|c111f378 c19818fc 3f558a80|432c9810|432c9811|our kernels 432c9810|PyTorch -
+fma rounds once, fp32|ffma|c111f378 c19818fc bf558a80|432c9811|432c9810|our kernels 432c9811|PyTorch -
+a * b + c is not joined, fp32|fmuladd|bdcdfded 3f2d3cd0 3d8b6588|0|afadc900|our kernels 0|PyTorch -
+a * b - c is not joined, fp32|fmulsub|bdcdfded 3f2d3cd0 bd8b6588|0|afadc900|our kernels 0|PyTorch -
+fma rounds once, fp32|ffma|bdcdfded 3f2d3cd0 3d8b6588|afadc900|0|our kernels afadc900|PyTorch -
+a * b + c is not joined, fp32|fmuladd|c01996f5 bdccbcb4 3c15ba26|3e7f06a6|3e7f06a7|our kernels 3e7f06a6|PyTorch -
+a * b - c is not joined, fp32|fmulsub|c01996f5 bdccbcb4 bc15ba26|3e7f06a6|3e7f06a7|our kernels 3e7f06a6|PyTorch -
+fma rounds once, fp32|ffma|c01996f5 bdccbcb4 3c15ba26|3e7f06a7|3e7f06a6|our kernels 3e7f06a7|PyTorch -
+a * b + c is not joined, fp32|fmuladd|4018397c bf8f9151 402abd0a|0|31a4f100|our kernels 0|PyTorch -
+a * b - c is not joined, fp32|fmulsub|4018397c bf8f9151 c02abd0a|0|31a4f100|our kernels 0|PyTorch -
+fma rounds once, fp32|ffma|4018397c bf8f9151 402abd0a|31a4f100|0|our kernels 31a4f100|PyTorch -
+a * b + c is not joined, fp32|fmuladd|3d3df25d bec5e648 3ce866a2|3c2b2086|3c2b2087|our kernels 3c2b2086|PyTorch -
+a * b - c is not joined, fp32|fmulsub|3d3df25d bec5e648 bce866a2|3c2b2086|3c2b2087|our kernels 3c2b2086|PyTorch -
+fma rounds once, fp32|ffma|3d3df25d bec5e648 3ce866a2|3c2b2087|3c2b2086|our kernels 3c2b2087|PyTorch -
+a * b + c is not joined, fp32|fmuladd|bdbed74b 3f4be4cd 3d97ff49|0|afa330f0|our kernels 0|PyTorch -
+a * b - c is not joined, fp32|fmulsub|bdbed74b 3f4be4cd bd97ff49|0|afa330f0|our kernels 0|PyTorch -
+fma rounds once, fp32|ffma|bdbed74b 3f4be4cd 3d97ff49|afa330f0|0|our kernels afa330f0|PyTorch -
+a * b + c is not joined, fp32|fmuladd|3f1e2634 41b963a4 c1995b35|c09b502e|c09b502d|our kernels c09b502e|PyTorch -
+a * b - c is not joined, fp32|fmulsub|3f1e2634 41b963a4 41995b35|c09b502e|c09b502d|our kernels c09b502e|PyTorch -
+fma rounds once, fp32|ffma|3f1e2634 41b963a4 c1995b35|c09b502d|c09b502e|our kernels c09b502d|PyTorch -
+a * b + c is not joined, fp32|fmuladd|3ecbe601 3ee106b2 be333a7c|0|302f2b20|our kernels 0|PyTorch -
+a * b - c is not joined, fp32|fmulsub|3ecbe601 3ee106b2 3e333a7c|0|302f2b20|our kernels 0|PyTorch -
+fma rounds once, fp32|ffma|3ecbe601 3ee106b2 be333a7c|302f2b20|0|our kernels 302f2b20|PyTorch -
+a * b + c is not joined, fp32|fmuladd|c11b80b5 40e41b5e 3bb69be9|c28a8c67|c28a8c66|our kernels c28a8c67|PyTorch -
+a * b - c is not joined, fp32|fmulsub|c11b80b5 40e41b5e bbb69be9|c28a8c67|c28a8c66|our kernels c28a8c67|PyTorch -
+fma rounds once, fp32|ffma|c11b80b5 40e41b5e 3bb69be9|c28a8c66|c28a8c67|our kernels c28a8c66|PyTorch -
+a * b + c is not joined, fp32|fmuladd|c1f86951 3e6f5467 40e83c39|0|b37f9cb8|our kernels 0|PyTorch -
+a * b - c is not joined, fp32|fmulsub|c1f86951 3e6f5467 c0e83c39|0|b37f9cb8|our kernels 0|PyTorch -
+fma rounds once, fp32|ffma|c1f86951 3e6f5467 40e83c39|b37f9cb8|0|our kernels b37f9cb8|PyTorch -
+a * b + c is not joined, fp32|fmuladd|c08b972a bd2c10e8 40d8efc4|40deccf0|40deccf1|our kernels 40deccf0|PyTorch -
+a * b - c is not joined, fp32|fmulsub|c08b972a bd2c10e8 c0d8efc4|40deccf0|40deccf1|our kernels 40deccf0|PyTorch -
+fma rounds once, fp32|ffma|c08b972a bd2c10e8 40d8efc4|40deccf1|40deccf0|our kernels 40deccf1|PyTorch -
+a * b + c is not joined, fp32|fmuladd|bd22de80 3eace27b 3c5bfb29|0|afb79e00|our kernels 0|PyTorch -
+a * b - c is not joined, fp32|fmulsub|bd22de80 3eace27b bc5bfb29|0|afb79e00|our kernels 0|PyTorch -
+fma rounds once, fp32|ffma|bd22de80 3eace27b 3c5bfb29|afb79e00|0|our kernels afb79e00|PyTorch -
+a * b + c is not joined, fp32|fmuladd|41412e8b be5f830f 3ee2ff14|c00c4a8e|c00c4a8f|our kernels c00c4a8e|PyTorch -
+a * b - c is not joined, fp32|fmulsub|41412e8b be5f830f bee2ff14|c00c4a8e|c00c4a8f|our kernels c00c4a8e|PyTorch -
+fma rounds once, fp32|ffma|41412e8b be5f830f 3ee2ff14|c00c4a8f|c00c4a8e|our kernels c00c4a8f|PyTorch -
+a * b + c is not joined, fp32|fmuladd|bfa4ca4e 3d94f7fa 3dbfc92a|0|b15b48b0|our kernels 0|PyTorch -
+a * b - c is not joined, fp32|fmulsub|bfa4ca4e 3d94f7fa bdbfc92a|0|b15b48b0|our kernels 0|PyTorch -
+fma rounds once, fp32|ffma|bfa4ca4e 3d94f7fa 3dbfc92a|b15b48b0|0|our kernels b15b48b0|PyTorch -
+a * b + c is not joined, fp32|fmuladd|40c72344 bfacd1ac 3f2315ec|c0f87ad8|c0f87ad9|our kernels c0f87ad8|PyTorch -
+a * b - c is not joined, fp32|fmulsub|40c72344 bfacd1ac bf2315ec|c0f87ad8|c0f87ad9|our kernels c0f87ad8|PyTorch -
+fma rounds once, fp32|ffma|40c72344 bfacd1ac 3f2315ec|c0f87ad9|c0f87ad8|our kernels c0f87ad9|PyTorch -
+a * b + c is not joined, fp32|fmuladd|3ecd0c2c be967d77 3df11340|0|b0224740|our kernels 0|PyTorch -
+a * b - c is not joined, fp32|fmulsub|3ecd0c2c be967d77 bdf11340|0|b0224740|our kernels 0|PyTorch -
+fma rounds once, fp32|ffma|3ecd0c2c be967d77 3df11340|b0224740|0|our kernels b0224740|PyTorch -
+a * b + c is not joined, fp32|fmuladd|bf0a0d5a 3f7d0f2a 3e411a58|beb06192|beb06193|our kernels beb06192|PyTorch -
+a * b - c is not joined, fp32|fmulsub|bf0a0d5a 3f7d0f2a be411a58|beb06192|beb06193|our kernels beb06192|PyTorch -
+fma rounds once, fp32|ffma|bf0a0d5a 3f7d0f2a 3e411a58|beb06193|beb06192|our kernels beb06193|PyTorch -
+a * b + c is not joined, fp32|fmuladd|c204c0ce 40bd8169 43448ae7|0|b6c389f8|our kernels 0|PyTorch -
+a * b - c is not joined, fp32|fmulsub|c204c0ce 40bd8169 c3448ae7|0|b6c389f8|our kernels 0|PyTorch -
+fma rounds once, fp32|ffma|c204c0ce 40bd8169 43448ae7|b6c389f8|0|our kernels b6c389f8|PyTorch -
+a * b + c is not joined, fp32|fmuladd|3ea7f3f1 bd6d1d46 bcf5bbcc|bd48a5ec|bd48a5eb|our kernels bd48a5ec|PyTorch -
+a * b - c is not joined, fp32|fmulsub|3ea7f3f1 bd6d1d46 3cf5bbcc|bd48a5ec|bd48a5eb|our kernels bd48a5ec|PyTorch -
+fma rounds once, fp32|ffma|3ea7f3f1 bd6d1d46 bcf5bbcc|bd48a5eb|bd48a5ec|our kernels bd48a5eb|PyTorch -
+a * b + c is not joined, fp32|fmuladd|c1a4aa98 c1049b79 c32a97ef|0|b42b1400|our kernels 0|PyTorch -
+a * b - c is not joined, fp32|fmulsub|c1a4aa98 c1049b79 432a97ef|0|b42b1400|our kernels 0|PyTorch -
+fma rounds once, fp32|ffma|c1a4aa98 c1049b79 c32a97ef|b42b1400|0|our kernels b42b1400|PyTorch -
+a * b + c is not joined, fp32|fmuladd|bf733ba2 4022df2c 3f8b80cf|bfa9febf|bfa9fec0|our kernels bfa9febf|PyTorch -
+a * b - c is not joined, fp32|fmulsub|bf733ba2 4022df2c bf8b80cf|bfa9febf|bfa9fec0|our kernels bfa9febf|PyTorch -
+fma rounds once, fp32|ffma|bf733ba2 4022df2c 3f8b80cf|bfa9fec0|bfa9febf|our kernels bfa9fec0|PyTorch -
+a * b + c is not joined, fp32|fmuladd|4147dbb9 3dd3c063 bfa5504c|0|b3608eea|our kernels 0|PyTorch -
+a * b - c is not joined, fp32|fmulsub|4147dbb9 3dd3c063 3fa5504c|0|b3608eea|our kernels 0|PyTorch -
+fma rounds once, fp32|ffma|4147dbb9 3dd3c063 bfa5504c|b3608eea|0|our kernels b3608eea|PyTorch -
+a * b + c is not joined, fp32|fmuladd|425d7efa c00e5835 bd41aa20|c2f669b5|c2f669b6|our kernels c2f669b5|PyTorch -
+a * b - c is not joined, fp32|fmulsub|425d7efa c00e5835 3d41aa20|c2f669b5|c2f669b6|our kernels c2f669b5|PyTorch -
+fma rounds once, fp32|ffma|425d7efa c00e5835 bd41aa20|c2f669b6|c2f669b5|our kernels c2f669b6|PyTorch -
+a * b + c is not joined, fp32|fmuladd|be9e096f c2798c72 c19a0de0|0|357fcedc|our kernels 0|PyTorch -
+a * b - c is not joined, fp32|fmulsub|be9e096f c2798c72 419a0de0|0|357fcedc|our kernels 0|PyTorch -
+fma rounds once, fp32|ffma|be9e096f c2798c72 c19a0de0|357fcedc|0|our kernels 357fcedc|PyTorch -
+a * b + c is not joined, fp32|fmuladd|41557c7e 3d5c666f bf7d4941|be8af9b2|be8af9b1|our kernels be8af9b2|PyTorch -
+a * b - c is not joined, fp32|fmulsub|41557c7e 3d5c666f 3f7d4941|be8af9b2|be8af9b1|our kernels be8af9b2|PyTorch -
+fma rounds once, fp32|ffma|41557c7e 3d5c666f bf7d4941|be8af9b1|be8af9b2|our kernels be8af9b1|PyTorch -
+a * b + c is not joined, fp32|fmuladd|c14c03bf 3f63cad7 413588f9|0|34ae492e|our kernels 0|PyTorch -
+a * b - c is not joined, fp32|fmulsub|c14c03bf 3f63cad7 c13588f9|0|34ae492e|our kernels 0|PyTorch -
+fma rounds once, fp32|ffma|c14c03bf 3f63cad7 413588f9|34ae492e|0|our kernels 34ae492e|PyTorch -
+a * b + c is not joined, fp32|fmuladd|be8de66f c03106c1 bea2ee61|3ee591e3|3ee591e4|our kernels 3ee591e3|PyTorch -
+a * b - c is not joined, fp32|fmulsub|be8de66f c03106c1 3ea2ee61|3ee591e3|3ee591e4|our kernels 3ee591e3|PyTorch -
+fma rounds once, fp32|ffma|be8de66f c03106c1 bea2ee61|3ee591e4|3ee591e3|our kernels 3ee591e4|PyTorch -
+a * b + c is not joined, fp32|fmuladd|bd100888 be41b437 bbd9f7a7|0|add15900|our kernels 0|PyTorch -
+a * b - c is not joined, fp32|fmulsub|bd100888 be41b437 3bd9f7a7|0|add15900|our kernels 0|PyTorch -
+fma rounds once, fp32|ffma|bd100888 be41b437 bbd9f7a7|add15900|0|our kernels add15900|PyTorch -
+a * b + c is not joined, fp32|fmuladd|3d136d40 c27d0cc1 bc203d81|c0125a8f|c0125a8e|our kernels c0125a8f|PyTorch -
+a * b - c is not joined, fp32|fmulsub|3d136d40 c27d0cc1 3c203d81|c0125a8f|c0125a8e|our kernels c0125a8f|PyTorch -
+fma rounds once, fp32|ffma|3d136d40 c27d0cc1 bc203d81|c0125a8e|c0125a8f|our kernels c0125a8e|PyTorch -
+a * b + c is not joined, fp32|fmuladd|bdff8ca8 bd13531c bb9310bb|0|2d3b4c00|our kernels 0|PyTorch -
+a * b - c is not joined, fp32|fmulsub|bdff8ca8 bd13531c 3b9310bb|0|2d3b4c00|our kernels 0|PyTorch -
+fma rounds once, fp32|ffma|bdff8ca8 bd13531c bb9310bb|2d3b4c00|0|our kernels 2d3b4c00|PyTorch -
+a * b + c is not joined, fp32|fmuladd|c0128885 bf7f83fd bdc91a32|400bf8b7|400bf8b8|our kernels 400bf8b7|PyTorch -
+a * b - c is not joined, fp32|fmulsub|c0128885 bf7f83fd 3dc91a32|400bf8b7|400bf8b8|our kernels 400bf8b7|PyTorch -
+fma rounds once, fp32|ffma|c0128885 bf7f83fd bdc91a32|400bf8b8|400bf8b7|our kernels 400bf8b8|PyTorch -
+a * b + c is not joined, fp32|fmuladd|bfb35ad8 3e9ef23a 3edeb78c|0|3234ec40|our kernels 0|PyTorch -
+a * b - c is not joined, fp32|fmulsub|bfb35ad8 3e9ef23a bedeb78c|0|3234ec40|our kernels 0|PyTorch -
+fma rounds once, fp32|ffma|bfb35ad8 3e9ef23a 3edeb78c|3234ec40|0|our kernels 3234ec40|PyTorch -
+a * b + c is not joined, fp32|fmuladd|c053fa78 c0ca24f7 c174a2a1|40b443b6|40b443b8|our kernels 40b443b6|PyTorch -
+a * b - c is not joined, fp32|fmulsub|c053fa78 c0ca24f7 4174a2a1|40b443b6|40b443b8|our kernels 40b443b6|PyTorch -
+fma rounds once, fp32|ffma|c053fa78 c0ca24f7 c174a2a1|40b443b8|40b443b6|our kernels 40b443b8|PyTorch -
+a * b + c is not joined, fp32|fmuladd|40454ca1 bedecdca 3fabb70e|0|332d37ec|our kernels 0|PyTorch -
+a * b - c is not joined, fp32|fmulsub|40454ca1 bedecdca bfabb70e|0|332d37ec|our kernels 0|PyTorch -
+fma rounds once, fp32|ffma|40454ca1 bedecdca 3fabb70e|332d37ec|0|our kernels 332d37ec|PyTorch -
+a * b + c is not joined, fp32|fmuladd|c21a3e2b 3f2c491d bc375ad3|c1cfb28f|c1cfb290|our kernels c1cfb28f|PyTorch -
+a * b - c is not joined, fp32|fmulsub|c21a3e2b 3f2c491d 3c375ad3|c1cfb28f|c1cfb290|our kernels c1cfb28f|PyTorch -
+fma rounds once, fp32|ffma|c21a3e2b 3f2c491d bc375ad3|c1cfb290|c1cfb28f|our kernels c1cfb290|PyTorch -
+a * b + c is not joined, fp32|fmuladd|3ff5244f 40f27bf3 c1683304|0|b43a500c|our kernels 0|PyTorch -
+a * b - c is not joined, fp32|fmulsub|3ff5244f 40f27bf3 41683304|0|b43a500c|our kernels 0|PyTorch -
+fma rounds once, fp32|ffma|3ff5244f 40f27bf3 c1683304|b43a500c|0|our kernels b43a500c|PyTorch -
+a * b + c is not joined, fp32|fmuladd|3f87dd7c 3ff3e3d0 c014bfc8|be9a7d20|be9a7d1c|our kernels be9a7d20|PyTorch -
+a * b - c is not joined, fp32|fmulsub|3f87dd7c 3ff3e3d0 4014bfc8|be9a7d20|be9a7d1c|our kernels be9a7d20|PyTorch -
+fma rounds once, fp32|ffma|3f87dd7c 3ff3e3d0 c014bfc8|be9a7d1c|be9a7d20|our kernels be9a7d1c|PyTorch -
+a * b + c is not joined, fp32|fmuladd|c1057572 c1a465e3 c32b68b5|0|36d47858|our kernels 0|PyTorch -
+a * b - c is not joined, fp32|fmulsub|c1057572 c1a465e3 432b68b5|0|36d47858|our kernels 0|PyTorch -
+fma rounds once, fp32|ffma|c1057572 c1a465e3 c32b68b5|36d47858|0|our kernels 36d47858|PyTorch -
+ties of sums, fp32|fadd|3f800000 33800000 0|3f800000|3f800001|our kernels 3f800000|PyTorch 3f800000
+ties of sums, fp32|fadd|3f800000 337ffffe 0|3f800000|3f800001|our kernels 3f800000|PyTorch 3f800000
+ties of sums, fp32|fadd|3f800000 33800002 0|3f800001|3f800000|our kernels 3f800001|PyTorch 3f800001
+ties of sums, fp32|fadd|3f800001 33800000 0|3f800002|3f800001|our kernels 3f800002|PyTorch 3f800002
+ties of sums, fp32|fadd|3f800001 337ffffe 0|3f800001|3f800002|our kernels 3f800001|PyTorch 3f800001
+ties of sums, fp32|fadd|3f800001 33800002 0|3f800002|3f800001|our kernels 3f800002|PyTorch 3f800002
+ties of sums, fp32|fadd|3f800002 33800000 0|3f800002|3f800003|our kernels 3f800002|PyTorch 3f800002
+ties of sums, fp32|fadd|3f800002 337ffffe 0|3f800002|3f800003|our kernels 3f800002|PyTorch 3f800002
+ties of sums, fp32|fadd|3f800002 33800002 0|3f800003|3f800002|our kernels 3f800003|PyTorch 3f800003
+ties of sums, fp32|fadd|3f800003 33800000 0|3f800004|3f800003|our kernels 3f800004|PyTorch 3f800004
+ties of sums, fp32|fadd|3f800003 337ffffe 0|3f800003|3f800004|our kernels 3f800003|PyTorch 3f800003
+ties of sums, fp32|fadd|3f800003 33800002 0|3f800004|3f800003|our kernels 3f800004|PyTorch 3f800004
+ties of sums, fp32|fadd|3fffffff 33800000 0|40000000|3fffffff|our kernels 40000000|PyTorch 40000000
+ties of sums, fp32|fadd|3fffffff 337ffffe 0|3fffffff|40000000|our kernels 3fffffff|PyTorch 3fffffff
+ties of sums, fp32|fadd|3fffffff 33800002 0|40000000|3fffffff|our kernels 40000000|PyTorch 40000000
+ties of sums, fp32|fadd|3ffffffe 33800000 0|3ffffffe|3fffffff|our kernels 3ffffffe|PyTorch 3ffffffe
+ties of sums, fp32|fadd|3ffffffe 337ffffe 0|3ffffffe|3fffffff|our kernels 3ffffffe|PyTorch 3ffffffe
+ties of sums, fp32|fadd|3ffffffe 33800002 0|3fffffff|3ffffffe|our kernels 3fffffff|PyTorch 3fffffff
+ties of sums, fp32|fadd|3fb8db98 33800000 0|3fb8db98|3fb8db99|our kernels 3fb8db98|PyTorch 3fb8db98
+ties of sums, fp32|fadd|3fb8db98 337ffffe 0|3fb8db98|3fb8db99|our kernels 3fb8db98|PyTorch 3fb8db98
+ties of sums, fp32|fadd|3fb8db98 33800002 0|3fb8db99|3fb8db98|our kernels 3fb8db99|PyTorch 3fb8db99
+ties of sums, fp32|fadd|3fd5fae7 33800000 0|3fd5fae8|3fd5fae7|our kernels 3fd5fae8|PyTorch 3fd5fae8
+ties of sums, fp32|fadd|3fd5fae7 337ffffe 0|3fd5fae7|3fd5fae8|our kernels 3fd5fae7|PyTorch 3fd5fae7
+ties of sums, fp32|fadd|3fd5fae7 33800002 0|3fd5fae8|3fd5fae7|our kernels 3fd5fae8|PyTorch 3fd5fae8
+ties of sums, fp32|fadd|3f9fc26f 33800000 0|3f9fc270|3f9fc26f|our kernels 3f9fc270|PyTorch 3f9fc270
+ties of sums, fp32|fadd|3f9fc26f 337ffffe 0|3f9fc26f|3f9fc270|our kernels 3f9fc26f|PyTorch 3f9fc26f
+ties of sums, fp32|fadd|3f9fc26f 33800002 0|3f9fc270|3f9fc26f|our kernels 3f9fc270|PyTorch 3f9fc270
+ties of sums, fp32|fadd|3f8077c2 33800000 0|3f8077c2|3f8077c3|our kernels 3f8077c2|PyTorch 3f8077c2
+ties of sums, fp32|fadd|3f8077c2 337ffffe 0|3f8077c2|3f8077c3|our kernels 3f8077c2|PyTorch 3f8077c2
+ties of sums, fp32|fadd|3f8077c2 33800002 0|3f8077c3|3f8077c2|our kernels 3f8077c3|PyTorch 3f8077c3
+ties of sums, fp32|fadd|3feb49fd 33800000 0|3feb49fe|3feb49fd|our kernels 3feb49fe|PyTorch 3feb49fe
+ties of sums, fp32|fadd|3feb49fd 337ffffe 0|3feb49fd|3feb49fe|our kernels 3feb49fd|PyTorch 3feb49fd
+ties of sums, fp32|fadd|3feb49fd 33800002 0|3feb49fe|3feb49fd|our kernels 3feb49fe|PyTorch 3feb49fe
+ties of sums, fp32|fadd|3faef692 33800000 0|3faef692|3faef693|our kernels 3faef692|PyTorch 3faef692
+ties of sums, fp32|fadd|3faef692 337ffffe 0|3faef692|3faef693|our kernels 3faef692|PyTorch 3faef692
+ties of sums, fp32|fadd|3faef692 33800002 0|3faef693|3faef692|our kernels 3faef693|PyTorch 3faef693
+ties of sums, fp32|fadd|bf800000 b3800000 0|bf800000|bf800001|our kernels bf800000|PyTorch bf800000
+ties of sums, fp32|fadd|bf800000 b37ffffe 0|bf800000|bf800001|our kernels bf800000|PyTorch bf800000
+ties of sums, fp32|fadd|bf800000 b3800002 0|bf800001|bf800000|our kernels bf800001|PyTorch bf800001
+ties of sums, fp32|fadd|bf800001 b3800000 0|bf800002|bf800001|our kernels bf800002|PyTorch bf800002
+ties of sums, fp32|fadd|bf800001 b37ffffe 0|bf800001|bf800002|our kernels bf800001|PyTorch bf800001
+ties of sums, fp32|fadd|bf800001 b3800002 0|bf800002|bf800001|our kernels bf800002|PyTorch bf800002
+ties of sums, fp32|fadd|bf800002 b3800000 0|bf800002|bf800003|our kernels bf800002|PyTorch bf800002
+ties of sums, fp32|fadd|bf800002 b37ffffe 0|bf800002|bf800003|our kernels bf800002|PyTorch bf800002
+ties of sums, fp32|fadd|bf800002 b3800002 0|bf800003|bf800002|our kernels bf800003|PyTorch bf800003
+ties of sums, fp32|fadd|bf800003 b3800000 0|bf800004|bf800003|our kernels bf800004|PyTorch bf800004
+ties of sums, fp32|fadd|bf800003 b37ffffe 0|bf800003|bf800004|our kernels bf800003|PyTorch bf800003
+ties of sums, fp32|fadd|bf800003 b3800002 0|bf800004|bf800003|our kernels bf800004|PyTorch bf800004
+ties of sums, fp32|fadd|bfffffff b3800000 0|c0000000|bfffffff|our kernels c0000000|PyTorch c0000000
+ties of sums, fp32|fadd|bfffffff b37ffffe 0|bfffffff|c0000000|our kernels bfffffff|PyTorch bfffffff
+ties of sums, fp32|fadd|bfffffff b3800002 0|c0000000|bfffffff|our kernels c0000000|PyTorch c0000000
+ties of sums, fp32|fadd|bffffffe b3800000 0|bffffffe|bfffffff|our kernels bffffffe|PyTorch bffffffe
+ties of sums, fp32|fadd|bffffffe b37ffffe 0|bffffffe|bfffffff|our kernels bffffffe|PyTorch bffffffe
+ties of sums, fp32|fadd|bffffffe b3800002 0|bfffffff|bffffffe|our kernels bfffffff|PyTorch bfffffff
+ties of sums, fp32|fadd|bfca6028 b3800000 0|bfca6028|bfca6029|our kernels bfca6028|PyTorch bfca6028
+ties of sums, fp32|fadd|bfca6028 b37ffffe 0|bfca6028|bfca6029|our kernels bfca6028|PyTorch bfca6028
+ties of sums, fp32|fadd|bfca6028 b3800002 0|bfca6029|bfca6028|our kernels bfca6029|PyTorch bfca6029
+ties of sums, fp32|fadd|bfeac683 b3800000 0|bfeac684|bfeac683|our kernels bfeac684|PyTorch bfeac684
+ties of sums, fp32|fadd|bfeac683 b37ffffe 0|bfeac683|bfeac684|our kernels bfeac683|PyTorch bfeac683
+ties of sums, fp32|fadd|bfeac683 b3800002 0|bfeac684|bfeac683|our kernels bfeac684|PyTorch bfeac684
+ties of sums, fp32|fadd|bfd8d134 b3800000 0|bfd8d134|bfd8d135|our kernels bfd8d134|PyTorch bfd8d134
+ties of sums, fp32|fadd|bfd8d134 b37ffffe 0|bfd8d134|bfd8d135|our kernels bfd8d134|PyTorch bfd8d134
+ties of sums, fp32|fadd|bfd8d134 b3800002 0|bfd8d135|bfd8d134|our kernels bfd8d135|PyTorch bfd8d135
+ties of sums, fp32|fadd|bfb7755f b3800000 0|bfb77560|bfb7755f|our kernels bfb77560|PyTorch bfb77560
+ties of sums, fp32|fadd|bfb7755f b37ffffe 0|bfb7755f|bfb77560|our kernels bfb7755f|PyTorch bfb7755f
+ties of sums, fp32|fadd|bfb7755f b3800002 0|bfb77560|bfb7755f|our kernels bfb77560|PyTorch bfb77560
+ties of sums, fp32|fadd|bfb61e3a b3800000 0|bfb61e3a|bfb61e3b|our kernels bfb61e3a|PyTorch bfb61e3a
+ties of sums, fp32|fadd|bfb61e3a b37ffffe 0|bfb61e3a|bfb61e3b|our kernels bfb61e3a|PyTorch bfb61e3a
+ties of sums, fp32|fadd|bfb61e3a b3800002 0|bfb61e3b|bfb61e3a|our kernels bfb61e3b|PyTorch bfb61e3b
+ties of sums, fp32|fadd|bffcc173 b3800000 0|bffcc174|bffcc173|our kernels bffcc174|PyTorch bffcc174
+ties of sums, fp32|fadd|bffcc173 b37ffffe 0|bffcc173|bffcc174|our kernels bffcc173|PyTorch bffcc173
+ties of sums, fp32|fadd|bffcc173 b3800002 0|bffcc174|bffcc173|our kernels bffcc174|PyTorch bffcc174
+ties of products, fp32|fmul|c5924800 4576b000 0|cb8cf5c2|cb8cf5c1|our kernels cb8cf5c2|PyTorch cb8cf5c2
+ties of products, fp32|fmul|c5f0f800 45117000 0|cb88e5e4|cb88e5e5|our kernels cb88e5e4|PyTorch cb88e5e4
+ties of products, fp32|fmul|45e52800 457bf000 0|4be1850e|4be1850d|our kernels 4be1850e|PyTorch 4be1850e
+ties of products, fp32|fmul|c5eda800 45777000 0|cbe5b512|cbe5b511|our kernels cbe5b512|PyTorch cbe5b512
+ties of products, fp32|fmul|45fec800 455a1000 0|4bd9063c|4bd9063d|our kernels 4bd9063c|PyTorch 4bd9063c
+ties of products, fp32|fmul|c5f0b800 455f9000 0|cbd237b0|cbd237af|our kernels cbd237b0|PyTorch cbd237b0
+ties of products, fp32|fmul|c5c2f800 4534f000 0|cb89cd28|cb89cd29|our kernels cb89cd28|PyTorch cb89cd28
+ties of products, fp32|fmul|c5a89800 45753000 0|cba17914|cba17915|our kernels cba17914|PyTorch cba17914
+ties of products, fp32|fmul|45b25800 455ef000 0|4b9b4f82|4b9b4f83|our kernels 4b9b4f82|PyTorch 4b9b4f82
+ties of products, fp32|fmul|c5b50800 453ab000 0|cb840446|cb840445|our kernels cb840446|PyTorch cb840446
+ties of products, fp32|fmul|c5b81800 456ad000 0|cba8db84|cba8db83|our kernels cba8db84|PyTorch cba8db84
+ties of products, fp32|fmul|c5f23800 454c3000 0|cbc1320a|cbc1320b|our kernels cbc1320a|PyTorch cbc1320a
+ties of products, fp32|fmul|c5e1e800 45243000 0|cb90e2fc|cb90e2fb|our kernels cb90e2fc|PyTorch cb90e2fc
+ties of products, fp32|fmul|c5eb3800 45633000 0|cbd0bec2|cbd0bec3|our kernels cbd0bec2|PyTorch cbd0bec2
+ties of products, fp32|fmul|c5cc7800 456d3000 0|cbbd716e|cbbd716f|our kernels cbbd716e|PyTorch cbbd716e
+ties of products, fp32|fmul|45e3d800 456e9000 0|4bd452fa|4bd452f9|our kernels 4bd452fa|PyTorch 4bd452fa
+ties of products, fp32|fmul|45dc3800 455d7000 0|4bbe7cb0|4bbe7cb1|our kernels 4bbe7cb0|PyTorch 4bbe7cb0
+ties of products, fp32|fmul|45d73800 457cd000 0|4bd489fe|4bd489fd|our kernels 4bd489fe|PyTorch 4bd489fe
+ties of products, fp32|fmul|45e32800 45505000 0|4bb8d77c|4bb8d77d|our kernels 4bb8d77c|PyTorch 4bb8d77c
+ties of products, fp32|fmul|45a31800 45763000 0|4b9cd7a4|4b9cd7a5|our kernels 4b9cd7a4|PyTorch 4b9cd7a4
+ties of products, fp32|fmul|45b3d800 456ed000 0|4ba7c4f0|4ba7c4ef|our kernels 4ba7c4f0|PyTorch 4ba7c4f0
+ties of products, fp32|fmul|45dee800 4532b000 0|4b9b9690|4b9b968f|our kernels 4b9b9690|PyTorch 4b9b9690
+ties of products, fp32|fmul|45db4800 45717000 0|4bceceb8|4bceceb7|our kernels 4bceceb8|PyTorch 4bceceb8
+ties of products, fp32|fmul|45c13800 45743000 0|4bb84d9a|4bb84d9b|our kernels 4bb84d9a|PyTorch 4bb84d9a
+quotients, fp32|fdiv|3fcadcdb 3fa4b22f 0|3f9da9a9|3f9da9aa|our kernels 3f9da9a9|PyTorch 3f9da9a9
+quotients, fp32|fdiv|bfa6146c 3fff57ed 0|bf2681bd|bf2681be|our kernels bf2681bd|PyTorch bf2681bd
+quotients, fp32|fdiv|3fbc0d0f 3fbcce71 0|3f7ef9cb|3f7ef9cc|our kernels 3f7ef9cb|PyTorch 3f7ef9cb
+quotients, fp32|fdiv|3fd3604a 3ff68df6 0|3f5b7952|3f5b7953|our kernels 3f5b7952|PyTorch 3f5b7952
+quotients, fp32|fdiv|3f837531 bfcb5cc7 0|bf257bdc|bf257bdd|our kernels bf257bdc|PyTorch bf257bdc
+quotients, fp32|fdiv|3fb38916 3f814ec8 0|3fb1b843|3fb1b844|our kernels 3fb1b843|PyTorch 3fb1b843
+quotients, fp32|fdiv|bf8f17ad bfacb653 0|3f5418bc|3f5418bd|our kernels 3f5418bc|PyTorch 3f5418bc
+quotients, fp32|fdiv|3ff68936 3fbfef1f 0|3fa469ed|3fa469ee|our kernels 3fa469ed|PyTorch 3fa469ed
+quotients, fp32|fdiv|bfb7357a bfd4a520 0|3f5c8ff4|3f5c8ff3|our kernels 3f5c8ff4|PyTorch 3f5c8ff4
+quotients, fp32|fdiv|bfad1cc7 3f8b6e83 0|bf9eeb59|bf9eeb58|our kernels bf9eeb59|PyTorch bf9eeb59
+quotients, fp32|fdiv|3fbb1ee8 bffab6ca 0|bf3f10e1|bf3f10e0|our kernels bf3f10e1|PyTorch bf3f10e1
+quotients, fp32|fdiv|3ff2e4b6 3f89c72f 0|3fe1a7c4|3fe1a7c5|our kernels 3fe1a7c4|PyTorch 3fe1a7c4
+quotients, fp32|fdiv|3ff9a1a4 3ff78cba 0|3f81138d|3f81138e|our kernels 3f81138d|PyTorch 3f81138d
+quotients, fp32|fdiv|3f90f3ba 3fc013d4 0|3f413105|3f413104|our kernels 3f413105|PyTorch 3f413105
+quotients, fp32|fdiv|3f8f7239 bfc49de4 0|bf3ac543|bf3ac544|our kernels bf3ac543|PyTorch bf3ac543
+quotients, fp32|fdiv|bf967eaf bfbbdcb8 0|3f4d145b|3f4d145a|our kernels 3f4d145b|PyTorch 3f4d145b
+quotients, fp32|fdiv|3fefb28c bffdc274 0|bf71d04f|bf71d050|our kernels bf71d04f|PyTorch bf71d04f
+quotients, fp32|fdiv|bfcb2ffe bfa294fc 0|3f9ff7f0|3f9ff7f1|our kernels 3f9ff7f0|PyTorch 3f9ff7f0
+quotients, fp32|fdiv|3fa1a8e9 bfdecb13 0|bf39c138|bf39c139|our kernels bf39c138|PyTorch bf39c138
+quotients, fp32|fdiv|bfe48246 3faf70b7 0|bfa6b7ee|bfa6b7ed|our kernels bfa6b7ee|PyTorch bfa6b7ee
+quotients, fp32|fdiv|bfc5ce3e 3ff5b14c 0|bf4e1aa6|bf4e1aa5|our kernels bf4e1aa6|PyTorch bf4e1aa6
+quotients, fp32|fdiv|bfcf7f2d bfe28f16 0|3f6a75f3|3f6a75f4|our kernels 3f6a75f3|PyTorch 3f6a75f3
+quotients, fp32|fdiv|bfdd898c 3fd01644 0|bf88460f|bf88460e|our kernels bf88460f|PyTorch bf88460f
+quotients, fp32|fdiv|3fc6acb0 bfb55d57 0|bf8c3778|bf8c3779|our kernels bf8c3778|PyTorch bf8c3778
+quotients, fp32|fdiv|bf9fc211 bf92422c 0|3f8bd079|3f8bd078|our kernels 3f8bd079|PyTorch 3f8bd079
+quotients, fp32|fdiv|bf98a4f7 bfb8f6b7 0|3f5344ad|3f5344ac|our kernels 3f5344ad|PyTorch 3f5344ad
+quotients, fp32|fdiv|bfeb94c8 bfeab77c 0|3f8078ae|3f8078af|our kernels 3f8078ae|PyTorch 3f8078ae
+quotients, fp32|fdiv|bfea96a6 bfcd9197 0|3f9211cd|3f9211cc|our kernels 3f9211cd|PyTorch 3f9211cd
+quotients, fp32|fdiv|bfdf15e1 bf806bb8 0|3fde5ac1|3fde5ac2|our kernels 3fde5ac1|PyTorch 3fde5ac1
+quotients, fp32|fdiv|bfbadff4 bfc6aaa3 0|3f70ce27|3f70ce26|our kernels 3f70ce27|PyTorch 3f70ce27
+quotients, fp32|fdiv|3ff60b27 3f9c54df 0|3fc9742a|3fc9742b|our kernels 3fc9742a|PyTorch 3fc9742a
+quotients, fp32|fdiv|bfd8c560 bf971f32 0|3fb79ad0|3fb79acf|our kernels 3fb79ad0|PyTorch 3fb79ad0
+quotients, fp32|fdiv|bff4e86b bf86f483 0|3fe84943|3fe84942|our kernels 3fe84943|PyTorch 3fe84943
+quotients, fp32|fdiv|bfef1b83 bf9dddbf 0|3fc1df1b|3fc1df1a|our kernels 3fc1df1b|PyTorch 3fc1df1b
+quotients, fp32|fdiv|3f96f055 3fe8a5af 0|3f2616ff|3f2616fe|our kernels 3f2616ff|PyTorch 3f2616ff
+quotients, fp32|fdiv|3fd4f14d 3fff94d8 0|3f554a94|3f554a95|our kernels 3f554a94|PyTorch 3f554a94
+quotients, fp32|fdiv|3fdc3f5c 3fbe5efe 0|3f94168a|3f94168b|our kernels 3f94168a|PyTorch 3f94168a
+quotients, fp32|fdiv|3fe64668 3fc89d5a 0|3f92ecab|3f92ecaa|our kernels 3f92ecab|PyTorch 3f92ecab
+quotients, fp32|fdiv|3fa3cfa1 bfd88966 0|bf41aa4b|bf41aa4c|our kernels bf41aa4b|PyTorch bf41aa4b
+quotients, fp32|fdiv|bfef7f71 3fe7c28d 0|bf844609|bf84460a|our kernels bf844609|PyTorch bf844609
+square roots, fp32|fsqrt|4063e4b0 0 0|3ff189c6|3ff189c5|our kernels 3ff189c6|PyTorch 3ff189c6
+square roots, fp32|fsqrt|40197311 0 0|3fc63317|3fc63316|our kernels 3fc63317|PyTorch 3fc63317
+square roots, fp32|fsqrt|3f97203d 0 0|3f8b1549|3f8b1548|our kernels 3f8b1549|PyTorch 3f8b1549
+square roots, fp32|fsqrt|40639d2e 0 0|3ff163dd|3ff163de|our kernels 3ff163dd|PyTorch 3ff163dd
+square roots, fp32|fsqrt|406ba39a 0 0|3ff59bd0|3ff59bcf|our kernels 3ff59bd0|PyTorch 3ff59bd0
+square roots, fp32|fsqrt|3fd0bafb 0 0|3fa37471|3fa37472|our kernels 3fa37471|PyTorch 3fa37471
+square roots, fp32|fsqrt|40715dfb 0 0|3ff8936e|3ff8936f|our kernels 3ff8936e|PyTorch 3ff8936e
+square roots, fp32|fsqrt|407ce78c 0 0|3ffe7292|3ffe7291|our kernels 3ffe7292|PyTorch 3ffe7292
+square roots, fp32|fsqrt|40222e2d 0 0|3fcbc296|3fcbc295|our kernels 3fcbc296|PyTorch 3fcbc296
+square roots, fp32|fsqrt|3f87e620 0 0|3f83e3ed|3f83e3ee|our kernels 3f83e3ed|PyTorch 3f83e3ed
+square roots, fp32|fsqrt|3fde7caf 0 0|3fa8c159|3fa8c15a|our kernels 3fa8c159|PyTorch 3fa8c159
+square roots, fp32|fsqrt|4072b841 0 0|3ff9457e|3ff9457d|our kernels 3ff9457e|PyTorch 3ff9457e
+square roots, fp32|fsqrt|406dd2c0 0 0|3ff6be8b|3ff6be8a|our kernels 3ff6be8b|PyTorch 3ff6be8b
+square roots, fp32|fsqrt|402c9317 0 0|3fd23030|3fd2302f|our kernels 3fd23030|PyTorch 3fd23030
+square roots, fp32|fsqrt|3fdc555e 0 0|3fa7efc2|3fa7efc1|our kernels 3fa7efc2|PyTorch 3fa7efc2
+square roots, fp32|fsqrt|4044f699 0 0|3fe08cbe|3fe08cbd|our kernels 3fe08cbe|PyTorch 3fe08cbe
+square roots, fp32|fsqrt|3fa680be 0 0|3f91fcd1|3f91fcd2|our kernels 3f91fcd1|PyTorch 3f91fcd1
+square roots, fp32|fsqrt|402ae387 0 0|3fd128bb|3fd128ba|our kernels 3fd128bb|PyTorch 3fd128bb
+square roots, fp32|fsqrt|3fab24b6 0 0|3f940209|3f94020a|our kernels 3f940209|PyTorch 3f940209
+square roots, fp32|fsqrt|3fb19d28 0 0|3f96c7a8|3f96c7a7|our kernels 3f96c7a8|PyTorch 3f96c7a8
+square roots, fp32|fsqrt|3f96a598 0 0|3f8adcce|3f8adccd|our kernels 3f8adcce|PyTorch 3f8adcce
+square roots, fp32|fsqrt|4073e4b8 0 0|3ff9df97|3ff9df98|our kernels 3ff9df97|PyTorch 3ff9df97
+square roots, fp32|fsqrt|407053ca 0 0|3ff80a36|3ff80a37|our kernels 3ff80a36|PyTorch 3ff80a36
+square roots, fp32|fsqrt|3feeabb5 0 0|3faec901|3faec900|our kernels 3faec901|PyTorch 3faec901
+square roots, fp32|fsqrt|3fbb7499 0 0|3f9ae6a3|3f9ae6a4|our kernels 3f9ae6a3|PyTorch 3f9ae6a3
+square roots, fp32|fsqrt|405e223e 0 0|3fee7768|3fee7769|our kernels 3fee7768|PyTorch 3fee7768
+square roots, fp32|fsqrt|4021173c 0 0|3fcb130f|3fcb1310|our kernels 3fcb130f|PyTorch 3fcb130f
+square roots, fp32|fsqrt|3fb93ddd 0 0|3f99fbca|3f99fbc9|our kernels 3f99fbca|PyTorch 3f99fbca
+square roots, fp32|fsqrt|405ed84f 0 0|3feed90f|3feed90e|our kernels 3feed90f|PyTorch 3feed90f
+square roots, fp32|fsqrt|3fd40c9e 0 0|3fa4bfcd|3fa4bfce|our kernels 3fa4bfcd|PyTorch 3fa4bfcd
+square roots, fp32|fsqrt|3ff793e7 0 0|3fb20447|3fb20448|our kernels 3fb20447|PyTorch 3fb20447
+square roots, fp32|fsqrt|3f8763e7 0 0|3f83a4ae|3f83a4ad|our kernels 3f83a4ae|PyTorch 3f83a4ae
+square roots, fp32|fsqrt|40720238 0 0|3ff8e7f3|3ff8e7f2|our kernels 3ff8e7f3|PyTorch 3ff8e7f3
+square roots, fp32|fsqrt|407d063d 0 0|3ffe8202|3ffe8201|our kernels 3ffe8202|PyTorch 3ffe8202
+square roots, fp32|fsqrt|403e2277 0 0|3fdc9f76|3fdc9f77|our kernels 3fdc9f76|PyTorch 3fdc9f76
+square roots, fp32|fsqrt|4027becd 0 0|3fcf39f9|3fcf39f8|our kernels 3fcf39f9|PyTorch 3fcf39f9
+square roots, fp32|fsqrt|406a8e19 0 0|3ff50b05|3ff50b06|our kernels 3ff50b05|PyTorch 3ff50b05
+square roots, fp32|fsqrt|3fd33200 0 0|3fa46aca|3fa46acb|our kernels 3fa46aca|PyTorch 3fa46aca
+square roots, fp32|fsqrt|4055ba8b 0 0|3fe9e951|3fe9e952|our kernels 3fe9e951|PyTorch 3fe9e951
+square roots, fp32|fsqrt|40580317 0 0|3feb2857|3feb2858|our kernels 3feb2857|PyTorch 3feb2857
+square roots, fp32|fsqrt|40800000 0 0|40000000|3fffffff|our kernels 40000000|PyTorch 40000000
+square roots, fp32|fsqrt|41100000 0 0|40400000|403fffff|our kernels 40400000|PyTorch 40400000
+square roots, fp32|fsqrt|49800000 0 0|44800000|447fffff|our kernels 44800000|PyTorch 44800000
+square roots, fp32|fsqrt|3e800000 0 0|3f000000|3effffff|our kernels 3f000000|PyTorch 3f000000
+infinity, NaN, -0, fp32|fmul|7f7fffff 40000000 0|7f800000|7f7fffff|our kernels 7f800000|PyTorch 7f800000
+infinity, NaN, -0, fp32|fmul|ff7fffff 40000000 0|ff800000|ff7fffff|our kernels ff800000|PyTorch ff800000
+infinity, NaN, -0, fp32|fadd|7f7fffff 73000000 0|7f800000|7f7fffff|our kernels 7f800000|PyTorch 7f800000
+infinity, NaN, -0, fp32|fadd|7f7fffff 72ffffff 0|7f7fffff|7f800000|our kernels 7f7fffff|PyTorch 7f7fffff
+infinity, NaN, -0, fp32|fadd|7f800000 ff800000 0|nan|0|our kernels ffc00000|PyTorch ffc00000
+infinity, NaN, -0, fp32|fmul|0 7f800000 0|nan|0|our kernels ffc00000|PyTorch ffc00000
+infinity, NaN, -0, fp32|fdiv|0 0 0|nan|0|our kernels ffc00000|PyTorch ffc00000
+infinity, NaN, -0, fp32|fadd|7fc00000 3f800000 0|nan|3f800000|our kernels 7fc00000|PyTorch 7fc00000
+infinity, NaN, -0, fp32|fmul|7fc00000 0 0|nan|0|our kernels 7fc00000|PyTorch 7fc00000
+infinity, NaN, -0, fp32|fadd|7f800000 bf800000 0|7f800000|7f7fffff|our kernels 7f800000|PyTorch 7f800000
+infinity, NaN, -0, fp32|fdiv|3f800000 0 0|7f800000|0|our kernels 7f800000|PyTorch 7f800000
+infinity, NaN, -0, fp32|fdiv|3f800000 80000000 0|ff800000|7f800000|our kernels ff800000|PyTorch ff800000
+infinity, NaN, -0, fp32|fdiv|3f800000 7f800000 0|0|80000000|our kernels 0|PyTorch 0
+infinity, NaN, -0, fp32|fadd|80000000 80000000 0|80000000|0|our kernels 80000000|PyTorch 80000000
+infinity, NaN, -0, fp32|fadd|80000000 0 0|0|80000000|our kernels 0|PyTorch 0
+infinity, NaN, -0, fp32|fadd|3f800000 bf800000 0|0|80000000|our kernels 0|PyTorch 0
+infinity, NaN, -0, fp32|fmul|80000000 3f800000 0|80000000|0|our kernels 80000000|PyTorch 80000000
+infinity, NaN, -0, fp32|fmul|0 bf800000 0|80000000|0|our kernels 80000000|PyTorch 80000000
+infinity, NaN, -0, fp32|fsqrt|80000000 0 0|80000000|0|our kernels 80000000|PyTorch 80000000
+infinity, NaN, -0, fp32|fsqrt|bf800000 0 0|nan|0|our kernels ffc00000|PyTorch ffc00000
+infinity, NaN, -0, fp32|fsqrt|7f800000 0 0|7f800000|7f7fffff|our kernels 7f800000|PyTorch 7f800000
+infinity, NaN, -0, fp32|feq|7fc00000 7fc00000 0|0|1|our kernels 0|PyTorch -
+infinity, NaN, -0, fp32|flt|7fc00000 3f800000 0|0|1|our kernels 0|PyTorch -
+infinity, NaN, -0, fp32|feq|80000000 0 0|1|0|our kernels 1|PyTorch -
+infinity, NaN, -0, fp32|flt|80000000 0 0|0|1|our kernels 0|PyTorch -
+infinity, NaN, -0, fp32|flt|ff800000 ff7fffff 0|1|0|our kernels 1|PyTorch -
+subnormal numbers, fp64|dmul|10000000000000 3fe0000000000000 0|8000000000000|0|our kernels 8000000000000|PyTorch 8000000000000
+subnormal numbers, fp64|dmul|10000000000000 bfe0000000000000 0|8008000000000000|8000000000000000|our kernels 8008000000000000|PyTorch 8008000000000000
+subnormal numbers, fp64|dmul|1 3ff0000000000000 0|1|0|our kernels 1|PyTorch 1
+subnormal numbers, fp64|dmul|3 4014000000000000 0|f|0|our kernels f|PyTorch f
+subnormal numbers, fp64|dmul|fffffffffffff 3ff0000000000000 0|fffffffffffff|0|our kernels fffffffffffff|PyTorch fffffffffffff
+subnormal numbers, fp64|dmul|1 4480000000000000 0|160000000000000|0|our kernels 160000000000000|PyTorch 160000000000000
+subnormal numbers, fp64|dadd|18000000000000 8010000000000000 0|8000000000000|0|our kernels 8000000000000|PyTorch 8000000000000
+subnormal numbers, fp64|dadd|8018000000000000 10000000000000 0|8008000000000000|8000000000000000|our kernels 8008000000000000|PyTorch 8008000000000000
+subnormal numbers, fp64|dadd|1 1 0|2|0|our kernels 2|PyTorch 2
+subnormal numbers, fp64|dadd|8000000000000001 8000000000000001 0|8000000000000002|8000000000000000|our kernels 8000000000000002|PyTorch 8000000000000002
+subnormal numbers, fp64|dadd|fffffffffffff 8000000000000001 0|ffffffffffffe|0|our kernels ffffffffffffe|PyTorch ffffffffffffe
+subnormal numbers, fp64|ddiv|10000000000000 4000000000000000 0|8000000000000|0|our kernels 8000000000000|PyTorch 8000000000000
+subnormal numbers, fp64|ddiv|5 3ff0000000000000 0|5|0|our kernels 5|PyTorch 5
+subnormal numbers, fp64|ddiv|28000000000000 4020000000000000 0|6000000000000|0|our kernels 6000000000000|PyTorch 6000000000000
+subnormal numbers, fp64|dmul|9f822001e7d602c6 1fbe8fce94b2f5a2 0|80000114f75d4225|8000000000000000|our kernels 80000114f75d4225|PyTorch 80000114f75d4225
+subnormal numbers, fp64|dmul|9fb30ed7a5406d4f 1fbedd20313cda3b 0|80000930cdec3224|8000000000000000|our kernels 80000930cdec3224|PyTorch 80000930cdec3224
+subnormal numbers, fp64|dmul|1fa33273454d9d6e 1fdc2095b4fe030f 0|10dfb11f661d|0|our kernels 10dfb11f661d|PyTorch 10dfb11f661d
+subnormal numbers, fp64|dmul|1fb534469c615c88 1ffc4a3627d73578 0|95f75475e256|0|our kernels 95f75475e256|PyTorch 95f75475e256
+subnormal numbers, fp64|dmul|9f939795ef2a4b20 9fe27ed417fa4605 0|b52eb0fd500|0|our kernels b52eb0fd500|PyTorch b52eb0fd500
+subnormal numbers, fp64|dmul|2007e6e52c2b3e2a 9fa477b52b8014b9 0|80007a4dc992abc4|8000000000000000|our kernels 80007a4dc992abc4|PyTorch 80007a4dc992abc4
+subnormal numbers, fp64|dmul|a00ef5cbc9a9bf4e 1f9f7cb49c7b7750 0|800079db127c279d|8000000000000000|our kernels 800079db127c279d|PyTorch 800079db127c279d
+subnormal numbers, fp64|dmul|1fcbdd5e9d41d5ba 9fecf15b0a989100 0|8000c99eea07484b|8000000000000000|our kernels 8000c99eea07484b|PyTorch 8000c99eea07484b
+subnormal numbers, fp64|dmul|9f9e050bd32f084b 1faa9a02184c9307 0|8000018f493db9ae|8000000000000000|our kernels 8000018f493db9ae|PyTorch 8000018f493db9ae
+subnormal numbers, fp64|dmul|1fc0f9c5615567a3 9fe36f438cc19b9d 0|8000527a9b60a871|8000000000000000|our kernels 8000527a9b60a871|PyTorch 8000527a9b60a871
+subnormal numbers, fp64|dmul|1fcd546752c4c4b6 9fd584cedd726742 0|80004ee4764b5dda|8000000000000000|our kernels 80004ee4764b5dda|PyTorch 80004ee4764b5dda
+subnormal numbers, fp64|dmul|a00a9476b31d810f 9fdb7012754806c5 0|5b296c6e04da5|0|our kernels 5b296c6e04da5|PyTorch 5b296c6e04da5
+subnormal numbers, fp64|dmul|9fc1e4e006bce785 9fc85067f7264814 0|1b313cb0074a|0|our kernels 1b313cb0074a|PyTorch 1b313cb0074a
+subnormal numbers, fp64|dmul|1f96cd69782cc7d6 1fc65b8edbb5e9c0 0|3fb9d9ca7fe|0|our kernels 3fb9d9ca7fe|PyTorch 3fb9d9ca7fe
+subnormal numbers, fp64|dmul|1fee29640e5bd397 9fa0e595712f0926 0|80001fda2e2d3a19|8000000000000000|our kernels 80001fda2e2d3a19|PyTorch 80001fda2e2d3a19
+subnormal numbers, fp64|dmul|1f9394c5319e30da 9fcf0326d42bca2e 0|800004be832f431e|8000000000000000|our kernels 800004be832f431e|PyTorch 800004be832f431e
+subnormal numbers, fp64|dmul|9fe78b4795086335 9fb495d0d3b1fb66 0|3c951b9e1724|0|our kernels 3c951b9e1724|PyTorch 3c951b9e1724
+subnormal numbers, fp64|dmul|1fe322cfd7e5c7f7 9fca1731531fd5b1 0|80007cd13b1e8bb7|8000000000000000|our kernels 80007cd13b1e8bb7|PyTorch 80007cd13b1e8bb7
+subnormal numbers, fp64|dmul|9fcf2750833ba140 1fd9bf4dfa87eeb8 0|80006443d5e65c64|8000000000000000|our kernels 80006443d5e65c64|PyTorch 80006443d5e65c64
+subnormal numbers, fp64|dmul|200d6f48bb0b1cae 9f84e8ed4dc93c94 0|800026779d17e51b|8000000000000000|our kernels 800026779d17e51b|PyTorch 800026779d17e51b
+subnormal numbers, fp64|dmul|9fb1651e875e2587 1fa02ff1ec1e156e 0|8000023327d29b7b|8000000000000000|our kernels 8000023327d29b7b|PyTorch 8000023327d29b7b
+subnormal numbers, fp64|dmul|9fce2f1e4eb58a1c 9fd1a6764985ef4e 0|429830688950|0|our kernels 429830688950|PyTorch 429830688950
+subnormal numbers, fp64|dmul|9ff7cd2691896fca 9fba25384404a87c 0|9b92f32396cb|0|our kernels 9b92f32396cb|PyTorch 9b92f32396cb
+subnormal numbers, fp64|dmul|1fee8baf3bf4d9e2 9fe8516eb003e599 0|8002e6cfd516b82b|8000000000000000|our kernels 8002e6cfd516b82b|PyTorch 8002e6cfd516b82b
+subnormal numbers, fp64|dmul|9ff7ef56e5475b47 1fb8025f5601097f 0|80008faa3b820e8e|8000000000000000|our kernels 80008faa3b820e8e|PyTorch 80008faa3b820e8e
+subnormal numbers, fp64|dmul|9fb4d47a033ee7eb 1fb1bc797323446b 0|800005c5c8167632|8000000000000000|our kernels 800005c5c8167632|PyTorch 800005c5c8167632
+subnormal numbers, fp64|dmul|1fd007f6253844b4 9f93deaa71d4c35a 0|800004fa236286fc|8000000000000000|our kernels 800004fa236286fc|PyTorch 800004fa236286fc
+subnormal numbers, fp64|dmul|9f92ae9966199789 9feea48b55cc145d 0|11e3bffa6481|0|our kernels 11e3bffa6481|PyTorch 11e3bffa6481
+subnormal numbers, fp64|dmul|200cb12aa88d6b9a 9fa3c0a6bbc8b6fc 0|80008daf6e9b9edb|8000000000000000|our kernels 80008daf6e9b9edb|PyTorch 80008daf6e9b9edb
+subnormal numbers, fp64|dmul|9ff56c168960d1f8 1fc0b65ec5c95873 0|8000b302176c8281|8000000000000000|our kernels 8000b302176c8281|PyTorch 8000b302176c8281
+subnormal numbers, fp64|dmul|1fd398fe5e110017 9f9fd51698387c8c 0|800009bf5b4f5565|8000000000000000|our kernels 800009bf5b4f5565|PyTorch 800009bf5b4f5565
+subnormal numbers, fp64|dmul|1fb784e6b9a8d783 9f9b6ce377604682 0|80000285054cbb58|8000000000000000|our kernels 80000285054cbb58|PyTorch 80000285054cbb58
+subnormal numbers, fp64|dmul|9fa05b1a518ffcfb 9f91e3c6817be731 0|924d1b3e88|0|our kernels 924d1b3e88|PyTorch 924d1b3e88
+subnormal numbers, fp64|dmul|1fe7d8ee27a47f45 1fe113a6b9c95794 0|1973c7247d0f4|0|our kernels 1973c7247d0f4|PyTorch 1973c7247d0f4
+subnormal numbers, fp64|dmul|1fe5b18a39771d14 1f9990ee353902ef 0|1154f4677065|0|our kernels 1154f4677065|PyTorch 1154f4677065
+subnormal numbers, fp64|dmul|9fb8e7f044c44086 1fa4d1796cefd3de 0|8000040cffe18271|8000000000000000|our kernels 8000040cffe18271|PyTorch 8000040cffe18271
+subnormal numbers, fp64|dmul|200392aca1b52545 9fdab12e1eb93531 0|800414e2f0f924c2|8000000000000000|our kernels 800414e2f0f924c2|PyTorch 800414e2f0f924c2
+subnormal numbers, fp64|dmul|1fa80f0d0cdb9452 1fe8ac6594b7ab88 0|2519ce1e355f|0|our kernels 2519ce1e355f|PyTorch 2519ce1e355f
+subnormal numbers, fp64|dmul|1f8100aba4c8a4db 1fee19aebd8c4f50 0|7ff23247855|0|our kernels 7ff23247855|PyTorch 7ff23247855
+a * b + c is not joined, fp64|dmuladd|40190b76ce460b62 bff447800f60a382 405a2d5a9b733aca|405831769e260514|405831769e260515|our kernels 405831769e260514|PyTorch -
+a * b - c is not joined, fp64|dmulsub|40190b76ce460b62 bff447800f60a382 c05a2d5a9b733aca|405831769e260514|405831769e260515|our kernels 405831769e260514|PyTorch -
+fma rounds once, fp64|dfma|40190b76ce460b62 bff447800f60a382 405a2d5a9b733aca|405831769e260515|405831769e260514|our kernels 405831769e260515|PyTorch -
+a * b + c is not joined, fp64|dmuladd|c0311ed3d05b9193 c04199bdc4b0a516 c082d542e57669fe|0|bd249645c8f6f978|our kernels 0|PyTorch -
+a * b - c is not joined, fp64|dmulsub|c0311ed3d05b9193 c04199bdc4b0a516 4082d542e57669fe|0|bd249645c8f6f978|our kernels 0|PyTorch -
+fma rounds once, fp64|dfma|c0311ed3d05b9193 c04199bdc4b0a516 c082d542e57669fe|bd249645c8f6f978|0|our kernels bd249645c8f6f978|PyTorch -
+a * b + c is not joined, fp64|dmuladd|bfdf2c009ca052d4 3fce13057fd6ac40 3f71e2b629992e74|bfbc2d9cac0192e7|bfbc2d9cac0192e6|our kernels bfbc2d9cac0192e7|PyTorch -
+a * b - c is not joined, fp64|dmulsub|bfdf2c009ca052d4 3fce13057fd6ac40 bf71e2b629992e74|bfbc2d9cac0192e7|bfbc2d9cac0192e6|our kernels bfbc2d9cac0192e7|PyTorch -
+fma rounds once, fp64|dfma|bfdf2c009ca052d4 3fce13057fd6ac40 3f71e2b629992e74|bfbc2d9cac0192e6|bfbc2d9cac0192e7|our kernels bfbc2d9cac0192e6|PyTorch -
+a * b + c is not joined, fp64|dmuladd|bfb577e38e70e8bf 3ffb0b9434ff42e5 3fc224eca472c001|0|bc43f3914a1386d8|our kernels 0|PyTorch -
+a * b - c is not joined, fp64|dmulsub|bfb577e38e70e8bf 3ffb0b9434ff42e5 bfc224eca472c001|0|bc43f3914a1386d8|our kernels 0|PyTorch -
+fma rounds once, fp64|dfma|bfb577e38e70e8bf 3ffb0b9434ff42e5 3fc224eca472c001|bc43f3914a1386d8|0|our kernels bc43f3914a1386d8|PyTorch -
+a * b + c is not joined, fp64|dmuladd|c04f6be8167052cd c04b1691d9c25ab4 3f8d010bed89ba45|40aa993c7987693c|40aa993c7987693d|our kernels 40aa993c7987693c|PyTorch -
+a * b - c is not joined, fp64|dmulsub|c04f6be8167052cd c04b1691d9c25ab4 bf8d010bed89ba45|40aa993c7987693c|40aa993c7987693d|our kernels 40aa993c7987693c|PyTorch -
+fma rounds once, fp64|dfma|c04f6be8167052cd c04b1691d9c25ab4 3f8d010bed89ba45|40aa993c7987693d|40aa993c7987693c|our kernels 40aa993c7987693d|PyTorch -
+a * b + c is not joined, fp64|dmuladd|bfcf578312454bc3 402f012719c74d2c 400e5de801b30407|0|3c9d0c0452e14df0|our kernels 0|PyTorch -
+a * b - c is not joined, fp64|dmulsub|bfcf578312454bc3 402f012719c74d2c c00e5de801b30407|0|3c9d0c0452e14df0|our kernels 0|PyTorch -
+fma rounds once, fp64|dfma|bfcf578312454bc3 402f012719c74d2c 400e5de801b30407|3c9d0c0452e14df0|0|our kernels 3c9d0c0452e14df0|PyTorch -
+a * b + c is not joined, fp64|dmuladd|3ff3c6b0ad4baa03 4006c497a6016c42 bfc1e2d811d2a378|400b0602d1c84d2a|400b0602d1c84d29|our kernels 400b0602d1c84d2a|PyTorch -
+a * b - c is not joined, fp64|dmulsub|3ff3c6b0ad4baa03 4006c497a6016c42 3fc1e2d811d2a378|400b0602d1c84d2a|400b0602d1c84d29|our kernels 400b0602d1c84d2a|PyTorch -
+fma rounds once, fp64|dfma|3ff3c6b0ad4baa03 4006c497a6016c42 bfc1e2d811d2a378|400b0602d1c84d29|400b0602d1c84d2a|our kernels 400b0602d1c84d29|PyTorch -
+a * b + c is not joined, fp64|dmuladd|4040e711106c9333 bfa6aeba4cd8cff6 3ff7f64d1f7ce23b|0|3c8ba7a8ace27ff0|our kernels 0|PyTorch -
+a * b - c is not joined, fp64|dmulsub|4040e711106c9333 bfa6aeba4cd8cff6 bff7f64d1f7ce23b|0|3c8ba7a8ace27ff0|our kernels 0|PyTorch -
+fma rounds once, fp64|dfma|4040e711106c9333 bfa6aeba4cd8cff6 3ff7f64d1f7ce23b|3c8ba7a8ace27ff0|0|our kernels 3c8ba7a8ace27ff0|PyTorch -
+a * b + c is not joined, fp64|dmuladd|4040fd318bdb728a c013a1843f379898 bff792862f28d9ca|c065075010faf733|c065075010faf732|our kernels c065075010faf733|PyTorch -
+a * b - c is not joined, fp64|dmulsub|4040fd318bdb728a c013a1843f379898 3ff792862f28d9ca|c065075010faf733|c065075010faf732|our kernels c065075010faf733|PyTorch -
+fma rounds once, fp64|dfma|4040fd318bdb728a c013a1843f379898 bff792862f28d9ca|c065075010faf732|c065075010faf733|our kernels c065075010faf732|PyTorch -
+a * b + c is not joined, fp64|dmuladd|c01844fa6d23bbf4 bfbe203f60ecd52b bfe6d91fd20e3879|0|3c6dbabeaa94afe0|our kernels 0|PyTorch -
+a * b - c is not joined, fp64|dmulsub|c01844fa6d23bbf4 bfbe203f60ecd52b 3fe6d91fd20e3879|0|3c6dbabeaa94afe0|our kernels 0|PyTorch -
+fma rounds once, fp64|dfma|c01844fa6d23bbf4 bfbe203f60ecd52b bfe6d91fd20e3879|3c6dbabeaa94afe0|0|our kernels 3c6dbabeaa94afe0|PyTorch -
+a * b + c is not joined, fp64|dmuladd|402bc180ff36f89a bfe4c65f01c0f350 c045eb5722f7c865|c04a6c9738623fb6|c04a6c9738623fb7|our kernels c04a6c9738623fb6|PyTorch -
+a * b - c is not joined, fp64|dmulsub|402bc180ff36f89a bfe4c65f01c0f350 4045eb5722f7c865|c04a6c9738623fb6|c04a6c9738623fb7|our kernels c04a6c9738623fb6|PyTorch -
+fma rounds once, fp64|dfma|402bc180ff36f89a bfe4c65f01c0f350 c045eb5722f7c865|c04a6c9738623fb7|c04a6c9738623fb6|our kernels c04a6c9738623fb7|PyTorch -
+a * b + c is not joined, fp64|dmuladd|bfc67e2bbb1a8757 bfe1f68cea589105 bfb940a870994e35|0|bc4cae1a2f58a268|our kernels 0|PyTorch -
+a * b - c is not joined, fp64|dmulsub|bfc67e2bbb1a8757 bfe1f68cea589105 3fb940a870994e35|0|bc4cae1a2f58a268|our kernels 0|PyTorch -
+fma rounds once, fp64|dfma|bfc67e2bbb1a8757 bfe1f68cea589105 bfb940a870994e35|bc4cae1a2f58a268|0|our kernels bc4cae1a2f58a268|PyTorch -
+a * b + c is not joined, fp64|dmuladd|bfcf2fdc46b9a4cf 3fd912ab435b353f 3fc138eebc980a4d|3fa4048f19422090|3fa4048f19422091|our kernels 3fa4048f19422090|PyTorch -
+a * b - c is not joined, fp64|dmulsub|bfcf2fdc46b9a4cf 3fd912ab435b353f bfc138eebc980a4d|3fa4048f19422090|3fa4048f19422091|our kernels 3fa4048f19422090|PyTorch -
+fma rounds once, fp64|dfma|bfcf2fdc46b9a4cf 3fd912ab435b353f 3fc138eebc980a4d|3fa4048f19422091|3fa4048f19422090|our kernels 3fa4048f19422091|PyTorch -
+a * b + c is not joined, fp64|dmuladd|c03df76528c7c949 c026a24c1b94d872 c0753211418c2ee7|0|bd17c24867fd8afc|our kernels 0|PyTorch -
+a * b - c is not joined, fp64|dmulsub|c03df76528c7c949 c026a24c1b94d872 40753211418c2ee7|0|bd17c24867fd8afc|our kernels 0|PyTorch -
+fma rounds once, fp64|dfma|c03df76528c7c949 c026a24c1b94d872 c0753211418c2ee7|bd17c24867fd8afc|0|our kernels bd17c24867fd8afc|PyTorch -
+a * b + c is not joined, fp64|dmuladd|3feb541549d7b733 c02e19c300a78fd2 3ff9e75bea1bffc2|c02677e8b1893fec|c02677e8b1893feb|our kernels c02677e8b1893fec|PyTorch -
+a * b - c is not joined, fp64|dmulsub|3feb541549d7b733 c02e19c300a78fd2 bff9e75bea1bffc2|c02677e8b1893fec|c02677e8b1893feb|our kernels c02677e8b1893fec|PyTorch -
+fma rounds once, fp64|dfma|3feb541549d7b733 c02e19c300a78fd2 3ff9e75bea1bffc2|c02677e8b1893feb|c02677e8b1893fec|our kernels c02677e8b1893feb|PyTorch -
+a * b + c is not joined, fp64|dmuladd|c03eb30f1365acdc 3fba9eb452ed3584 400989bd58f597b5|0|3ca1680ce63aa520|our kernels 0|PyTorch -
+a * b - c is not joined, fp64|dmulsub|c03eb30f1365acdc 3fba9eb452ed3584 c00989bd58f597b5|0|3ca1680ce63aa520|our kernels 0|PyTorch -
+fma rounds once, fp64|dfma|c03eb30f1365acdc 3fba9eb452ed3584 400989bd58f597b5|3ca1680ce63aa520|0|our kernels 3ca1680ce63aa520|PyTorch -
+a * b + c is not joined, fp64|dmuladd|bfd1af08be703926 bfced1d69c209559 bf8070cf8eff4374|3fadf3e8152dbfb5|3fadf3e8152dbfb4|our kernels 3fadf3e8152dbfb5|PyTorch -
+a * b - c is not joined, fp64|dmulsub|bfd1af08be703926 bfced1d69c209559 3f8070cf8eff4374|3fadf3e8152dbfb5|3fadf3e8152dbfb4|our kernels 3fadf3e8152dbfb5|PyTorch -
+fma rounds once, fp64|dfma|bfd1af08be703926 bfced1d69c209559 bf8070cf8eff4374|3fadf3e8152dbfb4|3fadf3e8152dbfb5|our kernels 3fadf3e8152dbfb4|PyTorch -
+a * b + c is not joined, fp64|dmuladd|bfaa345231c4b4b1 3fc642a5b90890ce 3f823a8c210b3165|0|bbf22f14074f66e0|our kernels 0|PyTorch -
+a * b - c is not joined, fp64|dmulsub|bfaa345231c4b4b1 3fc642a5b90890ce bf823a8c210b3165|0|bbf22f14074f66e0|our kernels 0|PyTorch -
+fma rounds once, fp64|dfma|bfaa345231c4b4b1 3fc642a5b90890ce 3f823a8c210b3165|bbf22f14074f66e0|0|our kernels bbf22f14074f66e0|PyTorch -
+a * b + c is not joined, fp64|dmuladd|bff1d3aceb5475ae 400db684a1d02289 4016bf3d3e1f1c57|3ff8c6eaf84795d8|3ff8c6eaf84795da|our kernels 3ff8c6eaf84795d8|PyTorch -
+a * b - c is not joined, fp64|dmulsub|bff1d3aceb5475ae 400db684a1d02289 c016bf3d3e1f1c57|3ff8c6eaf84795d8|3ff8c6eaf84795da|our kernels 3ff8c6eaf84795d8|PyTorch -
+fma rounds once, fp64|dfma|bff1d3aceb5475ae 400db684a1d02289 4016bf3d3e1f1c57|3ff8c6eaf84795da|3ff8c6eaf84795d8|our kernels 3ff8c6eaf84795da|PyTorch -
+a * b + c is not joined, fp64|dmuladd|3fcaa05022961c88 3ffa0214cd23f6d7 bfd5a3fc6fff2447|0|bc7842efcbd6b390|our kernels 0|PyTorch -
+a * b - c is not joined, fp64|dmulsub|3fcaa05022961c88 3ffa0214cd23f6d7 3fd5a3fc6fff2447|0|bc7842efcbd6b390|our kernels 0|PyTorch -
+fma rounds once, fp64|dfma|3fcaa05022961c88 3ffa0214cd23f6d7 bfd5a3fc6fff2447|bc7842efcbd6b390|0|our kernels bc7842efcbd6b390|PyTorch -
+a * b + c is not joined, fp64|dmuladd|3fef30633d995dd5 401f6afcb184b978 3fe3efda6bb863e9|40208e9101f918e7|40208e9101f918e6|our kernels 40208e9101f918e7|PyTorch -
+a * b - c is not joined, fp64|dmulsub|3fef30633d995dd5 401f6afcb184b978 bfe3efda6bb863e9|40208e9101f918e7|40208e9101f918e6|our kernels 40208e9101f918e7|PyTorch -
+fma rounds once, fp64|dfma|3fef30633d995dd5 401f6afcb184b978 3fe3efda6bb863e9|40208e9101f918e6|40208e9101f918e7|our kernels 40208e9101f918e6|PyTorch -
+a * b + c is not joined, fp64|dmuladd|bfebb642ce4806b6 404502143237bed2 40423168b8f2f8ba|0|bcb6ce7a92a954c0|our kernels 0|PyTorch -
+a * b - c is not joined, fp64|dmulsub|bfebb642ce4806b6 404502143237bed2 c0423168b8f2f8ba|0|bcb6ce7a92a954c0|our kernels 0|PyTorch -
+fma rounds once, fp64|dfma|bfebb642ce4806b6 404502143237bed2 40423168b8f2f8ba|bcb6ce7a92a954c0|0|our kernels bcb6ce7a92a954c0|PyTorch -
+a * b + c is not joined, fp64|dmuladd|c0392bcab6aedcb6 bfa67c1e26cd3bfb 4008ae2935b739b8|4010c303cc87831e|4010c303cc87831f|our kernels 4010c303cc87831e|PyTorch -
+a * b - c is not joined, fp64|dmulsub|c0392bcab6aedcb6 bfa67c1e26cd3bfb c008ae2935b739b8|4010c303cc87831e|4010c303cc87831f|our kernels 4010c303cc87831e|PyTorch -
+fma rounds once, fp64|dfma|c0392bcab6aedcb6 bfa67c1e26cd3bfb 4008ae2935b739b8|4010c303cc87831f|4010c303cc87831e|our kernels 4010c303cc87831f|PyTorch -
+a * b + c is not joined, fp64|dmuladd|40084cbd83c57c50 3fdeeb96b19cac58 bff77ad7a9e0a1be|0|bc94584de7af0900|our kernels 0|PyTorch -
+a * b - c is not joined, fp64|dmulsub|40084cbd83c57c50 3fdeeb96b19cac58 3ff77ad7a9e0a1be|0|bc94584de7af0900|our kernels 0|PyTorch -
+fma rounds once, fp64|dfma|40084cbd83c57c50 3fdeeb96b19cac58 bff77ad7a9e0a1be|bc94584de7af0900|0|our kernels bc94584de7af0900|PyTorch -
+a * b + c is not joined, fp64|dmuladd|c006385feccc6d04 4049c33e38325333 3f7aedbb500261a2|c061e367d2538764|c061e367d2538765|our kernels c061e367d2538764|PyTorch -
+a * b - c is not joined, fp64|dmulsub|c006385feccc6d04 4049c33e38325333 bf7aedbb500261a2|c061e367d2538764|c061e367d2538765|our kernels c061e367d2538764|PyTorch -
+fma rounds once, fp64|dfma|c006385feccc6d04 4049c33e38325333 3f7aedbb500261a2|c061e367d2538765|c061e367d2538764|our kernels c061e367d2538765|PyTorch -
+a * b + c is not joined, fp64|dmuladd|bfb350308ce97e4f 3fbe4ad578a82ae3 3f824857caf62142|0|3c089d4e93204f98|our kernels 0|PyTorch -
+a * b - c is not joined, fp64|dmulsub|bfb350308ce97e4f 3fbe4ad578a82ae3 bf824857caf62142|0|3c089d4e93204f98|our kernels 0|PyTorch -
+fma rounds once, fp64|dfma|bfb350308ce97e4f 3fbe4ad578a82ae3 3f824857caf62142|3c089d4e93204f98|0|our kernels 3c089d4e93204f98|PyTorch -
+a * b + c is not joined, fp64|dmuladd|c00e471b7e81acd3 bfb30d6d42001970 c0073f877128fc16|c004fea9de4ae2b6|c004fea9de4ae2b7|our kernels c004fea9de4ae2b6|PyTorch -
+a * b - c is not joined, fp64|dmulsub|c00e471b7e81acd3 bfb30d6d42001970 40073f877128fc16|c004fea9de4ae2b6|c004fea9de4ae2b7|our kernels c004fea9de4ae2b6|PyTorch -
+fma rounds once, fp64|dfma|c00e471b7e81acd3 bfb30d6d42001970 c0073f877128fc16|c004fea9de4ae2b7|c004fea9de4ae2b6|our kernels c004fea9de4ae2b7|PyTorch -
+a * b + c is not joined, fp64|dmuladd|4012faab7d1a16c0 3fdbc0878cc42038 c00075b11b7d183a|0|3c9143442e33e800|our kernels 0|PyTorch -
+a * b - c is not joined, fp64|dmulsub|4012faab7d1a16c0 3fdbc0878cc42038 400075b11b7d183a|0|3c9143442e33e800|our kernels 0|PyTorch -
+fma rounds once, fp64|dfma|4012faab7d1a16c0 3fdbc0878cc42038 c00075b11b7d183a|3c9143442e33e800|0|our kernels 3c9143442e33e800|PyTorch -
+a * b + c is not joined, fp64|dmuladd|c03e7ab872f92269 c0344ea458e63276 bfa6d2208e94ea44|4083573faa8fc508|4083573faa8fc509|our kernels 4083573faa8fc508|PyTorch -
+a * b - c is not joined, fp64|dmulsub|c03e7ab872f92269 c0344ea458e63276 3fa6d2208e94ea44|4083573faa8fc508|4083573faa8fc509|our kernels 4083573faa8fc508|PyTorch -
+fma rounds once, fp64|dfma|c03e7ab872f92269 c0344ea458e63276 bfa6d2208e94ea44|4083573faa8fc509|4083573faa8fc508|our kernels 4083573faa8fc509|PyTorch -
+a * b + c is not joined, fp64|dmuladd|bfcee17a022403c8 c0408bb06319be49 c01fef15459986b3|0|3cb4b770366e1020|our kernels 0|PyTorch -
+a * b - c is not joined, fp64|dmulsub|bfcee17a022403c8 c0408bb06319be49 401fef15459986b3|0|3cb4b770366e1020|our kernels 0|PyTorch -
+fma rounds once, fp64|dfma|bfcee17a022403c8 c0408bb06319be49 c01fef15459986b3|3cb4b770366e1020|0|our kernels 3cb4b770366e1020|PyTorch -
+a * b + c is not joined, fp64|dmuladd|c02811410903e667 3fd28fcd902a715b 40133bd2b11e17a1|3ff517d999d5a924|3ff517d999d5a925|our kernels 3ff517d999d5a924|PyTorch -
+a * b - c is not joined, fp64|dmulsub|c02811410903e667 3fd28fcd902a715b c0133bd2b11e17a1|3ff517d999d5a924|3ff517d999d5a925|our kernels 3ff517d999d5a924|PyTorch -
+fma rounds once, fp64|dfma|c02811410903e667 3fd28fcd902a715b 40133bd2b11e17a1|3ff517d999d5a925|3ff517d999d5a924|our kernels 3ff517d999d5a925|PyTorch -
+a * b + c is not joined, fp64|dmuladd|c03124aaa3f34210 3fab7a4c117f2e87 3fed70e90ab66349|0|3c646bcfee949900|our kernels 0|PyTorch -
+a * b - c is not joined, fp64|dmulsub|c03124aaa3f34210 3fab7a4c117f2e87 bfed70e90ab66349|0|3c646bcfee949900|our kernels 0|PyTorch -
+fma rounds once, fp64|dfma|c03124aaa3f34210 3fab7a4c117f2e87 3fed70e90ab66349|3c646bcfee949900|0|our kernels 3c646bcfee949900|PyTorch -
+a * b + c is not joined, fp64|dmuladd|bfbff1b3aa873014 4035b48ef7dd5767 3fcd065162a8ab78|c003da771c594148|c003da771c594149|our kernels c003da771c594148|PyTorch -
+a * b - c is not joined, fp64|dmulsub|bfbff1b3aa873014 4035b48ef7dd5767 bfcd065162a8ab78|c003da771c594148|c003da771c594149|our kernels c003da771c594148|PyTorch -
+fma rounds once, fp64|dfma|bfbff1b3aa873014 4035b48ef7dd5767 3fcd065162a8ab78|c003da771c594149|c003da771c594148|our kernels c003da771c594149|PyTorch -
+a * b + c is not joined, fp64|dmuladd|3ffdbdb6472fa2a9 bfe17ec562922dc8 3ff0429b47109a8e|0|3c863e62333cdbe0|our kernels 0|PyTorch -
+a * b - c is not joined, fp64|dmulsub|3ffdbdb6472fa2a9 bfe17ec562922dc8 bff0429b47109a8e|0|3c863e62333cdbe0|our kernels 0|PyTorch -
+fma rounds once, fp64|dfma|3ffdbdb6472fa2a9 bfe17ec562922dc8 3ff0429b47109a8e|3c863e62333cdbe0|0|our kernels 3c863e62333cdbe0|PyTorch -
+a * b + c is not joined, fp64|dmuladd|bfc086ca2cd9c11e c006c8905a7eb447 3fad056661fd84a3|3fdb292cc3b0609d|3fdb292cc3b0609e|our kernels 3fdb292cc3b0609d|PyTorch -
+a * b - c is not joined, fp64|dmulsub|bfc086ca2cd9c11e c006c8905a7eb447 bfad056661fd84a3|3fdb292cc3b0609d|3fdb292cc3b0609e|our kernels 3fdb292cc3b0609d|PyTorch -
+fma rounds once, fp64|dfma|bfc086ca2cd9c11e c006c8905a7eb447 3fad056661fd84a3|3fdb292cc3b0609e|3fdb292cc3b0609d|our kernels 3fdb292cc3b0609e|PyTorch -
+a * b + c is not joined, fp64|dmuladd|403bf1bcb930b8b1 c008bdd8e97ed002 40559b16b92b17f1|0|bc9d2e8447a0b100|our kernels 0|PyTorch -
+a * b - c is not joined, fp64|dmulsub|403bf1bcb930b8b1 c008bdd8e97ed002 c0559b16b92b17f1|0|bc9d2e8447a0b100|our kernels 0|PyTorch -
+fma rounds once, fp64|dfma|403bf1bcb930b8b1 c008bdd8e97ed002 40559b16b92b17f1|bc9d2e8447a0b100|0|our kernels bc9d2e8447a0b100|PyTorch -
+a * b + c is not joined, fp64|dmuladd|c02d1ca99d69923f c03043da341270a2 c060450f0a414dbd|405aa61f3d624786|405aa61f3d624785|our kernels 405aa61f3d624786|PyTorch -
+a * b - c is not joined, fp64|dmulsub|c02d1ca99d69923f c03043da341270a2 4060450f0a414dbd|405aa61f3d624786|405aa61f3d624785|our kernels 405aa61f3d624786|PyTorch -
+fma rounds once, fp64|dfma|c02d1ca99d69923f c03043da341270a2 c060450f0a414dbd|405aa61f3d624785|405aa61f3d624786|our kernels 405aa61f3d624785|PyTorch -
+a * b + c is not joined, fp64|dmuladd|4028d5b8ad2ad38b 3fbeb450794e7062 bff7d44dc598ea9c|0|3c94e9dc5c97966c|our kernels 0|PyTorch -
+a * b - c is not joined, fp64|dmulsub|4028d5b8ad2ad38b 3fbeb450794e7062 3ff7d44dc598ea9c|0|3c94e9dc5c97966c|our kernels 0|PyTorch -
+fma rounds once, fp64|dfma|4028d5b8ad2ad38b 3fbeb450794e7062 bff7d44dc598ea9c|3c94e9dc5c97966c|0|our kernels 3c94e9dc5c97966c|PyTorch -
+a * b + c is not joined, fp64|dmuladd|40421d9e13905742 3fe1cb192a40c80e bf9cf68d351bbaaf|40341e2e95326399|40341e2e9532639a|our kernels 40341e2e95326399|PyTorch -
+a * b - c is not joined, fp64|dmulsub|40421d9e13905742 3fe1cb192a40c80e 3f9cf68d351bbaaf|40341e2e95326399|40341e2e9532639a|our kernels 40341e2e95326399|PyTorch -
+fma rounds once, fp64|dfma|40421d9e13905742 3fe1cb192a40c80e bf9cf68d351bbaaf|40341e2e9532639a|40341e2e95326399|our kernels 40341e2e9532639a|PyTorch -
+a * b + c is not joined, fp64|dmuladd|401cbbd6a9d28efa 4012273070640c09 c0404cd92bd2ace6|0|3cec085e21857d94|our kernels 0|PyTorch -
+a * b - c is not joined, fp64|dmulsub|401cbbd6a9d28efa 4012273070640c09 40404cd92bd2ace6|0|3cec085e21857d94|our kernels 0|PyTorch -
+fma rounds once, fp64|dfma|401cbbd6a9d28efa 4012273070640c09 c0404cd92bd2ace6|3cec085e21857d94|0|our kernels 3cec085e21857d94|PyTorch -
+ties of sums, fp64|dadd|3ff0000000000000 3ca0000000000000 0|3ff0000000000000|3ff0000000000001|our kernels 3ff0000000000000|PyTorch 3ff0000000000000
+ties of sums, fp64|dadd|3ff0000000000000 3c9ffffffffffffe 0|3ff0000000000000|3ff0000000000001|our kernels 3ff0000000000000|PyTorch 3ff0000000000000
+ties of sums, fp64|dadd|3ff0000000000000 3ca0000000000002 0|3ff0000000000001|3ff0000000000000|our kernels 3ff0000000000001|PyTorch 3ff0000000000001
+ties of sums, fp64|dadd|3ff0000000000001 3ca0000000000000 0|3ff0000000000002|3ff0000000000001|our kernels 3ff0000000000002|PyTorch 3ff0000000000002
+ties of sums, fp64|dadd|3ff0000000000001 3c9ffffffffffffe 0|3ff0000000000001|3ff0000000000002|our kernels 3ff0000000000001|PyTorch 3ff0000000000001
+ties of sums, fp64|dadd|3ff0000000000001 3ca0000000000002 0|3ff0000000000002|3ff0000000000001|our kernels 3ff0000000000002|PyTorch 3ff0000000000002
+ties of sums, fp64|dadd|3ff0000000000002 3ca0000000000000 0|3ff0000000000002|3ff0000000000003|our kernels 3ff0000000000002|PyTorch 3ff0000000000002
+ties of sums, fp64|dadd|3ff0000000000002 3c9ffffffffffffe 0|3ff0000000000002|3ff0000000000003|our kernels 3ff0000000000002|PyTorch 3ff0000000000002
+ties of sums, fp64|dadd|3ff0000000000002 3ca0000000000002 0|3ff0000000000003|3ff0000000000002|our kernels 3ff0000000000003|PyTorch 3ff0000000000003
+ties of sums, fp64|dadd|3ff0000000000003 3ca0000000000000 0|3ff0000000000004|3ff0000000000003|our kernels 3ff0000000000004|PyTorch 3ff0000000000004
+ties of sums, fp64|dadd|3ff0000000000003 3c9ffffffffffffe 0|3ff0000000000003|3ff0000000000004|our kernels 3ff0000000000003|PyTorch 3ff0000000000003
+ties of sums, fp64|dadd|3ff0000000000003 3ca0000000000002 0|3ff0000000000004|3ff0000000000003|our kernels 3ff0000000000004|PyTorch 3ff0000000000004
+ties of sums, fp64|dadd|3fffffffffffffff 3ca0000000000000 0|4000000000000000|3fffffffffffffff|our kernels 4000000000000000|PyTorch 4000000000000000
+ties of sums, fp64|dadd|3fffffffffffffff 3c9ffffffffffffe 0|3fffffffffffffff|4000000000000000|our kernels 3fffffffffffffff|PyTorch 3fffffffffffffff
+ties of sums, fp64|dadd|3fffffffffffffff 3ca0000000000002 0|4000000000000000|3fffffffffffffff|our kernels 4000000000000000|PyTorch 4000000000000000
+ties of sums, fp64|dadd|3ffffffffffffffe 3ca0000000000000 0|3ffffffffffffffe|3fffffffffffffff|our kernels 3ffffffffffffffe|PyTorch 3ffffffffffffffe
+ties of sums, fp64|dadd|3ffffffffffffffe 3c9ffffffffffffe 0|3ffffffffffffffe|3fffffffffffffff|our kernels 3ffffffffffffffe|PyTorch 3ffffffffffffffe
+ties of sums, fp64|dadd|3ffffffffffffffe 3ca0000000000002 0|3fffffffffffffff|3ffffffffffffffe|our kernels 3fffffffffffffff|PyTorch 3fffffffffffffff
+ties of sums, fp64|dadd|3ffdad41119a7200 3ca0000000000000 0|3ffdad41119a7200|3ffdad41119a7201|our kernels 3ffdad41119a7200|PyTorch 3ffdad41119a7200
+ties of sums, fp64|dadd|3ffdad41119a7200 3c9ffffffffffffe 0|3ffdad41119a7200|3ffdad41119a7201|our kernels 3ffdad41119a7200|PyTorch 3ffdad41119a7200
+ties of sums, fp64|dadd|3ffdad41119a7200 3ca0000000000002 0|3ffdad41119a7201|3ffdad41119a7200|our kernels 3ffdad41119a7201|PyTorch 3ffdad41119a7201
+ties of sums, fp64|dadd|3ff4507f887d4b58 3ca0000000000000 0|3ff4507f887d4b58|3ff4507f887d4b59|our kernels 3ff4507f887d4b58|PyTorch 3ff4507f887d4b58
+ties of sums, fp64|dadd|3ff4507f887d4b58 3c9ffffffffffffe 0|3ff4507f887d4b58|3ff4507f887d4b59|our kernels 3ff4507f887d4b58|PyTorch 3ff4507f887d4b58
+ties of sums, fp64|dadd|3ff4507f887d4b58 3ca0000000000002 0|3ff4507f887d4b59|3ff4507f887d4b58|our kernels 3ff4507f887d4b59|PyTorch 3ff4507f887d4b59
+ties of sums, fp64|dadd|3ff7687d5764ebaf 3ca0000000000000 0|3ff7687d5764ebb0|3ff7687d5764ebaf|our kernels 3ff7687d5764ebb0|PyTorch 3ff7687d5764ebb0
+ties of sums, fp64|dadd|3ff7687d5764ebaf 3c9ffffffffffffe 0|3ff7687d5764ebaf|3ff7687d5764ebb0|our kernels 3ff7687d5764ebaf|PyTorch 3ff7687d5764ebaf
+ties of sums, fp64|dadd|3ff7687d5764ebaf 3ca0000000000002 0|3ff7687d5764ebb0|3ff7687d5764ebaf|our kernels 3ff7687d5764ebb0|PyTorch 3ff7687d5764ebb0
+ties of sums, fp64|dadd|3ff0b21980405cda 3ca0000000000000 0|3ff0b21980405cda|3ff0b21980405cdb|our kernels 3ff0b21980405cda|PyTorch 3ff0b21980405cda
+ties of sums, fp64|dadd|3ff0b21980405cda 3c9ffffffffffffe 0|3ff0b21980405cda|3ff0b21980405cdb|our kernels 3ff0b21980405cda|PyTorch 3ff0b21980405cda
+ties of sums, fp64|dadd|3ff0b21980405cda 3ca0000000000002 0|3ff0b21980405cdb|3ff0b21980405cda|our kernels 3ff0b21980405cdb|PyTorch 3ff0b21980405cdb
+ties of sums, fp64|dadd|3ffbc7300d2e8e13 3ca0000000000000 0|3ffbc7300d2e8e14|3ffbc7300d2e8e13|our kernels 3ffbc7300d2e8e14|PyTorch 3ffbc7300d2e8e14
+ties of sums, fp64|dadd|3ffbc7300d2e8e13 3c9ffffffffffffe 0|3ffbc7300d2e8e13|3ffbc7300d2e8e14|our kernels 3ffbc7300d2e8e13|PyTorch 3ffbc7300d2e8e13
+ties of sums, fp64|dadd|3ffbc7300d2e8e13 3ca0000000000002 0|3ffbc7300d2e8e14|3ffbc7300d2e8e13|our kernels 3ffbc7300d2e8e14|PyTorch 3ffbc7300d2e8e14
+ties of sums, fp64|dadd|3ff2b0e275e7b26c 3ca0000000000000 0|3ff2b0e275e7b26c|3ff2b0e275e7b26d|our kernels 3ff2b0e275e7b26c|PyTorch 3ff2b0e275e7b26c
+ties of sums, fp64|dadd|3ff2b0e275e7b26c 3c9ffffffffffffe 0|3ff2b0e275e7b26c|3ff2b0e275e7b26d|our kernels 3ff2b0e275e7b26c|PyTorch 3ff2b0e275e7b26c
+ties of sums, fp64|dadd|3ff2b0e275e7b26c 3ca0000000000002 0|3ff2b0e275e7b26d|3ff2b0e275e7b26c|our kernels 3ff2b0e275e7b26d|PyTorch 3ff2b0e275e7b26d
+ties of sums, fp64|dadd|bff0000000000000 bca0000000000000 0|bff0000000000000|bff0000000000001|our kernels bff0000000000000|PyTorch bff0000000000000
+ties of sums, fp64|dadd|bff0000000000000 bc9ffffffffffffe 0|bff0000000000000|bff0000000000001|our kernels bff0000000000000|PyTorch bff0000000000000
+ties of sums, fp64|dadd|bff0000000000000 bca0000000000002 0|bff0000000000001|bff0000000000000|our kernels bff0000000000001|PyTorch bff0000000000001
+ties of sums, fp64|dadd|bff0000000000001 bca0000000000000 0|bff0000000000002|bff0000000000001|our kernels bff0000000000002|PyTorch bff0000000000002
+ties of sums, fp64|dadd|bff0000000000001 bc9ffffffffffffe 0|bff0000000000001|bff0000000000002|our kernels bff0000000000001|PyTorch bff0000000000001
+ties of sums, fp64|dadd|bff0000000000001 bca0000000000002 0|bff0000000000002|bff0000000000001|our kernels bff0000000000002|PyTorch bff0000000000002
+ties of sums, fp64|dadd|bff0000000000002 bca0000000000000 0|bff0000000000002|bff0000000000003|our kernels bff0000000000002|PyTorch bff0000000000002
+ties of sums, fp64|dadd|bff0000000000002 bc9ffffffffffffe 0|bff0000000000002|bff0000000000003|our kernels bff0000000000002|PyTorch bff0000000000002
+ties of sums, fp64|dadd|bff0000000000002 bca0000000000002 0|bff0000000000003|bff0000000000002|our kernels bff0000000000003|PyTorch bff0000000000003
+ties of sums, fp64|dadd|bff0000000000003 bca0000000000000 0|bff0000000000004|bff0000000000003|our kernels bff0000000000004|PyTorch bff0000000000004
+ties of sums, fp64|dadd|bff0000000000003 bc9ffffffffffffe 0|bff0000000000003|bff0000000000004|our kernels bff0000000000003|PyTorch bff0000000000003
+ties of sums, fp64|dadd|bff0000000000003 bca0000000000002 0|bff0000000000004|bff0000000000003|our kernels bff0000000000004|PyTorch bff0000000000004
+ties of sums, fp64|dadd|bfffffffffffffff bca0000000000000 0|c000000000000000|bfffffffffffffff|our kernels c000000000000000|PyTorch c000000000000000
+ties of sums, fp64|dadd|bfffffffffffffff bc9ffffffffffffe 0|bfffffffffffffff|c000000000000000|our kernels bfffffffffffffff|PyTorch bfffffffffffffff
+ties of sums, fp64|dadd|bfffffffffffffff bca0000000000002 0|c000000000000000|bfffffffffffffff|our kernels c000000000000000|PyTorch c000000000000000
+ties of sums, fp64|dadd|bffffffffffffffe bca0000000000000 0|bffffffffffffffe|bfffffffffffffff|our kernels bffffffffffffffe|PyTorch bffffffffffffffe
+ties of sums, fp64|dadd|bffffffffffffffe bc9ffffffffffffe 0|bffffffffffffffe|bfffffffffffffff|our kernels bffffffffffffffe|PyTorch bffffffffffffffe
+ties of sums, fp64|dadd|bffffffffffffffe bca0000000000002 0|bfffffffffffffff|bffffffffffffffe|our kernels bfffffffffffffff|PyTorch bfffffffffffffff
+ties of sums, fp64|dadd|bff49f475940cc99 bca0000000000000 0|bff49f475940cc9a|bff49f475940cc99|our kernels bff49f475940cc9a|PyTorch bff49f475940cc9a
+ties of sums, fp64|dadd|bff49f475940cc99 bc9ffffffffffffe 0|bff49f475940cc99|bff49f475940cc9a|our kernels bff49f475940cc99|PyTorch bff49f475940cc99
+ties of sums, fp64|dadd|bff49f475940cc99 bca0000000000002 0|bff49f475940cc9a|bff49f475940cc99|our kernels bff49f475940cc9a|PyTorch bff49f475940cc9a
+ties of sums, fp64|dadd|bff64b7d412d40aa bca0000000000000 0|bff64b7d412d40aa|bff64b7d412d40ab|our kernels bff64b7d412d40aa|PyTorch bff64b7d412d40aa
+ties of sums, fp64|dadd|bff64b7d412d40aa bc9ffffffffffffe 0|bff64b7d412d40aa|bff64b7d412d40ab|our kernels bff64b7d412d40aa|PyTorch bff64b7d412d40aa
+ties of sums, fp64|dadd|bff64b7d412d40aa bca0000000000002 0|bff64b7d412d40ab|bff64b7d412d40aa|our kernels bff64b7d412d40ab|PyTorch bff64b7d412d40ab
+ties of sums, fp64|dadd|bff5c7056c69c51d bca0000000000000 0|bff5c7056c69c51e|bff5c7056c69c51d|our kernels bff5c7056c69c51e|PyTorch bff5c7056c69c51e
+ties of sums, fp64|dadd|bff5c7056c69c51d bc9ffffffffffffe 0|bff5c7056c69c51d|bff5c7056c69c51e|our kernels bff5c7056c69c51d|PyTorch bff5c7056c69c51d
+ties of sums, fp64|dadd|bff5c7056c69c51d bca0000000000002 0|bff5c7056c69c51e|bff5c7056c69c51d|our kernels bff5c7056c69c51e|PyTorch bff5c7056c69c51e
+ties of sums, fp64|dadd|bffd6c27a7bb5e34 bca0000000000000 0|bffd6c27a7bb5e34|bffd6c27a7bb5e35|our kernels bffd6c27a7bb5e34|PyTorch bffd6c27a7bb5e34
+ties of sums, fp64|dadd|bffd6c27a7bb5e34 bc9ffffffffffffe 0|bffd6c27a7bb5e34|bffd6c27a7bb5e35|our kernels bffd6c27a7bb5e34|PyTorch bffd6c27a7bb5e34
+ties of sums, fp64|dadd|bffd6c27a7bb5e34 bca0000000000002 0|bffd6c27a7bb5e35|bffd6c27a7bb5e34|our kernels bffd6c27a7bb5e35|PyTorch bffd6c27a7bb5e35
+ties of sums, fp64|dadd|bffc987ae7d97ee0 bca0000000000000 0|bffc987ae7d97ee0|bffc987ae7d97ee1|our kernels bffc987ae7d97ee0|PyTorch bffc987ae7d97ee0
+ties of sums, fp64|dadd|bffc987ae7d97ee0 bc9ffffffffffffe 0|bffc987ae7d97ee0|bffc987ae7d97ee1|our kernels bffc987ae7d97ee0|PyTorch bffc987ae7d97ee0
+ties of sums, fp64|dadd|bffc987ae7d97ee0 bca0000000000002 0|bffc987ae7d97ee1|bffc987ae7d97ee0|our kernels bffc987ae7d97ee1|PyTorch bffc987ae7d97ee1
+ties of sums, fp64|dadd|bff7b0c399269d38 bca0000000000000 0|bff7b0c399269d38|bff7b0c399269d39|our kernels bff7b0c399269d38|PyTorch bff7b0c399269d38
+ties of sums, fp64|dadd|bff7b0c399269d38 bc9ffffffffffffe 0|bff7b0c399269d38|bff7b0c399269d39|our kernels bff7b0c399269d38|PyTorch bff7b0c399269d38
+ties of sums, fp64|dadd|bff7b0c399269d38 bca0000000000002 0|bff7b0c399269d39|bff7b0c399269d38|our kernels bff7b0c399269d39|PyTorch bff7b0c399269d39
+ties of products, fp64|dmul|419c28db74000000 419e5a0674000000 0|434ab58653b38144|434ab58653b38145|our kernels 434ab58653b38144|PyTorch 434ab58653b38144
+ties of products, fp64|dmul|41977f1fb4000000 419a7f26dc000000 0|434374a6d091ffb6|434374a6d091ffb5|our kernels 434374a6d091ffb6|PyTorch 434374a6d091ffb6
+ties of products, fp64|dmul|c19ac7265c000000 41944bd5e4000000 0|c340fbedb7c9e5b0|c340fbedb7c9e5af|our kernels c340fbedb7c9e5b0|PyTorch c340fbedb7c9e5b0
+ties of products, fp64|dmul|c19d62b7d4000000 419bcac404000000 0|c349857e439c897a|c349857e439c897b|our kernels c349857e439c897a|PyTorch c349857e439c897a
+ties of products, fp64|dmul|419c3ef614000000 419911175c000000 0|4346204650d081da|4346204650d081d9|our kernels 4346204650d081da|PyTorch 4346204650d081da
+ties of products, fp64|dmul|419dc5ede4000000 41961f5414000000 0|4344953985610b2e|4344953985610b2f|our kernels 4344953985610b2e|PyTorch 4344953985610b2e
+ties of products, fp64|dmul|c19e18f9ec000000 41936e8a84000000 0|c34246cc871810ae|c34246cc871810ad|our kernels c34246cc871810ae|PyTorch c34246cc871810ae
+ties of products, fp64|dmul|41969300d4000000 4197cc5ea4000000 0|4340c9d4812b52fe|4340c9d4812b52ff|our kernels 4340c9d4812b52fe|PyTorch 4340c9d4812b52fe
+ties of products, fp64|dmul|c195b466cc000000 419815a304000000 0|c34055fa0e180bfa|c34055fa0e180bf9|our kernels c34055fa0e180bfa|PyTorch c34055fa0e180bfa
+ties of products, fp64|dmul|419f2a25e4000000 419c6ff5fc000000 0|434bb1eaeb0ce404|434bb1eaeb0ce403|our kernels 434bb1eaeb0ce404|PyTorch 434bb1eaeb0ce404
+ties of products, fp64|dmul|4199509fa4000000 419ece51f4000000 0|43485ecd828a9862|43485ecd828a9863|our kernels 43485ecd828a9862|PyTorch 43485ecd828a9862
+ties of products, fp64|dmul|c19a36a46c000000 419ef7fc8c000000 0|c3495e5ecb5f81d8|c3495e5ecb5f81d9|our kernels c3495e5ecb5f81d8|PyTorch c3495e5ecb5f81d8
+ties of products, fp64|dmul|c19c967dcc000000 4195393f9c000000 0|c342f5e77198aee2|c342f5e77198aee3|our kernels c342f5e77198aee2|PyTorch c342f5e77198aee2
+ties of products, fp64|dmul|419d2ec6d4000000 419a682c34000000 0|43481501e22e6698|43481501e22e6699|our kernels 43481501e22e6698|PyTorch 43481501e22e6698
+ties of products, fp64|dmul|c19353411c000000 419d5658fc000000 0|c341b7987d7dedbc|c341b7987d7dedbd|our kernels c341b7987d7dedbc|PyTorch c341b7987d7dedbc
+ties of products, fp64|dmul|c19b7574bc000000 419952a834000000 0|c345bab0834578b2|c345bab0834578b1|our kernels c345bab0834578b2|PyTorch c345bab0834578b2
+ties of products, fp64|dmul|c196f6f3ec000000 419ec582ec000000 0|c3461542ef8115ac|c3461542ef8115ad|our kernels c3461542ef8115ac|PyTorch c3461542ef8115ac
+ties of products, fp64|dmul|419294cbbc000000 419df03c74000000 0|43416257b4bb630a|43416257b4bb6309|our kernels 43416257b4bb630a|PyTorch 43416257b4bb630a
+ties of products, fp64|dmul|c19c522c2c000000 419a9fbd4c000000 0|c3479023b7d2acc8|c3479023b7d2acc9|our kernels c3479023b7d2acc8|PyTorch c3479023b7d2acc8
+ties of products, fp64|dmul|4196ed954c000000 419d596fcc000000 0|434507642e63d764|434507642e63d765|our kernels 434507642e63d764|PyTorch 434507642e63d764
+ties of products, fp64|dmul|419e8ee484000000 419a620c7c000000 0|434931bb3313a700|434931bb3313a6ff|our kernels 434931bb3313a700|PyTorch 434931bb3313a700
+ties of products, fp64|dmul|c19b5dd1ec000000 4199d0bd84000000 0|c34613cfe7e0dbce|c34613cfe7e0dbcd|our kernels c34613cfe7e0dbce|PyTorch c34613cfe7e0dbce
+ties of products, fp64|dmul|c199f80024000000 419f606afc000000 0|c349767ef54d785c|c349767ef54d785b|our kernels c349767ef54d785c|PyTorch c349767ef54d785c
+ties of products, fp64|dmul|4199467f4c000000 419ca724e4000000 0|4346a1b46e3a207e|4346a1b46e3a207d|our kernels 4346a1b46e3a207e|PyTorch 4346a1b46e3a207e
+quotients, fp64|ddiv|bff26b30064ae22a 3ff922f1a3da6469 0|bfe772aa68712ed1|bfe772aa68712ed2|our kernels bfe772aa68712ed1|PyTorch bfe772aa68712ed1
+quotients, fp64|ddiv|3ff3ef18b7c363ec bff82b6b0f42f6a0 0|bfea64620a5f2158|bfea64620a5f2159|our kernels bfea64620a5f2158|PyTorch bfea64620a5f2158
+quotients, fp64|ddiv|bff3fef3cd263c86 bfffc6b3a25da8af 0|3fe423023729a85b|3fe423023729a85a|our kernels 3fe423023729a85b|PyTorch 3fe423023729a85b
+quotients, fp64|ddiv|3ff71e276017f538 3ffe585b71ae4e72 0|3fe860e5980edc50|3fe860e5980edc51|our kernels 3fe860e5980edc50|PyTorch 3fe860e5980edc50
+quotients, fp64|ddiv|3ff632af05d18bbd 3ffbaafef7b34d6c 0|3fe9ac6fdee1f682|3fe9ac6fdee1f683|our kernels 3fe9ac6fdee1f682|PyTorch 3fe9ac6fdee1f682
+quotients, fp64|ddiv|bffa049f881fd0bc bff01f8299454c4b 0|3ff9d1c65813d245|3ff9d1c65813d244|our kernels 3ff9d1c65813d245|PyTorch 3ff9d1c65813d245
+quotients, fp64|ddiv|3ff9f08e5586180d 3ff3c5bcfbaa12a9 0|3ff4fd979f0138a3|3ff4fd979f0138a2|our kernels 3ff4fd979f0138a3|PyTorch 3ff4fd979f0138a3
+quotients, fp64|ddiv|3ff0dd701087112d bffc976a9457bed5 0|bfe2e02409b87900|bfe2e02409b878ff|our kernels bfe2e02409b87900|PyTorch bfe2e02409b87900
+quotients, fp64|ddiv|3ffd29825350d314 bfffdd2cea605ab4 0|bfed49617a880769|bfed49617a88076a|our kernels bfed49617a880769|PyTorch bfed49617a880769
+quotients, fp64|ddiv|bff178523b9fd765 3ff9996f71302280 0|bfe5d68ac0fca238|bfe5d68ac0fca239|our kernels bfe5d68ac0fca238|PyTorch bfe5d68ac0fca238
+quotients, fp64|ddiv|3ff4c72d7ac2e875 3ff753160d45d1f8 0|3fec819e1b750f91|3fec819e1b750f92|our kernels 3fec819e1b750f91|PyTorch 3fec819e1b750f91
+quotients, fp64|ddiv|bff99bc826376522 bff9983ba83482e9 0|3ff00237ed1526bf|3ff00237ed1526be|our kernels 3ff00237ed1526bf|PyTorch 3ff00237ed1526bf
+quotients, fp64|ddiv|3ff25b19317a740b 3ff8501d8666135d 0|3fe828d125897282|3fe828d125897283|our kernels 3fe828d125897282|PyTorch 3fe828d125897282
+quotients, fp64|ddiv|3ff1e0855ea49b42 3ff5a316eea2176f 0|3fea706a5f083792|3fea706a5f083791|our kernels 3fea706a5f083792|PyTorch 3fea706a5f083792
+quotients, fp64|ddiv|3ffea31f9f330123 3fffd178efa2edfb 0|3feecfec9031dd0d|3feecfec9031dd0c|our kernels 3feecfec9031dd0d|PyTorch 3feecfec9031dd0d
+quotients, fp64|ddiv|bff3b3672fcc71c4 3ffae73b3bbb1ef6 0|bfe76edcf218a213|bfe76edcf218a212|our kernels bfe76edcf218a213|PyTorch bfe76edcf218a213
+quotients, fp64|ddiv|3ff51741c630c0ed 3fff93e633d39854 0|3fe55f752c9903ad|3fe55f752c9903ac|our kernels 3fe55f752c9903ad|PyTorch 3fe55f752c9903ad
+quotients, fp64|ddiv|3ff606d0a161c8fb bff1ef74806630ec 0|bff3a6575eb60035|bff3a6575eb60036|our kernels bff3a6575eb60035|PyTorch bff3a6575eb60035
+quotients, fp64|ddiv|3ffe7b01b5b5f376 3ffd9a64815694f1 0|3ff079667b41bde7|3ff079667b41bde8|our kernels 3ff079667b41bde7|PyTorch 3ff079667b41bde7
+quotients, fp64|ddiv|bffb76f5d4d97456 bff805776099a1df 0|3ff24b23e8378de1|3ff24b23e8378de0|our kernels 3ff24b23e8378de1|PyTorch 3ff24b23e8378de1
+quotients, fp64|ddiv|3ff18f66acacfdfa 3ff6779c17d4c0b3 0|3fe902c92f01a46d|3fe902c92f01a46e|our kernels 3fe902c92f01a46d|PyTorch 3fe902c92f01a46d
+quotients, fp64|ddiv|bff75c25e5d94958 3ff87646aa837c7a 0|bfee8eef20c0b109|bfee8eef20c0b108|our kernels bfee8eef20c0b109|PyTorch bfee8eef20c0b109
+quotients, fp64|ddiv|bff7b5076b02861e 3ff96b96c399e4f3 0|bfedd7ec912f2973|bfedd7ec912f2972|our kernels bfedd7ec912f2973|PyTorch bfedd7ec912f2973
+quotients, fp64|ddiv|bff536479a094c7d 3ff188acab220ab7 0|bff35b3b841c8a29|bff35b3b841c8a28|our kernels bff35b3b841c8a29|PyTorch bff35b3b841c8a29
+quotients, fp64|ddiv|3ff6a577b1a5dc8b 3ffe739870503c44 0|3fe7cc4485f7cf44|3fe7cc4485f7cf43|our kernels 3fe7cc4485f7cf44|PyTorch 3fe7cc4485f7cf44
+quotients, fp64|ddiv|3ffe665b5528453c 3ff70e5f5e3cb460 0|3ff518a16aba3ea7|3ff518a16aba3ea6|our kernels 3ff518a16aba3ea7|PyTorch 3ff518a16aba3ea7
+quotients, fp64|ddiv|bff160a328a9d97a 3ff885c3e1259d6f 0|bfe6ad210bafe95f|bfe6ad210bafe960|our kernels bfe6ad210bafe95f|PyTorch bfe6ad210bafe95f
+quotients, fp64|ddiv|bff19a559df35270 3ffcd7ee180fb4aa 0|bfe3877db13554ae|bfe3877db13554af|our kernels bfe3877db13554ae|PyTorch bfe3877db13554ae
+quotients, fp64|ddiv|bffb335d4fc007df bffa68445fee166f 0|3ff07b0e2afdd716|3ff07b0e2afdd717|our kernels 3ff07b0e2afdd716|PyTorch 3ff07b0e2afdd716
+quotients, fp64|ddiv|bfff23ec6b953496 3ff26d74a6254543 0|bffb09bd49801c09|bffb09bd49801c0a|our kernels bffb09bd49801c09|PyTorch bffb09bd49801c09
+quotients, fp64|ddiv|bffb37d459108d1c 3ff51d413ad552e6 0|bff4a016eeb35f4e|bff4a016eeb35f4f|our kernels bff4a016eeb35f4e|PyTorch bff4a016eeb35f4e
+quotients, fp64|ddiv|bff49cad4751e57a 3ffaf53524dc75c7 0|bfe8779e88e767b0|bfe8779e88e767b1|our kernels bfe8779e88e767b0|PyTorch bfe8779e88e767b0
+quotients, fp64|ddiv|3ff87d36ff1ecc7c 3ff8d34aac729ea0 0|3fef910be964d39b|3fef910be964d39c|our kernels 3fef910be964d39b|PyTorch 3fef910be964d39b
+quotients, fp64|ddiv|bff5b0e3b07d7f06 3ffd2d16c92c56fc 0|bfe7ca564dbed422|bfe7ca564dbed421|our kernels bfe7ca564dbed422|PyTorch bfe7ca564dbed422
+quotients, fp64|ddiv|3ffd4b4148e3a5ab 3ff881b300b2f2f6 0|3ff320256c75bca6|3ff320256c75bca5|our kernels 3ff320256c75bca6|PyTorch 3ff320256c75bca6
+quotients, fp64|ddiv|bff7ccf569e3e20a bff6867eeabf9717 0|3ff0e7e3ce6dfceb|3ff0e7e3ce6dfcea|our kernels 3ff0e7e3ce6dfceb|PyTorch 3ff0e7e3ce6dfceb
+quotients, fp64|ddiv|3ff567b53c8698b8 bff3bcbecaed4266 0|bff15a1dda8e5536|bff15a1dda8e5537|our kernels bff15a1dda8e5536|PyTorch bff15a1dda8e5536
+quotients, fp64|ddiv|bff03e2a7017b35d bffca7f979b22f55 0|3fe223607751d63a|3fe223607751d639|our kernels 3fe223607751d63a|PyTorch 3fe223607751d63a
+quotients, fp64|ddiv|bff56ae6388853f9 bffce6d48b38e7e3 0|3fe7b6ad65870da6|3fe7b6ad65870da5|our kernels 3fe7b6ad65870da6|PyTorch 3fe7b6ad65870da6
+quotients, fp64|ddiv|bff2a1febdf7aa4e bff2c02722c86789 0|3fefcc8847e69752|3fefcc8847e69753|our kernels 3fefcc8847e69752|PyTorch 3fefcc8847e69752
+square roots, fp64|dsqrt|3ff5a649134f9bb3 0 0|3ff29c93e7e9cb9f|3ff29c93e7e9cba0|our kernels 3ff29c93e7e9cb9f|PyTorch 3ff29c93e7e9cb9f
+square roots, fp64|dsqrt|400fd33f082b55ad 0 0|3fffe997abb1a288|3fffe997abb1a289|our kernels 3fffe997abb1a288|PyTorch 3fffe997abb1a288
+square roots, fp64|dsqrt|3ffbff0b0cdbcbd9 0 0|3ff52a2313f6219c|3ff52a2313f6219d|our kernels 3ff52a2313f6219c|PyTorch 3ff52a2313f6219c
+square roots, fp64|dsqrt|3ff8610ecb57d16a 0 0|3ff3c005fe1c2e83|3ff3c005fe1c2e84|our kernels 3ff3c005fe1c2e83|PyTorch 3ff3c005fe1c2e83
+square roots, fp64|dsqrt|3ff27fd4e90c9a5c 0 0|3ff1344ff0e1a15c|3ff1344ff0e1a15d|our kernels 3ff1344ff0e1a15c|PyTorch 3ff1344ff0e1a15c
+square roots, fp64|dsqrt|40078a0c5c2bb132 0 0|3ffb720cf6654217|3ffb720cf6654216|our kernels 3ffb720cf6654217|PyTorch 3ffb720cf6654217
+square roots, fp64|dsqrt|3ff5c31864f47221 0 0|3ff2a8f1fe911838|3ff2a8f1fe911839|our kernels 3ff2a8f1fe911838|PyTorch 3ff2a8f1fe911838
+square roots, fp64|dsqrt|400a124d7d21dcc8 0 0|3ffce250863f6b2c|3ffce250863f6b2d|our kernels 3ffce250863f6b2c|PyTorch 3ffce250863f6b2c
+square roots, fp64|dsqrt|3ff172ea99b547d4 0 0|3ff0b5708a33741c|3ff0b5708a33741b|our kernels 3ff0b5708a33741c|PyTorch 3ff0b5708a33741c
+square roots, fp64|dsqrt|3ffab99f3453c18d 0 0|3ff4adb3c529b5d3|3ff4adb3c529b5d2|our kernels 3ff4adb3c529b5d3|PyTorch 3ff4adb3c529b5d3
+square roots, fp64|dsqrt|3ff77639b034820b 0 0|3ff35ffd64d517b1|3ff35ffd64d517b0|our kernels 3ff35ffd64d517b1|PyTorch 3ff35ffd64d517b1
+square roots, fp64|dsqrt|3ff45ca598606c36 0 0|3ff20cb6e29d5c83|3ff20cb6e29d5c82|our kernels 3ff20cb6e29d5c83|PyTorch 3ff20cb6e29d5c83
+square roots, fp64|dsqrt|3ff0311f6bb9cf12 0 0|3ff0187cf88019f7|3ff0187cf88019f8|our kernels 3ff0187cf88019f7|PyTorch 3ff0187cf88019f7
+square roots, fp64|dsqrt|3ff49a04d5cc286c 0 0|3ff227d61158ae3a|3ff227d61158ae3b|our kernels 3ff227d61158ae3a|PyTorch 3ff227d61158ae3a
+square roots, fp64|dsqrt|3ff610d11b275cc2 0 0|3ff2ca26af1e441b|3ff2ca26af1e441c|our kernels 3ff2ca26af1e441b|PyTorch 3ff2ca26af1e441b
+square roots, fp64|dsqrt|400a92d5f59c9199 0 0|3ffd292cadb9f062|3ffd292cadb9f063|our kernels 3ffd292cadb9f062|PyTorch 3ffd292cadb9f062
+square roots, fp64|dsqrt|3ff51bc835f42659 0 0|3ff260aabf0ece22|3ff260aabf0ece21|our kernels 3ff260aabf0ece22|PyTorch 3ff260aabf0ece22
+square roots, fp64|dsqrt|4000b71694dedaa5 0 0|3ff720aa9920c50c|3ff720aa9920c50d|our kernels 3ff720aa9920c50c|PyTorch 3ff720aa9920c50c
+square roots, fp64|dsqrt|3fff53fdcecc4982 0 0|3ff6637b5eaf0669|3ff6637b5eaf0668|our kernels 3ff6637b5eaf0669|PyTorch 3ff6637b5eaf0669
+square roots, fp64|dsqrt|400373273f7d7de7 0 0|3ff8f2a4e94262d8|3ff8f2a4e94262d7|our kernels 3ff8f2a4e94262d8|PyTorch 3ff8f2a4e94262d8
+square roots, fp64|dsqrt|40067c4e46e6cd01 0 0|3ffad2ff66a59ec7|3ffad2ff66a59ec8|our kernels 3ffad2ff66a59ec7|PyTorch 3ffad2ff66a59ec7
+square roots, fp64|dsqrt|400ee8bd3f723f4f 0 0|3fff7328aee1d648|3fff7328aee1d647|our kernels 3fff7328aee1d648|PyTorch 3fff7328aee1d648
+square roots, fp64|dsqrt|3ff9befb3b4d1954 0 0|3ff44bd4bbf2a3bc|3ff44bd4bbf2a3bd|our kernels 3ff44bd4bbf2a3bc|PyTorch 3ff44bd4bbf2a3bc
+square roots, fp64|dsqrt|3ff12e4e64d5caf0 0 0|3ff094766965cd25|3ff094766965cd24|our kernels 3ff094766965cd25|PyTorch 3ff094766965cd25
+square roots, fp64|dsqrt|40004310f87bd257 0 0|3ff6cfd967502514|3ff6cfd967502513|our kernels 3ff6cfd967502514|PyTorch 3ff6cfd967502514
+square roots, fp64|dsqrt|400f59b64ac595e0 0 0|3fffac6e0573f89d|3fffac6e0573f89e|our kernels 3fffac6e0573f89d|PyTorch 3fffac6e0573f89d
+square roots, fp64|dsqrt|3ff59b4a01553bd2 0 0|3ff297d9476858ee|3ff297d9476858ed|our kernels 3ff297d9476858ee|PyTorch 3ff297d9476858ee
+square roots, fp64|dsqrt|3ffd776e193044a2 0 0|3ff5b69646719f20|3ff5b69646719f21|our kernels 3ff5b69646719f20|PyTorch 3ff5b69646719f20
+square roots, fp64|dsqrt|400a95c1ccba388c 0 0|3ffd2ac6f5dc93a7|3ffd2ac6f5dc93a6|our kernels 3ffd2ac6f5dc93a7|PyTorch 3ffd2ac6f5dc93a7
+square roots, fp64|dsqrt|400ab0c1681a7305 0 0|3ffd3992a9607a9f|3ffd3992a9607a9e|our kernels 3ffd3992a9607a9f|PyTorch 3ffd3992a9607a9f
+square roots, fp64|dsqrt|4000d26c21787054 0 0|3ff7338be4fc7fd6|3ff7338be4fc7fd7|our kernels 3ff7338be4fc7fd6|PyTorch 3ff7338be4fc7fd6
+square roots, fp64|dsqrt|4004c74df1778dc0 0 0|3ff9c931467ec58f|3ff9c931467ec58e|our kernels 3ff9c931467ec58f|PyTorch 3ff9c931467ec58f
+square roots, fp64|dsqrt|3ff67121bc45006e 0 0|3ff2f2fc45fbbaa5|3ff2f2fc45fbbaa6|our kernels 3ff2f2fc45fbbaa5|PyTorch 3ff2f2fc45fbbaa5
+square roots, fp64|dsqrt|400d1124bcf9a72e 0 0|3ffe7f8cf95e860a|3ffe7f8cf95e860b|our kernels 3ffe7f8cf95e860a|PyTorch 3ffe7f8cf95e860a
+square roots, fp64|dsqrt|3ff68d1d365655b1 0 0|3ff2fec8e4822561|3ff2fec8e4822560|our kernels 3ff2fec8e4822561|PyTorch 3ff2fec8e4822561
+square roots, fp64|dsqrt|4003a72c9cab5a1f 0 0|3ff913eba7b641ea|3ff913eba7b641e9|our kernels 3ff913eba7b641ea|PyTorch 3ff913eba7b641ea
+square roots, fp64|dsqrt|400ee3b7c4653db0 0 0|3fff709a986b11ba|3fff709a986b11b9|our kernels 3fff709a986b11ba|PyTorch 3fff709a986b11ba
+square roots, fp64|dsqrt|40004645a7d1835f 0 0|3ff6d218e94bb7fb|3ff6d218e94bb7fc|our kernels 3ff6d218e94bb7fb|PyTorch 3ff6d218e94bb7fb
+square roots, fp64|dsqrt|40038619873386d7 0 0|3ff8fec8a0dfda11|3ff8fec8a0dfda12|our kernels 3ff8fec8a0dfda11|PyTorch 3ff8fec8a0dfda11
+square roots, fp64|dsqrt|3ffae6349675e058 0 0|3ff4beec26825692|3ff4beec26825693|our kernels 3ff4beec26825692|PyTorch 3ff4beec26825692
+square roots, fp64|dsqrt|4010000000000000 0 0|4000000000000000|3fffffffffffffff|our kernels 4000000000000000|PyTorch 4000000000000000
+square roots, fp64|dsqrt|4022000000000000 0 0|4008000000000000|4007ffffffffffff|our kernels 4008000000000000|PyTorch 4008000000000000
+square roots, fp64|dsqrt|4130000000000000 0 0|4090000000000000|408fffffffffffff|our kernels 4090000000000000|PyTorch 4090000000000000
+square roots, fp64|dsqrt|3fd0000000000000 0 0|3fe0000000000000|3fdfffffffffffff|our kernels 3fe0000000000000|PyTorch 3fe0000000000000
+infinity, NaN, -0, fp64|dmul|7fefffffffffffff 4000000000000000 0|7ff0000000000000|7fefffffffffffff|our kernels 7ff0000000000000|PyTorch 7ff0000000000000
+infinity, NaN, -0, fp64|dmul|ffefffffffffffff 4000000000000000 0|fff0000000000000|ffefffffffffffff|our kernels fff0000000000000|PyTorch fff0000000000000
+infinity, NaN, -0, fp64|dadd|7fefffffffffffff 7c90000000000000 0|7ff0000000000000|7fefffffffffffff|our kernels 7ff0000000000000|PyTorch 7ff0000000000000
+infinity, NaN, -0, fp64|dadd|7fefffffffffffff 7c8fffffffffffff 0|7fefffffffffffff|7ff0000000000000|our kernels 7fefffffffffffff|PyTorch 7fefffffffffffff
+infinity, NaN, -0, fp64|dadd|7ff0000000000000 fff0000000000000 0|nan|0|our kernels fff8000000000000|PyTorch fff8000000000000
+infinity, NaN, -0, fp64|dmul|0 7ff0000000000000 0|nan|0|our kernels fff8000000000000|PyTorch fff8000000000000
+infinity, NaN, -0, fp64|ddiv|0 0 0|nan|0|our kernels fff8000000000000|PyTorch fff8000000000000
+infinity, NaN, -0, fp64|dadd|7ff8000000000000 3ff0000000000000 0|nan|3ff0000000000000|our kernels 7ff8000000000000|PyTorch 7ff8000000000000
+infinity, NaN, -0, fp64|dmul|7ff8000000000000 0 0|nan|0|our kernels 7ff8000000000000|PyTorch 7ff8000000000000
+infinity, NaN, -0, fp64|dadd|7ff0000000000000 bff0000000000000 0|7ff0000000000000|7fefffffffffffff|our kernels 7ff0000000000000|PyTorch 7ff0000000000000
+infinity, NaN, -0, fp64|ddiv|3ff0000000000000 0 0|7ff0000000000000|0|our kernels 7ff0000000000000|PyTorch 7ff0000000000000
+infinity, NaN, -0, fp64|ddiv|3ff0000000000000 8000000000000000 0|fff0000000000000|7ff0000000000000|our kernels fff0000000000000|PyTorch fff0000000000000
+infinity, NaN, -0, fp64|ddiv|3ff0000000000000 7ff0000000000000 0|0|8000000000000000|our kernels 0|PyTorch 0
+infinity, NaN, -0, fp64|dadd|8000000000000000 8000000000000000 0|8000000000000000|0|our kernels 8000000000000000|PyTorch 8000000000000000
+infinity, NaN, -0, fp64|dadd|8000000000000000 0 0|0|8000000000000000|our kernels 0|PyTorch 0
+infinity, NaN, -0, fp64|dadd|3ff0000000000000 bff0000000000000 0|0|8000000000000000|our kernels 0|PyTorch 0
+infinity, NaN, -0, fp64|dmul|8000000000000000 3ff0000000000000 0|8000000000000000|0|our kernels 8000000000000000|PyTorch 8000000000000000
+infinity, NaN, -0, fp64|dmul|0 bff0000000000000 0|8000000000000000|0|our kernels 8000000000000000|PyTorch 8000000000000000
+infinity, NaN, -0, fp64|dsqrt|8000000000000000 0 0|8000000000000000|0|our kernels 8000000000000000|PyTorch 8000000000000000
+infinity, NaN, -0, fp64|dsqrt|bff0000000000000 0 0|nan|0|our kernels fff8000000000000|PyTorch fff8000000000000
+infinity, NaN, -0, fp64|dsqrt|7ff0000000000000 0 0|7ff0000000000000|7fefffffffffffff|our kernels 7ff0000000000000|PyTorch 7ff0000000000000
+infinity, NaN, -0, fp64|deq|7ff8000000000000 7ff8000000000000 0|0|1|our kernels 0|PyTorch -
+infinity, NaN, -0, fp64|dlt|7ff8000000000000 3ff0000000000000 0|0|1|our kernels 0|PyTorch -
+infinity, NaN, -0, fp64|deq|8000000000000000 0 0|1|0|our kernels 1|PyTorch -
+infinity, NaN, -0, fp64|dlt|8000000000000000 0 0|0|1|our kernels 0|PyTorch -
+infinity, NaN, -0, fp64|dlt|fff0000000000000 ffefffffffffffff 0|1|0|our kernels 1|PyTorch -
+fp64 to fp32|d2f|3ff0000010000000 0 0|3f800000|3f800001|our kernels 3f800000|PyTorch 3f800000
+fp64 to fp32|d2f|3ff000000fffffff 0 0|3f800000|3f800001|our kernels 3f800000|PyTorch 3f800000
+fp64 to fp32|d2f|3ff0000010000001 0 0|3f800001|3f800000|our kernels 3f800001|PyTorch 3f800001
+fp64 to fp32|d2f|3ff0000030000000 0 0|3f800002|3f800001|our kernels 3f800002|PyTorch 3f800002
+fp64 to fp32|d2f|3ff000002fffffff 0 0|3f800001|3f800002|our kernels 3f800001|PyTorch 3f800001
+fp64 to fp32|d2f|3ff0000030000001 0 0|3f800002|3f800001|our kernels 3f800002|PyTorch 3f800002
+fp64 to fp32|d2f|3ff0000050000000 0 0|3f800002|3f800003|our kernels 3f800002|PyTorch 3f800002
+fp64 to fp32|d2f|3ff000004fffffff 0 0|3f800002|3f800003|our kernels 3f800002|PyTorch 3f800002
+fp64 to fp32|d2f|3ff0000050000001 0 0|3f800003|3f800002|our kernels 3f800003|PyTorch 3f800003
+fp64 to fp32|d2f|3ff0000070000000 0 0|3f800004|3f800003|our kernels 3f800004|PyTorch 3f800004
+fp64 to fp32|d2f|3ff000006fffffff 0 0|3f800003|3f800004|our kernels 3f800003|PyTorch 3f800003
+fp64 to fp32|d2f|3ff0000070000001 0 0|3f800004|3f800003|our kernels 3f800004|PyTorch 3f800004
+fp64 to fp32|d2f|3ffffffff0000000 0 0|40000000|3fffffff|our kernels 40000000|PyTorch 40000000
+fp64 to fp32|d2f|3fffffffefffffff 0 0|3fffffff|40000000|our kernels 3fffffff|PyTorch 3fffffff
+fp64 to fp32|d2f|3ffffffff0000001 0 0|40000000|3fffffff|our kernels 40000000|PyTorch 40000000
+fp64 to fp32|d2f|3fffffffd0000000 0 0|3ffffffe|3fffffff|our kernels 3ffffffe|PyTorch 3ffffffe
+fp64 to fp32|d2f|3fffffffcfffffff 0 0|3ffffffe|3fffffff|our kernels 3ffffffe|PyTorch 3ffffffe
+fp64 to fp32|d2f|3fffffffd0000001 0 0|3fffffff|3ffffffe|our kernels 3fffffff|PyTorch 3fffffff
+fp64 to fp32|d2f|3ff6b5ec70000000 0 0|3fb5af64|3fb5af63|our kernels 3fb5af64|PyTorch 3fb5af64
+fp64 to fp32|d2f|3ff6b5ec6fffffff 0 0|3fb5af63|3fb5af64|our kernels 3fb5af63|PyTorch 3fb5af63
+fp64 to fp32|d2f|3ff6b5ec70000001 0 0|3fb5af64|3fb5af63|our kernels 3fb5af64|PyTorch 3fb5af64
+fp64 to fp32|d2f|3ffff1e090000000 0 0|3fff8f04|3fff8f05|our kernels 3fff8f04|PyTorch 3fff8f04
+fp64 to fp32|d2f|3ffff1e08fffffff 0 0|3fff8f04|3fff8f05|our kernels 3fff8f04|PyTorch 3fff8f04
+fp64 to fp32|d2f|3ffff1e090000001 0 0|3fff8f05|3fff8f04|our kernels 3fff8f05|PyTorch 3fff8f05
+fp64 to fp32|d2f|3ff943e350000000 0 0|3fca1f1a|3fca1f1b|our kernels 3fca1f1a|PyTorch 3fca1f1a
+fp64 to fp32|d2f|3ff943e34fffffff 0 0|3fca1f1a|3fca1f1b|our kernels 3fca1f1a|PyTorch 3fca1f1a
+fp64 to fp32|d2f|3ff943e350000001 0 0|3fca1f1b|3fca1f1a|our kernels 3fca1f1b|PyTorch 3fca1f1b
+fp64 to fp32|d2f|3fff62cff0000000 0 0|3ffb1680|3ffb167f|our kernels 3ffb1680|PyTorch 3ffb1680
+fp64 to fp32|d2f|3fff62cfefffffff 0 0|3ffb167f|3ffb1680|our kernels 3ffb167f|PyTorch 3ffb167f
+fp64 to fp32|d2f|3fff62cff0000001 0 0|3ffb1680|3ffb167f|our kernels 3ffb1680|PyTorch 3ffb1680
+fp64 to fp32|d2f|3ff046da90000000 0 0|3f8236d4|3f8236d5|our kernels 3f8236d4|PyTorch 3f8236d4
+fp64 to fp32|d2f|3ff046da8fffffff 0 0|3f8236d4|3f8236d5|our kernels 3f8236d4|PyTorch 3f8236d4
+fp64 to fp32|d2f|3ff046da90000001 0 0|3f8236d5|3f8236d4|our kernels 3f8236d5|PyTorch 3f8236d5
+fp64 to fp32|d2f|3ff8358bd0000000 0 0|3fc1ac5e|3fc1ac5f|our kernels 3fc1ac5e|PyTorch 3fc1ac5e
+fp64 to fp32|d2f|3ff8358bcfffffff 0 0|3fc1ac5e|3fc1ac5f|our kernels 3fc1ac5e|PyTorch 3fc1ac5e
+fp64 to fp32|d2f|3ff8358bd0000001 0 0|3fc1ac5f|3fc1ac5e|our kernels 3fc1ac5f|PyTorch 3fc1ac5f
+fp64 to fp32|d2f|47effffff0000000 0 0|7f800000|7f7fffff|our kernels 7f800000|PyTorch 7f800000
+fp64 to fp32|d2f|47efffffefffffff 0 0|7f7fffff|7f800000|our kernels 7f7fffff|PyTorch 7f7fffff
+fp64 to fp32|d2f|3690000000000000 0 0|0|1|our kernels 0|PyTorch 0
+fp64 to fp32|d2f|3690000000000001 0 0|1|0|our kernels 1|PyTorch 1
+fp64 to fp32|d2f|36a8000000000000 0 0|2|1|our kernels 2|PyTorch 2
+fp64 to fp32|d2f|36b4000000000000 0 0|2|3|our kernels 2|PyTorch 2
+fp64 to fp32|d2f|380fffffe0000000 0 0|800000|7fffff|our kernels 800000|PyTorch 800000
+fp64 to fp32|d2f|bff0000010000000 0 0|bf800000|bf800001|our kernels bf800000|PyTorch bf800000
+fp64 to fp32|d2f|bff000000fffffff 0 0|bf800000|bf800001|our kernels bf800000|PyTorch bf800000
+fp64 to fp32|d2f|bff0000010000001 0 0|bf800001|bf800000|our kernels bf800001|PyTorch bf800001
+fp64 to fp32|d2f|bff0000030000000 0 0|bf800002|bf800001|our kernels bf800002|PyTorch bf800002
+fp64 to fp32|d2f|bff000002fffffff 0 0|bf800001|bf800002|our kernels bf800001|PyTorch bf800001
+fp64 to fp32|d2f|bff0000030000001 0 0|bf800002|bf800001|our kernels bf800002|PyTorch bf800002
+fp64 to fp32|d2f|bff0000050000000 0 0|bf800002|bf800003|our kernels bf800002|PyTorch bf800002
+fp64 to fp32|d2f|bff000004fffffff 0 0|bf800002|bf800003|our kernels bf800002|PyTorch bf800002
+fp64 to fp32|d2f|bff0000050000001 0 0|bf800003|bf800002|our kernels bf800003|PyTorch bf800003
+fp64 to fp32|d2f|bff0000070000000 0 0|bf800004|bf800003|our kernels bf800004|PyTorch bf800004
+fp64 to fp32|d2f|bff000006fffffff 0 0|bf800003|bf800004|our kernels bf800003|PyTorch bf800003
+fp64 to fp32|d2f|bff0000070000001 0 0|bf800004|bf800003|our kernels bf800004|PyTorch bf800004
+fp64 to fp32|d2f|bffffffff0000000 0 0|c0000000|bfffffff|our kernels c0000000|PyTorch c0000000
+fp64 to fp32|d2f|bfffffffefffffff 0 0|bfffffff|c0000000|our kernels bfffffff|PyTorch bfffffff
+fp64 to fp32|d2f|bffffffff0000001 0 0|c0000000|bfffffff|our kernels c0000000|PyTorch c0000000
+fp64 to fp32|d2f|bfffffffd0000000 0 0|bffffffe|bfffffff|our kernels bffffffe|PyTorch bffffffe
+fp64 to fp32|d2f|bfffffffcfffffff 0 0|bffffffe|bfffffff|our kernels bffffffe|PyTorch bffffffe
+fp64 to fp32|d2f|bfffffffd0000001 0 0|bfffffff|bffffffe|our kernels bfffffff|PyTorch bfffffff
+fp64 to fp32|d2f|bff4885350000000 0 0|bfa4429a|bfa4429b|our kernels bfa4429a|PyTorch bfa4429a
+fp64 to fp32|d2f|bff488534fffffff 0 0|bfa4429a|bfa4429b|our kernels bfa4429a|PyTorch bfa4429a
+fp64 to fp32|d2f|bff4885350000001 0 0|bfa4429b|bfa4429a|our kernels bfa4429b|PyTorch bfa4429b
+fp64 to fp32|d2f|bffc7008f0000000 0 0|bfe38048|bfe38047|our kernels bfe38048|PyTorch bfe38048
+fp64 to fp32|d2f|bffc7008efffffff 0 0|bfe38047|bfe38048|our kernels bfe38047|PyTorch bfe38047
+fp64 to fp32|d2f|bffc7008f0000001 0 0|bfe38048|bfe38047|our kernels bfe38048|PyTorch bfe38048
+fp64 to fp32|d2f|bff02d42d0000000 0 0|bf816a16|bf816a17|our kernels bf816a16|PyTorch bf816a16
+fp64 to fp32|d2f|bff02d42cfffffff 0 0|bf816a16|bf816a17|our kernels bf816a16|PyTorch bf816a16
+fp64 to fp32|d2f|bff02d42d0000001 0 0|bf816a17|bf816a16|our kernels bf816a17|PyTorch bf816a17
+fp64 to fp32|d2f|bff8489810000000 0 0|bfc244c0|bfc244c1|our kernels bfc244c0|PyTorch bfc244c0
+fp64 to fp32|d2f|bff848980fffffff 0 0|bfc244c0|bfc244c1|our kernels bfc244c0|PyTorch bfc244c0
+fp64 to fp32|d2f|bff8489810000001 0 0|bfc244c1|bfc244c0|our kernels bfc244c1|PyTorch bfc244c1
+fp64 to fp32|d2f|bff5056990000000 0 0|bfa82b4c|bfa82b4d|our kernels bfa82b4c|PyTorch bfa82b4c
+fp64 to fp32|d2f|bff505698fffffff 0 0|bfa82b4c|bfa82b4d|our kernels bfa82b4c|PyTorch bfa82b4c
+fp64 to fp32|d2f|bff5056990000001 0 0|bfa82b4d|bfa82b4c|our kernels bfa82b4d|PyTorch bfa82b4d
+fp64 to fp32|d2f|bff30fc3f0000000 0 0|bf987e20|bf987e1f|our kernels bf987e20|PyTorch bf987e20
+fp64 to fp32|d2f|bff30fc3efffffff 0 0|bf987e1f|bf987e20|our kernels bf987e1f|PyTorch bf987e1f
+fp64 to fp32|d2f|bff30fc3f0000001 0 0|bf987e20|bf987e1f|our kernels bf987e20|PyTorch bf987e20
+fp64 to fp32|d2f|c7effffff0000000 0 0|ff800000|ff7fffff|our kernels ff800000|PyTorch ff800000
+fp64 to fp32|d2f|c7efffffefffffff 0 0|ff7fffff|ff800000|our kernels ff7fffff|PyTorch ff7fffff
+fp64 to fp32|d2f|b690000000000000 0 0|80000000|80000001|our kernels 80000000|PyTorch 80000000
+fp64 to fp32|d2f|b690000000000001 0 0|80000001|80000000|our kernels 80000001|PyTorch 80000001
+fp64 to fp32|d2f|b6a8000000000000 0 0|80000002|80000001|our kernels 80000002|PyTorch 80000002
+fp64 to fp32|d2f|b6b4000000000000 0 0|80000002|80000003|our kernels 80000002|PyTorch 80000002
+fp64 to fp32|d2f|b80fffffe0000000 0 0|80800000|807fffff|our kernels 80800000|PyTorch 80800000
+fp64 to fp32|d2f|7ff0000000000000 0 0|7f800000|7f7fffff|our kernels 7f800000|PyTorch 7f800000
+fp64 to fp32|d2f|fff0000000000000 0 0|ff800000|ff7fffff|our kernels ff800000|PyTorch ff800000
+fp64 to fp32|d2f|7ff8000000000000 0 0|nan|0|our kernels 7fc00000|PyTorch 7fc00000
+fp64 to fp32|d2f|8000000000000000 0 0|80000000|0|our kernels 80000000|PyTorch 80000000
+whole numbers: upper half of 64 x 64 bits|mulhi|ffffffffffffffff ffffffffffffffff 0|fffffffffffffffe|fffffffffffffffd|our kernels fffffffffffffffe|PyTorch -
+whole numbers: upper half of 64 x 64 bits|mulhi|ffffffffffffffff 8000000000000000 0|7fffffffffffffff|7ffffffffffffffe|our kernels 7fffffffffffffff|PyTorch -
+whole numbers: upper half of 64 x 64 bits|mulhi|ffffffffffffffff 100000000 0|ffffffff|fffffffe|our kernels ffffffff|PyTorch -
+whole numbers: upper half of 64 x 64 bits|mulhi|ffffffffffffffff ffffffff 0|fffffffe|ffffffff|our kernels fffffffe|PyTorch -
+whole numbers: upper half of 64 x 64 bits|mulhi|ffffffffffffffff 3 0|2|3|our kernels 2|PyTorch -
+whole numbers: upper half of 64 x 64 bits|mulhi|ffffffffffffffff 7fffffffffffffff 0|7ffffffffffffffe|7ffffffffffffffd|our kernels 7ffffffffffffffe|PyTorch -
+whole numbers: upper half of 64 x 64 bits|mulhi|ffffffffffffffff f995b90f4ec016d7 0|f995b90f4ec016d6|f995b90f4ec016d5|our kernels f995b90f4ec016d6|PyTorch -
+whole numbers: upper half of 64 x 64 bits|mulhi|ffffffffffffffff 469c2322e91073a3 0|469c2322e91073a2|469c2322e91073a1|our kernels 469c2322e91073a2|PyTorch -
+whole numbers: upper half of 64 x 64 bits|mulhi|ffffffffffffffff 65049e6c77932743 0|65049e6c77932742|65049e6c77932741|our kernels 65049e6c77932742|PyTorch -
+whole numbers: upper half of 64 x 64 bits|mulhi|ffffffffffffffff f19fd4ef8a73a96d 0|f19fd4ef8a73a96c|f19fd4ef8a73a96b|our kernels f19fd4ef8a73a96c|PyTorch -
+whole numbers: upper half of 64 x 64 bits|mulhi|ffffffffffffffff cbdb9ea878bed37f 0|cbdb9ea878bed37e|cbdb9ea878bed37d|our kernels cbdb9ea878bed37e|PyTorch -
+whole numbers: upper half of 64 x 64 bits|mulhi|ffffffffffffffff 3dcffc0058e31c51 0|3dcffc0058e31c50|3dcffc0058e31c4f|our kernels 3dcffc0058e31c50|PyTorch -
+whole numbers: lower half of 64 x 64 bits|mullo|ffffffffffffffff 21f7899cffeeb34 0|fde08766300114cc|300114cc|our kernels fde08766300114cc|PyTorch -
+whole numbers: shifts|shl|ffffffffffffffff 0 0|ffffffffffffffff|ffffffff|our kernels ffffffffffffffff|PyTorch -
+whole numbers: shifts|shr|ffffffffffffffff 0 0|ffffffffffffffff|ffffffff|our kernels ffffffffffffffff|PyTorch -
+whole numbers: shifts|sar|ffffffffffffffff 0 0|ffffffffffffffff|fffffffffffffffe|our kernels ffffffffffffffff|PyTorch -
+whole numbers: shifts|shl|ffffffffffffffff 1 0|fffffffffffffffe|fffffffe|our kernels fffffffffffffffe|PyTorch -
+whole numbers: shifts|shr|ffffffffffffffff 1 0|7fffffffffffffff|7fffffff|our kernels 7fffffffffffffff|PyTorch -
+whole numbers: shifts|sar|ffffffffffffffff 1 0|ffffffffffffffff|7fffffffffffffff|our kernels ffffffffffffffff|PyTorch -
+whole numbers: shifts|shl|ffffffffffffffff 1f 0|ffffffff80000000|80000000|our kernels ffffffff80000000|PyTorch -
+whole numbers: shifts|shr|ffffffffffffffff 1f 0|1ffffffff|1|our kernels 1ffffffff|PyTorch -
+whole numbers: shifts|sar|ffffffffffffffff 1f 0|ffffffffffffffff|1ffffffff|our kernels ffffffffffffffff|PyTorch -
+whole numbers: shifts|shl|ffffffffffffffff 20 0|ffffffff00000000|ffffffff|our kernels ffffffff00000000|PyTorch -
+whole numbers: shifts|shr|ffffffffffffffff 20 0|ffffffff|fffffffe|our kernels ffffffff|PyTorch -
+whole numbers: shifts|sar|ffffffffffffffff 20 0|ffffffffffffffff|ffffffff|our kernels ffffffffffffffff|PyTorch -
+whole numbers: shifts|shl|ffffffffffffffff 21 0|fffffffe00000000|fffffffe|our kernels fffffffe00000000|PyTorch -
+whole numbers: shifts|shr|ffffffffffffffff 21 0|7fffffff|7ffffffe|our kernels 7fffffff|PyTorch -
+whole numbers: shifts|sar|ffffffffffffffff 21 0|ffffffffffffffff|7fffffff|our kernels ffffffffffffffff|PyTorch -
+whole numbers: shifts|shl|ffffffffffffffff 3f 0|8000000000000000|80000000|our kernels 8000000000000000|PyTorch -
+whole numbers: shifts|shr|ffffffffffffffff 3f 0|1|0|our kernels 1|PyTorch -
+whole numbers: shifts|sar|ffffffffffffffff 3f 0|ffffffffffffffff|1|our kernels ffffffffffffffff|PyTorch -
+whole numbers: upper half of 64 x 64 bits|mulhi|8000000000000000 ffffffffffffffff 0|7fffffffffffffff|7ffffffffffffffe|our kernels 7fffffffffffffff|PyTorch -
+whole numbers: upper half of 64 x 64 bits|mulhi|8000000000000000 8000000000000000 0|4000000000000000|4000000000000001|our kernels 4000000000000000|PyTorch -
+whole numbers: upper half of 64 x 64 bits|mulhi|8000000000000000 100000000 0|80000000|80000001|our kernels 80000000|PyTorch -
+whole numbers: upper half of 64 x 64 bits|mulhi|8000000000000000 ffffffff 0|7fffffff|7ffffffe|our kernels 7fffffff|PyTorch -
+whole numbers: upper half of 64 x 64 bits|mulhi|8000000000000000 3 0|1|0|our kernels 1|PyTorch -
+whole numbers: upper half of 64 x 64 bits|mulhi|8000000000000000 7fffffffffffffff 0|3fffffffffffffff|3ffffffffffffffe|our kernels 3fffffffffffffff|PyTorch -
+whole numbers: upper half of 64 x 64 bits|mulhi|8000000000000000 f995b90f4ec016d7 0|7ccadc87a7600b6b|7ccadc87a7600b6a|our kernels 7ccadc87a7600b6b|PyTorch -
+whole numbers: upper half of 64 x 64 bits|mulhi|8000000000000000 469c2322e91073a3 0|234e1191748839d1|234e1191748839d0|our kernels 234e1191748839d1|PyTorch -
+whole numbers: upper half of 64 x 64 bits|mulhi|8000000000000000 65049e6c77932743 0|32824f363bc993a1|32824f363bc993a0|our kernels 32824f363bc993a1|PyTorch -
+whole numbers: upper half of 64 x 64 bits|mulhi|8000000000000000 f19fd4ef8a73a96d 0|78cfea77c539d4b6|78cfea77c539d4b7|our kernels 78cfea77c539d4b6|PyTorch -
+whole numbers: upper half of 64 x 64 bits|mulhi|8000000000000000 cbdb9ea878bed37f 0|65edcf543c5f69bf|65edcf543c5f69be|our kernels 65edcf543c5f69bf|PyTorch -
+whole numbers: upper half of 64 x 64 bits|mulhi|8000000000000000 3dcffc0058e31c51 0|1ee7fe002c718e28|1ee7fe002c718e29|our kernels 1ee7fe002c718e28|PyTorch -
+whole numbers: lower half of 64 x 64 bits|mullo|8000000000000000 21f7899cffeeb34 0|0|1|our kernels 0|PyTorch -
+whole numbers: shifts|shl|8000000000000000 0 0|8000000000000000|0|our kernels 8000000000000000|PyTorch -
+whole numbers: shifts|shr|8000000000000000 0 0|8000000000000000|0|our kernels 8000000000000000|PyTorch -
+whole numbers: shifts|sar|8000000000000000 0 0|8000000000000000|8000000000000001|our kernels 8000000000000000|PyTorch -
+whole numbers: shifts|shl|8000000000000000 1 0|0|1|our kernels 0|PyTorch -
+whole numbers: shifts|shr|8000000000000000 1 0|4000000000000000|0|our kernels 4000000000000000|PyTorch -
+whole numbers: shifts|sar|8000000000000000 1 0|c000000000000000|4000000000000000|our kernels c000000000000000|PyTorch -
+whole numbers: shifts|shl|8000000000000000 1f 0|0|1|our kernels 0|PyTorch -
+whole numbers: shifts|shr|8000000000000000 1f 0|100000000|0|our kernels 100000000|PyTorch -
+whole numbers: shifts|sar|8000000000000000 1f 0|ffffffff00000000|100000000|our kernels ffffffff00000000|PyTorch -
+whole numbers: shifts|shl|8000000000000000 20 0|0|1|our kernels 0|PyTorch -
+whole numbers: shifts|shr|8000000000000000 20 0|80000000|0|our kernels 80000000|PyTorch -
+whole numbers: shifts|sar|8000000000000000 20 0|ffffffff80000000|80000000|our kernels ffffffff80000000|PyTorch -
+whole numbers: shifts|shl|8000000000000000 21 0|0|1|our kernels 0|PyTorch -
+whole numbers: shifts|shr|8000000000000000 21 0|40000000|0|our kernels 40000000|PyTorch -
+whole numbers: shifts|sar|8000000000000000 21 0|ffffffffc0000000|40000000|our kernels ffffffffc0000000|PyTorch -
+whole numbers: shifts|shl|8000000000000000 3f 0|0|1|our kernels 0|PyTorch -
+whole numbers: shifts|shr|8000000000000000 3f 0|1|0|our kernels 1|PyTorch -
+whole numbers: shifts|sar|8000000000000000 3f 0|ffffffffffffffff|1|our kernels ffffffffffffffff|PyTorch -
+whole numbers: upper half of 64 x 64 bits|mulhi|100000000 ffffffffffffffff 0|ffffffff|fffffffe|our kernels ffffffff|PyTorch -
+whole numbers: upper half of 64 x 64 bits|mulhi|100000000 8000000000000000 0|80000000|80000001|our kernels 80000000|PyTorch -
+whole numbers: upper half of 64 x 64 bits|mulhi|100000000 100000000 0|1|0|our kernels 1|PyTorch -
+whole numbers: upper half of 64 x 64 bits|mulhi|100000000 ffffffff 0|0|1|our kernels 0|PyTorch -
+whole numbers: upper half of 64 x 64 bits|mulhi|100000000 3 0|0|1|our kernels 0|PyTorch -
+whole numbers: upper half of 64 x 64 bits|mulhi|100000000 7fffffffffffffff 0|7fffffff|7ffffffe|our kernels 7fffffff|PyTorch -
+whole numbers: upper half of 64 x 64 bits|mulhi|100000000 f995b90f4ec016d7 0|f995b90f|f995b90e|our kernels f995b90f|PyTorch -
+whole numbers: upper half of 64 x 64 bits|mulhi|100000000 469c2322e91073a3 0|469c2322|469c2323|our kernels 469c2322|PyTorch -
+whole numbers: upper half of 64 x 64 bits|mulhi|100000000 65049e6c77932743 0|65049e6c|65049e6d|our kernels 65049e6c|PyTorch -
+whole numbers: upper half of 64 x 64 bits|mulhi|100000000 f19fd4ef8a73a96d 0|f19fd4ef|f19fd4ee|our kernels f19fd4ef|PyTorch -
+whole numbers: upper half of 64 x 64 bits|mulhi|100000000 cbdb9ea878bed37f 0|cbdb9ea8|cbdb9ea9|our kernels cbdb9ea8|PyTorch -
+whole numbers: upper half of 64 x 64 bits|mulhi|100000000 3dcffc0058e31c51 0|3dcffc00|3dcffc01|our kernels 3dcffc00|PyTorch -
+whole numbers: lower half of 64 x 64 bits|mullo|100000000 21f7899cffeeb34 0|cffeeb3400000000|0|our kernels cffeeb3400000000|PyTorch -
+whole numbers: shifts|shl|100000000 0 0|100000000|0|our kernels 100000000|PyTorch -
+whole numbers: shifts|shr|100000000 0 0|100000000|0|our kernels 100000000|PyTorch -
+whole numbers: shifts|sar|100000000 0 0|100000000|100000001|our kernels 100000000|PyTorch -
+whole numbers: shifts|shl|100000000 1 0|200000000|0|our kernels 200000000|PyTorch -
+whole numbers: shifts|shr|100000000 1 0|80000000|0|our kernels 80000000|PyTorch -
+whole numbers: shifts|sar|100000000 1 0|80000000|80000001|our kernels 80000000|PyTorch -
+whole numbers: shifts|shl|100000000 1f 0|8000000000000000|0|our kernels 8000000000000000|PyTorch -
+whole numbers: shifts|shr|100000000 1f 0|2|0|our kernels 2|PyTorch -
+whole numbers: shifts|sar|100000000 1f 0|2|3|our kernels 2|PyTorch -
+whole numbers: shifts|shl|100000000 20 0|0|1|our kernels 0|PyTorch -
+whole numbers: shifts|shr|100000000 20 0|1|0|our kernels 1|PyTorch -
+whole numbers: shifts|sar|100000000 20 0|1|0|our kernels 1|PyTorch -
+whole numbers: shifts|shl|100000000 21 0|0|1|our kernels 0|PyTorch -
+whole numbers: shifts|shr|100000000 21 0|0|1|our kernels 0|PyTorch -
+whole numbers: shifts|sar|100000000 21 0|0|1|our kernels 0|PyTorch -
+whole numbers: shifts|shl|100000000 3f 0|0|1|our kernels 0|PyTorch -
+whole numbers: shifts|shr|100000000 3f 0|0|1|our kernels 0|PyTorch -
+whole numbers: shifts|sar|100000000 3f 0|0|1|our kernels 0|PyTorch -
+whole numbers: upper half of 64 x 64 bits|mulhi|ffffffff ffffffffffffffff 0|fffffffe|ffffffff|our kernels fffffffe|PyTorch -
+whole numbers: upper half of 64 x 64 bits|mulhi|ffffffff 8000000000000000 0|7fffffff|7ffffffe|our kernels 7fffffff|PyTorch -
+whole numbers: upper half of 64 x 64 bits|mulhi|ffffffff 100000000 0|0|1|our kernels 0|PyTorch -
+whole numbers: upper half of 64 x 64 bits|mulhi|ffffffff ffffffff 0|0|1|our kernels 0|PyTorch -
+whole numbers: upper half of 64 x 64 bits|mulhi|ffffffff 3 0|0|1|our kernels 0|PyTorch -
+whole numbers: upper half of 64 x 64 bits|mulhi|ffffffff 7fffffffffffffff 0|7fffffff|7ffffffe|our kernels 7fffffff|PyTorch -
+whole numbers: upper half of 64 x 64 bits|mulhi|ffffffff f995b90f4ec016d7 0|f995b90e|f995b90f|our kernels f995b90e|PyTorch -
+whole numbers: upper half of 64 x 64 bits|mulhi|ffffffff 469c2322e91073a3 0|469c2322|469c2321|our kernels 469c2322|PyTorch -
+whole numbers: upper half of 64 x 64 bits|mulhi|ffffffff 65049e6c77932743 0|65049e6c|65049e6b|our kernels 65049e6c|PyTorch -
+whole numbers: upper half of 64 x 64 bits|mulhi|ffffffff f19fd4ef8a73a96d 0|f19fd4ee|f19fd4ef|our kernels f19fd4ee|PyTorch -
+whole numbers: upper half of 64 x 64 bits|mulhi|ffffffff cbdb9ea878bed37f 0|cbdb9ea7|cbdb9ea6|our kernels cbdb9ea7|PyTorch -
+whole numbers: upper half of 64 x 64 bits|mulhi|ffffffff 3dcffc0058e31c51 0|3dcffc00|3dcffbff|our kernels 3dcffc00|PyTorch -
+whole numbers: lower half of 64 x 64 bits|mullo|ffffffff 21f7899cffeeb34 0|cddf729a300114cc|300114cc|our kernels cddf729a300114cc|PyTorch -
+whole numbers: shifts|shl|ffffffff 0 0|ffffffff|fffffffe|our kernels ffffffff|PyTorch -
+whole numbers: shifts|shr|ffffffff 0 0|ffffffff|fffffffe|our kernels ffffffff|PyTorch -
+whole numbers: shifts|sar|ffffffff 0 0|ffffffff|fffffffe|our kernels ffffffff|PyTorch -
+whole numbers: shifts|shl|ffffffff 1 0|1fffffffe|fffffffe|our kernels 1fffffffe|PyTorch -
+whole numbers: shifts|shr|ffffffff 1 0|7fffffff|7ffffffe|our kernels 7fffffff|PyTorch -
+whole numbers: shifts|sar|ffffffff 1 0|7fffffff|7ffffffe|our kernels 7fffffff|PyTorch -
+whole numbers: shifts|shl|ffffffff 1f 0|7fffffff80000000|80000000|our kernels 7fffffff80000000|PyTorch -
+whole numbers: shifts|shr|ffffffff 1f 0|1|0|our kernels 1|PyTorch -
+whole numbers: shifts|sar|ffffffff 1f 0|1|0|our kernels 1|PyTorch -
+whole numbers: shifts|shl|ffffffff 20 0|ffffffff00000000|ffffffff|our kernels ffffffff00000000|PyTorch -
+whole numbers: shifts|shr|ffffffff 20 0|0|ffffffff|our kernels 0|PyTorch -
+whole numbers: shifts|sar|ffffffff 20 0|0|1|our kernels 0|PyTorch -
+whole numbers: shifts|shl|ffffffff 21 0|fffffffe00000000|fffffffe|our kernels fffffffe00000000|PyTorch -
+whole numbers: shifts|shr|ffffffff 21 0|0|7fffffff|our kernels 0|PyTorch -
+whole numbers: shifts|sar|ffffffff 21 0|0|1|our kernels 0|PyTorch -
+whole numbers: shifts|shl|ffffffff 3f 0|8000000000000000|80000000|our kernels 8000000000000000|PyTorch -
+whole numbers: shifts|shr|ffffffff 3f 0|0|1|our kernels 0|PyTorch -
+whole numbers: shifts|sar|ffffffff 3f 0|0|1|our kernels 0|PyTorch -
+whole numbers: upper half of 64 x 64 bits|mulhi|3 ffffffffffffffff 0|2|3|our kernels 2|PyTorch -
+whole numbers: upper half of 64 x 64 bits|mulhi|3 8000000000000000 0|1|0|our kernels 1|PyTorch -
+whole numbers: upper half of 64 x 64 bits|mulhi|3 100000000 0|0|1|our kernels 0|PyTorch -
+whole numbers: upper half of 64 x 64 bits|mulhi|3 ffffffff 0|0|1|our kernels 0|PyTorch -
+whole numbers: upper half of 64 x 64 bits|mulhi|3 3 0|0|1|our kernels 0|PyTorch -
+whole numbers: upper half of 64 x 64 bits|mulhi|3 7fffffffffffffff 0|1|0|our kernels 1|PyTorch -
+whole numbers: upper half of 64 x 64 bits|mulhi|3 f995b90f4ec016d7 0|2|3|our kernels 2|PyTorch -
+whole numbers: upper half of 64 x 64 bits|mulhi|3 469c2322e91073a3 0|0|1|our kernels 0|PyTorch -
+whole numbers: upper half of 64 x 64 bits|mulhi|3 65049e6c77932743 0|1|0|our kernels 1|PyTorch -
+whole numbers: upper half of 64 x 64 bits|mulhi|3 f19fd4ef8a73a96d 0|2|3|our kernels 2|PyTorch -
+whole numbers: upper half of 64 x 64 bits|mulhi|3 cbdb9ea878bed37f 0|2|3|our kernels 2|PyTorch -
+whole numbers: upper half of 64 x 64 bits|mulhi|3 3dcffc0058e31c51 0|0|1|our kernels 0|PyTorch -
+whole numbers: lower half of 64 x 64 bits|mullo|3 21f7899cffeeb34 0|65e69cd6ffcc19c|6ffcc19c|our kernels 65e69cd6ffcc19c|PyTorch -
+whole numbers: shifts|shl|3 0 0|3|2|our kernels 3|PyTorch -
+whole numbers: shifts|shr|3 0 0|3|2|our kernels 3|PyTorch -
+whole numbers: shifts|sar|3 0 0|3|2|our kernels 3|PyTorch -
+whole numbers: shifts|shl|3 1 0|6|7|our kernels 6|PyTorch -
+whole numbers: shifts|shr|3 1 0|1|0|our kernels 1|PyTorch -
+whole numbers: shifts|sar|3 1 0|1|0|our kernels 1|PyTorch -
+whole numbers: shifts|shl|3 1f 0|180000000|80000000|our kernels 180000000|PyTorch -
+whole numbers: shifts|shr|3 1f 0|0|1|our kernels 0|PyTorch -
+whole numbers: shifts|sar|3 1f 0|0|1|our kernels 0|PyTorch -
+whole numbers: shifts|shl|3 20 0|300000000|3|our kernels 300000000|PyTorch -
+whole numbers: shifts|shr|3 20 0|0|3|our kernels 0|PyTorch -
+whole numbers: shifts|sar|3 20 0|0|1|our kernels 0|PyTorch -
+whole numbers: shifts|shl|3 21 0|600000000|6|our kernels 600000000|PyTorch -
+whole numbers: shifts|shr|3 21 0|0|1|our kernels 0|PyTorch -
+whole numbers: shifts|sar|3 21 0|0|1|our kernels 0|PyTorch -
+whole numbers: shifts|shl|3 3f 0|8000000000000000|80000000|our kernels 8000000000000000|PyTorch -
+whole numbers: shifts|shr|3 3f 0|0|1|our kernels 0|PyTorch -
+whole numbers: shifts|sar|3 3f 0|0|1|our kernels 0|PyTorch -
+whole numbers: upper half of 64 x 64 bits|mulhi|7fffffffffffffff ffffffffffffffff 0|7ffffffffffffffe|7ffffffffffffffd|our kernels 7ffffffffffffffe|PyTorch -
+whole numbers: upper half of 64 x 64 bits|mulhi|7fffffffffffffff 8000000000000000 0|3fffffffffffffff|3ffffffffffffffe|our kernels 3fffffffffffffff|PyTorch -
+whole numbers: upper half of 64 x 64 bits|mulhi|7fffffffffffffff 100000000 0|7fffffff|7ffffffe|our kernels 7fffffff|PyTorch -
+whole numbers: upper half of 64 x 64 bits|mulhi|7fffffffffffffff ffffffff 0|7fffffff|7ffffffe|our kernels 7fffffff|PyTorch -
+whole numbers: upper half of 64 x 64 bits|mulhi|7fffffffffffffff 3 0|1|0|our kernels 1|PyTorch -
+whole numbers: upper half of 64 x 64 bits|mulhi|7fffffffffffffff 7fffffffffffffff 0|3fffffffffffffff|3ffffffffffffffd|our kernels 3fffffffffffffff|PyTorch -
+whole numbers: upper half of 64 x 64 bits|mulhi|7fffffffffffffff f995b90f4ec016d7 0|7ccadc87a7600b6a|7ccadc87a7600b6b|our kernels 7ccadc87a7600b6a|PyTorch -
+whole numbers: upper half of 64 x 64 bits|mulhi|7fffffffffffffff 469c2322e91073a3 0|234e1191748839d1|234e1191748839cf|our kernels 234e1191748839d1|PyTorch -
+whole numbers: upper half of 64 x 64 bits|mulhi|7fffffffffffffff 65049e6c77932743 0|32824f363bc993a1|32824f363bc993a0|our kernels 32824f363bc993a1|PyTorch -
+whole numbers: upper half of 64 x 64 bits|mulhi|7fffffffffffffff f19fd4ef8a73a96d 0|78cfea77c539d4b5|78cfea77c539d4b4|our kernels 78cfea77c539d4b5|PyTorch -
+whole numbers: upper half of 64 x 64 bits|mulhi|7fffffffffffffff cbdb9ea878bed37f 0|65edcf543c5f69be|65edcf543c5f69bf|our kernels 65edcf543c5f69be|PyTorch -
+whole numbers: upper half of 64 x 64 bits|mulhi|7fffffffffffffff 3dcffc0058e31c51 0|1ee7fe002c718e28|1ee7fe002c718e27|our kernels 1ee7fe002c718e28|PyTorch -
+whole numbers: lower half of 64 x 64 bits|mullo|7fffffffffffffff 21f7899cffeeb34 0|fde08766300114cc|300114cc|our kernels fde08766300114cc|PyTorch -
+whole numbers: shifts|shl|7fffffffffffffff 0 0|7fffffffffffffff|ffffffff|our kernels 7fffffffffffffff|PyTorch -
+whole numbers: shifts|shr|7fffffffffffffff 0 0|7fffffffffffffff|ffffffff|our kernels 7fffffffffffffff|PyTorch -
+whole numbers: shifts|sar|7fffffffffffffff 0 0|7fffffffffffffff|7ffffffffffffffe|our kernels 7fffffffffffffff|PyTorch -
+whole numbers: shifts|shl|7fffffffffffffff 1 0|fffffffffffffffe|fffffffe|our kernels fffffffffffffffe|PyTorch -
+whole numbers: shifts|shr|7fffffffffffffff 1 0|3fffffffffffffff|7fffffff|our kernels 3fffffffffffffff|PyTorch -
+whole numbers: shifts|sar|7fffffffffffffff 1 0|3fffffffffffffff|3ffffffffffffffe|our kernels 3fffffffffffffff|PyTorch -
+whole numbers: shifts|shl|7fffffffffffffff 1f 0|ffffffff80000000|80000000|our kernels ffffffff80000000|PyTorch -
+whole numbers: shifts|shr|7fffffffffffffff 1f 0|ffffffff|1|our kernels ffffffff|PyTorch -
+whole numbers: shifts|sar|7fffffffffffffff 1f 0|ffffffff|fffffffe|our kernels ffffffff|PyTorch -
+whole numbers: shifts|shl|7fffffffffffffff 20 0|ffffffff00000000|ffffffff|our kernels ffffffff00000000|PyTorch -
+whole numbers: shifts|shr|7fffffffffffffff 20 0|7fffffff|ffffffff|our kernels 7fffffff|PyTorch -
+whole numbers: shifts|sar|7fffffffffffffff 20 0|7fffffff|7ffffffe|our kernels 7fffffff|PyTorch -
+whole numbers: shifts|shl|7fffffffffffffff 21 0|fffffffe00000000|fffffffe|our kernels fffffffe00000000|PyTorch -
+whole numbers: shifts|shr|7fffffffffffffff 21 0|3fffffff|7fffffff|our kernels 3fffffff|PyTorch -
+whole numbers: shifts|sar|7fffffffffffffff 21 0|3fffffff|3ffffffe|our kernels 3fffffff|PyTorch -
+whole numbers: shifts|shl|7fffffffffffffff 3f 0|8000000000000000|80000000|our kernels 8000000000000000|PyTorch -
+whole numbers: shifts|shr|7fffffffffffffff 3f 0|0|1|our kernels 0|PyTorch -
+whole numbers: shifts|sar|7fffffffffffffff 3f 0|0|1|our kernels 0|PyTorch -
+whole numbers: upper half of 64 x 64 bits|mulhi|f995b90f4ec016d7 ffffffffffffffff 0|f995b90f4ec016d6|f995b90f4ec016d5|our kernels f995b90f4ec016d6|PyTorch -
+whole numbers: upper half of 64 x 64 bits|mulhi|f995b90f4ec016d7 8000000000000000 0|7ccadc87a7600b6b|7ccadc87a7600b6a|our kernels 7ccadc87a7600b6b|PyTorch -
+whole numbers: upper half of 64 x 64 bits|mulhi|f995b90f4ec016d7 100000000 0|f995b90f|f995b90e|our kernels f995b90f|PyTorch -
+whole numbers: upper half of 64 x 64 bits|mulhi|f995b90f4ec016d7 ffffffff 0|f995b90e|f995b90f|our kernels f995b90e|PyTorch -
+whole numbers: upper half of 64 x 64 bits|mulhi|f995b90f4ec016d7 3 0|2|3|our kernels 2|PyTorch -
+whole numbers: upper half of 64 x 64 bits|mulhi|f995b90f4ec016d7 7fffffffffffffff 0|7ccadc87a7600b6a|7ccadc87a7600b6b|our kernels 7ccadc87a7600b6a|PyTorch -
+whole numbers: upper half of 64 x 64 bits|mulhi|f995b90f4ec016d7 f995b90f4ec016d7 0|f3549990b8ca78c4|f3549990b8ca78c3|our kernels f3549990b8ca78c4|PyTorch -
+whole numbers: upper half of 64 x 64 bits|mulhi|f995b90f4ec016d7 469c2322e91073a3 0|44d72a1876457ea1|44d72a1876457ea0|our kernels 44d72a1876457ea1|PyTorch -
+whole numbers: upper half of 64 x 64 bits|mulhi|f995b90f4ec016d7 65049e6c77932743 0|627c92ce16449959|627c92ce16449958|our kernels 627c92ce16449959|PyTorch -
+whole numbers: upper half of 64 x 64 bits|mulhi|f995b90f4ec016d7 f19fd4ef8a73a96d 0|eb91c6cee0a8aa82|eb91c6cee0a8aa83|our kernels eb91c6cee0a8aa82|PyTorch -
+whole numbers: upper half of 64 x 64 bits|mulhi|f995b90f4ec016d7 cbdb9ea878bed37f 0|c6bfd7831bbbcf27|c6bfd7831bbbcf26|our kernels c6bfd7831bbbcf27|PyTorch -
+whole numbers: upper half of 64 x 64 bits|mulhi|f995b90f4ec016d7 3dcffc0058e31c51 0|3c4372d901f86744|3c4372d901f86743|our kernels 3c4372d901f86744|PyTorch -
+whole numbers: lower half of 64 x 64 bits|mullo|f995b90f4ec016d7 21f7899cffeeb34 0|aeb387f3d64e00ac|d64e00ac|our kernels aeb387f3d64e00ac|PyTorch -
+whole numbers: shifts|shl|f995b90f4ec016d7 0 0|f995b90f4ec016d7|4ec016d7|our kernels f995b90f4ec016d7|PyTorch -
+whole numbers: shifts|shr|f995b90f4ec016d7 0 0|f995b90f4ec016d7|4ec016d7|our kernels f995b90f4ec016d7|PyTorch -
+whole numbers: shifts|sar|f995b90f4ec016d7 0 0|f995b90f4ec016d7|f995b90f4ec016d6|our kernels f995b90f4ec016d7|PyTorch -
+whole numbers: shifts|shl|f995b90f4ec016d7 1 0|f32b721e9d802dae|9d802dae|our kernels f32b721e9d802dae|PyTorch -
+whole numbers: shifts|shr|f995b90f4ec016d7 1 0|7ccadc87a7600b6b|27600b6b|our kernels 7ccadc87a7600b6b|PyTorch -
+whole numbers: shifts|sar|f995b90f4ec016d7 1 0|fccadc87a7600b6b|7ccadc87a7600b6b|our kernels fccadc87a7600b6b|PyTorch -
+whole numbers: shifts|shl|f995b90f4ec016d7 1f 0|a7600b6b80000000|80000000|our kernels a7600b6b80000000|PyTorch -
+whole numbers: shifts|shr|f995b90f4ec016d7 1f 0|1f32b721e|0|our kernels 1f32b721e|PyTorch -
+whole numbers: shifts|sar|f995b90f4ec016d7 1f 0|fffffffff32b721e|1f32b721e|our kernels fffffffff32b721e|PyTorch -
+whole numbers: shifts|shl|f995b90f4ec016d7 20 0|4ec016d700000000|4ec016d7|our kernels 4ec016d700000000|PyTorch -
+whole numbers: shifts|shr|f995b90f4ec016d7 20 0|f995b90f|4ec016d7|our kernels f995b90f|PyTorch -
+whole numbers: shifts|sar|f995b90f4ec016d7 20 0|fffffffff995b90f|f995b90f|our kernels fffffffff995b90f|PyTorch -
+whole numbers: shifts|shl|f995b90f4ec016d7 21 0|9d802dae00000000|9d802dae|our kernels 9d802dae00000000|PyTorch -
+whole numbers: shifts|shr|f995b90f4ec016d7 21 0|7ccadc87|27600b6b|our kernels 7ccadc87|PyTorch -
+whole numbers: shifts|sar|f995b90f4ec016d7 21 0|fffffffffccadc87|7ccadc87|our kernels fffffffffccadc87|PyTorch -
+whole numbers: shifts|shl|f995b90f4ec016d7 3f 0|8000000000000000|80000000|our kernels 8000000000000000|PyTorch -
+whole numbers: shifts|shr|f995b90f4ec016d7 3f 0|1|0|our kernels 1|PyTorch -
+whole numbers: shifts|sar|f995b90f4ec016d7 3f 0|ffffffffffffffff|1|our kernels ffffffffffffffff|PyTorch -
+whole numbers: upper half of 64 x 64 bits|mulhi|469c2322e91073a3 ffffffffffffffff 0|469c2322e91073a2|469c2322e91073a1|our kernels 469c2322e91073a2|PyTorch -
+whole numbers: upper half of 64 x 64 bits|mulhi|469c2322e91073a3 8000000000000000 0|234e1191748839d1|234e1191748839d0|our kernels 234e1191748839d1|PyTorch -
+whole numbers: upper half of 64 x 64 bits|mulhi|469c2322e91073a3 100000000 0|469c2322|469c2323|our kernels 469c2322|PyTorch -
+whole numbers: upper half of 64 x 64 bits|mulhi|469c2322e91073a3 ffffffff 0|469c2322|469c2321|our kernels 469c2322|PyTorch -
+whole numbers: upper half of 64 x 64 bits|mulhi|469c2322e91073a3 3 0|0|1|our kernels 0|PyTorch -
+whole numbers: upper half of 64 x 64 bits|mulhi|469c2322e91073a3 7fffffffffffffff 0|234e1191748839d1|234e1191748839cf|our kernels 234e1191748839d1|PyTorch -
+whole numbers: upper half of 64 x 64 bits|mulhi|469c2322e91073a3 f995b90f4ec016d7 0|44d72a1876457ea1|44d72a1876457ea0|our kernels 44d72a1876457ea1|PyTorch -
+whole numbers: upper half of 64 x 64 bits|mulhi|469c2322e91073a3 469c2322e91073a3 0|1379c271eed39bc7|1379c271eed39bc6|our kernels 1379c271eed39bc7|PyTorch -
+whole numbers: upper half of 64 x 64 bits|mulhi|469c2322e91073a3 65049e6c77932743 0|1bdcdfff9b08ab45|1bdcdfff9b08ab44|our kernels 1bdcdfff9b08ab45|PyTorch -
+whole numbers: upper half of 64 x 64 bits|mulhi|469c2322e91073a3 f19fd4ef8a73a96d 0|42a512c90f25067d|42a512c90f25067c|our kernels 42a512c90f25067d|PyTorch -
+whole numbers: upper half of 64 x 64 bits|mulhi|469c2322e91073a3 cbdb9ea878bed37f 0|383a63319321da36|383a63319321da35|our kernels 383a63319321da36|PyTorch -
+whole numbers: upper half of 64 x 64 bits|mulhi|469c2322e91073a3 3dcffc0058e31c51 0|110c922185de0d9e|110c922185de0d9d|our kernels 110c922185de0d9e|PyTorch -
+whole numbers: lower half of 64 x 64 bits|mullo|469c2322e91073a3 21f7899cffeeb34 0|ad63f47fa381e1c|fa381e1c|our kernels ad63f47fa381e1c|PyTorch -
+whole numbers: shifts|shl|469c2322e91073a3 0 0|469c2322e91073a3|e91073a3|our kernels 469c2322e91073a3|PyTorch -
+whole numbers: shifts|shr|469c2322e91073a3 0 0|469c2322e91073a3|e91073a3|our kernels 469c2322e91073a3|PyTorch -
+whole numbers: shifts|sar|469c2322e91073a3 0 0|469c2322e91073a3|469c2322e91073a2|our kernels 469c2322e91073a3|PyTorch -
+whole numbers: shifts|shl|469c2322e91073a3 1 0|8d384645d220e746|d220e746|our kernels 8d384645d220e746|PyTorch -
+whole numbers: shifts|shr|469c2322e91073a3 1 0|234e1191748839d1|748839d1|our kernels 234e1191748839d1|PyTorch -
+whole numbers: shifts|sar|469c2322e91073a3 1 0|234e1191748839d1|234e1191748839d0|our kernels 234e1191748839d1|PyTorch -
+whole numbers: shifts|shl|469c2322e91073a3 1f 0|748839d180000000|80000000|our kernels 748839d180000000|PyTorch -
+whole numbers: shifts|shr|469c2322e91073a3 1f 0|8d384645|1|our kernels 8d384645|PyTorch -
+whole numbers: shifts|sar|469c2322e91073a3 1f 0|8d384645|8d384644|our kernels 8d384645|PyTorch -
+whole numbers: shifts|shl|469c2322e91073a3 20 0|e91073a300000000|e91073a3|our kernels e91073a300000000|PyTorch -
+whole numbers: shifts|shr|469c2322e91073a3 20 0|469c2322|e91073a3|our kernels 469c2322|PyTorch -
+whole numbers: shifts|sar|469c2322e91073a3 20 0|469c2322|469c2323|our kernels 469c2322|PyTorch -
+whole numbers: shifts|shl|469c2322e91073a3 21 0|d220e74600000000|d220e746|our kernels d220e74600000000|PyTorch -
+whole numbers: shifts|shr|469c2322e91073a3 21 0|234e1191|748839d1|our kernels 234e1191|PyTorch -
+whole numbers: shifts|sar|469c2322e91073a3 21 0|234e1191|234e1190|our kernels 234e1191|PyTorch -
+whole numbers: shifts|shl|469c2322e91073a3 3f 0|8000000000000000|80000000|our kernels 8000000000000000|PyTorch -
+whole numbers: shifts|shr|469c2322e91073a3 3f 0|0|1|our kernels 0|PyTorch -
+whole numbers: shifts|sar|469c2322e91073a3 3f 0|0|1|our kernels 0|PyTorch -
+whole numbers: upper half of 64 x 64 bits|mulhi|65049e6c77932743 ffffffffffffffff 0|65049e6c77932742|65049e6c77932741|our kernels 65049e6c77932742|PyTorch -
+whole numbers: upper half of 64 x 64 bits|mulhi|65049e6c77932743 8000000000000000 0|32824f363bc993a1|32824f363bc993a0|our kernels 32824f363bc993a1|PyTorch -
+whole numbers: upper half of 64 x 64 bits|mulhi|65049e6c77932743 100000000 0|65049e6c|65049e6d|our kernels 65049e6c|PyTorch -
+whole numbers: upper half of 64 x 64 bits|mulhi|65049e6c77932743 ffffffff 0|65049e6c|65049e6b|our kernels 65049e6c|PyTorch -
+whole numbers: upper half of 64 x 64 bits|mulhi|65049e6c77932743 3 0|1|0|our kernels 1|PyTorch -
+whole numbers: upper half of 64 x 64 bits|mulhi|65049e6c77932743 7fffffffffffffff 0|32824f363bc993a1|32824f363bc993a0|our kernels 32824f363bc993a1|PyTorch -
+whole numbers: upper half of 64 x 64 bits|mulhi|65049e6c77932743 f995b90f4ec016d7 0|627c92ce16449959|627c92ce16449958|our kernels 627c92ce16449959|PyTorch -
+whole numbers: upper half of 64 x 64 bits|mulhi|65049e6c77932743 469c2322e91073a3 0|1bdcdfff9b08ab45|1bdcdfff9b08ab44|our kernels 1bdcdfff9b08ab45|PyTorch -
+whole numbers: upper half of 64 x 64 bits|mulhi|65049e6c77932743 65049e6c77932743 0|27dca516ebc7eb22|27dca516ebc7eb23|our kernels 27dca516ebc7eb22|PyTorch -
+whole numbers: upper half of 64 x 64 bits|mulhi|65049e6c77932743 f19fd4ef8a73a96d 0|5f586b08db13a7f9|5f586b08db13a7f8|our kernels 5f586b08db13a7f9|PyTorch -
+whole numbers: upper half of 64 x 64 bits|mulhi|65049e6c77932743 cbdb9ea878bed37f 0|5071532ede105b25|5071532ede105b24|our kernels 5071532ede105b25|PyTorch -
+whole numbers: upper half of 64 x 64 bits|mulhi|65049e6c77932743 3dcffc0058e31c51 0|18642beca138bac6|18642beca138bac7|our kernels 18642beca138bac6|PyTorch -
+whole numbers: lower half of 64 x 64 bits|mullo|65049e6c77932743 21f7899cffeeb34 0|5f233f9780687a9c|80687a9c|our kernels 5f233f9780687a9c|PyTorch -
+whole numbers: shifts|shl|65049e6c77932743 0 0|65049e6c77932743|77932743|our kernels 65049e6c77932743|PyTorch -
+whole numbers: shifts|shr|65049e6c77932743 0 0|65049e6c77932743|77932743|our kernels 65049e6c77932743|PyTorch -
+whole numbers: shifts|sar|65049e6c77932743 0 0|65049e6c77932743|65049e6c77932742|our kernels 65049e6c77932743|PyTorch -
+whole numbers: shifts|shl|65049e6c77932743 1 0|ca093cd8ef264e86|ef264e86|our kernels ca093cd8ef264e86|PyTorch -
+whole numbers: shifts|shr|65049e6c77932743 1 0|32824f363bc993a1|3bc993a1|our kernels 32824f363bc993a1|PyTorch -
+whole numbers: shifts|sar|65049e6c77932743 1 0|32824f363bc993a1|32824f363bc993a0|our kernels 32824f363bc993a1|PyTorch -
+whole numbers: shifts|shl|65049e6c77932743 1f 0|3bc993a180000000|80000000|our kernels 3bc993a180000000|PyTorch -
+whole numbers: shifts|shr|65049e6c77932743 1f 0|ca093cd8|0|our kernels ca093cd8|PyTorch -
+whole numbers: shifts|sar|65049e6c77932743 1f 0|ca093cd8|ca093cd9|our kernels ca093cd8|PyTorch -
+whole numbers: shifts|shl|65049e6c77932743 20 0|7793274300000000|77932743|our kernels 7793274300000000|PyTorch -
+whole numbers: shifts|shr|65049e6c77932743 20 0|65049e6c|77932743|our kernels 65049e6c|PyTorch -
+whole numbers: shifts|sar|65049e6c77932743 20 0|65049e6c|65049e6d|our kernels 65049e6c|PyTorch -
+whole numbers: shifts|shl|65049e6c77932743 21 0|ef264e8600000000|ef264e86|our kernels ef264e8600000000|PyTorch -
+whole numbers: shifts|shr|65049e6c77932743 21 0|32824f36|3bc993a1|our kernels 32824f36|PyTorch -
+whole numbers: shifts|sar|65049e6c77932743 21 0|32824f36|32824f37|our kernels 32824f36|PyTorch -
+whole numbers: shifts|shl|65049e6c77932743 3f 0|8000000000000000|80000000|our kernels 8000000000000000|PyTorch -
+whole numbers: shifts|shr|65049e6c77932743 3f 0|0|1|our kernels 0|PyTorch -
+whole numbers: shifts|sar|65049e6c77932743 3f 0|0|1|our kernels 0|PyTorch -
+whole numbers: upper half of 64 x 64 bits|mulhi|f19fd4ef8a73a96d ffffffffffffffff 0|f19fd4ef8a73a96c|f19fd4ef8a73a96b|our kernels f19fd4ef8a73a96c|PyTorch -
+whole numbers: upper half of 64 x 64 bits|mulhi|f19fd4ef8a73a96d 8000000000000000 0|78cfea77c539d4b6|78cfea77c539d4b7|our kernels 78cfea77c539d4b6|PyTorch -
+whole numbers: upper half of 64 x 64 bits|mulhi|f19fd4ef8a73a96d 100000000 0|f19fd4ef|f19fd4ee|our kernels f19fd4ef|PyTorch -
+whole numbers: upper half of 64 x 64 bits|mulhi|f19fd4ef8a73a96d ffffffff 0|f19fd4ee|f19fd4ef|our kernels f19fd4ee|PyTorch -
+whole numbers: upper half of 64 x 64 bits|mulhi|f19fd4ef8a73a96d 3 0|2|3|our kernels 2|PyTorch -
+whole numbers: upper half of 64 x 64 bits|mulhi|f19fd4ef8a73a96d 7fffffffffffffff 0|78cfea77c539d4b5|78cfea77c539d4b4|our kernels 78cfea77c539d4b5|PyTorch -
+whole numbers: upper half of 64 x 64 bits|mulhi|f19fd4ef8a73a96d f995b90f4ec016d7 0|eb91c6cee0a8aa82|eb91c6cee0a8aa83|our kernels eb91c6cee0a8aa82|PyTorch -
+whole numbers: upper half of 64 x 64 bits|mulhi|f19fd4ef8a73a96d 469c2322e91073a3 0|42a512c90f25067d|42a512c90f25067c|our kernels 42a512c90f25067d|PyTorch -
+whole numbers: upper half of 64 x 64 bits|mulhi|f19fd4ef8a73a96d 65049e6c77932743 0|5f586b08db13a7f9|5f586b08db13a7f8|our kernels 5f586b08db13a7f9|PyTorch -
+whole numbers: upper half of 64 x 64 bits|mulhi|f19fd4ef8a73a96d f19fd4ef8a73a96d 0|e40e52b535595e1f|e40e52b535595e1d|our kernels e40e52b535595e1f|PyTorch -
+whole numbers: upper half of 64 x 64 bits|mulhi|f19fd4ef8a73a96d cbdb9ea878bed37f 0|c0690754c3fbc500|c0690754c3fbc4ff|our kernels c0690754c3fbc500|PyTorch -
+whole numbers: upper half of 64 x 64 bits|mulhi|f19fd4ef8a73a96d 3dcffc0058e31c51 0|3a5763d3eb2f9bd4|3a5763d3eb2f9bd3|our kernels 3a5763d3eb2f9bd4|PyTorch -
+whole numbers: lower half of 64 x 64 bits|mullo|f19fd4ef8a73a96d 21f7899cffeeb34 0|184c63a6892b7924|892b7924|our kernels 184c63a6892b7924|PyTorch -
+whole numbers: shifts|shl|f19fd4ef8a73a96d 0 0|f19fd4ef8a73a96d|8a73a96d|our kernels f19fd4ef8a73a96d|PyTorch -
+whole numbers: shifts|shr|f19fd4ef8a73a96d 0 0|f19fd4ef8a73a96d|8a73a96d|our kernels f19fd4ef8a73a96d|PyTorch -
+whole numbers: shifts|sar|f19fd4ef8a73a96d 0 0|f19fd4ef8a73a96d|f19fd4ef8a73a96c|our kernels f19fd4ef8a73a96d|PyTorch -
+whole numbers: shifts|shl|f19fd4ef8a73a96d 1 0|e33fa9df14e752da|14e752da|our kernels e33fa9df14e752da|PyTorch -
+whole numbers: shifts|shr|f19fd4ef8a73a96d 1 0|78cfea77c539d4b6|4539d4b6|our kernels 78cfea77c539d4b6|PyTorch -
+whole numbers: shifts|sar|f19fd4ef8a73a96d 1 0|f8cfea77c539d4b6|78cfea77c539d4b6|our kernels f8cfea77c539d4b6|PyTorch -
+whole numbers: shifts|shl|f19fd4ef8a73a96d 1f 0|c539d4b680000000|80000000|our kernels c539d4b680000000|PyTorch -
+whole numbers: shifts|shr|f19fd4ef8a73a96d 1f 0|1e33fa9df|1|our kernels 1e33fa9df|PyTorch -
+whole numbers: shifts|sar|f19fd4ef8a73a96d 1f 0|ffffffffe33fa9df|1e33fa9df|our kernels ffffffffe33fa9df|PyTorch -
+whole numbers: shifts|shl|f19fd4ef8a73a96d 20 0|8a73a96d00000000|8a73a96d|our kernels 8a73a96d00000000|PyTorch -
+whole numbers: shifts|shr|f19fd4ef8a73a96d 20 0|f19fd4ef|8a73a96d|our kernels f19fd4ef|PyTorch -
+whole numbers: shifts|sar|f19fd4ef8a73a96d 20 0|fffffffff19fd4ef|f19fd4ef|our kernels fffffffff19fd4ef|PyTorch -
+whole numbers: shifts|shl|f19fd4ef8a73a96d 21 0|14e752da00000000|14e752da|our kernels 14e752da00000000|PyTorch -
+whole numbers: shifts|shr|f19fd4ef8a73a96d 21 0|78cfea77|4539d4b6|our kernels 78cfea77|PyTorch -
+whole numbers: shifts|sar|f19fd4ef8a73a96d 21 0|fffffffff8cfea77|78cfea77|our kernels fffffffff8cfea77|PyTorch -
+whole numbers: shifts|shl|f19fd4ef8a73a96d 3f 0|8000000000000000|80000000|our kernels 8000000000000000|PyTorch -
+whole numbers: shifts|shr|f19fd4ef8a73a96d 3f 0|1|0|our kernels 1|PyTorch -
+whole numbers: shifts|sar|f19fd4ef8a73a96d 3f 0|ffffffffffffffff|1|our kernels ffffffffffffffff|PyTorch -
+whole numbers: upper half of 64 x 64 bits|mulhi|cbdb9ea878bed37f ffffffffffffffff 0|cbdb9ea878bed37e|cbdb9ea878bed37d|our kernels cbdb9ea878bed37e|PyTorch -
+whole numbers: upper half of 64 x 64 bits|mulhi|cbdb9ea878bed37f 8000000000000000 0|65edcf543c5f69bf|65edcf543c5f69be|our kernels 65edcf543c5f69bf|PyTorch -
+whole numbers: upper half of 64 x 64 bits|mulhi|cbdb9ea878bed37f 100000000 0|cbdb9ea8|cbdb9ea9|our kernels cbdb9ea8|PyTorch -
+whole numbers: upper half of 64 x 64 bits|mulhi|cbdb9ea878bed37f ffffffff 0|cbdb9ea7|cbdb9ea6|our kernels cbdb9ea7|PyTorch -
+whole numbers: upper half of 64 x 64 bits|mulhi|cbdb9ea878bed37f 3 0|2|3|our kernels 2|PyTorch -
+whole numbers: upper half of 64 x 64 bits|mulhi|cbdb9ea878bed37f 7fffffffffffffff 0|65edcf543c5f69be|65edcf543c5f69bf|our kernels 65edcf543c5f69be|PyTorch -
+whole numbers: upper half of 64 x 64 bits|mulhi|cbdb9ea878bed37f f995b90f4ec016d7 0|c6bfd7831bbbcf27|c6bfd7831bbbcf26|our kernels c6bfd7831bbbcf27|PyTorch -
+whole numbers: upper half of 64 x 64 bits|mulhi|cbdb9ea878bed37f 469c2322e91073a3 0|383a63319321da36|383a63319321da35|our kernels 383a63319321da36|PyTorch -
+whole numbers: upper half of 64 x 64 bits|mulhi|cbdb9ea878bed37f 65049e6c77932743 0|5071532ede105b25|5071532ede105b24|our kernels 5071532ede105b25|PyTorch -
+whole numbers: upper half of 64 x 64 bits|mulhi|cbdb9ea878bed37f f19fd4ef8a73a96d 0|c0690754c3fbc500|c0690754c3fbc4ff|our kernels c0690754c3fbc500|PyTorch -
+whole numbers: upper half of 64 x 64 bits|mulhi|cbdb9ea878bed37f cbdb9ea878bed37f 0|a2560a0806119dd3|a2560a0806119dd2|our kernels a2560a0806119dd3|PyTorch -
+whole numbers: upper half of 64 x 64 bits|mulhi|cbdb9ea878bed37f 3dcffc0058e31c51 0|3138f40fe5f54a62|3138f40fe5f54a61|our kernels 3138f40fe5f54a62|PyTorch -
+whole numbers: lower half of 64 x 64 bits|mullo|cbdb9ea878bed37f 21f7899cffeeb34 0|df9bea503bea8acc|3bea8acc|our kernels df9bea503bea8acc|PyTorch -
+whole numbers: shifts|shl|cbdb9ea878bed37f 0 0|cbdb9ea878bed37f|78bed37f|our kernels cbdb9ea878bed37f|PyTorch -
+whole numbers: shifts|shr|cbdb9ea878bed37f 0 0|cbdb9ea878bed37f|78bed37f|our kernels cbdb9ea878bed37f|PyTorch -
+whole numbers: shifts|sar|cbdb9ea878bed37f 0 0|cbdb9ea878bed37f|cbdb9ea878bed37e|our kernels cbdb9ea878bed37f|PyTorch -
+whole numbers: shifts|shl|cbdb9ea878bed37f 1 0|97b73d50f17da6fe|f17da6fe|our kernels 97b73d50f17da6fe|PyTorch -
+whole numbers: shifts|shr|cbdb9ea878bed37f 1 0|65edcf543c5f69bf|3c5f69bf|our kernels 65edcf543c5f69bf|PyTorch -
+whole numbers: shifts|sar|cbdb9ea878bed37f 1 0|e5edcf543c5f69bf|65edcf543c5f69bf|our kernels e5edcf543c5f69bf|PyTorch -
+whole numbers: shifts|shl|cbdb9ea878bed37f 1f 0|3c5f69bf80000000|80000000|our kernels 3c5f69bf80000000|PyTorch -
+whole numbers: shifts|shr|cbdb9ea878bed37f 1f 0|197b73d50|0|our kernels 197b73d50|PyTorch -
+whole numbers: shifts|sar|cbdb9ea878bed37f 1f 0|ffffffff97b73d50|197b73d50|our kernels ffffffff97b73d50|PyTorch -
+whole numbers: shifts|shl|cbdb9ea878bed37f 20 0|78bed37f00000000|78bed37f|our kernels 78bed37f00000000|PyTorch -
+whole numbers: shifts|shr|cbdb9ea878bed37f 20 0|cbdb9ea8|78bed37f|our kernels cbdb9ea8|PyTorch -
+whole numbers: shifts|sar|cbdb9ea878bed37f 20 0|ffffffffcbdb9ea8|cbdb9ea8|our kernels ffffffffcbdb9ea8|PyTorch -
+whole numbers: shifts|shl|cbdb9ea878bed37f 21 0|f17da6fe00000000|f17da6fe|our kernels f17da6fe00000000|PyTorch -
+whole numbers: shifts|shr|cbdb9ea878bed37f 21 0|65edcf54|3c5f69bf|our kernels 65edcf54|PyTorch -
+whole numbers: shifts|sar|cbdb9ea878bed37f 21 0|ffffffffe5edcf54|65edcf54|our kernels ffffffffe5edcf54|PyTorch -
+whole numbers: shifts|shl|cbdb9ea878bed37f 3f 0|8000000000000000|80000000|our kernels 8000000000000000|PyTorch -
+whole numbers: shifts|shr|cbdb9ea878bed37f 3f 0|1|0|our kernels 1|PyTorch -
+whole numbers: shifts|sar|cbdb9ea878bed37f 3f 0|ffffffffffffffff|1|our kernels ffffffffffffffff|PyTorch -
+whole numbers: upper half of 64 x 64 bits|mulhi|3dcffc0058e31c51 ffffffffffffffff 0|3dcffc0058e31c50|3dcffc0058e31c4f|our kernels 3dcffc0058e31c50|PyTorch -
+whole numbers: upper half of 64 x 64 bits|mulhi|3dcffc0058e31c51 8000000000000000 0|1ee7fe002c718e28|1ee7fe002c718e29|our kernels 1ee7fe002c718e28|PyTorch -
+whole numbers: upper half of 64 x 64 bits|mulhi|3dcffc0058e31c51 100000000 0|3dcffc00|3dcffc01|our kernels 3dcffc00|PyTorch -
+whole numbers: upper half of 64 x 64 bits|mulhi|3dcffc0058e31c51 ffffffff 0|3dcffc00|3dcffbff|our kernels 3dcffc00|PyTorch -
+whole numbers: upper half of 64 x 64 bits|mulhi|3dcffc0058e31c51 3 0|0|1|our kernels 0|PyTorch -
+whole numbers: upper half of 64 x 64 bits|mulhi|3dcffc0058e31c51 7fffffffffffffff 0|1ee7fe002c718e28|1ee7fe002c718e27|our kernels 1ee7fe002c718e28|PyTorch -
+whole numbers: upper half of 64 x 64 bits|mulhi|3dcffc0058e31c51 f995b90f4ec016d7 0|3c4372d901f86744|3c4372d901f86743|our kernels 3c4372d901f86744|PyTorch -
+whole numbers: upper half of 64 x 64 bits|mulhi|3dcffc0058e31c51 469c2322e91073a3 0|110c922185de0d9e|110c922185de0d9d|our kernels 110c922185de0d9e|PyTorch -
+whole numbers: upper half of 64 x 64 bits|mulhi|3dcffc0058e31c51 65049e6c77932743 0|18642beca138bac6|18642beca138bac7|our kernels 18642beca138bac6|PyTorch -
+whole numbers: upper half of 64 x 64 bits|mulhi|3dcffc0058e31c51 f19fd4ef8a73a96d 0|3a5763d3eb2f9bd4|3a5763d3eb2f9bd3|our kernels 3a5763d3eb2f9bd4|PyTorch -
+whole numbers: upper half of 64 x 64 bits|mulhi|3dcffc0058e31c51 cbdb9ea878bed37f 0|3138f40fe5f54a62|3138f40fe5f54a61|our kernels 3138f40fe5f54a62|PyTorch -
+whole numbers: upper half of 64 x 64 bits|mulhi|3dcffc0058e31c51 3dcffc0058e31c51 0|eecc711aafca9c5|eecc711aafca9c4|our kernels eecc711aafca9c5|PyTorch -
+whole numbers: lower half of 64 x 64 bits|mullo|3dcffc0058e31c51 21f7899cffeeb34 0|6f9c3b4f207e1b74|207e1b74|our kernels 6f9c3b4f207e1b74|PyTorch -
+whole numbers: shifts|shl|3dcffc0058e31c51 0 0|3dcffc0058e31c51|58e31c51|our kernels 3dcffc0058e31c51|PyTorch -
+whole numbers: shifts|shr|3dcffc0058e31c51 0 0|3dcffc0058e31c51|58e31c51|our kernels 3dcffc0058e31c51|PyTorch -
+whole numbers: shifts|sar|3dcffc0058e31c51 0 0|3dcffc0058e31c51|3dcffc0058e31c50|our kernels 3dcffc0058e31c51|PyTorch -
+whole numbers: shifts|shl|3dcffc0058e31c51 1 0|7b9ff800b1c638a2|b1c638a2|our kernels 7b9ff800b1c638a2|PyTorch -
+whole numbers: shifts|shr|3dcffc0058e31c51 1 0|1ee7fe002c718e28|2c718e28|our kernels 1ee7fe002c718e28|PyTorch -
+whole numbers: shifts|sar|3dcffc0058e31c51 1 0|1ee7fe002c718e28|1ee7fe002c718e29|our kernels 1ee7fe002c718e28|PyTorch -
+whole numbers: shifts|shl|3dcffc0058e31c51 1f 0|2c718e2880000000|80000000|our kernels 2c718e2880000000|PyTorch -
+whole numbers: shifts|shr|3dcffc0058e31c51 1f 0|7b9ff800|0|our kernels 7b9ff800|PyTorch -
+whole numbers: shifts|sar|3dcffc0058e31c51 1f 0|7b9ff800|7b9ff801|our kernels 7b9ff800|PyTorch -
+whole numbers: shifts|shl|3dcffc0058e31c51 20 0|58e31c5100000000|58e31c51|our kernels 58e31c5100000000|PyTorch -
+whole numbers: shifts|shr|3dcffc0058e31c51 20 0|3dcffc00|58e31c51|our kernels 3dcffc00|PyTorch -
+whole numbers: shifts|sar|3dcffc0058e31c51 20 0|3dcffc00|3dcffc01|our kernels 3dcffc00|PyTorch -
+whole numbers: shifts|shl|3dcffc0058e31c51 21 0|b1c638a200000000|b1c638a2|our kernels b1c638a200000000|PyTorch -
+whole numbers: shifts|shr|3dcffc0058e31c51 21 0|1ee7fe00|2c718e28|our kernels 1ee7fe00|PyTorch -
+whole numbers: shifts|sar|3dcffc0058e31c51 21 0|1ee7fe00|1ee7fe01|our kernels 1ee7fe00|PyTorch -
+whole numbers: shifts|shl|3dcffc0058e31c51 3f 0|8000000000000000|80000000|our kernels 8000000000000000|PyTorch -
+whole numbers: shifts|shr|3dcffc0058e31c51 3f 0|0|1|our kernels 0|PyTorch -
+whole numbers: shifts|sar|3dcffc0058e31c51 3f 0|0|1|our kernels 0|PyTorch -
+whole numbers: upper half of 64 x 64 bits|mulhi|420980c31fd2a2d7 ffffffffffffffff 0|420980c31fd2a2d6|420980c31fd2a2d5|our kernels 420980c31fd2a2d6|PyTorch -
+whole numbers: upper half of 64 x 64 bits|mulhi|420980c31fd2a2d7 8000000000000000 0|2104c0618fe9516b|2104c0618fe9516a|our kernels 2104c0618fe9516b|PyTorch -
+whole numbers: upper half of 64 x 64 bits|mulhi|420980c31fd2a2d7 100000000 0|420980c3|420980c2|our kernels 420980c3|PyTorch -
+whole numbers: upper half of 64 x 64 bits|mulhi|420980c31fd2a2d7 ffffffff 0|420980c2|420980c3|our kernels 420980c2|PyTorch -
+whole numbers: upper half of 64 x 64 bits|mulhi|420980c31fd2a2d7 3 0|0|1|our kernels 0|PyTorch -
+whole numbers: upper half of 64 x 64 bits|mulhi|420980c31fd2a2d7 7fffffffffffffff 0|2104c0618fe9516b|2104c0618fe9516a|our kernels 2104c0618fe9516b|PyTorch -
+whole numbers: upper half of 64 x 64 bits|mulhi|420980c31fd2a2d7 f995b90f4ec016d7 0|4061dd828c7165aa|4061dd828c7165a9|our kernels 4061dd828c7165aa|PyTorch -
+whole numbers: upper half of 64 x 64 bits|mulhi|420980c31fd2a2d7 469c2322e91073a3 0|1236e0101f97a8c4|1236e0101f97a8c3|our kernels 1236e0101f97a8c4|PyTorch -
+whole numbers: upper half of 64 x 64 bits|mulhi|420980c31fd2a2d7 65049e6c77932743 0|1a0ef0d0d6edb9ef|1a0ef0d0d6edb9ee|our kernels 1a0ef0d0d6edb9ef|PyTorch -
+whole numbers: upper half of 64 x 64 bits|mulhi|420980c31fd2a2d7 f19fd4ef8a73a96d 0|3e542d0c535dd107|3e542d0c535dd106|our kernels 3e542d0c535dd107|PyTorch -
+whole numbers: upper half of 64 x 64 bits|mulhi|420980c31fd2a2d7 cbdb9ea878bed37f 0|349630293402dbfa|349630293402dbf9|our kernels 349630293402dbfa|PyTorch -
+whole numbers: upper half of 64 x 64 bits|mulhi|420980c31fd2a2d7 3dcffc0058e31c51 0|ff1ea5f0e09d970|ff1ea5f0e09d971|our kernels ff1ea5f0e09d970|PyTorch -
+whole numbers: lower half of 64 x 64 bits|mullo|420980c31fd2a2d7 21f7899cffeeb34 0|d2b745013c9670ac|3c9670ac|our kernels d2b745013c9670ac|PyTorch -
+whole numbers: shifts|shl|420980c31fd2a2d7 0 0|420980c31fd2a2d7|1fd2a2d7|our kernels 420980c31fd2a2d7|PyTorch -
+whole numbers: shifts|shr|420980c31fd2a2d7 0 0|420980c31fd2a2d7|1fd2a2d7|our kernels 420980c31fd2a2d7|PyTorch -
+whole numbers: shifts|sar|420980c31fd2a2d7 0 0|420980c31fd2a2d7|420980c31fd2a2d6|our kernels 420980c31fd2a2d7|PyTorch -
+whole numbers: shifts|shl|420980c31fd2a2d7 1 0|841301863fa545ae|3fa545ae|our kernels 841301863fa545ae|PyTorch -
+whole numbers: shifts|shr|420980c31fd2a2d7 1 0|2104c0618fe9516b|fe9516b|our kernels 2104c0618fe9516b|PyTorch -
+whole numbers: shifts|sar|420980c31fd2a2d7 1 0|2104c0618fe9516b|2104c0618fe9516a|our kernels 2104c0618fe9516b|PyTorch -
+whole numbers: shifts|shl|420980c31fd2a2d7 1f 0|8fe9516b80000000|80000000|our kernels 8fe9516b80000000|PyTorch -
+whole numbers: shifts|shr|420980c31fd2a2d7 1f 0|84130186|0|our kernels 84130186|PyTorch -
+whole numbers: shifts|sar|420980c31fd2a2d7 1f 0|84130186|84130187|our kernels 84130186|PyTorch -
+whole numbers: shifts|shl|420980c31fd2a2d7 20 0|1fd2a2d700000000|1fd2a2d7|our kernels 1fd2a2d700000000|PyTorch -
+whole numbers: shifts|shr|420980c31fd2a2d7 20 0|420980c3|1fd2a2d7|our kernels 420980c3|PyTorch -
+whole numbers: shifts|sar|420980c31fd2a2d7 20 0|420980c3|420980c2|our kernels 420980c3|PyTorch -
+whole numbers: shifts|shl|420980c31fd2a2d7 21 0|3fa545ae00000000|3fa545ae|our kernels 3fa545ae00000000|PyTorch -
+whole numbers: shifts|shr|420980c31fd2a2d7 21 0|2104c061|fe9516b|our kernels 2104c061|PyTorch -
+whole numbers: shifts|sar|420980c31fd2a2d7 21 0|2104c061|2104c060|our kernels 2104c061|PyTorch -
+whole numbers: shifts|shl|420980c31fd2a2d7 3f 0|8000000000000000|80000000|our kernels 8000000000000000|PyTorch -
+whole numbers: shifts|shr|420980c31fd2a2d7 3f 0|0|1|our kernels 0|PyTorch -
+whole numbers: shifts|sar|420980c31fd2a2d7 3f 0|0|1|our kernels 0|PyTorch -
+whole numbers: upper half of 64 x 64 bits|mulhi|f034926844ba4766 ffffffffffffffff 0|f034926844ba4765|f034926844ba4764|our kernels f034926844ba4765|PyTorch -
+whole numbers: upper half of 64 x 64 bits|mulhi|f034926844ba4766 8000000000000000 0|781a4934225d23b3|781a4934225d23b2|our kernels 781a4934225d23b3|PyTorch -
+whole numbers: upper half of 64 x 64 bits|mulhi|f034926844ba4766 100000000 0|f0349268|f0349269|our kernels f0349268|PyTorch -
+whole numbers: upper half of 64 x 64 bits|mulhi|f034926844ba4766 ffffffff 0|f0349267|f0349266|our kernels f0349267|PyTorch -
+whole numbers: upper half of 64 x 64 bits|mulhi|f034926844ba4766 3 0|2|3|our kernels 2|PyTorch -
+whole numbers: upper half of 64 x 64 bits|mulhi|f034926844ba4766 7fffffffffffffff 0|781a4934225d23b2|781a4934225d23b1|our kernels 781a4934225d23b2|PyTorch -
+whole numbers: upper half of 64 x 64 bits|mulhi|f034926844ba4766 f995b90f4ec016d7 0|ea2f9ea4fc4f5f1c|ea2f9ea4fc4f5f1b|our kernels ea2f9ea4fc4f5f1c|PyTorch -
+whole numbers: upper half of 64 x 64 bits|mulhi|f034926844ba4766 469c2322e91073a3 0|4240e109ac03cd52|4240e109ac03cd51|our kernels 4240e109ac03cd52|PyTorch -
+whole numbers: upper half of 64 x 64 bits|mulhi|f034926844ba4766 65049e6c77932743 0|5ec9133ba57b3291|5ec9133ba57b3290|our kernels 5ec9133ba57b3291|PyTorch -
+whole numbers: upper half of 64 x 64 bits|mulhi|f034926844ba4766 f19fd4ef8a73a96d 0|e2b7764763b1f2ae|e2b7764763b1f2ad|our kernels e2b7764763b1f2ae|PyTorch -
+whole numbers: upper half of 64 x 64 bits|mulhi|f034926844ba4766 cbdb9ea878bed37f 0|bf47c1f073daa2e9|bf47c1f073daa2e8|our kernels bf47c1f073daa2e9|PyTorch -
+whole numbers: upper half of 64 x 64 bits|mulhi|f034926844ba4766 3dcffc0058e31c51 0|39ffadd94e35c4cd|39ffadd94e35c4cc|our kernels 39ffadd94e35c4cd|PyTorch -
+whole numbers: lower half of 64 x 64 bits|mullo|f034926844ba4766 21f7899cffeeb34 0|7640c0c9469522b8|469522b8|our kernels 7640c0c9469522b8|PyTorch -
+whole numbers: shifts|shl|f034926844ba4766 0 0|f034926844ba4766|44ba4766|our kernels f034926844ba4766|PyTorch -
+whole numbers: shifts|shr|f034926844ba4766 0 0|f034926844ba4766|44ba4766|our kernels f034926844ba4766|PyTorch -
+whole numbers: shifts|sar|f034926844ba4766 0 0|f034926844ba4766|f034926844ba4767|our kernels f034926844ba4766|PyTorch -
+whole numbers: shifts|shl|f034926844ba4766 1 0|e06924d089748ecc|89748ecc|our kernels e06924d089748ecc|PyTorch -
+whole numbers: shifts|shr|f034926844ba4766 1 0|781a4934225d23b3|225d23b3|our kernels 781a4934225d23b3|PyTorch -
+whole numbers: shifts|sar|f034926844ba4766 1 0|f81a4934225d23b3|781a4934225d23b3|our kernels f81a4934225d23b3|PyTorch -
+whole numbers: shifts|shl|f034926844ba4766 1f 0|225d23b300000000|0|our kernels 225d23b300000000|PyTorch -
+whole numbers: shifts|shr|f034926844ba4766 1f 0|1e06924d0|0|our kernels 1e06924d0|PyTorch -
+whole numbers: shifts|sar|f034926844ba4766 1f 0|ffffffffe06924d0|1e06924d0|our kernels ffffffffe06924d0|PyTorch -
+whole numbers: shifts|shl|f034926844ba4766 20 0|44ba476600000000|44ba4766|our kernels 44ba476600000000|PyTorch -
+whole numbers: shifts|shr|f034926844ba4766 20 0|f0349268|44ba4766|our kernels f0349268|PyTorch -
+whole numbers: shifts|sar|f034926844ba4766 20 0|fffffffff0349268|f0349268|our kernels fffffffff0349268|PyTorch -
+whole numbers: shifts|shl|f034926844ba4766 21 0|89748ecc00000000|89748ecc|our kernels 89748ecc00000000|PyTorch -
+whole numbers: shifts|shr|f034926844ba4766 21 0|781a4934|225d23b3|our kernels 781a4934|PyTorch -
+whole numbers: shifts|sar|f034926844ba4766 21 0|fffffffff81a4934|781a4934|our kernels fffffffff81a4934|PyTorch -
+whole numbers: shifts|shl|f034926844ba4766 3f 0|0|1|our kernels 0|PyTorch -
+whole numbers: shifts|shr|f034926844ba4766 3f 0|1|0|our kernels 1|PyTorch -
+whole numbers: shifts|sar|f034926844ba4766 3f 0|ffffffffffffffff|1|our kernels ffffffffffffffff|PyTorch -
+whole numbers: upper half of 64 x 64 bits|mulhi|5cd177e4081dbc9b ffffffffffffffff 0|5cd177e4081dbc9a|5cd177e4081dbc99|our kernels 5cd177e4081dbc9a|PyTorch -
+whole numbers: upper half of 64 x 64 bits|mulhi|5cd177e4081dbc9b 8000000000000000 0|2e68bbf2040ede4d|2e68bbf2040ede4c|our kernels 2e68bbf2040ede4d|PyTorch -
+whole numbers: upper half of 64 x 64 bits|mulhi|5cd177e4081dbc9b 100000000 0|5cd177e4|5cd177e5|our kernels 5cd177e4|PyTorch -
+whole numbers: upper half of 64 x 64 bits|mulhi|5cd177e4081dbc9b ffffffff 0|5cd177e3|5cd177e2|our kernels 5cd177e3|PyTorch -
+whole numbers: upper half of 64 x 64 bits|mulhi|5cd177e4081dbc9b 3 0|1|0|our kernels 1|PyTorch -
+whole numbers: upper half of 64 x 64 bits|mulhi|5cd177e4081dbc9b 7fffffffffffffff 0|2e68bbf2040ede4d|2e68bbf2040ede4c|our kernels 2e68bbf2040ede4d|PyTorch -
+whole numbers: upper half of 64 x 64 bits|mulhi|5cd177e4081dbc9b f995b90f4ec016d7 0|5a7e06a08014ede4|5a7e06a08014ede5|our kernels 5a7e06a08014ede4|PyTorch -
+whole numbers: upper half of 64 x 64 bits|mulhi|5cd177e4081dbc9b 469c2322e91073a3 0|1999e32ab4e3ca39|1999e32ab4e3ca38|our kernels 1999e32ab4e3ca39|PyTorch -
+whole numbers: upper half of 64 x 64 bits|mulhi|5cd177e4081dbc9b 65049e6c77932743 0|24a05103727be654|24a05103727be655|our kernels 24a05103727be654|PyTorch -
+whole numbers: upper half of 64 x 64 bits|mulhi|5cd177e4081dbc9b f19fd4ef8a73a96d 0|579b252b734fa7c9|579b252b734fa7c8|our kernels 579b252b734fa7c9|PyTorch -
+whole numbers: upper half of 64 x 64 bits|mulhi|5cd177e4081dbc9b cbdb9ea878bed37f 0|49e9bac9bfbf50ff|49e9bac9bfbf50fe|our kernels 49e9bac9bfbf50ff|PyTorch -
+whole numbers: upper half of 64 x 64 bits|mulhi|5cd177e4081dbc9b 3dcffc0058e31c51 0|1669524f99907731|1669524f99907730|our kernels 1669524f99907731|PyTorch -
+whole numbers: lower half of 64 x 64 bits|mullo|5cd177e4081dbc9b 21f7899cffeeb34 0|515e276a68f6987c|68f6987c|our kernels 515e276a68f6987c|PyTorch -
+whole numbers: shifts|shl|5cd177e4081dbc9b 0 0|5cd177e4081dbc9b|81dbc9b|our kernels 5cd177e4081dbc9b|PyTorch -
+whole numbers: shifts|shr|5cd177e4081dbc9b 0 0|5cd177e4081dbc9b|81dbc9b|our kernels 5cd177e4081dbc9b|PyTorch -
+whole numbers: shifts|sar|5cd177e4081dbc9b 0 0|5cd177e4081dbc9b|5cd177e4081dbc9a|our kernels 5cd177e4081dbc9b|PyTorch -
+whole numbers: shifts|shl|5cd177e4081dbc9b 1 0|b9a2efc8103b7936|103b7936|our kernels b9a2efc8103b7936|PyTorch -
+whole numbers: shifts|shr|5cd177e4081dbc9b 1 0|2e68bbf2040ede4d|40ede4d|our kernels 2e68bbf2040ede4d|PyTorch -
+whole numbers: shifts|sar|5cd177e4081dbc9b 1 0|2e68bbf2040ede4d|2e68bbf2040ede4c|our kernels 2e68bbf2040ede4d|PyTorch -
+whole numbers: shifts|shl|5cd177e4081dbc9b 1f 0|40ede4d80000000|80000000|our kernels 40ede4d80000000|PyTorch -
+whole numbers: shifts|shr|5cd177e4081dbc9b 1f 0|b9a2efc8|0|our kernels b9a2efc8|PyTorch -
+whole numbers: shifts|sar|5cd177e4081dbc9b 1f 0|b9a2efc8|b9a2efc9|our kernels b9a2efc8|PyTorch -
+whole numbers: shifts|shl|5cd177e4081dbc9b 20 0|81dbc9b00000000|81dbc9b|our kernels 81dbc9b00000000|PyTorch -
+whole numbers: shifts|shr|5cd177e4081dbc9b 20 0|5cd177e4|81dbc9b|our kernels 5cd177e4|PyTorch -
+whole numbers: shifts|sar|5cd177e4081dbc9b 20 0|5cd177e4|5cd177e5|our kernels 5cd177e4|PyTorch -
+whole numbers: shifts|shl|5cd177e4081dbc9b 21 0|103b793600000000|103b7936|our kernels 103b793600000000|PyTorch -
+whole numbers: shifts|shr|5cd177e4081dbc9b 21 0|2e68bbf2|40ede4d|our kernels 2e68bbf2|PyTorch -
+whole numbers: shifts|sar|5cd177e4081dbc9b 21 0|2e68bbf2|2e68bbf3|our kernels 2e68bbf2|PyTorch -
+whole numbers: shifts|shl|5cd177e4081dbc9b 3f 0|8000000000000000|80000000|our kernels 8000000000000000|PyTorch -
+whole numbers: shifts|shr|5cd177e4081dbc9b 3f 0|0|1|our kernels 0|PyTorch -
+whole numbers: shifts|sar|5cd177e4081dbc9b 3f 0|0|1|our kernels 0|PyTorch -
+whole numbers: upper half of 64 x 64 bits|mulhi|e367ff952ff92d71 ffffffffffffffff 0|e367ff952ff92d70|e367ff952ff92d6f|our kernels e367ff952ff92d70|PyTorch -
+whole numbers: upper half of 64 x 64 bits|mulhi|e367ff952ff92d71 8000000000000000 0|71b3ffca97fc96b8|71b3ffca97fc96b9|our kernels 71b3ffca97fc96b8|PyTorch -
+whole numbers: upper half of 64 x 64 bits|mulhi|e367ff952ff92d71 100000000 0|e367ff95|e367ff94|our kernels e367ff95|PyTorch -
+whole numbers: upper half of 64 x 64 bits|mulhi|e367ff952ff92d71 ffffffff 0|e367ff94|e367ff95|our kernels e367ff94|PyTorch -
+whole numbers: upper half of 64 x 64 bits|mulhi|e367ff952ff92d71 3 0|2|3|our kernels 2|PyTorch -
+whole numbers: upper half of 64 x 64 bits|mulhi|e367ff952ff92d71 7fffffffffffffff 0|71b3ffca97fc96b7|71b3ffca97fc96b6|our kernels 71b3ffca97fc96b7|PyTorch -
+whole numbers: upper half of 64 x 64 bits|mulhi|e367ff952ff92d71 f995b90f4ec016d7 0|ddb527839e3d64cc|ddb527839e3d64cd|our kernels ddb527839e3d64cc|PyTorch -
+whole numbers: upper half of 64 x 64 bits|mulhi|e367ff952ff92d71 469c2322e91073a3 0|3eb92278c4d0fa7b|3eb92278c4d0fa7a|our kernels 3eb92278c4d0fa7b|PyTorch -
+whole numbers: upper half of 64 x 64 bits|mulhi|e367ff952ff92d71 65049e6c77932743 0|59bc2230641804c4|59bc2230641804c5|our kernels 59bc2230641804c4|PyTorch -
+whole numbers: upper half of 64 x 64 bits|mulhi|e367ff952ff92d71 f19fd4ef8a73a96d 0|d6a2e25a188e558b|d6a2e25a188e558a|our kernels d6a2e25a188e558b|PyTorch -
+whole numbers: upper half of 64 x 64 bits|mulhi|e367ff952ff92d71 cbdb9ea878bed37f 0|b5168e92c8eab192|b5168e92c8eab193|our kernels b5168e92c8eab192|PyTorch -
+whole numbers: upper half of 64 x 64 bits|mulhi|e367ff952ff92d71 3dcffc0058e31c51 0|36e888d8e49c83c3|36e888d8e49c83c2|our kernels 36e888d8e49c83c3|PyTorch -
+whole numbers: lower half of 64 x 64 bits|mullo|e367ff952ff92d71 21f7899cffeeb34 0|bc7612d9f071f5f4|f071f5f4|our kernels bc7612d9f071f5f4|PyTorch -
+whole numbers: shifts|shl|e367ff952ff92d71 0 0|e367ff952ff92d71|2ff92d71|our kernels e367ff952ff92d71|PyTorch -
+whole numbers: shifts|shr|e367ff952ff92d71 0 0|e367ff952ff92d71|2ff92d71|our kernels e367ff952ff92d71|PyTorch -
+whole numbers: shifts|sar|e367ff952ff92d71 0 0|e367ff952ff92d71|e367ff952ff92d70|our kernels e367ff952ff92d71|PyTorch -
+whole numbers: shifts|shl|e367ff952ff92d71 1 0|c6cfff2a5ff25ae2|5ff25ae2|our kernels c6cfff2a5ff25ae2|PyTorch -
+whole numbers: shifts|shr|e367ff952ff92d71 1 0|71b3ffca97fc96b8|17fc96b8|our kernels 71b3ffca97fc96b8|PyTorch -
+whole numbers: shifts|sar|e367ff952ff92d71 1 0|f1b3ffca97fc96b8|71b3ffca97fc96b8|our kernels f1b3ffca97fc96b8|PyTorch -
+whole numbers: shifts|shl|e367ff952ff92d71 1f 0|97fc96b880000000|80000000|our kernels 97fc96b880000000|PyTorch -
+whole numbers: shifts|shr|e367ff952ff92d71 1f 0|1c6cfff2a|0|our kernels 1c6cfff2a|PyTorch -
+whole numbers: shifts|sar|e367ff952ff92d71 1f 0|ffffffffc6cfff2a|1c6cfff2a|our kernels ffffffffc6cfff2a|PyTorch -
+whole numbers: shifts|shl|e367ff952ff92d71 20 0|2ff92d7100000000|2ff92d71|our kernels 2ff92d7100000000|PyTorch -
+whole numbers: shifts|shr|e367ff952ff92d71 20 0|e367ff95|2ff92d71|our kernels e367ff95|PyTorch -
+whole numbers: shifts|sar|e367ff952ff92d71 20 0|ffffffffe367ff95|e367ff95|our kernels ffffffffe367ff95|PyTorch -
+whole numbers: shifts|shl|e367ff952ff92d71 21 0|5ff25ae200000000|5ff25ae2|our kernels 5ff25ae200000000|PyTorch -
+whole numbers: shifts|shr|e367ff952ff92d71 21 0|71b3ffca|17fc96b8|our kernels 71b3ffca|PyTorch -
+whole numbers: shifts|sar|e367ff952ff92d71 21 0|fffffffff1b3ffca|71b3ffca|our kernels fffffffff1b3ffca|PyTorch -
+whole numbers: shifts|shl|e367ff952ff92d71 3f 0|8000000000000000|80000000|our kernels 8000000000000000|PyTorch -
+whole numbers: shifts|shr|e367ff952ff92d71 3f 0|1|0|our kernels 1|PyTorch -
+whole numbers: shifts|sar|e367ff952ff92d71 3f 0|ffffffffffffffff|1|our kernels ffffffffffffffff|PyTorch -
+whole numbers: upper half of 64 x 64 bits|mulhi|1a3dc7c5fb47dd61 ffffffffffffffff 0|1a3dc7c5fb47dd60|1a3dc7c5fb47dd5f|our kernels 1a3dc7c5fb47dd60|PyTorch -
+whole numbers: upper half of 64 x 64 bits|mulhi|1a3dc7c5fb47dd61 8000000000000000 0|d1ee3e2fda3eeb0|d1ee3e2fda3eeb1|our kernels d1ee3e2fda3eeb0|PyTorch -
+whole numbers: upper half of 64 x 64 bits|mulhi|1a3dc7c5fb47dd61 100000000 0|1a3dc7c5|1a3dc7c4|our kernels 1a3dc7c5|PyTorch -
+whole numbers: upper half of 64 x 64 bits|mulhi|1a3dc7c5fb47dd61 ffffffff 0|1a3dc7c5|1a3dc7c4|our kernels 1a3dc7c5|PyTorch -
+whole numbers: upper half of 64 x 64 bits|mulhi|1a3dc7c5fb47dd61 3 0|0|1|our kernels 0|PyTorch -
+whole numbers: upper half of 64 x 64 bits|mulhi|1a3dc7c5fb47dd61 7fffffffffffffff 0|d1ee3e2fda3eeb0|d1ee3e2fda3eeae|our kernels d1ee3e2fda3eeb0|PyTorch -
+whole numbers: upper half of 64 x 64 bits|mulhi|1a3dc7c5fb47dd61 f995b90f4ec016d7 0|1995703d0eb371e3|1995703d0eb371e2|our kernels 1995703d0eb371e3|PyTorch -
+whole numbers: upper half of 64 x 64 bits|mulhi|1a3dc7c5fb47dd61 469c2322e91073a3 0|73ce5dfe5c34a83|73ce5dfe5c34a82|our kernels 73ce5dfe5c34a83|PyTorch -
+whole numbers: upper half of 64 x 64 bits|mulhi|1a3dc7c5fb47dd61 65049e6c77932743 0|a5ad9057ad98d70|a5ad9057ad98d6f|our kernels a5ad9057ad98d70|PyTorch -
+whole numbers: upper half of 64 x 64 bits|mulhi|1a3dc7c5fb47dd61 f19fd4ef8a73a96d 0|18c48b442cd457c7|18c48b442cd457c5|our kernels 18c48b442cd457c7|PyTorch -
+whole numbers: upper half of 64 x 64 bits|mulhi|1a3dc7c5fb47dd61 cbdb9ea878bed37f 0|14e580874ad7c336|14e580874ad7c335|our kernels 14e580874ad7c336|PyTorch -
+whole numbers: upper half of 64 x 64 bits|mulhi|1a3dc7c5fb47dd61 3dcffc0058e31c51 0|6560a638fb9b692|6560a638fb9b690|our kernels 6560a638fb9b692|PyTorch -
+whole numbers: lower half of 64 x 64 bits|mullo|1a3dc7c5fb47dd61 21f7899cffeeb34 0|c605862a180f02b4|180f02b4|our kernels c605862a180f02b4|PyTorch -
+whole numbers: shifts|shl|1a3dc7c5fb47dd61 0 0|1a3dc7c5fb47dd61|fb47dd61|our kernels 1a3dc7c5fb47dd61|PyTorch -
+whole numbers: shifts|shr|1a3dc7c5fb47dd61 0 0|1a3dc7c5fb47dd61|fb47dd61|our kernels 1a3dc7c5fb47dd61|PyTorch -
+whole numbers: shifts|sar|1a3dc7c5fb47dd61 0 0|1a3dc7c5fb47dd61|1a3dc7c5fb47dd60|our kernels 1a3dc7c5fb47dd61|PyTorch -
+whole numbers: shifts|shl|1a3dc7c5fb47dd61 1 0|347b8f8bf68fbac2|f68fbac2|our kernels 347b8f8bf68fbac2|PyTorch -
+whole numbers: shifts|shr|1a3dc7c5fb47dd61 1 0|d1ee3e2fda3eeb0|7da3eeb0|our kernels d1ee3e2fda3eeb0|PyTorch -
+whole numbers: shifts|sar|1a3dc7c5fb47dd61 1 0|d1ee3e2fda3eeb0|d1ee3e2fda3eeb1|our kernels d1ee3e2fda3eeb0|PyTorch -
+whole numbers: shifts|shl|1a3dc7c5fb47dd61 1f 0|fda3eeb080000000|80000000|our kernels fda3eeb080000000|PyTorch -
+whole numbers: shifts|shr|1a3dc7c5fb47dd61 1f 0|347b8f8b|1|our kernels 347b8f8b|PyTorch -
+whole numbers: shifts|sar|1a3dc7c5fb47dd61 1f 0|347b8f8b|347b8f8a|our kernels 347b8f8b|PyTorch -
+whole numbers: shifts|shl|1a3dc7c5fb47dd61 20 0|fb47dd6100000000|fb47dd61|our kernels fb47dd6100000000|PyTorch -
+whole numbers: shifts|shr|1a3dc7c5fb47dd61 20 0|1a3dc7c5|fb47dd61|our kernels 1a3dc7c5|PyTorch -
+whole numbers: shifts|sar|1a3dc7c5fb47dd61 20 0|1a3dc7c5|1a3dc7c4|our kernels 1a3dc7c5|PyTorch -
+whole numbers: shifts|shl|1a3dc7c5fb47dd61 21 0|f68fbac200000000|f68fbac2|our kernels f68fbac200000000|PyTorch -
+whole numbers: shifts|shr|1a3dc7c5fb47dd61 21 0|d1ee3e2|7da3eeb0|our kernels d1ee3e2|PyTorch -
+whole numbers: shifts|sar|1a3dc7c5fb47dd61 21 0|d1ee3e2|d1ee3e3|our kernels d1ee3e2|PyTorch -
+whole numbers: shifts|shl|1a3dc7c5fb47dd61 3f 0|8000000000000000|80000000|our kernels 8000000000000000|PyTorch -
+whole numbers: shifts|shr|1a3dc7c5fb47dd61 3f 0|0|1|our kernels 0|PyTorch -
+whole numbers: shifts|sar|1a3dc7c5fb47dd61 3f 0|0|1|our kernels 0|PyTorch -
+whole numbers: upper half of 64 x 64 bits|mulhi|4cfe83d126964a31 ffffffffffffffff 0|4cfe83d126964a30|4cfe83d126964a2f|our kernels 4cfe83d126964a30|PyTorch -
+whole numbers: upper half of 64 x 64 bits|mulhi|4cfe83d126964a31 8000000000000000 0|267f41e8934b2518|267f41e8934b2519|our kernels 267f41e8934b2518|PyTorch -
+whole numbers: upper half of 64 x 64 bits|mulhi|4cfe83d126964a31 100000000 0|4cfe83d1|4cfe83d0|our kernels 4cfe83d1|PyTorch -
+whole numbers: upper half of 64 x 64 bits|mulhi|4cfe83d126964a31 ffffffff 0|4cfe83d0|4cfe83d1|our kernels 4cfe83d0|PyTorch -
+whole numbers: upper half of 64 x 64 bits|mulhi|4cfe83d126964a31 3 0|0|1|our kernels 0|PyTorch -
+whole numbers: upper half of 64 x 64 bits|mulhi|4cfe83d126964a31 7fffffffffffffff 0|267f41e8934b2518|267f41e8934b2517|our kernels 267f41e8934b2518|PyTorch -
+whole numbers: upper half of 64 x 64 bits|mulhi|4cfe83d126964a31 f995b90f4ec016d7 0|4b109601af1ed3b1|4b109601af1ed3b0|our kernels 4b109601af1ed3b1|PyTorch -
+whole numbers: upper half of 64 x 64 bits|mulhi|4cfe83d126964a31 469c2322e91073a3 0|153c8db4cfec4e95|153c8db4cfec4e94|our kernels 153c8db4cfec4e95|PyTorch -
+whole numbers: upper half of 64 x 64 bits|mulhi|4cfe83d126964a31 65049e6c77932743 0|1e61cda1482f28e6|1e61cda1482f28e5|our kernels 1e61cda1482f28e6|PyTorch -
+whole numbers: upper half of 64 x 64 bits|mulhi|4cfe83d126964a31 f19fd4ef8a73a96d 0|48abac3694a4b3c0|48abac3694a4b3bf|our kernels 48abac3694a4b3c0|PyTorch -
+whole numbers: upper half of 64 x 64 bits|mulhi|4cfe83d126964a31 cbdb9ea878bed37f 0|3d4fdff95e3778c4|3d4fdff95e3778c3|our kernels 3d4fdff95e3778c4|PyTorch -
+whole numbers: upper half of 64 x 64 bits|mulhi|4cfe83d126964a31 3dcffc0058e31c51 0|1297330010cdb0b2|1297330010cdb0b1|our kernels 1297330010cdb0b2|PyTorch -
+whole numbers: lower half of 64 x 64 bits|mullo|4cfe83d126964a31 21f7899cffeeb34 0|ef3e34c08400cf4|8400cf4|our kernels ef3e34c08400cf4|PyTorch -
+whole numbers: shifts|shl|4cfe83d126964a31 0 0|4cfe83d126964a31|26964a31|our kernels 4cfe83d126964a31|PyTorch -
+whole numbers: shifts|shr|4cfe83d126964a31 0 0|4cfe83d126964a31|26964a31|our kernels 4cfe83d126964a31|PyTorch -
+whole numbers: shifts|sar|4cfe83d126964a31 0 0|4cfe83d126964a31|4cfe83d126964a30|our kernels 4cfe83d126964a31|PyTorch -
+whole numbers: shifts|shl|4cfe83d126964a31 1 0|99fd07a24d2c9462|4d2c9462|our kernels 99fd07a24d2c9462|PyTorch -
+whole numbers: shifts|shr|4cfe83d126964a31 1 0|267f41e8934b2518|134b2518|our kernels 267f41e8934b2518|PyTorch -
+whole numbers: shifts|sar|4cfe83d126964a31 1 0|267f41e8934b2518|267f41e8934b2519|our kernels 267f41e8934b2518|PyTorch -
+whole numbers: shifts|shl|4cfe83d126964a31 1f 0|934b251880000000|80000000|our kernels 934b251880000000|PyTorch -
+whole numbers: shifts|shr|4cfe83d126964a31 1f 0|99fd07a2|0|our kernels 99fd07a2|PyTorch -
+whole numbers: shifts|sar|4cfe83d126964a31 1f 0|99fd07a2|99fd07a3|our kernels 99fd07a2|PyTorch -
+whole numbers: shifts|shl|4cfe83d126964a31 20 0|26964a3100000000|26964a31|our kernels 26964a3100000000|PyTorch -
+whole numbers: shifts|shr|4cfe83d126964a31 20 0|4cfe83d1|26964a31|our kernels 4cfe83d1|PyTorch -
+whole numbers: shifts|sar|4cfe83d126964a31 20 0|4cfe83d1|4cfe83d0|our kernels 4cfe83d1|PyTorch -
+whole numbers: shifts|shl|4cfe83d126964a31 21 0|4d2c946200000000|4d2c9462|our kernels 4d2c946200000000|PyTorch -
+whole numbers: shifts|shr|4cfe83d126964a31 21 0|267f41e8|134b2518|our kernels 267f41e8|PyTorch -
+whole numbers: shifts|sar|4cfe83d126964a31 21 0|267f41e8|267f41e9|our kernels 267f41e8|PyTorch -
+whole numbers: shifts|shl|4cfe83d126964a31 3f 0|8000000000000000|80000000|our kernels 8000000000000000|PyTorch -
+whole numbers: shifts|shr|4cfe83d126964a31 3f 0|0|1|our kernels 0|PyTorch -
+whole numbers: shifts|sar|4cfe83d126964a31 3f 0|0|1|our kernels 0|PyTorch -
+whole numbers: upper half of 64 x 64 bits|mulhi|741d9a85e8f5c284 ffffffffffffffff 0|741d9a85e8f5c283|741d9a85e8f5c282|our kernels 741d9a85e8f5c283|PyTorch -
+whole numbers: upper half of 64 x 64 bits|mulhi|741d9a85e8f5c284 8000000000000000 0|3a0ecd42f47ae142|3a0ecd42f47ae143|our kernels 3a0ecd42f47ae142|PyTorch -
+whole numbers: upper half of 64 x 64 bits|mulhi|741d9a85e8f5c284 100000000 0|741d9a85|741d9a84|our kernels 741d9a85|PyTorch -
+whole numbers: upper half of 64 x 64 bits|mulhi|741d9a85e8f5c284 ffffffff 0|741d9a85|741d9a84|our kernels 741d9a85|PyTorch -
+whole numbers: upper half of 64 x 64 bits|mulhi|741d9a85e8f5c284 3 0|1|0|our kernels 1|PyTorch -
+whole numbers: upper half of 64 x 64 bits|mulhi|741d9a85e8f5c284 7fffffffffffffff 0|3a0ecd42f47ae141|3a0ecd42f47ae140|our kernels 3a0ecd42f47ae141|PyTorch -
+whole numbers: upper half of 64 x 64 bits|mulhi|741d9a85e8f5c284 f995b90f4ec016d7 0|7134b47785a69a13|7134b47785a69a12|our kernels 7134b47785a69a13|PyTorch -
+whole numbers: upper half of 64 x 64 bits|mulhi|741d9a85e8f5c284 469c2322e91073a3 0|2006ea3aa9126585|2006ea3aa9126584|our kernels 2006ea3aa9126585|PyTorch -
+whole numbers: upper half of 64 x 64 bits|mulhi|741d9a85e8f5c284 65049e6c77932743 0|2dd1c648b718f17d|2dd1c648b718f17c|our kernels 2dd1c648b718f17d|PyTorch -
+whole numbers: upper half of 64 x 64 bits|mulhi|741d9a85e8f5c284 f19fd4ef8a73a96d 0|6d985d7033e1a023|6d985d7033e1a022|our kernels 6d985d7033e1a023|PyTorch -
+whole numbers: upper half of 64 x 64 bits|mulhi|741d9a85e8f5c284 cbdb9ea878bed37f 0|5c7716d20fd9a77a|5c7716d20fd9a779|our kernels 5c7716d20fd9a77a|PyTorch -
+whole numbers: upper half of 64 x 64 bits|mulhi|741d9a85e8f5c284 3dcffc0058e31c51 0|1c09640f2736ef99|1c09640f2736ef98|our kernels 1c09640f2736ef99|PyTorch -
+whole numbers: lower half of 64 x 64 bits|mullo|741d9a85e8f5c284 21f7899cffeeb34 0|5f234d10a672aed0|a672aed0|our kernels 5f234d10a672aed0|PyTorch -
+whole numbers: shifts|shl|741d9a85e8f5c284 0 0|741d9a85e8f5c284|e8f5c284|our kernels 741d9a85e8f5c284|PyTorch -
+whole numbers: shifts|shr|741d9a85e8f5c284 0 0|741d9a85e8f5c284|e8f5c284|our kernels 741d9a85e8f5c284|PyTorch -
+whole numbers: shifts|sar|741d9a85e8f5c284 0 0|741d9a85e8f5c284|741d9a85e8f5c285|our kernels 741d9a85e8f5c284|PyTorch -
+whole numbers: shifts|shl|741d9a85e8f5c284 1 0|e83b350bd1eb8508|d1eb8508|our kernels e83b350bd1eb8508|PyTorch -
+whole numbers: shifts|shr|741d9a85e8f5c284 1 0|3a0ecd42f47ae142|747ae142|our kernels 3a0ecd42f47ae142|PyTorch -
+whole numbers: shifts|sar|741d9a85e8f5c284 1 0|3a0ecd42f47ae142|3a0ecd42f47ae143|our kernels 3a0ecd42f47ae142|PyTorch -
+whole numbers: shifts|shl|741d9a85e8f5c284 1f 0|f47ae14200000000|0|our kernels f47ae14200000000|PyTorch -
+whole numbers: shifts|shr|741d9a85e8f5c284 1f 0|e83b350b|1|our kernels e83b350b|PyTorch -
+whole numbers: shifts|sar|741d9a85e8f5c284 1f 0|e83b350b|e83b350a|our kernels e83b350b|PyTorch -
+whole numbers: shifts|shl|741d9a85e8f5c284 20 0|e8f5c28400000000|e8f5c284|our kernels e8f5c28400000000|PyTorch -
+whole numbers: shifts|shr|741d9a85e8f5c284 20 0|741d9a85|e8f5c284|our kernels 741d9a85|PyTorch -
+whole numbers: shifts|sar|741d9a85e8f5c284 20 0|741d9a85|741d9a84|our kernels 741d9a85|PyTorch -
+whole numbers: shifts|shl|741d9a85e8f5c284 21 0|d1eb850800000000|d1eb8508|our kernels d1eb850800000000|PyTorch -
+whole numbers: shifts|shr|741d9a85e8f5c284 21 0|3a0ecd42|747ae142|our kernels 3a0ecd42|PyTorch -
+whole numbers: shifts|sar|741d9a85e8f5c284 21 0|3a0ecd42|3a0ecd43|our kernels 3a0ecd42|PyTorch -
+whole numbers: shifts|shl|741d9a85e8f5c284 3f 0|0|1|our kernels 0|PyTorch -
+whole numbers: shifts|shr|741d9a85e8f5c284 3f 0|0|1|our kernels 0|PyTorch -
+whole numbers: shifts|sar|741d9a85e8f5c284 3f 0|0|1|our kernels 0|PyTorch -
+whole numbers: upper half of 64 x 64 bits|mulhi|21f7899cffeeb34 ffffffffffffffff 0|21f7899cffeeb33|21f7899cffeeb32|our kernels 21f7899cffeeb33|PyTorch -
+whole numbers: upper half of 64 x 64 bits|mulhi|21f7899cffeeb34 8000000000000000 0|10fbc4ce7ff759a|10fbc4ce7ff759b|our kernels 10fbc4ce7ff759a|PyTorch -
+whole numbers: upper half of 64 x 64 bits|mulhi|21f7899cffeeb34 100000000 0|21f7899|21f7898|our kernels 21f7899|PyTorch -
+whole numbers: upper half of 64 x 64 bits|mulhi|21f7899cffeeb34 ffffffff 0|21f7899|21f7898|our kernels 21f7899|PyTorch -
+whole numbers: upper half of 64 x 64 bits|mulhi|21f7899cffeeb34 3 0|0|1|our kernels 0|PyTorch -
+whole numbers: upper half of 64 x 64 bits|mulhi|21f7899cffeeb34 7fffffffffffffff 0|10fbc4ce7ff7599|10fbc4ce7ff7598|our kernels 10fbc4ce7ff7599|PyTorch -
+whole numbers: upper half of 64 x 64 bits|mulhi|21f7899cffeeb34 f995b90f4ec016d7 0|211da27ab7b6900|211da27ab7b68ff|our kernels 211da27ab7b6900|PyTorch -
+whole numbers: upper half of 64 x 64 bits|mulhi|21f7899cffeeb34 469c2322e91073a3 0|95e67224344736|95e67224344735|our kernels 95e67224344736|PyTorch -
+whole numbers: upper half of 64 x 64 bits|mulhi|21f7899cffeeb34 65049e6c77932743 0|d67462e42a7b7f|d67462e42a7b7e|our kernels d67462e42a7b7f|PyTorch -
+whole numbers: upper half of 64 x 64 bits|mulhi|21f7899cffeeb34 f19fd4ef8a73a96d 0|200f3d8c0be0f26|200f3d8c0be0f25|our kernels 200f3d8c0be0f26|PyTorch -
+whole numbers: upper half of 64 x 64 bits|mulhi|21f7899cffeeb34 cbdb9ea878bed37f 0|1b0c6def59a7c89|1b0c6def59a7c88|our kernels 1b0c6def59a7c89|PyTorch -
+whole numbers: upper half of 64 x 64 bits|mulhi|21f7899cffeeb34 3dcffc0058e31c51 0|83394626630983|83394626630982|our kernels 83394626630983|PyTorch -
+whole numbers: lower half of 64 x 64 bits|mullo|21f7899cffeeb34 21f7899cffeeb34 0|acc225dab488290|ab488290|our kernels acc225dab488290|PyTorch -
+whole numbers: shifts|shl|21f7899cffeeb34 0 0|21f7899cffeeb34|cffeeb34|our kernels 21f7899cffeeb34|PyTorch -
+whole numbers: shifts|shr|21f7899cffeeb34 0 0|21f7899cffeeb34|cffeeb34|our kernels 21f7899cffeeb34|PyTorch -
+whole numbers: shifts|sar|21f7899cffeeb34 0 0|21f7899cffeeb34|21f7899cffeeb35|our kernels 21f7899cffeeb34|PyTorch -
+whole numbers: shifts|shl|21f7899cffeeb34 1 0|43ef1339ffdd668|9ffdd668|our kernels 43ef1339ffdd668|PyTorch -
+whole numbers: shifts|shr|21f7899cffeeb34 1 0|10fbc4ce7ff759a|67ff759a|our kernels 10fbc4ce7ff759a|PyTorch -
+whole numbers: shifts|sar|21f7899cffeeb34 1 0|10fbc4ce7ff759a|10fbc4ce7ff759b|our kernels 10fbc4ce7ff759a|PyTorch -
+whole numbers: shifts|shl|21f7899cffeeb34 1f 0|e7ff759a00000000|0|our kernels e7ff759a00000000|PyTorch -
+whole numbers: shifts|shr|21f7899cffeeb34 1f 0|43ef133|1|our kernels 43ef133|PyTorch -
+whole numbers: shifts|sar|21f7899cffeeb34 1f 0|43ef133|43ef132|our kernels 43ef133|PyTorch -
+whole numbers: shifts|shl|21f7899cffeeb34 20 0|cffeeb3400000000|cffeeb34|our kernels cffeeb3400000000|PyTorch -
+whole numbers: shifts|shr|21f7899cffeeb34 20 0|21f7899|cffeeb34|our kernels 21f7899|PyTorch -
+whole numbers: shifts|sar|21f7899cffeeb34 20 0|21f7899|21f7898|our kernels 21f7899|PyTorch -
+whole numbers: shifts|shl|21f7899cffeeb34 21 0|9ffdd66800000000|9ffdd668|our kernels 9ffdd66800000000|PyTorch -
+whole numbers: shifts|shr|21f7899cffeeb34 21 0|10fbc4c|67ff759a|our kernels 10fbc4c|PyTorch -
+whole numbers: shifts|sar|21f7899cffeeb34 21 0|10fbc4c|10fbc4d|our kernels 10fbc4c|PyTorch -
+whole numbers: shifts|shl|21f7899cffeeb34 3f 0|0|1|our kernels 0|PyTorch -
+whole numbers: shifts|shr|21f7899cffeeb34 3f 0|0|1|our kernels 0|PyTorch -
+whole numbers: shifts|sar|21f7899cffeeb34 3f 0|0|1|our kernels 0|PyTorch -
+whole numbers: place of the first 1|clz|1 0 0|3f|40|our kernels 3f|PyTorch -
+whole numbers: place of the first 1|clz|2 0 0|3e|3f|our kernels 3e|PyTorch -
+whole numbers: place of the first 1|clz|3 0 0|3e|3f|our kernels 3e|PyTorch -
+whole numbers: place of the first 1|clz|4 0 0|3d|3e|our kernels 3d|PyTorch -
+whole numbers: place of the first 1|clz|6 0 0|3d|3e|our kernels 3d|PyTorch -
+whole numbers: place of the first 1|clz|7 0 0|3d|3e|our kernels 3d|PyTorch -
+whole numbers: place of the first 1|clz|8 0 0|3c|3d|our kernels 3c|PyTorch -
+whole numbers: place of the first 1|clz|9 0 0|3c|3d|our kernels 3c|PyTorch -
+whole numbers: place of the first 1|clz|f 0 0|3c|3d|our kernels 3c|PyTorch -
+whole numbers: place of the first 1|clz|10 0 0|3b|3c|our kernels 3b|PyTorch -
+whole numbers: place of the first 1|clz|1f 0 0|3b|3c|our kernels 3b|PyTorch -
+whole numbers: place of the first 1|clz|20 0 0|3a|3b|our kernels 3a|PyTorch -
+whole numbers: place of the first 1|clz|3e 0 0|3a|3b|our kernels 3a|PyTorch -
+whole numbers: place of the first 1|clz|3f 0 0|3a|3b|our kernels 3a|PyTorch -
+whole numbers: place of the first 1|clz|40 0 0|39|3a|our kernels 39|PyTorch -
+whole numbers: place of the first 1|clz|61 0 0|39|3a|our kernels 39|PyTorch -
+whole numbers: place of the first 1|clz|7f 0 0|39|3a|our kernels 39|PyTorch -
+whole numbers: place of the first 1|clz|80 0 0|38|39|our kernels 38|PyTorch -
+whole numbers: place of the first 1|clz|fb 0 0|38|39|our kernels 38|PyTorch -
+whole numbers: place of the first 1|clz|ff 0 0|38|39|our kernels 38|PyTorch -
+whole numbers: place of the first 1|clz|100 0 0|37|38|our kernels 37|PyTorch -
+whole numbers: place of the first 1|clz|159 0 0|37|38|our kernels 37|PyTorch -
+whole numbers: place of the first 1|clz|1ff 0 0|37|38|our kernels 37|PyTorch -
+whole numbers: place of the first 1|clz|200 0 0|36|37|our kernels 36|PyTorch -
+whole numbers: place of the first 1|clz|3b4 0 0|36|37|our kernels 36|PyTorch -
+whole numbers: place of the first 1|clz|3ff 0 0|36|37|our kernels 36|PyTorch -
+whole numbers: place of the first 1|clz|400 0 0|35|36|our kernels 35|PyTorch -
+whole numbers: place of the first 1|clz|5e5 0 0|35|36|our kernels 35|PyTorch -
+whole numbers: place of the first 1|clz|7ff 0 0|35|36|our kernels 35|PyTorch -
+whole numbers: place of the first 1|clz|800 0 0|34|35|our kernels 34|PyTorch -
+whole numbers: place of the first 1|clz|bc3 0 0|34|35|our kernels 34|PyTorch -
+whole numbers: place of the first 1|clz|fff 0 0|34|35|our kernels 34|PyTorch -
+whole numbers: place of the first 1|clz|1000 0 0|33|34|our kernels 33|PyTorch -
+whole numbers: place of the first 1|clz|19fe 0 0|33|34|our kernels 33|PyTorch -
+whole numbers: place of the first 1|clz|1fff 0 0|33|34|our kernels 33|PyTorch -
+whole numbers: place of the first 1|clz|2000 0 0|32|33|our kernels 32|PyTorch -
+whole numbers: place of the first 1|clz|2816 0 0|32|33|our kernels 32|PyTorch -
+whole numbers: place of the first 1|clz|3fff 0 0|32|33|our kernels 32|PyTorch -
+whole numbers: place of the first 1|clz|4000 0 0|31|32|our kernels 31|PyTorch -
+whole numbers: place of the first 1|clz|6705 0 0|31|32|our kernels 31|PyTorch -
+whole numbers: place of the first 1|clz|7fff 0 0|31|32|our kernels 31|PyTorch -
+whole numbers: place of the first 1|clz|8000 0 0|30|31|our kernels 30|PyTorch -
+whole numbers: place of the first 1|clz|b6f1 0 0|30|31|our kernels 30|PyTorch -
+whole numbers: place of the first 1|clz|ffff 0 0|30|31|our kernels 30|PyTorch -
+whole numbers: place of the first 1|clz|10000 0 0|2f|30|our kernels 2f|PyTorch -
+whole numbers: place of the first 1|clz|19c17 0 0|2f|30|our kernels 2f|PyTorch -
+whole numbers: place of the first 1|clz|1ffff 0 0|2f|30|our kernels 2f|PyTorch -
+whole numbers: place of the first 1|clz|20000 0 0|2e|2f|our kernels 2e|PyTorch -
+whole numbers: place of the first 1|clz|313e3 0 0|2e|2f|our kernels 2e|PyTorch -
+whole numbers: place of the first 1|clz|3ffff 0 0|2e|2f|our kernels 2e|PyTorch -
+whole numbers: place of the first 1|clz|40000 0 0|2d|2e|our kernels 2d|PyTorch -
+whole numbers: place of the first 1|clz|4481a 0 0|2d|2e|our kernels 2d|PyTorch -
+whole numbers: place of the first 1|clz|7ffff 0 0|2d|2e|our kernels 2d|PyTorch -
+whole numbers: place of the first 1|clz|80000 0 0|2c|2d|our kernels 2c|PyTorch -
+whole numbers: place of the first 1|clz|a2b3e 0 0|2c|2d|our kernels 2c|PyTorch -
+whole numbers: place of the first 1|clz|fffff 0 0|2c|2d|our kernels 2c|PyTorch -
+whole numbers: place of the first 1|clz|100000 0 0|2b|2c|our kernels 2b|PyTorch -
+whole numbers: place of the first 1|clz|111e63 0 0|2b|2c|our kernels 2b|PyTorch -
+whole numbers: place of the first 1|clz|1fffff 0 0|2b|2c|our kernels 2b|PyTorch -
+whole numbers: place of the first 1|clz|200000 0 0|2a|2b|our kernels 2a|PyTorch -
+whole numbers: place of the first 1|clz|28fe21 0 0|2a|2b|our kernels 2a|PyTorch -
+whole numbers: place of the first 1|clz|3fffff 0 0|2a|2b|our kernels 2a|PyTorch -
+whole numbers: place of the first 1|clz|400000 0 0|29|2a|our kernels 29|PyTorch -
+whole numbers: place of the first 1|clz|54680b 0 0|29|2a|our kernels 29|PyTorch -
+whole numbers: place of the first 1|clz|7fffff 0 0|29|2a|our kernels 29|PyTorch -
+whole numbers: place of the first 1|clz|800000 0 0|28|29|our kernels 28|PyTorch -
+whole numbers: place of the first 1|clz|cb4d56 0 0|28|29|our kernels 28|PyTorch -
+whole numbers: place of the first 1|clz|ffffff 0 0|28|29|our kernels 28|PyTorch -
+whole numbers: place of the first 1|clz|1000000 0 0|27|28|our kernels 27|PyTorch -
+whole numbers: place of the first 1|clz|1a1b898 0 0|27|28|our kernels 27|PyTorch -
+whole numbers: place of the first 1|clz|1ffffff 0 0|27|28|our kernels 27|PyTorch -
+whole numbers: place of the first 1|clz|2000000 0 0|26|27|our kernels 26|PyTorch -
+whole numbers: place of the first 1|clz|33882ec 0 0|26|27|our kernels 26|PyTorch -
+whole numbers: place of the first 1|clz|3ffffff 0 0|26|27|our kernels 26|PyTorch -
+whole numbers: place of the first 1|clz|4000000 0 0|25|26|our kernels 25|PyTorch -
+whole numbers: place of the first 1|clz|5247d7e 0 0|25|26|our kernels 25|PyTorch -
+whole numbers: place of the first 1|clz|7ffffff 0 0|25|26|our kernels 25|PyTorch -
+whole numbers: place of the first 1|clz|8000000 0 0|24|25|our kernels 24|PyTorch -
+whole numbers: place of the first 1|clz|c7eb953 0 0|24|25|our kernels 24|PyTorch -
+whole numbers: place of the first 1|clz|fffffff 0 0|24|25|our kernels 24|PyTorch -
+whole numbers: place of the first 1|clz|10000000 0 0|23|24|our kernels 23|PyTorch -
+whole numbers: place of the first 1|clz|10116384 0 0|23|24|our kernels 23|PyTorch -
+whole numbers: place of the first 1|clz|1fffffff 0 0|23|24|our kernels 23|PyTorch -
+whole numbers: place of the first 1|clz|20000000 0 0|22|23|our kernels 22|PyTorch -
+whole numbers: place of the first 1|clz|216a936f 0 0|22|23|our kernels 22|PyTorch -
+whole numbers: place of the first 1|clz|3fffffff 0 0|22|23|our kernels 22|PyTorch -
+whole numbers: place of the first 1|clz|40000000 0 0|21|22|our kernels 21|PyTorch -
+whole numbers: place of the first 1|clz|7f65184b 0 0|21|22|our kernels 21|PyTorch -
+whole numbers: place of the first 1|clz|7fffffff 0 0|21|22|our kernels 21|PyTorch -
+whole numbers: place of the first 1|clz|80000000 0 0|20|21|our kernels 20|PyTorch -
+whole numbers: place of the first 1|clz|83e82ed4 0 0|20|21|our kernels 20|PyTorch -
+whole numbers: place of the first 1|clz|ffffffff 0 0|20|21|our kernels 20|PyTorch -
+whole numbers: place of the first 1|clz|100000000 0 0|1f|20|our kernels 1f|PyTorch -
+whole numbers: place of the first 1|clz|199dce71e 0 0|1f|20|our kernels 1f|PyTorch -
+whole numbers: place of the first 1|clz|1ffffffff 0 0|1f|20|our kernels 1f|PyTorch -
+whole numbers: place of the first 1|clz|200000000 0 0|1e|1f|our kernels 1e|PyTorch -
+whole numbers: place of the first 1|clz|2fb6ba222 0 0|1e|1f|our kernels 1e|PyTorch -
+whole numbers: place of the first 1|clz|3ffffffff 0 0|1e|1f|our kernels 1e|PyTorch -
+whole numbers: place of the first 1|clz|400000000 0 0|1d|1e|our kernels 1d|PyTorch -
+whole numbers: place of the first 1|clz|6be765b9c 0 0|1d|1e|our kernels 1d|PyTorch -
+whole numbers: place of the first 1|clz|7ffffffff 0 0|1d|1e|our kernels 1d|PyTorch -
+whole numbers: place of the first 1|clz|800000000 0 0|1c|1d|our kernels 1c|PyTorch -
+whole numbers: place of the first 1|clz|edb85262a 0 0|1c|1d|our kernels 1c|PyTorch -
+whole numbers: place of the first 1|clz|fffffffff 0 0|1c|1d|our kernels 1c|PyTorch -
+whole numbers: place of the first 1|clz|1000000000 0 0|1b|1c|our kernels 1b|PyTorch -
+whole numbers: place of the first 1|clz|1a2db1f279 0 0|1b|1c|our kernels 1b|PyTorch -
+whole numbers: place of the first 1|clz|1fffffffff 0 0|1b|1c|our kernels 1b|PyTorch -
+whole numbers: place of the first 1|clz|2000000000 0 0|1a|1b|our kernels 1a|PyTorch -
+whole numbers: place of the first 1|clz|2b84b3646d 0 0|1a|1b|our kernels 1a|PyTorch -
+whole numbers: place of the first 1|clz|3fffffffff 0 0|1a|1b|our kernels 1a|PyTorch -
+whole numbers: place of the first 1|clz|4000000000 0 0|19|1a|our kernels 19|PyTorch -
+whole numbers: place of the first 1|clz|58f3d6b870 0 0|19|1a|our kernels 19|PyTorch -
+whole numbers: place of the first 1|clz|7fffffffff 0 0|19|1a|our kernels 19|PyTorch -
+whole numbers: place of the first 1|clz|8000000000 0 0|18|19|our kernels 18|PyTorch -
+whole numbers: place of the first 1|clz|9a3eb6ee7e 0 0|18|19|our kernels 18|PyTorch -
+whole numbers: place of the first 1|clz|ffffffffff 0 0|18|19|our kernels 18|PyTorch -
+whole numbers: place of the first 1|clz|10000000000 0 0|17|18|our kernels 17|PyTorch -
+whole numbers: place of the first 1|clz|1decb558cb5 0 0|17|18|our kernels 17|PyTorch -
+whole numbers: place of the first 1|clz|1ffffffffff 0 0|17|18|our kernels 17|PyTorch -
+whole numbers: place of the first 1|clz|20000000000 0 0|16|17|our kernels 16|PyTorch -
+whole numbers: place of the first 1|clz|2aa9939d33b 0 0|16|17|our kernels 16|PyTorch -
+whole numbers: place of the first 1|clz|3ffffffffff 0 0|16|17|our kernels 16|PyTorch -
+whole numbers: place of the first 1|clz|40000000000 0 0|15|16|our kernels 15|PyTorch -
+whole numbers: place of the first 1|clz|58e49627e36 0 0|15|16|our kernels 15|PyTorch -
+whole numbers: place of the first 1|clz|7ffffffffff 0 0|15|16|our kernels 15|PyTorch -
+whole numbers: place of the first 1|clz|80000000000 0 0|14|15|our kernels 14|PyTorch -
+whole numbers: place of the first 1|clz|c7d4c8df178 0 0|14|15|our kernels 14|PyTorch -
+whole numbers: place of the first 1|clz|fffffffffff 0 0|14|15|our kernels 14|PyTorch -
+whole numbers: place of the first 1|clz|100000000000 0 0|13|14|our kernels 13|PyTorch -
+whole numbers: place of the first 1|clz|1116f2d44d84 0 0|13|14|our kernels 13|PyTorch -
+whole numbers: place of the first 1|clz|1fffffffffff 0 0|13|14|our kernels 13|PyTorch -
+whole numbers: place of the first 1|clz|200000000000 0 0|12|13|our kernels 12|PyTorch -
+whole numbers: place of the first 1|clz|3e869e764a38 0 0|12|13|our kernels 12|PyTorch -
+whole numbers: place of the first 1|clz|3fffffffffff 0 0|12|13|our kernels 12|PyTorch -
+whole numbers: place of the first 1|clz|400000000000 0 0|11|12|our kernels 11|PyTorch -
+whole numbers: place of the first 1|clz|70718800d86d 0 0|11|12|our kernels 11|PyTorch -
+whole numbers: place of the first 1|clz|7fffffffffff 0 0|11|12|our kernels 11|PyTorch -
+whole numbers: place of the first 1|clz|800000000000 0 0|10|11|our kernels 10|PyTorch -
+whole numbers: place of the first 1|clz|f06d0c5c712c 0 0|10|11|our kernels 10|PyTorch -
+whole numbers: place of the first 1|clz|ffffffffffff 0 0|10|11|our kernels 10|PyTorch -
+whole numbers: place of the first 1|clz|1000000000000 0 0|f|10|our kernels f|PyTorch -
+whole numbers: place of the first 1|clz|12e680661790f 0 0|f|10|our kernels f|PyTorch -
+whole numbers: place of the first 1|clz|1ffffffffffff 0 0|f|10|our kernels f|PyTorch -
+whole numbers: place of the first 1|clz|2000000000000 0 0|e|f|our kernels e|PyTorch -
+whole numbers: place of the first 1|clz|301ca517b8868 0 0|e|f|our kernels e|PyTorch -
+whole numbers: place of the first 1|clz|3ffffffffffff 0 0|e|f|our kernels e|PyTorch -
+whole numbers: place of the first 1|clz|4000000000000 0 0|d|e|our kernels d|PyTorch -
+whole numbers: place of the first 1|clz|5aa2d2f6f9dc1 0 0|d|e|our kernels d|PyTorch -
+whole numbers: place of the first 1|clz|7ffffffffffff 0 0|d|e|our kernels d|PyTorch -
+whole numbers: place of the first 1|clz|8000000000000 0 0|c|d|our kernels c|PyTorch -
+whole numbers: place of the first 1|clz|d821c668b8ba6 0 0|c|d|our kernels c|PyTorch -
+whole numbers: place of the first 1|clz|fffffffffffff 0 0|c|d|our kernels c|PyTorch -
+whole numbers: place of the first 1|clz|10000000000000 0 0|b|c|our kernels b|PyTorch -
+whole numbers: place of the first 1|clz|1a743d64f51656 0 0|b|c|our kernels b|PyTorch -
+whole numbers: place of the first 1|clz|1fffffffffffff 0 0|b|c|our kernels b|PyTorch -
+whole numbers: place of the first 1|clz|20000000000000 0 0|a|b|our kernels a|PyTorch -
+whole numbers: place of the first 1|clz|3be02ba58e050b 0 0|a|b|our kernels a|PyTorch -
+whole numbers: place of the first 1|clz|3fffffffffffff 0 0|a|b|our kernels a|PyTorch -
+whole numbers: place of the first 1|clz|40000000000000 0 0|9|a|our kernels 9|PyTorch -
+whole numbers: place of the first 1|clz|7618e66ad31ddb 0 0|9|a|our kernels 9|PyTorch -
+whole numbers: place of the first 1|clz|7fffffffffffff 0 0|9|a|our kernels 9|PyTorch -
+whole numbers: place of the first 1|clz|80000000000000 0 0|8|9|our kernels 8|PyTorch -
+whole numbers: place of the first 1|clz|d0e57f7ede9e29 0 0|8|9|our kernels 8|PyTorch -
+whole numbers: place of the first 1|clz|ffffffffffffff 0 0|8|9|our kernels 8|PyTorch -
+whole numbers: place of the first 1|clz|100000000000000 0 0|7|8|our kernels 7|PyTorch -
+whole numbers: place of the first 1|clz|18aecd4371f6a9f 0 0|7|8|our kernels 7|PyTorch -
+whole numbers: place of the first 1|clz|1ffffffffffffff 0 0|7|8|our kernels 7|PyTorch -
+whole numbers: place of the first 1|clz|200000000000000 0 0|6|7|our kernels 6|PyTorch -
+whole numbers: place of the first 1|clz|30bab720929975e 0 0|6|7|our kernels 6|PyTorch -
+whole numbers: place of the first 1|clz|3ffffffffffffff 0 0|6|7|our kernels 6|PyTorch -
+whole numbers: place of the first 1|clz|400000000000000 0 0|5|6|our kernels 5|PyTorch -
+whole numbers: place of the first 1|clz|53e4b435f3656ff 0 0|5|6|our kernels 5|PyTorch -
+whole numbers: place of the first 1|clz|7ffffffffffffff 0 0|5|6|our kernels 5|PyTorch -
+whole numbers: place of the first 1|clz|800000000000000 0 0|4|5|our kernels 4|PyTorch -
+whole numbers: place of the first 1|clz|c2efa2b36e7d6bf 0 0|4|5|our kernels 4|PyTorch -
+whole numbers: place of the first 1|clz|fffffffffffffff 0 0|4|5|our kernels 4|PyTorch -
+whole numbers: place of the first 1|clz|1000000000000000 0 0|3|4|our kernels 3|PyTorch -
+whole numbers: place of the first 1|clz|1fffffffffffffff 0 0|3|4|our kernels 3|PyTorch -
+whole numbers: place of the first 1|clz|16d4cebb326b63f3 0 0|3|4|our kernels 3|PyTorch -
+whole numbers: place of the first 1|clz|2000000000000000 0 0|2|3|our kernels 2|PyTorch -
+whole numbers: place of the first 1|clz|35019a8f8298ae6b 0 0|2|3|our kernels 2|PyTorch -
+whole numbers: place of the first 1|clz|3fffffffffffffff 0 0|2|3|our kernels 2|PyTorch -
+whole numbers: place of the first 1|clz|4000000000000000 0 0|1|2|our kernels 1|PyTorch -
+whole numbers: place of the first 1|clz|7fffffffffffffff 0 0|1|2|our kernels 1|PyTorch -
+whole numbers: place of the first 1|clz|6b27232842efb0f3 0 0|1|2|our kernels 1|PyTorch -
+whole numbers: place of the first 1|clz|c35b59d16c84793b 0 0|0|1|our kernels 0|PyTorch -
+whole numbers: place of the first 1|clz|8000000000000000 0 0|0|1|our kernels 0|PyTorch -
+whole numbers: place of the first 1|clz|ffffffffffffffff 0 0|0|1|our kernels 0|PyTorch -
+whole numbers to fp64|u2d|20000000000001 0 0|4340000000000000|4340000000000001|our kernels 4340000000000000|PyTorch -
+whole numbers to fp64|i2d|20000000000001 0 0|4340000000000000|4340000000000001|our kernels 4340000000000000|PyTorch -
+whole numbers to fp64|u2d|20000000000003 0 0|4340000000000002|4340000000000003|our kernels 4340000000000002|PyTorch -
+whole numbers to fp64|i2d|20000000000003 0 0|4340000000000002|4340000000000003|our kernels 4340000000000002|PyTorch -
+whole numbers to fp64|u2d|ffffffffffffffff 0 0|43f0000000000000|43f0000000000001|our kernels 43f0000000000000|PyTorch -
+whole numbers to fp64|i2d|ffffffffffffffff 0 0|bff0000000000000|bff0000000000001|our kernels bff0000000000000|PyTorch -
+whole numbers to fp64|u2d|8000000000000400 0 0|43e0000000000000|43e0000000000001|our kernels 43e0000000000000|PyTorch -
+whole numbers to fp64|i2d|8000000000000400 0 0|c3dfffffffffffff|c3dffffffffffffe|our kernels c3dfffffffffffff|PyTorch -
+whole numbers to fp64|u2d|8000000000000c00 0 0|43e0000000000002|43e0000000000003|our kernels 43e0000000000002|PyTorch -
+whole numbers to fp64|i2d|8000000000000c00 0 0|c3dffffffffffffd|c3dffffffffffffc|our kernels c3dffffffffffffd|PyTorch -
+whole numbers to fp64|u2d|d39eebcc2a0970cb 0 0|43ea73dd7985412e|43ea73dd7985412f|our kernels 43ea73dd7985412e|PyTorch -
+whole numbers to fp64|i2d|d39eebcc2a0970cb 0 0|c3c6308a19eafb48|c3c6308a19eafb49|our kernels c3c6308a19eafb48|PyTorch -
+whole numbers to fp64|u2d|95109924d67bf9be 0 0|43e2a213249acf7f|43e2a213249acf7e|our kernels 43e2a213249acf7f|PyTorch -
+whole numbers to fp64|i2d|95109924d67bf9be 0 0|c3dabbd9b6ca6102|c3dabbd9b6ca6103|our kernels c3dabbd9b6ca6102|PyTorch -
+whole numbers to fp64|u2d|c67584c79d878868 0 0|43e8ceb098f3b0f1|43e8ceb098f3b0f0|our kernels 43e8ceb098f3b0f1|PyTorch -
+whole numbers to fp64|i2d|c67584c79d878868 0 0|c3ccc53d9c313c3c|c3ccc53d9c313c3d|our kernels c3ccc53d9c313c3c|PyTorch -
+whole numbers to fp64|u2d|b147871f179d8866 0 0|43e628f0e3e2f3b1|43e628f0e3e2f3b0|our kernels 43e628f0e3e2f3b1|PyTorch -
+whole numbers to fp64|i2d|b147871f179d8866 0 0|c3d3ae1e383a189e|c3d3ae1e383a189f|our kernels c3d3ae1e383a189e|PyTorch -
+whole numbers to fp64|u2d|d136c8a0689ef68d 0 0|43ea26d9140d13df|43ea26d9140d13de|our kernels 43ea26d9140d13df|PyTorch -
+whole numbers to fp64|i2d|d136c8a0689ef68d 0 0|c3c7649bafcbb085|c3c7649bafcbb084|our kernels c3c7649bafcbb085|PyTorch -
+whole numbers to fp64|u2d|e209981a9f802dc0 0 0|43ec41330353f006|43ec41330353f007|our kernels 43ec41330353f006|PyTorch -
+whole numbers to fp64|i2d|e209981a9f802dc0 0 0|c3bdf667e5607fd2|c3bdf667e5607fd3|our kernels c3bdf667e5607fd2|PyTorch -

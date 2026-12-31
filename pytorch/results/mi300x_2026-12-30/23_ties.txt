@@ -1,0 +1,20 @@
+SETTING commit a745cd0fbacf7a1e9721ae1d2517af995630d3a9 scripts a745cd0fbacf7a1e9721ae1d2517af995630d3a9 | code 245c0c0cf0b2 | attention version 1 | integer model of the circuit, any input
+TIES to 24 bits, in the set: middle, down to even + 38, middle, up to even + 38, just above the middle + 152, just below the middle + 152, to infinity + 3, up to a power of two + 21, just stays finite + 2, subnormal result + 47, middle, down to even - 38, middle, up to even - 38, just above the middle - 152, just below the middle - 152, to infinity - 3, up to a power of two - 21, just stays finite - 2, subnormal result - 47 PASS
+TIES cuda right bf16 . bf16 to fp32, fp64 first, long way: compared 1120 / expected 1120 / different 0 PASS
+TIES cuda right long way: computed by the new kernel 0, the old way 1120, expected 1120 PASS
+TIES cuda right bf16 . bf16 to fp32, fp64 first, one kernel: compared 1120 / expected 1120 / different 0 PASS
+TIES cuda right one kernel: computed by the new kernel 1120, the old way 0, expected 1120 PASS
+TIES cuda right bf16 . bf16 to fp32, exact: compared 1120 / expected 1120 / different 0 PASS
+TIES cuda right bf16 . bf16 to fp32, the unit with an fp32 output: compared 1120 / expected 1120 / different 0 PASS
+TIES to 8 bits, in the set: middle, down to even + 38, middle, up to even + 38, just above the middle + 152, just below the middle + 152, to infinity + 3, up to a power of two + 21, just stays finite + 2, subnormal result + 47, middle, down to even - 38, middle, up to even - 38, just above the middle - 152, just below the middle - 152, to infinity - 3, up to a power of two - 21, just stays finite - 2, subnormal result - 47 PASS
+TIES cuda right bf16 . bf16 to bf16, fp64 first, long way: compared 1120 / expected 1120 / different 0 PASS
+TIES cuda right long way: computed by the new kernel 0, the old way 1120, expected 1120 PASS
+TIES cuda right bf16 . bf16 to bf16, fp64 first, one kernel: compared 1120 / expected 1120 / different 0 PASS
+TIES cuda right one kernel: computed by the new kernel 1120, the old way 0, expected 1120 PASS
+TIES cuda right bf16 . bf16 to bf16, exact: compared 1120 / expected 1120 / different 0 PASS
+TIES cuda right bf16 . bf16 to bf16, the unit: compared 1120 / expected 1120 / different 0 PASS
+TIES settled by the unit in its first pass: 796 of 1120
+TIES cuda right fp32 . bf16 to bf16, fp64 first: compared 1120 / expected 1120 / different 0 PASS
+TIES cuda right fp32 . bf16 to bf16, exact: compared 1120 / expected 1120 / different 0 PASS
+TIES cuda right fp64 to bf16 (weights of the softmax): compared 672 / expected 672 / different 0 PASS
+TIES cuda right ALL PASS

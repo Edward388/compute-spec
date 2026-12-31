@@ -61,7 +61,55 @@ Other switches: `--unit` runs the integer model of the circuit instead of the qu
 
 # The same bits on an AMD MI300X (December 30, 2026)
 
-@@RESULTS@@
+**Qwen3-0.6B and Qwen3-1.7B, their code unchanged, 8 prompts each: on an AMD Instinct MI300X every operation and every final score is the same, bit for bit, as on an Intel Xeon and an NVIDIA A100.** This is measured on that range, not proved. It ran as software; no chip was built.
+
+These are not the bits that ordinary PyTorch gives. Our results follow a written rule: a linear layer, for example, is the exact sum of its products, rounded once. In our quality test, 102,200 predictions for each model, neither model could be told apart from ordinary PyTorch.
+
+| MI300X against the record of the Xeon | 0.6B | 1.7B |
+|---|---|---|
+| Operations the same, attention versions 1 and 2, each | 14,777 of 14,777 | 14,777 of 14,777 |
+| Steps with all final scores the same | 224 of 224 | 237 of 237 |
+| Texts the same | 8 of 8 | 8 of 8 |
+| Everything again on a newly rented machine | the same | the same |
+| Every product through the new kernel | the same | the same |
+
+The newly rented machine ran one package from start to end: 25 of 25 steps that had to pass did pass. We do not know whether it had another card than the first one, because the card numbers of the earlier machines were not recorded.
+
+**Functions.** cos, sin, exp and the reciprocal root on all 4,294,967,296 fp32 inputs each: 0 different between CPU and MI300X. **Arithmetic of the card:** 1,678 questions with answers worked out in exact fractions, 0 wrong. **A comparison that must fail:** one bit changed at operation 700 was reported at operation 700.
+
+| Speed, per cent of ordinary PyTorch on the same MI300X | 0.6B | 1.7B |
+|---|---|---|
+| New tokens, one at a time, without the new kernel | 16.5 | 16.2 |
+| New tokens, one at a time, with the new kernel | 59.8 | 60.3 |
+| Long texts, 8 of 512 tokens, without the new kernel | 18.1 | 11.4 |
+| Long texts, 8 of 512 tokens, with the new kernel | 19.4 | 16.5 |
+
+**Each number compares with ordinary PyTorch on the same chip. It does not compare chips.** Attention version 2, measured in turns in one process, three rounds. The figures are read from the raw records. Our own check marked these two speed steps as failed: the program printed a part of the folder name in place of the model name, so the result line was not recognised. The measurements themselves are complete. Both ways give the same bits. Long texts are still slow. Our target is 70 % for each.
+
+| Quality, WikiText-2, 102,200 predictions | 0.6B | 1.7B |
+|---|---|---|
+| Ordinary PyTorch: loss per token | 3.30027 | 3.01703 |
+| Ours, attention version 1: difference, 95 % interval | -0.00014 [-0.00051, +0.00023] | +0.00031 [-0.00020, +0.00083] |
+| Ours, attention version 2: difference, 95 % interval | +0.00007 [-0.00046, +0.00061] | -0.00021 [-0.00065, +0.00023] |
+| Limit for "cannot be told apart", fixed before the runs | 0.00048 | 0.00094 |
+
+Measured on an A100. The limit is the far end of the interval between ordinary PyTorch on the Xeon and on the A100.
+
+| What was established | How |
+|---|---|
+| The same bits: two models, 8 prompts, Xeon, A100, MI300X | measured |
+| Four functions | compared on all fp32 inputs |
+| The error bounds that decide when a quick answer is safe | proved in Lean (`KC/TreeSum.lean`, `KC/MeanFull.lean`), on the condition that fp64 rounds as IEEE 754 says |
+| That the kernels compute what the theorems describe | tested, not proved |
+| Any other model, prompt or chip | not known |
+
+**What went wrong on the way.** One setting that is not the default left part of a long text uncomputed on the MI300X. A count of the outputs caught it. That setting started a kernel with more than 2^32 threads at once. With HIP runtime 7.2.53211 and driver 31.60 we saw the launch report success and run the number of threads modulo 2^32, in 9 of 9 cases. The [HIP 5.7 documentation](https://rocm.docs.amd.com/projects/HIP/en/docs-5.7.0/reference/kernel_language.html) gives this size as a limit, and [helion pull request 4998](https://github.com/pytorch/helion/pull/4998) already describes the same behaviour. Our software now splits such work, and stops with an error on every card if a launch would still be too large. The bit comparisons above stay below the limit.
+
+**Others.** The same bits for language models on different chips have been reached before. [SamePath](https://arxiv.org/abs/2612.11575) does it across NVIDIA and AMD, on more GPUs and larger models than ours, and reports up to 55 % of default throughput; its [repository](https://github.com/Afterglow231/SamePath) adds Google TPU v6e. [Canonifier](https://arxiv.org/abs/2612.08359) does it on GPUs of several makers, and [BitExact LLM](https://arxiv.org/abs/2612.14014) on NVIDIA GPUs and CPUs, both with exact whole-number arithmetic. [Certunda](https://arxiv.org/abs/2612.12468) certifies kernels on NVIDIA H100 and AMD MI300X against one reference: the exact value, rounded once. Our linear layers follow that same kind of rule. What we are building is one written rule that software on existing chips and an open circuit design both follow. So far this covers matrix products. The circuit and the error bounds of the software are proved in Lean; the kernels themselves are tested, and no chip has been built.
+
+**Not known yet:** other models, longer texts, sampling, training, several GPUs, other AMD cards, other versions of ROCm or PyTorch.
+
+Tested on December 30, 2026. MI300X in a rented virtual machine, amdgpu driver 31.60, ROCm 7.2.4 in AMD's container image (fixed by its hash), PyTorch 2.8.0, transformers 4.57.1. Reference: Xeon 6760P. Code, proofs, records and commands: [public repository](https://github.com/Edward388/compute-spec/tree/main/pytorch).
 
 ## How the answers are made quickly
 

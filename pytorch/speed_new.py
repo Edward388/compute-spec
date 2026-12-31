@@ -1,9 +1,9 @@
 """One model: ordinary PyTorch, the old way and the new kernel by turns, in ONE process on one GPU. usage: speed_new.py MODEL TEXT.txt ROUNDS SEED
 new tokens: 32, one at a time. long text: 8 passes over 512 tokens. old way: fp64 matrix product, list of undecided outputs (what the AMD kit uses). new kernel: up to 16 rows (single tokens) everything in one kernel, longer inputs the old way.
 new kernel for all: also the long texts. Attention versions 1 and 2. The first pass of everything is thrown away; in it the kernel counts its outputs."""
-import collections, hashlib, os, random, statistics as st, subprocess, sys, time, torch, cspec, same
+import collections, hashlib, os, random, re, statistics as st, subprocess, sys, time, torch, cspec, same
 from transformers import AutoModelForCausalLM, AutoTokenizer
-name, text, rounds, seed = sys.argv[1], sys.argv[2], int(sys.argv[3]), int(sys.argv[4]); wait = torch.cuda.synchronize; S = name[-4:]
+name, text, rounds, seed = sys.argv[1], sys.argv[2], int(sys.argv[3]), int(sys.argv[4]); wait = torch.cuda.synchronize; S = re.search(r'Qwen3-([\d.]+B)', name)[1]
 tok = AutoTokenizer.from_pretrained(name); g = tok.apply_chat_template([{"role": "user", "content": "Explain in two sentences why the sky is blue."}], add_generation_prompt=True, enable_thinking=False, return_tensors="pt", return_dict=True)["input_ids"].cuda()
 ids = tok(open(text).read()[:200000], return_tensors="pt").input_ids[0]; X = [ids[i * 512:(i + 1) * 512][None].cuda() for i in range(8)]; m = AutoModelForCausalLM.from_pretrained(name, dtype=torch.bfloat16).cuda().eval()
 WAYS = [("ordinary", "-")] + [(w, a) for a in "12" for w in ("old way", "new kernel", "new kernel for all")]; libs = []; FIRST = {}; R, H = collections.defaultdict(list), collections.defaultdict(set); ok = True

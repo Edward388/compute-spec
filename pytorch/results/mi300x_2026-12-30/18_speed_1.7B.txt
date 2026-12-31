@@ -1,0 +1,27 @@
+SETTING commit a745cd0fbacf7a1e9721ae1d2517af995630d3a9 scripts a745cd0fbacf7a1e9721ae1d2517af995630d3a9 | code 245c0c0cf0b2 | attention version 1 | fp64 first; undecided outputs: small products everything in one kernel, else: one list of 4096 on the GPU; test for exact fp64 sums: scores on, second product and linear layers off
+SPEED ad5e AMD Instinct MI300X VF | SETTING commit a745cd0fbacf7a1e9721ae1d2517af995630d3a9 scripts a745cd0fbacf7a1e9721ae1d2517af995630d3a9 | code 245c0c0cf0b2 | attention version 1 | fp64 first; undecided outputs: small products everything in one kernel, else: one list of 4096 on the GPU; test for exact fp64 sums: scores on, second product and linear layers off | Temperature (Sensor junction) (C): 52.417 | sclk clock level: 1: (2100Mhz) | Current Socket Graphics Package Power (W): 210.458, load of the machine 2 on 13 cores
+SPEED ad5e v- ordinary: 32 tokens: outputs by the new kernel 0, the old way 0 | long texts: new 0, old 0 | PASS
+SPEED ad5e v1 old way: 32 tokens: outputs by the new kernel 0, the old way 39,702,912 | long texts: new 0, old 4,145,545,216 | PASS
+SPEED ad5e v1 new kernel: 32 tokens: outputs by the new kernel 31,789,440, the old way 7,913,472 | long texts: new 0, old 4,145,545,216 | PASS
+SPEED ad5e v1 new kernel for all: 32 tokens: outputs by the new kernel 39,702,912, the old way 0 | long texts: new 4,145,545,216, old 0 | PASS
+SPEED ad5e v2 old way: 32 tokens: outputs by the new kernel 0, the old way 39,702,912 | long texts: new 0, old 4,145,545,216 | PASS
+SPEED ad5e v2 new kernel: 32 tokens: outputs by the new kernel 31,789,440, the old way 7,913,472 | long texts: new 0, old 4,145,545,216 | PASS
+SPEED ad5e v2 new kernel for all: 32 tokens: outputs by the new kernel 39,702,912, the old way 0 | long texts: new 4,145,545,216, old 0 | PASS
+SPEED round 0 | Temperature (Sensor junction) (C): 48.59 | sclk clock level: 1: (2100Mhz) | Current Socket Graphics Package Power (W): 197.084, load of the machine 2 on 13 cores
+SPEED round 1 | Temperature (Sensor junction) (C): 50.351 | sclk clock level: 1: (2100Mhz) | Current Socket Graphics Package Power (W): 191.633, load of the machine 2 on 13 cores
+SPEED round 2 | Temperature (Sensor junction) (C): 53.786 | sclk clock level: 1: (2100Mhz) | Current Socket Graphics Package Power (W): 203.355, load of the machine 2 on 13 cores
+SPEED ad5e new tokens, ordinary: 0.7239 s (0.7191 to 0.7243), 44.2 tokens per second
+SPEED ad5e new tokens, v1, old way: 17.1 % of ordinary | 4.2385 s (4.1761 to 4.2433)
+SPEED ad5e new tokens, v1, new kernel: 59.3 % of ordinary | 1.2217 s (1.2186 to 1.2224)
+SPEED ad5e new tokens, v1, new kernel for all: 61.0 % of ordinary | 1.1868 s (1.1488 to 1.1972)
+SPEED ad5e new tokens, v2, old way: 16.2 % of ordinary | 4.4567 s (4.3978 to 4.5031)
+SPEED ad5e new tokens, v2, new kernel: 60.3 % of ordinary | 1.2012 s (1.1808 to 1.2527)
+SPEED ad5e new tokens, v2, new kernel for all: 64.0 % of ordinary | 1.1307 s (1.1238 to 1.1567)
+SPEED ad5e long text, ordinary: 0.2176 s (0.2167 to 0.2180)
+SPEED ad5e long text, v1, old way: 11.5 % of ordinary | 1.8971 s (1.8971 to 1.9000)
+SPEED ad5e long text, v1, new kernel: 16.6 % of ordinary | 1.3130 s (1.3127 to 1.3147)
+SPEED ad5e long text, v1, new kernel for all: 2.6 % of ordinary | 8.3094 s (8.3058 to 8.3122)
+SPEED ad5e long text, v2, old way: 11.4 % of ordinary | 1.9042 s (1.9030 to 1.9046)
+SPEED ad5e long text, v2, new kernel: 16.5 % of ordinary | 1.3229 s (1.3226 to 1.3231)
+SPEED ad5e long text, v2, new kernel for all: 2.3 % of ordinary | 9.4976 s (9.4760 to 9.5141)
+SPEED ad5e old way and new kernel the same tokens and the same bits in every pass: PASS | all passes there: PASS

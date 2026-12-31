@@ -1,0 +1,25 @@
+SETTING commit a745cd0fbacf7a1e9721ae1d2517af995630d3a9 scripts a745cd0fbacf7a1e9721ae1d2517af995630d3a9 | code 245c0c0cf0b2 | attention version 1 | integer model of the circuit, any input
+ATT cuda bf16 . bf16 to fp32, length 1, kind 0: compared 240 / expected 240 / different 0 PASS
+ATT cuda bf16 . bf16 to fp32, length 7, kind 0: compared 240 / expected 240 / different 0 PASS
+ATT cuda bf16 . bf16 to fp32, length 64, kind 0: compared 240 / expected 240 / different 0 PASS
+ATT cuda bf16 . bf16 to fp32, length 64, kind 1: compared 240 / expected 240 / different 0 PASS
+ATT cuda bf16 . bf16 to fp32, length 200, kind 2: compared 240 / expected 240 / different 0 PASS
+ATT cuda bf16 . bf16 to fp32, large ones cancel: compared 200 / expected 200 / different 0 PASS
+ATT cuda bf16 . bf16 to fp32, halfway and next to it: compared 480 / expected 480 / different 0 PASS
+ATT cuda bf16 . bf16 to fp32: of these 480, 160 exactly halfway (80 with the extra odd place); decided from fp64 480
+ATT cuda bf16 . bf16 to fp32, ties: up to even, down to even: compared 160 / expected 160 / different 0 PASS
+ATT cuda bf16 . bf16 to fp32, subnormal: compared 200 / expected 200 / different 0 PASS
+ATT cuda fp32 . bf16 to bf16, length 1, kind 0: compared 240 / expected 240 / different 0 PASS
+ATT cuda fp32 . bf16 to bf16, length 7, kind 0: compared 240 / expected 240 / different 0 PASS
+ATT cuda fp32 . bf16 to bf16, length 64, kind 0: compared 240 / expected 240 / different 0 PASS
+ATT cuda fp32 . bf16 to bf16, length 64, kind 1: compared 240 / expected 240 / different 0 PASS
+ATT cuda fp32 . bf16 to bf16, length 200, kind 2: compared 240 / expected 240 / different 0 PASS
+ATT cuda fp32 . bf16 to bf16, large ones cancel: compared 200 / expected 200 / different 0 PASS
+ATT cuda fp32 . bf16 to bf16, halfway and next to it: compared 480 / expected 480 / different 0 PASS
+ATT cuda fp32 . bf16 to bf16: of these 480, 160 exactly halfway (80 with the extra odd place); decided from fp64 480
+ATT cuda fp32 . bf16 to bf16, ties: up to even, down to even: compared 160 / expected 160 / different 0 PASS
+ATT cuda fp32 . bf16 to bf16, subnormal: compared 200 / expected 200 / different 0 PASS
+ATT cuda the unit with an fp32 output gives the same numbers: compared 2080 / expected 2080 / different 0 PASS
+ATT {'outputs': 4160, 'fp64': 4160, 'exactly_again': 0, 'unit_outputs': 2080, 'unit_first': 2032, 'unit_later': 48, 'unit_software': 0, 'unit_most_passes': 3, 'unit_different': 0}
+ATT cuda softmax with fp32 weights against its definition: compared 27000 / expected 27000 / different 0 PASS
+ATT cuda ALL PASS

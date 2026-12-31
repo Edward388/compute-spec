@@ -1,0 +1,15 @@
+ALL silu bf16 | all inputs | compared 65536 / expected 65536 / different 0 | same | 0 s
+ALL neg bf16 | all inputs | compared 65536 / expected 65536 / different 0 | same | 0 s
+ALL bf16 to fp32 | all inputs | compared 65536 / expected 65536 / different 0 | same | 0 s
+ALL pow(x, 2) fp32 | all inputs | compared 4294967296 / expected 4294967296 / different 0 | same | 19 s
+ALL x + 1e-6 fp32 | all inputs | compared 4294967296 / expected 4294967296 / different 0 | same | 19 s
+ALL x * scale fp32 | all inputs | compared 4294967296 / expected 4294967296 / different 0 | same | 19 s
+ALL fp32 to bf16 | all inputs | compared 4294967296 / expected 4294967296 / different 0 | same | 16 s
+ALL 1 / x fp32 | all inputs | compared 4294967296 / expected 4294967296 / different 0 | same | 19 s
+ALL pow(x, 2) against x * x on the GPU, fp32 | all inputs | compared 4294967296 / expected 4294967296 / different 0 | same | 6 s
+ALL x * y bf16 | all pairs of inputs | compared 4294967296 / expected 4294967296 / different 0 | same | 13 s
+ALL x + y bf16 | all pairs of inputs | compared 4294967296 / expected 4294967296 / different 0 | same | 13 s
+ALL x * y fp32 | random bit patterns, not all | compared 1073741824 / expected 1073741824 / different 0 | same | 25 s
+ALL x + y fp32 | random bit patterns, not all | compared 1073741824 / expected 1073741824 / different 0 | same | 25 s
+ALL x / y fp32 | random bit patterns, not all | compared 1073741824 / expected 1073741824 / different 0 | same | 25 s
+ALL_DONE AMD Instinct MI300X VF every count as expected

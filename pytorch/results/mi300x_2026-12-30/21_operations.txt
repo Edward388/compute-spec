@@ -1,0 +1,15 @@
+SETTING commit a745cd0fbacf7a1e9721ae1d2517af995630d3a9 scripts a745cd0fbacf7a1e9721ae1d2517af995630d3a9 | code 245c0c0cf0b2 | attention version 1 | integer model of the circuit, any input
+SAME cuda exact sum against math.fsum (CPU text): compared 2000 / expected 2000 / different 0 PASS
+SAME cuda mean: compared 1200 / expected 1200 / different 0 PASS
+SAME cuda fp64 to bf16 against fractions: compared 21752 / expected 21752 / different 0 PASS
+SAME cuda softmax against its definition: compared 22600 / expected 22600 / different 0 PASS
+SAME cuda attention against its definition: compared 7168 / expected 7168 / different 0 PASS
+SAME cuda table silu read back: compared 65536 / expected 65536 / different 0 PASS
+SAME cuda table sigmoid read back: compared 65536 / expected 65536 / different 0 PASS
+SAME cuda table tanh read back: compared 65536 / expected 65536 / different 0 PASS
+SAME cuda table cos read back: compared 65536 / expected 65536 / different 0 PASS
+SAME cuda table sin read back: compared 65536 / expected 65536 / different 0 PASS
+SAME cuda table exp read back: compared 65536 / expected 65536 / different 0 PASS
+SAME cuda table rsqrt read back: compared 65536 / expected 65536 / different 0 PASS
+SAME cuda pow 1e6 ** y, against the same on the CPU: compared 1001 / expected 1001 / different 0 PASS
+SAME cuda ALL PASS

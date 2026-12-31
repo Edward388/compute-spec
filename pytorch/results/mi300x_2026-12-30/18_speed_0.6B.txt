@@ -1,0 +1,27 @@
+SETTING commit a745cd0fbacf7a1e9721ae1d2517af995630d3a9 scripts a745cd0fbacf7a1e9721ae1d2517af995630d3a9 | code 245c0c0cf0b2 | attention version 1 | fp64 first; undecided outputs: small products everything in one kernel, else: one list of 4096 on the GPU; test for exact fp64 sums: scores on, second product and linear layers off
+SPEED 47ca AMD Instinct MI300X VF | SETTING commit a745cd0fbacf7a1e9721ae1d2517af995630d3a9 scripts a745cd0fbacf7a1e9721ae1d2517af995630d3a9 | code 245c0c0cf0b2 | attention version 1 | fp64 first; undecided outputs: small products everything in one kernel, else: one list of 4096 on the GPU; test for exact fp64 sums: scores on, second product and linear layers off | Temperature (Sensor junction) (C): 51.088 | sclk clock level: 1: (2100Mhz) | Current Socket Graphics Package Power (W): 230.62, load of the machine 2 on 13 cores
+SPEED 47ca v- ordinary: 32 tokens: outputs by the new kernel 0, the old way 0 | long texts: new 0, old 0 | PASS
+SPEED 47ca v1 old way: 32 tokens: outputs by the new kernel 0, the old way 27,316,608 | long texts: new 0, old 3,206,021,120 | PASS
+SPEED 47ca v1 new kernel: 32 tokens: outputs by the new kernel 23,359,872, the old way 3,956,736 | long texts: new 0, old 3,206,021,120 | PASS
+SPEED 47ca v1 new kernel for all: 32 tokens: outputs by the new kernel 27,316,608, the old way 0 | long texts: new 3,206,021,120, old 0 | PASS
+SPEED 47ca v2 old way: 32 tokens: outputs by the new kernel 0, the old way 27,316,608 | long texts: new 0, old 3,206,021,120 | PASS
+SPEED 47ca v2 new kernel: 32 tokens: outputs by the new kernel 23,359,872, the old way 3,956,736 | long texts: new 0, old 3,206,021,120 | PASS
+SPEED 47ca v2 new kernel for all: 32 tokens: outputs by the new kernel 27,316,608, the old way 0 | long texts: new 3,206,021,120, old 0 | PASS
+SPEED round 0 | Temperature (Sensor junction) (C): 48.556 | sclk clock level: 1: (2100Mhz) | Current Socket Graphics Package Power (W): 197.286, load of the machine 2 on 13 cores
+SPEED round 1 | Temperature (Sensor junction) (C): 50.619 | sclk clock level: 1: (2100Mhz) | Current Socket Graphics Package Power (W): 202.558, load of the machine 1 on 13 cores
+SPEED round 2 | Temperature (Sensor junction) (C): 53.785 | sclk clock level: 1: (2100Mhz) | Current Socket Graphics Package Power (W): 204.139, load of the machine 1 on 13 cores
+SPEED 47ca new tokens, ordinary: 0.7186 s (0.7179 to 0.7236), 44.5 tokens per second
+SPEED 47ca new tokens, v1, old way: 17.4 % of ordinary | 4.1359 s (4.1263 to 4.1876)
+SPEED 47ca new tokens, v1, new kernel: 61.9 % of ordinary | 1.1601 s (1.1563 to 1.2183)
+SPEED 47ca new tokens, v1, new kernel for all: 60.6 % of ordinary | 1.1852 s (1.1411 to 1.1889)
+SPEED 47ca new tokens, v2, old way: 16.5 % of ordinary | 4.3602 s (4.3470 to 4.4078)
+SPEED 47ca new tokens, v2, new kernel: 59.8 % of ordinary | 1.2023 s (1.1485 to 1.2030)
+SPEED 47ca new tokens, v2, new kernel for all: 61.0 % of ordinary | 1.1781 s (1.1300 to 1.1891)
+SPEED 47ca long text, ordinary: 0.2168 s (0.2164 to 0.2170)
+SPEED 47ca long text, v1, old way: 18.4 % of ordinary | 1.1808 s (1.1804 to 1.1812)
+SPEED 47ca long text, v1, new kernel: 20.3 % of ordinary | 1.0672 s (1.0647 to 1.1146)
+SPEED 47ca long text, v1, new kernel for all: 4.4 % of ordinary | 4.9577 s (4.9544 to 4.9740)
+SPEED 47ca long text, v2, old way: 18.1 % of ordinary | 1.1945 s (1.1936 to 1.1948)
+SPEED 47ca long text, v2, new kernel: 19.4 % of ordinary | 1.1183 s (1.1124 to 1.1201)
+SPEED 47ca long text, v2, new kernel for all: 3.5 % of ordinary | 6.1352 s (6.1242 to 6.1473)
+SPEED 47ca old way and new kernel the same tokens and the same bits in every pass: PASS | all passes there: PASS

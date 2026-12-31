@@ -1,0 +1,30 @@
+[23 s] install: PASS, 15 s
+[28 s] 01_machine: passed | GPU MACHINE PASS: AMD Instinct MI300X VF gfx942:sramecc+:xnack- | 1678 questions in 24 items, wrong answers: our kernels 0, PyTorch 0 (0 square roots off by one last place) | 5 s
+[36 s] 02_compile: passed | HIP gfx942:sramecc+:xnack- cspec: 66768 bytes, kernels 5 of 5 PASS | 6 s
+[59 s] 10_check_short: passed | SAME: 1,848 of 1,848 | 23 s
+[61 s] 11_tables_silu: passed | TABLES PASS | ordinary silu gives another value on the CPU for 400 inputs | 2 s
+[170 s] 12_functions: passed | CR cos: compared 4294967296 / expected 4294967296 | original against port on the CPU: different 0 | port CPU against GPU: different 0 | against MPFR: compared 42524429, different 0 (first 0x0) | spoil | 109 s
+[198 s] 13_check_0.6B: passed | SAME: 14,777 of 14,777 | 28 s
+[234 s] 14_check_1.7B: passed | SAME: 14,777 of 14,777 | 36 s
+[261 s] 14_check_0.6B_v2: passed | SAME: 14,777 of 14,777 | 27 s
+[293 s] 14_check_1.7B_v2: passed | SAME: 14,777 of 14,777 | 32 s
+[298 s] 16_launch: passed | LAUNCH AMD Instinct MI300X VF ALL PASS | 5 s
+[304 s] 16_mean: passed | MEAN AMD Instinct MI300X VF ALL PASS | 6 s
+[310 s] 16_many: passed | MANY AMD Instinct MI300X VF ALL PASS | 6 s
+[336 s] 17_all_new_0.6B: passed | FILES ALL SAME | 26 s
+[361 s] 17_all_new_0.6B_v2: passed | FILES ALL SAME | 25 s
+[390 s] 17_all_new_1.7B: passed | FILES ALL SAME | 29 s
+[418 s] 17_all_new_1.7B_v2: passed | FILES ALL SAME | 28 s
+[655 s] 18_speed_0.6B: FAILED (information only) | result line found 0 times, expected 1 | SPEED 47ca old way and new kernel the same tokens and the same bits in every pass: PASS | all passes there: PASS | 237 s
+[939 s] 18_speed_1.7B: FAILED (information only) | result line found 0 times, expected 1 | SPEED ad5e old way and new kernel the same tokens and the same bits in every pass: PASS | all passes there: PASS | 284 s
+[945 s] 20_matmul: passed | MATMUL cuda seed 1: compared 2880 / expected 2880 / mismatches 0 | stopped at the entrance 0, expected 720 | first pass 2394, later passes 0, in software 486 | fp64 with a bound 0, then exactly 0 | PA | 6 s
+[951 s] 21_operations: passed | SAME cuda ALL PASS | 6 s
+[955 s] 22_attention: passed | ATT cuda ALL PASS | 4 s
+[960 s] 22_list: passed | LIST cuda ALL PASS | 5 s
+[963 s] 23_ties: passed | TIES cuda right ALL PASS | 3 s
+[981 s] 24_check_flip: passed | DIFFERENT: first at operation 700 (prompt 0: model.layers.10, neg.default) | 18 s
+[1008 s] 25_check_unit: passed | SAME: 1,848 of 1,848 | 27 s
+[1039 s] 26_check_cpu: passed | SAME: 1,848 of 1,848 | 31 s
+[1056 s] 27_check_ordinary: passed (information only) | DIFFERENT: first at operation 0 (model made, inv_freq) | 17 s
+[1259 s] 28_ordinary_operations: passed (information only) | ALL_DONE AMD Instinct MI300X VF every count as expected | 202 s
+[1259 s] END. RESULT: PASSED | steps that must pass: passed 25, FAILED 0, not run 0 | for information only: passed 2, FAILED 2, not run 0

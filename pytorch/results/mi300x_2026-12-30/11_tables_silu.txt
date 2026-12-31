@@ -1,0 +1,9 @@
+SETTING commit a745cd0fbacf7a1e9721ae1d2517af995630d3a9 scripts a745cd0fbacf7a1e9721ae1d2517af995630d3a9 | code 245c0c0cf0b2 | attention version 1 | integer model of the circuit, recommended unit
+TABLE silu: compared 65536 / expected 65536 / different 0 | one bit changed on purpose: noticed | PASS
+TABLE sigmoid: compared 65536 / expected 65536 / different 0 | one bit changed on purpose: noticed | PASS
+TABLE tanh: compared 65536 / expected 65536 / different 0 | one bit changed on purpose: noticed | PASS
+TABLE cos: compared 65536 / expected 65536 / different 0 | one bit changed on purpose: noticed | PASS
+TABLE sin: compared 65536 / expected 65536 / different 0 | one bit changed on purpose: noticed | PASS
+TABLE exp: compared 65536 / expected 65536 / different 0 | one bit changed on purpose: noticed | PASS
+TABLE rsqrt: compared 65536 / expected 65536 / different 0 | one bit changed on purpose: noticed | PASS
+TABLES PASS | ordinary silu gives another value on the CPU for 400 inputs

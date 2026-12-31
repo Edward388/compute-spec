@@ -1,0 +1,4 @@
+SETTING commit a745cd0fbacf7a1e9721ae1d2517af995630d3a9 scripts a745cd0fbacf7a1e9721ae1d2517af995630d3a9 | code 245c0c0cf0b2 | attention version 1 | integer model of the circuit, recommended unit
+HIP gfx942:sramecc+:xnack- cspec: 66768 bytes, kernels 5 of 5 PASS
+HIP gfx942:sramecc+:xnack- cspec, any input: 67536 bytes, kernels 5 of 5 PASS
+HIP gfx942:sramecc+:xnack- same: 240816 bytes, kernels 17 of 17 PASS

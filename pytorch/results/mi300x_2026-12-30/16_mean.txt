@@ -1,0 +1,9 @@
+SETTING commit a745cd0fbacf7a1e9721ae1d2517af995630d3a9 scripts a745cd0fbacf7a1e9721ae1d2517af995630d3a9 | code 245c0c0cf0b2 | attention version 1 | fp64 first; undecided outputs: small products everything in one kernel, else: one list of 4096 on the GPU; test for exact fp64 sums: scores on, second product and linear layers off
+MEAN as used: compared 50400 / expected 50400, by the new kernel 50400, exactly again 24570 | new against exact on the GPU: different 0  | exact, GPU against CPU: different 0 | PASS
+MEAN everything exactly: compared 50400 / expected 50400, by the new kernel 50400, exactly again 50400 | new against exact on the GPU: different 0  | exact, GPU against CPU: different 0 | PASS
+MEAN broken: the bound 10^12 times too small, has to give wrong answers: compared 50400 / expected 50400, by the new kernel 50400, exactly again 16109 | new against exact on the GPU: different 4670 {'cancelling': 4670} | exact, GPU against CPU: different 0 | PASS
+MEAN time, 1 rows of 1024: PyTorch: median 23.1 us | exact, one thread for one output: median 555.7 us | new: median 41.2 us
+MEAN time, 1 rows of 2048: PyTorch: median 23.3 us | exact, one thread for one output: median 1077.9 us | new: median 41.3 us
+MEAN time, 512 rows of 1024: PyTorch: median 23.8 us | exact, one thread for one output: median 662.6 us | new: median 42.1 us
+MEAN time, 512 rows of 2048: PyTorch: median 23.8 us | exact, one thread for one output: median 1279.6 us | new: median 41.9 us
+MEAN AMD Instinct MI300X VF ALL PASS

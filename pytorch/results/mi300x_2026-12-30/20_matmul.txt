@@ -1,0 +1,2 @@
+SETTING commit a745cd0fbacf7a1e9721ae1d2517af995630d3a9 scripts a745cd0fbacf7a1e9721ae1d2517af995630d3a9 | code 245c0c0cf0b2 | attention version 1 | integer model of the circuit, any input
+MATMUL cuda seed 1: compared 2880 / expected 2880 / mismatches 0 | stopped at the entrance 0, expected 720 | first pass 2394, later passes 0, in software 486 | fp64 with a bound 0, then exactly 0 | PASS

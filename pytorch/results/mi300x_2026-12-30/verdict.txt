@@ -1,0 +1,30 @@
+  passed          install                  torch==2.8.0+rocm7.2.4.git6bea3e0b
+  passed          01_machine               GPU MACHINE PASS: AMD Instinct MI300X VF gfx942:sramecc+:xnack- | 1678 questions in 24 items, wrong answers: our kernels 0, PyTorch 0 (0 square roots off by one last place)
+  passed          02_compile               HIP gfx942:sramecc+:xnack- cspec: 66768 bytes, kernels 5 of 5 PASS
+  passed          10_check_short           SAME: 1,848 of 1,848
+  passed          11_tables_silu           TABLES PASS | ordinary silu gives another value on the CPU for 400 inputs
+  passed          12_functions             CR cos: compared 4294967296 / expected 4294967296 | original against port on the CPU: different 0 | port CPU against GPU: different 0 | against MPFR: compared 42524429, different 0 (first 0x0) | spoil
+  passed          13_check_0.6B            SAME: 14,777 of 14,777
+  passed          14_check_1.7B            SAME: 14,777 of 14,777
+  passed          14_check_0.6B_v2         SAME: 14,777 of 14,777
+  passed          14_check_1.7B_v2         SAME: 14,777 of 14,777
+  passed          16_launch                LAUNCH AMD Instinct MI300X VF ALL PASS
+  passed          16_mean                  MEAN AMD Instinct MI300X VF ALL PASS
+  passed          16_many                  MANY AMD Instinct MI300X VF ALL PASS
+  passed          17_all_new_0.6B          FILES ALL SAME
+  passed          17_all_new_0.6B_v2       FILES ALL SAME
+  passed          17_all_new_1.7B          FILES ALL SAME
+  passed          17_all_new_1.7B_v2       FILES ALL SAME
+  FAILED     info 18_speed_0.6B            result line found 0 times, expected 1 | SPEED 47ca old way and new kernel the same tokens and the same bits in every pass: PASS | all passes there: PASS
+  FAILED     info 18_speed_1.7B            result line found 0 times, expected 1 | SPEED ad5e old way and new kernel the same tokens and the same bits in every pass: PASS | all passes there: PASS
+  passed          20_matmul                MATMUL cuda seed 1: compared 2880 / expected 2880 / mismatches 0 | stopped at the entrance 0, expected 720 | first pass 2394, later passes 0, in software 486 | fp64 with a bound 0, then exactly 0 | PA
+  passed          21_operations            SAME cuda ALL PASS
+  passed          22_attention             ATT cuda ALL PASS
+  passed          22_list                  LIST cuda ALL PASS
+  passed          23_ties                  TIES cuda right ALL PASS
+  passed          24_check_flip            DIFFERENT: first at operation 700 (prompt 0: model.layers.10, neg.default)
+  passed          25_check_unit            SAME: 1,848 of 1,848
+  passed          26_check_cpu             SAME: 1,848 of 1,848
+  passed     info 27_check_ordinary        DIFFERENT: first at operation 0 (model made, inv_freq)
+  passed     info 28_ordinary_operations   ALL_DONE AMD Instinct MI300X VF every count as expected
+RESULT: PASSED | steps that must pass: passed 25, FAILED 0, not run 0 | for information only: passed 2, FAILED 2, not run 0
