@@ -1,0 +1,57 @@
+REFERENCE 0.6b 1 | ours, recommended unit, Intel(R) Xeon(R) 6760P | operations 14777 steps 224
+REFERENCE 0.6b 2 | ours, fp64 first, Intel(R) Xeon(R) 6760P | operations 14777 steps 224
+REFERENCE 1.7b 1 | ours, recommended unit, Intel(R) Xeon(R) 6760P | operations 14777 steps 237
+REFERENCE 1.7b 2 | ours, fp64 first, Intel(R) Xeon(R) 6760P | operations 14777 steps 237
+RECORD q06_sq_att1_cpu.json | ours, fp64 first, Intel(R) Xeon(R) 6760P | version 1 | the same: operations 14777 of 14777, steps 224 of 224, texts 8 of 8 | ALL SAME
+RECORD q06_sq_att1_cuda.json | ours, fp64 first, NVIDIA A100-PCIE-40GB | version 1 | the same: operations 14777 of 14777, steps 224 of 224, texts 8 of 8 | ALL SAME
+RECORD q06_sq_att2_cpu.json | ours, fp64 first, Intel(R) Xeon(R) 6760P | version 2 | the same: operations 14777 of 14777, steps 224 of 224, texts 8 of 8 | ALL SAME
+RECORD q06_sq_att2_cuda.json | ours, fp64 first, NVIDIA A100-PCIE-40GB | version 2 | the same: operations 14777 of 14777, steps 224 of 224, texts 8 of 8 | ALL SAME
+RECORD q17_sq_att1_cpu.json | ours, fp64 first, Intel(R) Xeon(R) 6760P | version 1 | the same: operations 14777 of 14777, steps 237 of 237, texts 8 of 8 | ALL SAME
+RECORD q17_sq_att1_cuda.json | ours, fp64 first, NVIDIA A100-PCIE-40GB | version 1 | the same: operations 14777 of 14777, steps 237 of 237, texts 8 of 8 | ALL SAME
+RECORD q17_sq_att2_cpu.json | ours, fp64 first, Intel(R) Xeon(R) 6760P | version 2 | the same: operations 14777 of 14777, steps 237 of 237, texts 8 of 8 | ALL SAME
+RECORD q17_sq_att2_cuda.json | ours, fp64 first, NVIDIA A100-PCIE-40GB | version 2 | the same: operations 14777 of 14777, steps 237 of 237, texts 8 of 8 | ALL SAME
+RECORD q06_ours_a100_1.json | ours, recommended unit, NVIDIA A100-PCIE-40GB | version 1 | the same: operations 14777 of 14777, steps 224 of 224, texts 8 of 8 | ALL SAME
+RECORD q06_ours_a100_2.json | ours, recommended unit, NVIDIA A100-PCIE-40GB | version 1 | the same: operations 14777 of 14777, steps 224 of 224, texts 8 of 8 | ALL SAME
+RECORD q06_ours_cpu_1.json | ours, recommended unit, Intel(R) Xeon(R) 6760P | version 1 | the same: operations 14777 of 14777, steps 224 of 224, texts 8 of 8 | ALL SAME
+RECORD q06_ours_cpu_2.json | ours, recommended unit, Intel(R) Xeon(R) 6760P | version 1 | the same: operations 14777 of 14777, steps 224 of 224, texts 8 of 8 | ALL SAME
+RECORD q17_ours_a100_1.json | ours, recommended unit, NVIDIA A100-PCIE-40GB | version 1 | the same: operations 14777 of 14777, steps 237 of 237, texts 8 of 8 | ALL SAME
+RECORD q17_ours_cpu_1.json | ours, recommended unit, Intel(R) Xeon(R) 6760P | version 1 | the same: operations 14777 of 14777, steps 237 of 237, texts 8 of 8 | ALL SAME
+RECORD q06_plain_a100_1.json | ordinary PyTorch, NVIDIA A100-PCIE-40GB | version 1 | the same: operations -1 of 14777, steps -1 of 224, texts 7 of 8 | DIFFERENT
+RECORD q06_plain_cpu_1.json | ordinary PyTorch, Intel(R) Xeon(R) 6760P | version 1 | the same: operations -1 of 14777, steps -1 of 224, texts 7 of 8 | DIFFERENT
+RECORD q17_plain_a100_1.json | ordinary PyTorch, NVIDIA A100-PCIE-40GB | version 1 | the same: operations -1 of 14777, steps 0 of 237, texts 7 of 8 | DIFFERENT
+RECORD q17_plain_cpu_1.json | ordinary PyTorch, Intel(R) Xeon(R) 6760P | version 1 | the same: operations -1 of 14777, steps 0 of 237, texts 8 of 8 | DIFFERENT
+RECORD q06_new1000000_att1_cuda.json | ours, fp64 first, NVIDIA A100-PCIE-40GB | version 1 | the same: operations 14777 of 14777, steps 224 of 224, texts 8 of 8 | ALL SAME
+RECORD q06_new1000000_att2_cuda.json | ours, fp64 first, NVIDIA A100-PCIE-40GB | version 2 | the same: operations 14777 of 14777, steps 224 of 224, texts 8 of 8 | ALL SAME
+RECORD q17_new1000000_att1_cuda.json | ours, fp64 first, NVIDIA A100-PCIE-40GB | version 1 | the same: operations 14777 of 14777, steps 237 of 237, texts 8 of 8 | ALL SAME
+RECORD q17_new1000000_att2_cuda.json | ours, fp64 first, NVIDIA A100-PCIE-40GB | version 2 | the same: operations 14777 of 14777, steps 237 of 237, texts 8 of 8 | ALL SAME
+RECORD q06_att2_a100_1.json | ours, fp64 first, NVIDIA A100-PCIE-40GB | version 2 | the same: operations 14777 of 14777, steps 224 of 224, texts 8 of 8 | ALL SAME
+RECORD q06_att2_cpu_1.json | ours, fp64 first, Intel(R) Xeon(R) 6760P | version 2 | the same: operations 14777 of 14777, steps 224 of 224, texts 8 of 8 | ALL SAME
+RECORD q06_att2_cpu_2.json | ours, fp64 first, Intel(R) Xeon(R) 6760P | version 2 | the same: operations 14777 of 14777, steps 224 of 224, texts 8 of 8 | ALL SAME
+RECORD q06_final_att2_cpu.json | ours, fp64 first, Intel(R) Xeon(R) 6760P | version 2 | the same: operations 14777 of 14777, steps 224 of 224, texts 8 of 8 | ALL SAME
+RECORD q06_final_att2_cuda.json | ours, fp64 first, NVIDIA A100-PCIE-40GB | version 2 | the same: operations 14777 of 14777, steps 224 of 224, texts 8 of 8 | ALL SAME
+RECORD q06_list2_att2_cpu.json | ours, fp64 first, Intel(R) Xeon(R) 6760P | version 2 | the same: operations 14777 of 14777, steps 224 of 224, texts 8 of 8 | ALL SAME
+RECORD q06_list_att2_cpu.json | ours, fp64 first, Intel(R) Xeon(R) 6760P | version 2 | the same: operations 14777 of 14777, steps 224 of 224, texts 8 of 8 | ALL SAME
+RECORD q06_list_att2_cuda.json | ours, fp64 first, NVIDIA A100-PCIE-40GB | version 2 | the same: operations 14777 of 14777, steps 224 of 224, texts 8 of 8 | ALL SAME
+RECORD q06_new1000000_att2_cuda.json | ours, fp64 first, NVIDIA A100-PCIE-40GB | version 2 | the same: operations 14777 of 14777, steps 224 of 224, texts 8 of 8 | ALL SAME
+RECORD q06_new16_att2_cuda.json | ours, fp64 first, NVIDIA A100-PCIE-40GB | version 2 | the same: operations 14777 of 14777, steps 224 of 224, texts 8 of 8 | ALL SAME
+RECORD q06_newsize_att2_cuda.json | ours, fp64 first, NVIDIA A100-PCIE-40GB | version 2 | the same: operations 14777 of 14777, steps 224 of 224, texts 8 of 8 | ALL SAME
+RECORD q06_sq_att2_cpu.json | ours, fp64 first, Intel(R) Xeon(R) 6760P | version 2 | the same: operations 14777 of 14777, steps 224 of 224, texts 8 of 8 | ALL SAME
+RECORD q06_sq_att2_cuda.json | ours, fp64 first, NVIDIA A100-PCIE-40GB | version 2 | the same: operations 14777 of 14777, steps 224 of 224, texts 8 of 8 | ALL SAME
+RECORD q17_att2_a100_1.json | ours, fp64 first, NVIDIA A100-PCIE-40GB | version 2 | the same: operations 14777 of 14777, steps 237 of 237, texts 8 of 8 | ALL SAME
+RECORD q17_att2_cpu_1.json | ours, fp64 first, Intel(R) Xeon(R) 6760P | version 2 | the same: operations 14777 of 14777, steps 237 of 237, texts 8 of 8 | ALL SAME
+RECORD q17_final_att2_cpu.json | ours, fp64 first, Intel(R) Xeon(R) 6760P | version 2 | the same: operations 14777 of 14777, steps 237 of 237, texts 8 of 8 | ALL SAME
+RECORD q17_final_att2_cuda.json | ours, fp64 first, NVIDIA A100-PCIE-40GB | version 2 | the same: operations 14777 of 14777, steps 237 of 237, texts 8 of 8 | ALL SAME
+RECORD q17_list_att2_cuda.json | ours, fp64 first, NVIDIA A100-PCIE-40GB | version 2 | the same: operations 14777 of 14777, steps 237 of 237, texts 8 of 8 | ALL SAME
+RECORD q17_new1000000_att2_cuda.json | ours, fp64 first, NVIDIA A100-PCIE-40GB | version 2 | the same: operations 14777 of 14777, steps 237 of 237, texts 8 of 8 | ALL SAME
+RECORD q17_new16_att2_cuda.json | ours, fp64 first, NVIDIA A100-PCIE-40GB | version 2 | the same: operations 14777 of 14777, steps 237 of 237, texts 8 of 8 | ALL SAME
+RECORD q17_newsize_att2_cuda.json | ours, fp64 first, NVIDIA A100-PCIE-40GB | version 2 | the same: operations 14777 of 14777, steps 237 of 237, texts 8 of 8 | ALL SAME
+RECORD q17_sq_att2_cpu.json | ours, fp64 first, Intel(R) Xeon(R) 6760P | version 2 | the same: operations 14777 of 14777, steps 237 of 237, texts 8 of 8 | ALL SAME
+RECORD q17_sq_att2_cuda.json | ours, fp64 first, NVIDIA A100-PCIE-40GB | version 2 | the same: operations 14777 of 14777, steps 237 of 237, texts 8 of 8 | ALL SAME
+RECORD q06_final_att1_cpu.json | ours, fp64 first, Intel(R) Xeon(R) 6760P | version 1 | the same: operations 14777 of 14777, steps 224 of 224, texts 8 of 8 | ALL SAME
+RECORD q06_final_att1_cuda.json | ours, fp64 first, NVIDIA A100-PCIE-40GB | version 1 | the same: operations 14777 of 14777, steps 224 of 224, texts 8 of 8 | ALL SAME
+RECORD q06_final_att2_cpu.json | ours, fp64 first, Intel(R) Xeon(R) 6760P | version 2 | the same: operations 14777 of 14777, steps 224 of 224, texts 8 of 8 | ALL SAME
+RECORD q06_final_att2_cuda.json | ours, fp64 first, NVIDIA A100-PCIE-40GB | version 2 | the same: operations 14777 of 14777, steps 224 of 224, texts 8 of 8 | ALL SAME
+RECORD q17_final_att1_cpu.json | ours, fp64 first, Intel(R) Xeon(R) 6760P | version 1 | the same: operations 14777 of 14777, steps 237 of 237, texts 8 of 8 | ALL SAME
+RECORD q17_final_att1_cuda.json | ours, fp64 first, NVIDIA A100-PCIE-40GB | version 1 | the same: operations 14777 of 14777, steps 237 of 237, texts 8 of 8 | ALL SAME
+RECORD q17_final_att2_cpu.json | ours, fp64 first, Intel(R) Xeon(R) 6760P | version 2 | the same: operations 14777 of 14777, steps 237 of 237, texts 8 of 8 | ALL SAME
+RECORD q17_final_att2_cuda.json | ours, fp64 first, NVIDIA A100-PCIE-40GB | version 2 | the same: operations 14777 of 14777, steps 237 of 237, texts 8 of 8 | ALL SAME

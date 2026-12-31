@@ -1,0 +1,9 @@
+SETTING commit public c5b57f4 | code 245c0c0cf0b2 | attention version 1 | fp64 first; undecided outputs: small products everything in one kernel, else: one list of 4096 on the GPU; test for exact fp64 sums: scores on, second product and linear layers off
+MEAN as used: compared 50400 / expected 50400, by the new kernel 50400, exactly again 24570 | new against exact on the GPU: different 0  | exact, GPU against CPU: different 0 | PASS
+MEAN everything exactly: compared 50400 / expected 50400, by the new kernel 50400, exactly again 50400 | new against exact on the GPU: different 0  | exact, GPU against CPU: different 0 | PASS
+MEAN broken: the bound 10^12 times too small, has to give wrong answers: compared 50400 / expected 50400, by the new kernel 50400, exactly again 16109 | new against exact on the GPU: different 4670 {'cancelling': 4670} | exact, GPU against CPU: different 0 | PASS
+MEAN time, 1 rows of 1024: PyTorch: median 12.6 us | exact, one thread for one output: median 217.6 us | new: median 20.6 us
+MEAN time, 1 rows of 2048: PyTorch: median 12.6 us | exact, one thread for one output: median 416.9 us | new: median 20.7 us
+MEAN time, 512 rows of 1024: PyTorch: median 14.1 us | exact, one thread for one output: median 394.1 us | new: median 21.9 us
+MEAN time, 512 rows of 2048: PyTorch: median 15.6 us | exact, one thread for one output: median 769.2 us | new: median 22.2 us
+MEAN NVIDIA H100 80GB HBM3 ALL PASS

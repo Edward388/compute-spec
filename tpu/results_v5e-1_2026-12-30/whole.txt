@@ -1,0 +1,215 @@
+CHIPLINE tpu | TPU v5 lite | 1 | jax 0.11.2 | numpy 2.4.6 | python 3.13.18 | /usr/local/lib/python3.13/dist-packages
+CHIP TPU_0(process=0,(0,0,0,0)) | jax 0.11.2
+same      | mean of 1, normal | compared 400 / expected 400 | different 0
+same      | mean of 1, wide | compared 400 / expected 400 | different 0
+same      | mean of 1, tiny | compared 400 / expected 400 | different 0
+same      | mean of 1, huge | compared 400 / expected 400 | different 0
+same      | mean of 1, cancel | compared 400 / expected 400 | different 0
+same      | mean of 1, half | compared 400 / expected 400 | different 0
+same      | mean of 1, special | compared 400 / expected 400 | different 0
+same      | mean of 1, zero | compared 400 / expected 400 | different 0
+same      | mean of 2, normal | compared 400 / expected 400 | different 0
+same      | mean of 2, wide | compared 400 / expected 400 | different 0
+same      | mean of 2, tiny | compared 400 / expected 400 | different 0
+same      | mean of 2, huge | compared 400 / expected 400 | different 0
+same      | mean of 2, cancel | compared 400 / expected 400 | different 0
+same      | mean of 2, half | compared 400 / expected 400 | different 0
+same      | mean of 2, special | compared 400 / expected 400 | different 0
+same      | mean of 2, zero | compared 400 / expected 400 | different 0
+same      | mean of 3, normal | compared 400 / expected 400 | different 0
+same      | mean of 3, wide | compared 400 / expected 400 | different 0
+same      | mean of 3, tiny | compared 400 / expected 400 | different 0
+same      | mean of 3, huge | compared 400 / expected 400 | different 0
+same      | mean of 3, cancel | compared 400 / expected 400 | different 0
+same      | mean of 3, half | compared 400 / expected 400 | different 0
+same      | mean of 3, special | compared 400 / expected 400 | different 0
+same      | mean of 3, zero | compared 400 / expected 400 | different 0
+same      | mean of 7, normal | compared 400 / expected 400 | different 0
+same      | mean of 7, wide | compared 400 / expected 400 | different 0
+same      | mean of 7, tiny | compared 400 / expected 400 | different 0
+same      | mean of 7, huge | compared 400 / expected 400 | different 0
+same      | mean of 7, cancel | compared 400 / expected 400 | different 0
+same      | mean of 7, half | compared 400 / expected 400 | different 0
+same      | mean of 7, special | compared 400 / expected 400 | different 0
+same      | mean of 7, zero | compared 400 / expected 400 | different 0
+same      | mean of 64, normal | compared 400 / expected 400 | different 0
+same      | mean of 64, wide | compared 400 / expected 400 | different 0
+same      | mean of 64, tiny | compared 400 / expected 400 | different 0
+same      | mean of 64, huge | compared 400 / expected 400 | different 0
+same      | mean of 64, cancel | compared 400 / expected 400 | different 0
+same      | mean of 64, half | compared 400 / expected 400 | different 0
+same      | mean of 64, special | compared 400 / expected 400 | different 0
+same      | mean of 64, zero | compared 400 / expected 400 | different 0
+same      | mean of 255, normal | compared 400 / expected 400 | different 0
+same      | mean of 255, wide | compared 400 / expected 400 | different 0
+same      | mean of 255, tiny | compared 400 / expected 400 | different 0
+same      | mean of 255, huge | compared 400 / expected 400 | different 0
+same      | mean of 255, cancel | compared 400 / expected 400 | different 0
+same      | mean of 255, half | compared 400 / expected 400 | different 0
+same      | mean of 255, special | compared 400 / expected 400 | different 0
+same      | mean of 255, zero | compared 400 / expected 400 | different 0
+same      | mean of 256, normal | compared 400 / expected 400 | different 0
+same      | mean of 256, wide | compared 400 / expected 400 | different 0
+same      | mean of 256, tiny | compared 400 / expected 400 | different 0
+same      | mean of 256, huge | compared 400 / expected 400 | different 0
+same      | mean of 256, cancel | compared 400 / expected 400 | different 0
+same      | mean of 256, half | compared 400 / expected 400 | different 0
+same      | mean of 256, special | compared 400 / expected 400 | different 0
+same      | mean of 256, zero | compared 400 / expected 400 | different 0
+same      | mean of 257, normal | compared 400 / expected 400 | different 0
+same      | mean of 257, wide | compared 400 / expected 400 | different 0
+same      | mean of 257, tiny | compared 400 / expected 400 | different 0
+same      | mean of 257, huge | compared 400 / expected 400 | different 0
+same      | mean of 257, cancel | compared 400 / expected 400 | different 0
+same      | mean of 257, half | compared 400 / expected 400 | different 0
+same      | mean of 257, special | compared 400 / expected 400 | different 0
+same      | mean of 257, zero | compared 400 / expected 400 | different 0
+same      | mean of 1024, normal | compared 400 / expected 400 | different 0
+same      | mean of 1024, wide | compared 400 / expected 400 | different 0
+same      | mean of 1024, tiny | compared 400 / expected 400 | different 0
+same      | mean of 1024, huge | compared 400 / expected 400 | different 0
+same      | mean of 1024, cancel | compared 400 / expected 400 | different 0
+same      | mean of 1024, half | compared 400 / expected 400 | different 0
+same      | mean of 1024, special | compared 400 / expected 400 | different 0
+same      | mean of 1024, zero | compared 400 / expected 400 | different 0
+same      | mean of 2048, normal | compared 400 / expected 400 | different 0
+same      | mean of 2048, wide | compared 400 / expected 400 | different 0
+same      | mean of 2048, tiny | compared 400 / expected 400 | different 0
+same      | mean of 2048, huge | compared 400 / expected 400 | different 0
+same      | mean of 2048, cancel | compared 400 / expected 400 | different 0
+same      | mean of 2048, half | compared 400 / expected 400 | different 0
+same      | mean of 2048, special | compared 400 / expected 400 | different 0
+same      | mean of 2048, zero | compared 400 / expected 400 | different 0
+same      | product bb16, length 1, normal | compared 480 / expected 480 | different 0
+same      | product bb16, length 1, wide | compared 480 / expected 480 | different 0
+same      | product bb16, length 1, tiny | compared 480 / expected 480 | different 0
+same      | product bb16, length 1, huge | compared 480 / expected 480 | different 0
+same      | product bb16, length 1, cancel | compared 480 / expected 480 | different 0
+same      | product bb16, length 1, half | compared 480 / expected 480 | different 0
+same      | product bb16, length 1, special | compared 480 / expected 480 | different 0
+same      | product bb16, length 1, zero | compared 480 / expected 480 | different 0
+same      | product bb16, length 2, normal | compared 480 / expected 480 | different 0
+same      | product bb16, length 2, wide | compared 480 / expected 480 | different 0
+same      | product bb16, length 2, tiny | compared 480 / expected 480 | different 0
+same      | product bb16, length 2, huge | compared 480 / expected 480 | different 0
+same      | product bb16, length 2, cancel | compared 480 / expected 480 | different 0
+same      | product bb16, length 2, half | compared 480 / expected 480 | different 0
+same      | product bb16, length 2, special | compared 480 / expected 480 | different 0
+same      | product bb16, length 2, zero | compared 480 / expected 480 | different 0
+same      | product bb16, length 9, normal | compared 480 / expected 480 | different 0
+same      | product bb16, length 9, wide | compared 480 / expected 480 | different 0
+same      | product bb16, length 9, tiny | compared 480 / expected 480 | different 0
+same      | product bb16, length 9, huge | compared 480 / expected 480 | different 0
+same      | product bb16, length 9, cancel | compared 480 / expected 480 | different 0
+same      | product bb16, length 9, half | compared 480 / expected 480 | different 0
+same      | product bb16, length 9, special | compared 480 / expected 480 | different 0
+same      | product bb16, length 9, zero | compared 480 / expected 480 | different 0
+same      | product bb16, length 128, normal | compared 480 / expected 480 | different 0
+same      | product bb16, length 128, wide | compared 480 / expected 480 | different 0
+same      | product bb16, length 128, tiny | compared 480 / expected 480 | different 0
+same      | product bb16, length 128, huge | compared 480 / expected 480 | different 0
+same      | product bb16, length 128, cancel | compared 480 / expected 480 | different 0
+same      | product bb16, length 128, half | compared 480 / expected 480 | different 0
+same      | product bb16, length 128, special | compared 480 / expected 480 | different 0
+same      | product bb16, length 128, zero | compared 480 / expected 480 | different 0
+same      | product bb16, length 1024, normal | compared 480 / expected 480 | different 0
+same      | product bb16, length 1024, wide | compared 480 / expected 480 | different 0
+same      | product bb16, length 1024, tiny | compared 480 / expected 480 | different 0
+same      | product bb16, length 1024, huge | compared 480 / expected 480 | different 0
+same      | product bb16, length 1024, cancel | compared 480 / expected 480 | different 0
+same      | product bb16, length 1024, half | compared 480 / expected 480 | different 0
+same      | product bb16, length 1024, special | compared 480 / expected 480 | different 0
+same      | product bb16, length 1024, zero | compared 480 / expected 480 | different 0
+same      | product bb32, length 1, normal | compared 480 / expected 480 | different 0
+same      | product bb32, length 1, wide | compared 480 / expected 480 | different 0
+same      | product bb32, length 1, tiny | compared 480 / expected 480 | different 0
+same      | product bb32, length 1, huge | compared 480 / expected 480 | different 0
+same      | product bb32, length 1, cancel | compared 480 / expected 480 | different 0
+same      | product bb32, length 1, half | compared 480 / expected 480 | different 0
+same      | product bb32, length 1, special | compared 480 / expected 480 | different 0
+same      | product bb32, length 1, zero | compared 480 / expected 480 | different 0
+same      | product bb32, length 2, normal | compared 480 / expected 480 | different 0
+same      | product bb32, length 2, wide | compared 480 / expected 480 | different 0
+same      | product bb32, length 2, tiny | compared 480 / expected 480 | different 0
+same      | product bb32, length 2, huge | compared 480 / expected 480 | different 0
+same      | product bb32, length 2, cancel | compared 480 / expected 480 | different 0
+same      | product bb32, length 2, half | compared 480 / expected 480 | different 0
+same      | product bb32, length 2, special | compared 480 / expected 480 | different 0
+same      | product bb32, length 2, zero | compared 480 / expected 480 | different 0
+same      | product bb32, length 9, normal | compared 480 / expected 480 | different 0
+same      | product bb32, length 9, wide | compared 480 / expected 480 | different 0
+same      | product bb32, length 9, tiny | compared 480 / expected 480 | different 0
+same      | product bb32, length 9, huge | compared 480 / expected 480 | different 0
+same      | product bb32, length 9, cancel | compared 480 / expected 480 | different 0
+same      | product bb32, length 9, half | compared 480 / expected 480 | different 0
+same      | product bb32, length 9, special | compared 480 / expected 480 | different 0
+same      | product bb32, length 9, zero | compared 480 / expected 480 | different 0
+same      | product bb32, length 128, normal | compared 480 / expected 480 | different 0
+same      | product bb32, length 128, wide | compared 480 / expected 480 | different 0
+same      | product bb32, length 128, tiny | compared 480 / expected 480 | different 0
+same      | product bb32, length 128, huge | compared 480 / expected 480 | different 0
+same      | product bb32, length 128, cancel | compared 480 / expected 480 | different 0
+same      | product bb32, length 128, half | compared 480 / expected 480 | different 0
+same      | product bb32, length 128, special | compared 480 / expected 480 | different 0
+same      | product bb32, length 128, zero | compared 480 / expected 480 | different 0
+same      | product bb32, length 1024, normal | compared 480 / expected 480 | different 0
+same      | product bb32, length 1024, wide | compared 480 / expected 480 | different 0
+same      | product bb32, length 1024, tiny | compared 480 / expected 480 | different 0
+same      | product bb32, length 1024, huge | compared 480 / expected 480 | different 0
+same      | product bb32, length 1024, cancel | compared 480 / expected 480 | different 0
+same      | product bb32, length 1024, half | compared 480 / expected 480 | different 0
+same      | product bb32, length 1024, special | compared 480 / expected 480 | different 0
+same      | product bb32, length 1024, zero | compared 480 / expected 480 | different 0
+same      | product fb16, length 1, normal | compared 480 / expected 480 | different 0
+same      | product fb16, length 1, wide | compared 480 / expected 480 | different 0
+same      | product fb16, length 1, tiny | compared 480 / expected 480 | different 0
+same      | product fb16, length 1, huge | compared 480 / expected 480 | different 0
+same      | product fb16, length 1, cancel | compared 480 / expected 480 | different 0
+same      | product fb16, length 1, half | compared 480 / expected 480 | different 0
+same      | product fb16, length 1, special | compared 480 / expected 480 | different 0
+same      | product fb16, length 1, zero | compared 480 / expected 480 | different 0
+same      | product fb16, length 2, normal | compared 480 / expected 480 | different 0
+same      | product fb16, length 2, wide | compared 480 / expected 480 | different 0
+same      | product fb16, length 2, tiny | compared 480 / expected 480 | different 0
+same      | product fb16, length 2, huge | compared 480 / expected 480 | different 0
+same      | product fb16, length 2, cancel | compared 480 / expected 480 | different 0
+same      | product fb16, length 2, half | compared 480 / expected 480 | different 0
+same      | product fb16, length 2, special | compared 480 / expected 480 | different 0
+same      | product fb16, length 2, zero | compared 480 / expected 480 | different 0
+same      | product fb16, length 9, normal | compared 480 / expected 480 | different 0
+same      | product fb16, length 9, wide | compared 480 / expected 480 | different 0
+same      | product fb16, length 9, tiny | compared 480 / expected 480 | different 0
+same      | product fb16, length 9, huge | compared 480 / expected 480 | different 0
+same      | product fb16, length 9, cancel | compared 480 / expected 480 | different 0
+same      | product fb16, length 9, half | compared 480 / expected 480 | different 0
+same      | product fb16, length 9, special | compared 480 / expected 480 | different 0
+same      | product fb16, length 9, zero | compared 480 / expected 480 | different 0
+same      | product fb16, length 128, normal | compared 480 / expected 480 | different 0
+same      | product fb16, length 128, wide | compared 480 / expected 480 | different 0
+same      | product fb16, length 128, tiny | compared 480 / expected 480 | different 0
+same      | product fb16, length 128, huge | compared 480 / expected 480 | different 0
+same      | product fb16, length 128, cancel | compared 480 / expected 480 | different 0
+same      | product fb16, length 128, half | compared 480 / expected 480 | different 0
+same      | product fb16, length 128, special | compared 480 / expected 480 | different 0
+same      | product fb16, length 128, zero | compared 480 / expected 480 | different 0
+same      | product fb16, length 1024, normal | compared 480 / expected 480 | different 0
+same      | product fb16, length 1024, wide | compared 480 / expected 480 | different 0
+same      | product fb16, length 1024, tiny | compared 480 / expected 480 | different 0
+same      | product fb16, length 1024, huge | compared 480 / expected 480 | different 0
+same      | product fb16, length 1024, cancel | compared 480 / expected 480 | different 0
+same      | product fb16, length 1024, half | compared 480 / expected 480 | different 0
+same      | product fb16, length 1024, special | compared 480 / expected 480 | different 0
+same      | product fb16, length 1024, zero | compared 480 / expected 480 | different 0
+same      | every bf16 value times 3f80 | compared 65,536 / expected 65,536 | different 0
+same      | every bf16 value times 3fc0 | compared 65,536 / expected 65,536 | different 0
+same      | every bf16 value times 0001 | compared 65,536 / expected 65,536 | different 0
+same      | every bf16 value times 7f7f | compared 65,536 / expected 65,536 | different 0
+same      | every bf16 value times 8043 | compared 65,536 / expected 65,536 | different 0
+same      | every bf16 value times 7f80 | compared 65,536 / expected 65,536 | different 0
+same      | every bf16 value times 7fc1 | compared 65,536 / expected 65,536 | different 0
+WHOLE tpu: compared 548,352 / expected 548,352 | different 0 | 21 s
+SPOILT rounding always down, mean: 200 different, noticed
+SPOILT rounding always down, product: 247 different, noticed
+SPOILT one entry of a digit plane lost: 20 different, noticed
+SPOILT division by n + 1: 400 different, noticed
+WHOLE tpu ALL SAME | spoilt kernels noticed 4 of 4

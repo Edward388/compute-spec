@@ -1,0 +1,41 @@
+CHIPLINE tpu | TPU v5 lite | 1 | jax 0.11.2 | numpy 2.4.6 | python 3.13.18 | /usr/local/lib/python3.13/dist-packages
+CHIP TPU_0(process=0,(0,0,0,0))
+same      | exp, any fp32 number | compared 131,072 / expected 131,072 | different 0 | 4 s
+same      | exp, special numbers | compared 131,072 / expected 131,072 | different 0 | 4 s
+same      | exp, range of softmax | compared 131,072 / expected 131,072 | different 0 | 4 s
+same      | exp, around 0 | compared 131,072 / expected 131,072 | different 0 | 4 s
+same      | exp, large | compared 131,072 / expected 131,072 | different 0 | 5 s
+same      | cos, any fp32 number | compared 131,072 / expected 131,072 | different 0 | 7 s
+same      | cos, special numbers | compared 131,072 / expected 131,072 | different 0 | 7 s
+same      | cos, up to 40000 | compared 131,072 / expected 131,072 | different 0 | 7 s
+same      | cos, huge | compared 131,072 / expected 131,072 | different 0 | 7 s
+same      | sin, any fp32 number | compared 131,072 / expected 131,072 | different 0 | 10 s
+same      | sin, special numbers | compared 131,072 / expected 131,072 | different 0 | 10 s
+same      | sin, up to 40000 | compared 131,072 / expected 131,072 | different 0 | 10 s
+same      | sin, huge | compared 131,072 / expected 131,072 | different 0 | 10 s
+same      | rsqrt, any fp32 number | compared 131,072 / expected 131,072 | different 0 | 12 s
+same      | rsqrt, special numbers | compared 131,072 / expected 131,072 | different 0 | 12 s
+same      | rsqrt, positive | compared 131,072 / expected 131,072 | different 0 | 12 s
+same      | rsqrt, powers of 4 | compared 131,072 / expected 131,072 | different 0 | 12 s
+same      | a * b, any | compared 131,072 / expected 131,072 | different 0 | 12 s
+same      | a + b, any | compared 131,072 / expected 131,072 | different 0 | 14 s
+same      | a * b, close in size | compared 131,072 / expected 131,072 | different 0 | 14 s
+same      | a + b, close in size | compared 131,072 / expected 131,072 | different 0 | 14 s
+same      | a * b, special | compared 131,072 / expected 131,072 | different 0 | 14 s
+same      | a + b, special | compared 131,072 / expected 131,072 | different 0 | 14 s
+same      | a * b, tiny | compared 131,072 / expected 131,072 | different 0 | 14 s
+same      | a + b, tiny | compared 131,072 / expected 131,072 | different 0 | 14 s
+same      | a * b, one place apart | compared 131,072 / expected 131,072 | different 0 | 14 s
+same      | a + b, one place apart | compared 131,072 / expected 131,072 | different 0 | 14 s
+same      | a * b, 24 places apart | compared 131,072 / expected 131,072 | different 0 | 14 s
+same      | a + b, 24 places apart | compared 131,072 / expected 131,072 | different 0 | 14 s
+same      | softmax, normal | compared 19,200 / expected 19,200 | different 0 | 16 s
+same      | softmax, wide | compared 19,200 / expected 19,200 | different 0 | 16 s
+same      | softmax, masked | compared 19,200 / expected 19,200 | different 0 | 16 s
+same      | softmax, all equal | compared 512 / expected 512 | different 0 | 18 s
+same      | softmax, all masked | compared 256 / expected 256 | different 0 | 20 s
+same      | softmax, NaN and infinity | compared 4,096 / expected 4,096 | different 0 | 20 s
+same      | softmax, length 1 | compared 50 / expected 50 | different 0 | 22 s
+same      | softmax, length 256 | compared 25,600 / expected 25,600 | different 0 | 24 s
+SPOILT exp with too few terms: 117416 different, noticed | product rounded to 23 bits: 65403 different, noticed
+FUNS tpu ALL SAME | compared 3,889,202 / expected 3,889,202 | lines with a difference 0 | 28 s

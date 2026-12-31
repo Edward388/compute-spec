@@ -1,0 +1,33 @@
+versions ('2.8.0+cu128', '4.57.1') | HIP None | CUDA 12.8
+MACHINE before the comparison: a wrong answer in one item is noticed under its name: 24 of 24 | the right answers alone: nothing noticed | every one of the 1678 wrong answers differs from the right one: True
+MACHINE subnormal numbers, fp32: our kernels 53 of 53 right, PyTorch 53 of 53 | PASS
+MACHINE a * b + c is not joined, fp32: our kernels 40 of 40 right | PASS
+MACHINE a * b - c is not joined, fp32: our kernels 40 of 40 right | PASS
+MACHINE fma rounds once, fp32: our kernels 40 of 40 right | PASS
+MACHINE ties of sums, fp32: our kernels 72 of 72 right, PyTorch 72 of 72 | PASS
+MACHINE ties of products, fp32: our kernels 24 of 24 right, PyTorch 24 of 24 | PASS
+MACHINE quotients, fp32: our kernels 40 of 40 right, PyTorch 40 of 40 | PASS
+MACHINE square roots, fp32: our kernels 44 of 44 right, PyTorch 44 of 44 | PASS
+MACHINE infinity, NaN, -0, fp32: our kernels 26 of 26 right, PyTorch 21 of 21 | PASS
+MACHINE subnormal numbers, fp64: our kernels 53 of 53 right, PyTorch 53 of 53 | PASS
+MACHINE a * b + c is not joined, fp64: our kernels 40 of 40 right | PASS
+MACHINE a * b - c is not joined, fp64: our kernels 40 of 40 right | PASS
+MACHINE fma rounds once, fp64: our kernels 40 of 40 right | PASS
+MACHINE ties of sums, fp64: our kernels 72 of 72 right, PyTorch 72 of 72 | PASS
+MACHINE ties of products, fp64: our kernels 24 of 24 right, PyTorch 24 of 24 | PASS
+MACHINE quotients, fp64: our kernels 40 of 40 right, PyTorch 40 of 40 | PASS
+MACHINE square roots, fp64: our kernels 44 of 44 right, PyTorch 44 of 44 | PASS
+MACHINE infinity, NaN, -0, fp64: our kernels 26 of 26 right, PyTorch 21 of 21 | PASS
+MACHINE fp64 to fp32: our kernels 90 of 90 right, PyTorch 90 of 90 | PASS
+MACHINE whole numbers: upper half of 64 x 64 bits: our kernels 240 of 240 right | PASS
+MACHINE whole numbers: lower half of 64 x 64 bits: our kernels 20 of 20 right | PASS
+MACHINE whole numbers: shifts: our kernels 360 of 360 right | PASS
+MACHINE whole numbers: place of the first 1: our kernels 188 of 188 right | PASS
+MACHINE whole numbers to fp64: our kernels 22 of 22 right | PASS
+MACHINE matrix product of whole numbers in fp64, PyTorch: 16384 of 16384 right | PASS
+MACHINE compiled badly on purpose, a*b+c joined: 160 wrong answers in: a * b + c is not joined, fp32, a * b - c is not joined, fp32, a * b + c is not joined, fp64, a * b - c is not joined, fp64
+MACHINE compiled badly on purpose, subnormal numbers set to 0: 61 wrong answers in: subnormal numbers, fp32, fp64 to fp32
+MACHINE compiled badly on purpose, quick quotients and roots: 43 wrong answers in: quotients, fp32, square roots, fp32
+MACHINE compiled badly on purpose, fast-math: 0 wrong answers, so this option changes nothing here
+driver: 595.112.07 | ROCm of the machine: none | Model name:                              Intel(R) Xeon(R) Platinum 8470 | g++ (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0
+GPU MACHINE PASS: NVIDIA H100 80GB HBM3 NVIDIA H100 80GB HBM3 | 1678 questions in 24 items, wrong answers: our kernels 0, PyTorch 0 (0 square roots off by one last place)

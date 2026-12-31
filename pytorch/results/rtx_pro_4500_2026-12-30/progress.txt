@@ -1,0 +1,17 @@
+[15 s] install: PASS, 12 s
+[17 s] 01_machine: passed | GPU MACHINE PASS: NVIDIA RTX PRO 4500 Blackwell NVIDIA RTX PRO 4500 Blackwell | 1678 questions in 24 items, wrong answers: our kernels 0, PyTorch 0 (0 square roots off by one last place) | 2 s
+[33 s] 24_check_flip: passed | DIFFERENT: first at operation 700 (prompt 0: model.layers.10, neg.default) | 15 s
+[33 s] END. RESULT: NOT PASSED | steps that must pass: passed 3, FAILED 0, not run 11 | for information only: passed 0, FAILED 0, not run 14, not needed 1
+[39 s] 16_launch: passed | LAUNCH NVIDIA RTX PRO 4500 Blackwell ALL PASS | 5 s
+[44 s] 16_mean: passed | MEAN NVIDIA RTX PRO 4500 Blackwell ALL PASS | 5 s
+[51 s] 16_many: passed | MANY NVIDIA RTX PRO 4500 Blackwell ALL PASS | 7 s
+[51 s] END. RESULT: NOT PASSED | steps that must pass: passed 6, FAILED 0, not run 8 | for information only: passed 0, FAILED 0, not run 14, not needed 1
+[74 s] 13_check_0.6B: passed | SAME: 14,777 of 14,777 | 22 s
+[115 s] 14_check_1.7B: passed | SAME: 14,777 of 14,777 | 41 s
+[138 s] 14_check_0.6B_v2: passed | SAME: 14,777 of 14,777 | 23 s
+[172 s] 14_check_1.7B_v2: passed | SAME: 14,777 of 14,777 | 34 s
+[195 s] 17_all_new_0.6B: passed | FILES ALL SAME | 23 s
+[219 s] 17_all_new_0.6B_v2: passed | FILES ALL SAME | 24 s
+[258 s] 17_all_new_1.7B: passed | FILES ALL SAME | 39 s
+[298 s] 17_all_new_1.7B_v2: passed | FILES ALL SAME | 40 s
+[298 s] END. RESULT: PASSED | steps that must pass: passed 14, FAILED 0, not run 0 | for information only: passed 0, FAILED 0, not run 14, not needed 1

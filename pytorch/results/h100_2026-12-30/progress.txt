@@ -1,0 +1,20 @@
+[16 s] install: PASS, 12 s
+[19 s] 01_machine: passed | GPU MACHINE PASS: NVIDIA H100 80GB HBM3 NVIDIA H100 80GB HBM3 | 1678 questions in 24 items, wrong answers: our kernels 0, PyTorch 0 (0 square roots off by one last place) | 3 s
+[38 s] 24_check_flip: passed | DIFFERENT: first at operation 700 (prompt 0: model.layers.10, neg.default) | 18 s
+[38 s] END. RESULT: NOT PASSED | steps that must pass: passed 3, FAILED 0, not run 11 | for information only: passed 0, FAILED 0, not run 14, not needed 1
+[45 s] 16_launch: passed | LAUNCH NVIDIA H100 80GB HBM3 ALL PASS | 6 s
+[51 s] 16_mean: passed | MEAN NVIDIA H100 80GB HBM3 ALL PASS | 6 s
+[56 s] 16_many: passed | MANY NVIDIA H100 80GB HBM3 ALL PASS | 5 s
+[57 s] END. RESULT: NOT PASSED | steps that must pass: passed 6, FAILED 0, not run 8 | for information only: passed 0, FAILED 0, not run 14, not needed 1
+[77 s] 13_check_0.6B: passed | SAME: 14,777 of 14,777 | 19 s
+[109 s] 14_check_1.7B: passed | SAME: 14,777 of 14,777 | 32 s
+[128 s] 14_check_0.6B_v2: passed | SAME: 14,777 of 14,777 | 19 s
+[152 s] 14_check_1.7B_v2: passed | SAME: 14,777 of 14,777 | 24 s
+[168 s] 17_all_new_0.6B: passed | FILES ALL SAME | 16 s
+[184 s] 17_all_new_0.6B_v2: passed | FILES ALL SAME | 16 s
+[203 s] 17_all_new_1.7B: passed | FILES ALL SAME | 19 s
+[221 s] 17_all_new_1.7B_v2: passed | FILES ALL SAME | 18 s
+[221 s] END. RESULT: PASSED | steps that must pass: passed 14, FAILED 0, not run 0 | for information only: passed 0, FAILED 0, not run 14, not needed 1
+[422 s] 18_speed_0.6B: passed (information only) | SPEED 0.6B old way and new kernel the same tokens and the same bits in every pass: PASS | all passes there: PASS | 199 s
+[671 s] 18_speed_1.7B: passed (information only) | SPEED 1.7B old way and new kernel the same tokens and the same bits in every pass: PASS | all passes there: PASS | 249 s
+[671 s] END. RESULT: PASSED | steps that must pass: passed 14, FAILED 0, not run 0 | for information only: passed 2, FAILED 0, not run 12, not needed 1

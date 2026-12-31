@@ -1,0 +1,30 @@
+  passed          install                  torch==2.8.0+cu128
+  passed          01_machine               GPU MACHINE PASS: NVIDIA H100 80GB HBM3 NVIDIA H100 80GB HBM3 | 1678 questions in 24 items, wrong answers: our kernels 0, PyTorch 0 (0 square roots off by one last place)
+  not needed info 02_compile               not an AMD card
+  not run    info 10_check_short           
+  not run    info 11_tables_silu           
+  not run    info 12_functions             
+  passed          13_check_0.6B            SAME: 14,777 of 14,777
+  passed          14_check_1.7B            SAME: 14,777 of 14,777
+  passed          14_check_0.6B_v2         SAME: 14,777 of 14,777
+  passed          14_check_1.7B_v2         SAME: 14,777 of 14,777
+  passed          16_launch                LAUNCH NVIDIA H100 80GB HBM3 ALL PASS
+  passed          16_mean                  MEAN NVIDIA H100 80GB HBM3 ALL PASS
+  passed          16_many                  MANY NVIDIA H100 80GB HBM3 ALL PASS
+  passed          17_all_new_0.6B          FILES ALL SAME
+  passed          17_all_new_0.6B_v2       FILES ALL SAME
+  passed          17_all_new_1.7B          FILES ALL SAME
+  passed          17_all_new_1.7B_v2       FILES ALL SAME
+  passed     info 18_speed_0.6B            SPEED 0.6B old way and new kernel the same tokens and the same bits in every pass: PASS | all passes there: PASS
+  passed     info 18_speed_1.7B            SPEED 1.7B old way and new kernel the same tokens and the same bits in every pass: PASS | all passes there: PASS
+  not run    info 20_matmul                
+  not run    info 21_operations            
+  not run    info 22_attention             
+  not run    info 22_list                  
+  not run    info 23_ties                  
+  passed          24_check_flip            DIFFERENT: first at operation 700 (prompt 0: model.layers.10, neg.default)
+  not run    info 25_check_unit            
+  not run    info 26_check_cpu             
+  not run    info 27_check_ordinary        
+  not run    info 28_ordinary_operations   
+RESULT: PASSED | steps that must pass: passed 14, FAILED 0, not run 0 | for information only: passed 2, FAILED 0, not run 12, not needed 1

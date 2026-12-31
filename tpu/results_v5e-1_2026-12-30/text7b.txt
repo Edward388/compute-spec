@@ -1,0 +1,28 @@
+CHIPLINE tpu | TPU v5 lite | 1 | jax 0.11.2 | numpy 2.4.6 | python 3.13.18 | /usr/local/lib/python3.13/dist-packages
+SETTING commit not recorded | code 245c0c0cf0b2 | attention version 2 | integer model of the circuit, any input
+GATE stopped 22 / expected 22; an addition in the model goes to the whole-number addition
+  200 operations the same, 11 s
+  400 operations the same, 13 s
+  600 operations the same, 15 s
+  800 operations the same, 17 s
+  1000 operations the same, 19 s
+  1200 operations the same, 21 s
+  1400 operations the same, 23 s
+  1600 operations the same, 25 s
+  1800 operations the same, 27 s
+next word: 'We'
+TIME | kernel | calls | programs translated | translating s | computing s | where
+TIME | dot | 1102 | 62 | 2.5 | 11.8 | TPU v5 lite
+TIME | softmax | 448 | 1 | 0.4 | 2.0 | TPU v5 lite
+TIME | mul32 | 930 | 7 | 0.3 | 0.8 | TPU v5 lite
+TIME | add32 | 226 | 4 | 0.3 | 0.4 | TPU v5 lite
+TIME | mean32 | 113 | 10 | 0.4 | 0.2 | TPU v5 lite
+TIME | to16 | 480 | 3 | 0.0 | 0.3 | TPU v5 lite
+TIME | cos32 | 1 | 2 | 0.2 | 0.0 | TPU v5 lite
+TIME | rsqrt32 | 113 | 1 | 0.1 | 0.1 | TPU v5 lite
+TIME | sin32 | 1 | 1 | 0.2 | 0.0 | TPU v5 lite
+TIME | all | 3414 | 91 | 4.6 | 15.5 | padding 1
+whole-number operations: mul.Tensor 368 (45,954,048 numbers), add.Tensor 225 (12,103,476 numbers), linear.default 197 (41,664,000 numbers), scaled_dot_product_attention.default 28 (4,816,896 numbers), pow.Tensor_Scalar 113 (12,128,256 numbers), mean.dim 113 (61,236 numbers), rsqrt.default 113 (61,236 numbers), cos.default 1 (10,752 numbers), sin.default 1 (10,752 numbers), silu.default 28 (7,225,344 numbers), bmm.default 1 (5,376 numbers), neg.default 56 (3,612,672 numbers), _to_copy.default 229 (24,278,100 numbers)
+moves, on whole-number views: _unsafe_view.default 1, cat.default 113, clone.default 28, embedding.default 1, expand.default 3, lift_fresh.default 56, slice.Tensor 116, transpose.int 113, unsqueeze.default 58, view.default 114
+our C kernels used during the pass: none
+INT_MODEL TPU v5 lite | qwen3-0.6b-attention2.json | text 7 | attention 2: SAME 1,848 of 1,848 | 30 s

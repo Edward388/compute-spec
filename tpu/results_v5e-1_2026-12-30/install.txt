@@ -1,0 +1,24 @@
+CHIPLINE tpu | TPU v5 lite | 1 | jax 0.11.2 | numpy 2.4.6 | python 3.13.18 | /usr/local/lib/python3.13/dist-packages
+/usr/local/bin/uv
+ALLOWED keeps every bit | view.default | compared 131,072 | different 0
+ALLOWED keeps every bit | _unsafe_view.default | compared 131,072 | different 0
+ALLOWED keeps every bit | reshape.default | compared 131,072 | different 0
+ALLOWED keeps every bit | transpose.int | compared 131,072 | different 0
+ALLOWED keeps every bit | t.default | compared 131,072 | different 0
+ALLOWED keeps every bit | permute.default | compared 131,072 | different 0
+ALLOWED keeps every bit | slice.Tensor | compared 18,572 | different 0
+ALLOWED keeps every bit | select.int | compared 512 | different 0
+ALLOWED keeps every bit | cat.default | compared 262,144 | different 0
+ALLOWED keeps every bit | unsqueeze.default | compared 131,072 | different 0
+ALLOWED keeps every bit | squeeze.dim | compared 131,072 | different 0
+ALLOWED keeps every bit | expand.default | compared 393,216 | different 0
+ALLOWED keeps every bit | clone.default | compared 131,072 | different 0
+ALLOWED keeps every bit | copy_.default | compared 131,072 | different 0
+ALLOWED keeps every bit | contiguous.default | compared 131,072 | different 0
+ALLOWED keeps every bit | detach.default | compared 131,072 | different 0
+ALLOWED keeps every bit | alias.default | compared 131,072 | different 0
+ALLOWED keeps every bit | lift_fresh.default | compared 131,072 | different 0
+ALLOWED keeps every bit | embedding.default | compared 358,400 | different 0
+ALLOWED keeps every bit | to.dtype_layout | compared 131,072 | different 0
+ALLOWED operations 20 / expected 20 | changing bits 0 | operations that do change bits, noticed 3 of 3 | PASS
+INSTALLED 2.8.0+cpu 4.57.1 2.4.6

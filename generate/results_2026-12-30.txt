@@ -1,0 +1,29 @@
+CLONED c9f9954 into an empty folder; files 359
+BUILD One exit 0 | Build completed successfully (18278 jobs).
+AXIOMS MATCH (9 theorems)
+READ BACK: the same tree | 1274 words | 4438 letters | variables 31 | boxes 18
+PRINTED FILE = the one in the repository
+READ by gcc for right: 7dd9a7850425845f
+the checker stops at a shift by 64 and at place 18 of 18
+no warning (-Wall -Wextra)
+PASSED exact fractions: compared 80000 of 80000, different 0
+PASSED today's exact routine: compared 20000000 of 20000000, different 0
+PASSED with the checker for undefined behaviour: compared 110000 of 110000, different 0
+READ by gcc for b1: 968e185f4079b0b3
+NOTICED spoilt 1 (place of the product one too low): 6157 of 10000 different
+READ by gcc for b2: 3a3d6706a540a131
+NOTICED spoilt 2 (the leading one is missing for one operand): 6139 of 10000 different
+READ by gcc for b3: 17a1a00728f1ed84
+NOTICED spoilt 3 (sign from one operand only): 5337 of 10000 different
+READ by gcc for b4: 9bf7f880ffc381a2
+NOTICED spoilt 4 (a tie always goes up): 437 of 10000 different
+READ by gcc for b5: d2d39bda5f512f80
+NOTICED spoilt 5 (infinity not limited): 1629 of 10000 different
+READ by gcc for b6: 3de82a5e5fc3933c
+NOTICED spoilt 6 (NaN not seen): 98 of 10000 different
+READ by gcc for b7: 447a0bc756bb33cb
+NOTICED spoilt 7 (the bits below the cut are forgotten): 171 of 10000 different
+SPEED one core, ns for a product: printed 4.84 | today's exact routine 3.13 | 205492000
+ALL PASSED
+cases 1500, different: #[0, 0, 0]
+FRESH ALL PASSED

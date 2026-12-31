@@ -11,3 +11,6 @@ Parts written by others:
 pytorch/cr/core-math/*.c and the functions in pytorch/cr/crmath.h that are made from them come from the
 CORE-MATH project (https://core-math.gitlabpages.inria.fr/), MIT license. The license text and the names of the
 authors stand at the top of every file; pytorch/cr/core-math/ORIGIN.md says which version was taken.
+
+Ideas, no code: printing a program and proving that it reads back unchanged follows lean-native (lfglabs-dev/lean-native, MIT)
+and Sparkle (Verilean/sparkle, Apache-2.0).

@@ -1,0 +1,27 @@
+SETTING commit public c5b57f4 | code 245c0c0cf0b2 | attention version 1 | fp64 first; undecided outputs: small products everything in one kernel, else: one list of 4096 on the GPU; test for exact fp64 sums: scores on, second product and linear layers off
+SPEED 0.6B NVIDIA H100 80GB HBM3 | SETTING commit public c5b57f4 | code 245c0c0cf0b2 | attention version 1 | fp64 first; undecided outputs: small products everything in one kernel, else: one list of 4096 on the GPU; test for exact fp64 sums: scores on, second product and linear layers off | clock 1980 MHz, programs on this GPU 1 (ours is 1), load of the machine 13 on 208 cores
+SPEED 0.6B v- ordinary: 32 tokens: outputs by the new kernel 0, the old way 0 | long texts: new 0, old 0 | PASS
+SPEED 0.6B v1 old way: 32 tokens: outputs by the new kernel 0, the old way 27,316,608 | long texts: new 0, old 3,206,021,120 | PASS
+SPEED 0.6B v1 new kernel: 32 tokens: outputs by the new kernel 23,359,872, the old way 3,956,736 | long texts: new 0, old 3,206,021,120 | PASS
+SPEED 0.6B v1 new kernel for all: 32 tokens: outputs by the new kernel 27,316,608, the old way 0 | long texts: new 3,206,021,120, old 0 | PASS
+SPEED 0.6B v2 old way: 32 tokens: outputs by the new kernel 0, the old way 27,316,608 | long texts: new 0, old 3,206,021,120 | PASS
+SPEED 0.6B v2 new kernel: 32 tokens: outputs by the new kernel 23,359,872, the old way 3,956,736 | long texts: new 0, old 3,206,021,120 | PASS
+SPEED 0.6B v2 new kernel for all: 32 tokens: outputs by the new kernel 27,316,608, the old way 0 | long texts: new 3,206,021,120, old 0 | PASS
+SPEED round 0 | clock 1980 MHz, programs on this GPU 1 (ours is 1), load of the machine 10 on 208 cores
+SPEED round 1 | clock 1980 MHz, programs on this GPU 1 (ours is 1), load of the machine 9 on 208 cores
+SPEED round 2 | clock 1980 MHz, programs on this GPU 1 (ours is 1), load of the machine 14 on 208 cores
+SPEED 0.6B new tokens, ordinary: 0.4477 s (0.4459 to 0.5157), 71.5 tokens per second
+SPEED 0.6B new tokens, v1, old way: 15.3 % of ordinary | 2.9310 s (2.8902 to 3.1157)
+SPEED 0.6B new tokens, v1, new kernel: 53.0 % of ordinary | 0.8450 s (0.8218 to 0.8476)
+SPEED 0.6B new tokens, v1, new kernel for all: 53.6 % of ordinary | 0.8353 s (0.8341 to 0.8694)
+SPEED 0.6B new tokens, v2, old way: 14.5 % of ordinary | 3.0962 s (3.0925 to 3.5520)
+SPEED 0.6B new tokens, v2, new kernel: 54.1 % of ordinary | 0.8274 s (0.8172 to 0.8423)
+SPEED 0.6B new tokens, v2, new kernel for all: 53.9 % of ordinary | 0.8312 s (0.8089 to 0.8824)
+SPEED 0.6B long text, ordinary: 0.1382 s (0.1366 to 0.1654)
+SPEED 0.6B long text, v1, old way: 16.2 % of ordinary | 0.8529 s (0.8523 to 0.8537)
+SPEED 0.6B long text, v1, new kernel: 17.4 % of ordinary | 0.7963 s (0.7903 to 0.8172)
+SPEED 0.6B long text, v1, new kernel for all: 1.4 % of ordinary | 9.5544 s (9.5526 to 9.6198)
+SPEED 0.6B long text, v2, old way: 16.0 % of ordinary | 0.8625 s (0.8609 to 0.9380)
+SPEED 0.6B long text, v2, new kernel: 16.9 % of ordinary | 0.8175 s (0.8152 to 0.8385)
+SPEED 0.6B long text, v2, new kernel for all: 1.3 % of ordinary | 10.3874 s (10.3847 to 10.4595)
+SPEED 0.6B old way and new kernel the same tokens and the same bits in every pass: PASS | all passes there: PASS

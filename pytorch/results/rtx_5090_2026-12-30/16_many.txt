@@ -1,0 +1,25 @@
+SETTING commit public c5b57f4 | code 245c0c0cf0b2 | attention version 1 | fp64 first; undecided outputs: small products everything in one kernel, else: one list of 4096 on the GPU; test for exact fp64 sums: scores on, second product and linear layers off
+MANY a whole text at lm_head, 512 x 151,936, bf16: outputs 77,791,232, by the new kernel 77,791,232, different 0 PASS
+MANY a whole text at lm_head, 512 x 151,936, fp32: outputs 77,791,232, by the new kernel 77,791,232, different 0 PASS
+MANY one output below the border, bf16: outputs 16,777,215, by the new kernel 16,777,215, different 0 PASS
+MANY one output below the border, fp32: outputs 16,777,215, by the new kernel 16,777,215, different 0 PASS
+MANY two rows, just over the border together, bf16: outputs 16,777,216, by the new kernel 16,777,216, different 0 PASS
+MANY two rows, just over the border together, fp32: outputs 16,777,216, by the new kernel 16,777,216, different 0 PASS
+MANY 3 heads of 37 x 41, at most 41 outputs in a launch, bf16: outputs 4,551, by the new kernel 4,551, different 0 PASS
+MANY 3 heads of 37 x 41, at most 41 outputs in a launch, fp32: outputs 4,551, by the new kernel 4,551, different 0 PASS
+MANY 3 heads of 37 x 41, at most 100 outputs in a launch, bf16: outputs 4,551, by the new kernel 4,551, different 0 PASS
+MANY 3 heads of 37 x 41, at most 100 outputs in a launch, fp32: outputs 4,551, by the new kernel 4,551, different 0 PASS
+MANY 3 heads of 37 x 41, at most 1517 outputs in a launch, bf16: outputs 4,551, by the new kernel 4,551, different 0 PASS
+MANY 3 heads of 37 x 41, at most 1517 outputs in a launch, fp32: outputs 4,551, by the new kernel 4,551, different 0 PASS
+MANY 3 heads of 37 x 41, at most 4550 outputs in a launch, bf16: outputs 4,551, by the new kernel 4,551, different 0 PASS
+MANY 3 heads of 37 x 41, at most 4550 outputs in a launch, fp32: outputs 4,551, by the new kernel 4,551, different 0 PASS
+MANY 3 heads of 37 x 41, at most 4551 outputs in a launch, bf16: outputs 4,551, by the new kernel 4,551, different 0 PASS
+MANY 3 heads of 37 x 41, at most 4551 outputs in a launch, fp32: outputs 4,551, by the new kernel 4,551, different 0 PASS
+MANY a changed bit is noticed, bf16: outputs 4,551, by the new kernel 4,551, different 1, first 4,550 (one bit changed on purpose) PASS
+MANY a changed bit is noticed, fp32: outputs 4,551, by the new kernel 4,551, different 1, first 4,550 (one bit changed on purpose) PASS
+MANY mean and softmax of more rows than one launch holds: 64 rows, limit 10 PASS
+MANY too many threads stop with an error, cspec, linear layers: 4294967041 threads are too many for one launch: fewer than 2^32 PASS
+MANY too many threads stop with an error, same, everything else: 4294967041 threads are too many for one launch: fewer than 2^32 PASS
+MANY too many threads stop with an error, same, launched as before: 4294967041 threads are too many for one launch: fewer than 2^32 PASS
+MANY one place in all files starts kernels: 38 files, started from ['launch.py'] PASS
+MANY NVIDIA GeForce RTX 5090 ALL PASS

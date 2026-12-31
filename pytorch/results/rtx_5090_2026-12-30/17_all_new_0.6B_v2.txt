@@ -1,0 +1,17 @@
+SETTING commit public c5b57f4 | code 245c0c0cf0b2 | attention version 2 | fp64 first; undecided outputs: up to 1000000 rows everything in one kernel, else: one list of 4096 on the GPU; test for exact fp64 sums: scores on, second product and linear layers off
+BITS left over by fp64 [undecided, lists too short, most in one, not all computed]: {'mean': [137, 0, 0, 0], 'exact_at': [15864, 0, 0, 0], 's_bb32': [621631, 0, 0, 0]}
+BITS computed by the new kernel 381,152,960, the old way 0, new kernel up to 1000000 rows
+BITS /root/kit/hf/hub/models--Qwen--Qwen3-0.6B/snapshots/c1899de289a04d12100db370d81485cdf75e47ca, ours, fp64 first, NVIDIA GeForce RTX 5090, torch 2.8.0+cu128, threads 16: prompts 8, operations 14777, steps 224, hash of everything b7ee307ea6cdfc1a
+BITS attention 2 {'outputs': 14891968, 'fp64': 14270200, 'exactly_again': 621768, 'unit_outputs': 0, 'unit_first': 0, 'unit_later': 0, 'unit_software': 0, 'unit_most_passes': 0, 'unit_different': 0}
+BITS counts {'calls': 149640, 'outputs': 365154304, 'products': 397198123008, 'first': 0, 'later': 0, 'software': 0, 'refused': 0, 'most_passes': 0, 'checked': 0, 'wrong': 0, 'left_to_pytorch': 0, 'fp64': 365138440, 'exactly_again': 15864}
+BITS text "The sky appears blue because of the way light interacts with the Earth's atmosphere, where shorter wavelength
+BITS text 'To find the product of 17 and 23:\n\n$$\n17 \\times 23 = 391\n$$\n\nSo,'
+BITS text 'The sea whispers secrets to the shore.'
+BITS text 'Three metals and their symbols are:\n\n1. **Iron (Fe)**  \n2. **Silver (Ag)**  \n3. **Gold (Au)**  \n\nThe'
+BITS text '서울에서 부산까지 기차로 **1시간 10분** 걸릴 수 있습니다. 하지만 이는 일반적으로 **버스**로'
+BITS text "Here's a simple Python function that returns the **n-th Fibonacci number**:\n\n```python\ndef fibonacci(n):\n
+BITS text "Le musée ferme les vendredis, mais le parc reste ouvert jusqu'à la fin du jour."
+BITS text 'We are given:\n\n- A train leaves at **9:40** and arrives at **13:05**.\n- It stops for **1'
+FILES reference qwen3-0.6b-attention2.json: operations 14777, steps 224, texts 8 | ours, fp64 first, Intel(R) Xeon(R) 6760P
+FILES hashes_all_new_0.6B_v2.json: ops the same 14777 of 14777, steps the same 224 of 224, texts the same 8 of 8 | ours, fp64 first, NVIDIA GeForce RTX 5090 | SETTING commit public c5b57f4 | code 245c0c0cf0b2 | attention version 2 | fp64 first; undecided outputs: up to 1000000 rows everything in one kernel, else: one list of 4096 on the GPU; test for exact fp64 sums: scores on, second product and linear layers off | SAME
+FILES ALL SAME

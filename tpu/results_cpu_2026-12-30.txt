@@ -1,0 +1,22 @@
+INT_MODEL cpu:0 | qwen3-0.6b.json | text 0 | attention 1: SAME 1,848 of 1,848 | 52 s
+INT_MODEL cpu:0 | qwen3-0.6b-attention2.json | text 2 | attention 2: SAME 1,848 of 1,848 | 49 s
+INT_MODEL cpu:0 | qwen3-0.6b-attention2.json | text 3 | attention 2: SAME 1,848 of 1,848 | 52 s
+INT_MODEL cpu:0 | qwen3-0.6b-attention2.json | text 4 | attention 2: SAME 1,848 of 1,848 | 57 s
+INT_MODEL cpu:0 | qwen3-0.6b-attention2.json | text 5 | attention 2: SAME 1,848 of 1,848 | 52 s
+INT_MODEL cpu:0 | qwen3-0.6b-attention2.json | text 6 | attention 2: SAME 1,848 of 1,848 | 59 s
+INT_MODEL cpu:0 | qwen3-0.6b-attention2.json | text 7 | attention 2: SAME 1,848 of 1,848 | 103 s
+INT_MODEL cpu:0 | qwen3-0.6b.json | text 1 | attention 1: SAME 1,848 of 1,848 | 49 s
+INT_MODEL cpu:0 | qwen3-0.6b.json | text 2 | attention 1: SAME 1,848 of 1,848 | 54 s
+INT_MODEL cpu:0 | qwen3-0.6b.json | text 3 | attention 1: SAME 1,848 of 1,848 | 58 s
+INT_MODEL cpu:0 | qwen3-0.6b.json | text 4 | attention 1: SAME 1,848 of 1,848 | 67 s
+INT_MODEL cpu:0 | qwen3-0.6b.json | text 5 | attention 1: SAME 1,848 of 1,848 | 52 s
+INT_MODEL cpu:0 | qwen3-0.6b.json | text 6 | attention 1: SAME 1,848 of 1,848 | 59 s
+INT_MODEL cpu:0 | qwen3-0.6b.json | text 7 | attention 1: SAME 1,848 of 1,848 | 105 s
+INT_MODEL cpu:0 | qwen3-0.6b-attention2.json | text 0 | attention 2: SAME 1,848 of 1,848 | 53 s
+INT_MODEL cpu:0 | qwen3-0.6b-attention2.json | text 1 | attention 2: SAME 1,848 of 1,848 | 50 s
+     16 ALLOWED operations 20 / expected 20 | changing bits 0 | operations that do change bits, noticed 3 of 3 | PASS
+     16 GATE stopped 22 / expected 22; an addition in the model goes to the whole-number addition
+     16 our C kernels used during the pass: none
+a6b2ae3112ec102cb874411ca6388c7a4a5a3dcb0c16b0f4c056e31e5677a4a9  tpu/whole.py
+a146483bff4fc659b9d4d8d2d54b6adb612546cdd8ab4abf32a417aef341c921  tpu/int_model.py
+986bd070b6dac33368e70cdc91d6eaadb1e73e557e692fec8bb48be6b2022894  tpu/moves.py

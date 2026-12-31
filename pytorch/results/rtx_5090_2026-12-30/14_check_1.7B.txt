@@ -1,0 +1,22 @@
+self-test: 7 of 7 right (one changed hash, one changed step, nothing, too little and an empty reference are not SAME)
+model Qwen/Qwen3-1.7B at version 70d244cc86cc (downloaded once)
+9 model files: hashes right
+SETTING commit public c5b57f4 | code 245c0c0cf0b2 | attention version 1 | fp64 first; undecided outputs: small products everything in one kernel, else: one list of 4096 on the GPU; test for exact fp64 sums: scores on, second product and linear layers off
+BITS left over by fp64 [undecided, lists too short, most in one, not all computed]: {'exact_at': [16240, 0, 56, 0], 'mean': [139, 0, 0, 0]}
+BITS computed by the new kernel 0, the old way 269,547,520, new kernel up to None rows
+BITS /root/kit/hf/hub/models--Qwen--Qwen3-1.7B/snapshots/70d244cc86ccca08cf5af4e1e306ecf908b1ad5e, ours, fp64 first, NVIDIA GeForce RTX 5090, torch 2.8.0+cu128, threads 16: prompts 8, operations 14777, steps 237, hash of everything 20c3989fab2437f3
+BITS attention 1 {'outputs': 0, 'fp64': -139, 'exactly_again': 139, 'unit_outputs': 0, 'unit_first': 0, 'unit_later': 0, 'unit_software': 0, 'unit_most_passes': 0, 'unit_different': 0}
+BITS counts {'calls': 267785, 'outputs': 557425088, 'products': 1201553424384, 'first': 0, 'later': 0, 'software': 0, 'refused': 0, 'most_passes': 0, 'checked': 0, 'wrong': 0, 'left_to_pytorch': 0, 'fp64': 557408848, 'exactly_again': 16240}
+BITS text 'The sky appears blue because scattered sunlight interacts with molecules and small particles in the atmospher
+BITS text 'To find $ 17 \\times 23 $, we can use the distributive property:\n\n$$\n17 \\times 23 = '
+BITS text 'The sea whispers secrets to the shore, cradling the world in its endless embrace.'
+BITS text 'Here are three metals and their symbols:\n\n1. **Aluminum** – Symbol: **Al**  \n2. **Iron** – Symbol: **Fe**'
+BITS text '서울에서 부산까지 **기차로**는 약 **4시간**~**5시간** 정도 걸립니다. 이는 일반적으로'
+BITS text "Sure! Here's a Python function that returns the **n-th Fibonacci number**:\n\n```python\ndef fibonacci(n):\n 
+BITS text "Le musée est fermé le lundi, mais le jardin reste ouvert jusqu'au coucher du soleil."
+BITS text 'We are given:\n\n- **Departure time**: 9:40\n- **Arrival time**: 13:05\n- **Stop'
+
+SAME: 14,777 of 14,777
+operations the same 14,777 of 14,777 (yours: 14,777) | steps of the generation with the same scores 237 of 237 (yours: 237) | texts the same 8 of 8
+chip: NVIDIA GeForce RTX 5090 | driver: 595.112.13 | PyTorch 2.8.0+cu128 | g++ (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0
+test: full, Qwen/Qwen3-1.7B, fp64 first | time 16 s, with checking the files 25 s

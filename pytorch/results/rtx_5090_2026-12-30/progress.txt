@@ -1,0 +1,17 @@
+[12 s] install: PASS, 10 s
+[14 s] 01_machine: passed | GPU MACHINE PASS: NVIDIA GeForce RTX 5090 NVIDIA GeForce RTX 5090 | 1678 questions in 24 items, wrong answers: our kernels 0, PyTorch 0 (0 square roots off by one last place) | 2 s
+[27 s] 24_check_flip: passed | DIFFERENT: first at operation 700 (prompt 0: model.layers.10, neg.default) | 12 s
+[27 s] END. RESULT: NOT PASSED | steps that must pass: passed 3, FAILED 0, not run 11 | for information only: passed 0, FAILED 0, not run 14, not needed 1
+[31 s] 16_launch: passed | LAUNCH NVIDIA GeForce RTX 5090 ALL PASS | 4 s
+[34 s] 16_mean: passed | MEAN NVIDIA GeForce RTX 5090 ALL PASS | 3 s
+[39 s] 16_many: passed | MANY NVIDIA GeForce RTX 5090 ALL PASS | 5 s
+[39 s] END. RESULT: NOT PASSED | steps that must pass: passed 6, FAILED 0, not run 8 | for information only: passed 0, FAILED 0, not run 14, not needed 1
+[53 s] 13_check_0.6B: passed | SAME: 14,777 of 14,777 | 13 s
+[78 s] 14_check_1.7B: passed | SAME: 14,777 of 14,777 | 25 s
+[91 s] 14_check_0.6B_v2: passed | SAME: 14,777 of 14,777 | 13 s
+[110 s] 14_check_1.7B_v2: passed | SAME: 14,777 of 14,777 | 19 s
+[123 s] 17_all_new_0.6B: passed | FILES ALL SAME | 13 s
+[136 s] 17_all_new_0.6B_v2: passed | FILES ALL SAME | 13 s
+[157 s] 17_all_new_1.7B: passed | FILES ALL SAME | 21 s
+[178 s] 17_all_new_1.7B_v2: passed | FILES ALL SAME | 21 s
+[178 s] END. RESULT: PASSED | steps that must pass: passed 14, FAILED 0, not run 0 | for information only: passed 0, FAILED 0, not run 14, not needed 1

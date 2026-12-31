@@ -138,7 +138,7 @@ Slower than ordinary PyTorch: 4.5 times (0.6B) and 5.1 times (1.7B) on the A100,
 
 # Version 1.1: every bf16 linear layer rounded correctly
 
-December 30, 2026. **This was run with a software model that equals the circuit, not with hardware.** No chip and no FPGA has been built.
+December 30, 2026. **This was run with a software model that matched the circuit in tests, not with hardware.** No chip and no FPGA has been built.
 
 ```
 python cspec.py generate.py Qwen/Qwen3-0.6B cuda 56      # generate.py is an ordinary Hugging Face script and does not know about the unit
@@ -229,6 +229,6 @@ A software model of a circuit is slow, and this one is. Seconds for the 56 token
 
 ## Limits
 
-This section: two models, one prompt, one GPU type. A run on an H100 is waiting for a machine. Inference only. AMD had not been tried. **Added December 30, 2026:** AMD has been tried since, see [the section on the MI300X](#the-same-bits-on-an-amd-mi300x-december-30-2026).
+This section: two models, one prompt, one GPU type. A run on an H100 is waiting for a machine (**added December 30, 2026:** [it has been run since](https://yoonsulee.org/compute#d2026-12-30-one); [records](results/)). Inference only. AMD had not been tried. **Added December 30, 2026:** AMD has been tried since, see [the section on the MI300X](#the-same-bits-on-an-amd-mi300x-december-30-2026).
 
 Files: `unit.h` the unit; `unit_cpu.cpp` for the CPU; `cspec.py` the connection; `generate.py` the script; `measure.py`, `compare.py` counts and comparisons; `test_unit.py`, `test_matmul.py` the tests. `test_unit.py` expects our folder layout and is here to be read.
