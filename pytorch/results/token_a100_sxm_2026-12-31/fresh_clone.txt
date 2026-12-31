@@ -1,0 +1,18 @@
+CLONE 7693e84d846ff21ee5d30b89c34e8aff5b6a1b00
+CODE 6807d4f854ed3a15
+== j0.6B
+JOINED ALL PASSED
+== j1.7B
+JOINED ALL PASSED
+== b0.6B
+RECORDS 0.6B attention 2 | SAME: 14,777 of 14,777 | operations the same 14,777 of 14,777 (yours: 14,777) | steps of the generation with the same scores 224 of 224 (yours: 224) | texts the same 8 of 8
+== b1.7B
+RECORDS 1.7B attention 2 | SAME: 14,777 of 14,777 | operations the same 14,777 of 14,777 (yours: 14,777) | steps of the generation with the same scores 237 of 237 (yours: 237) | texts the same 8 of 8
+== l
+LOOP ALL PASSED
+== f
+FIRST ALL PASSED
+== w
+WORST ALL PASSED | lines 12
+FRESH TOKEN passed 5 / 5, records 2 / 2
+FRESH TOKEN ALL PASSED
