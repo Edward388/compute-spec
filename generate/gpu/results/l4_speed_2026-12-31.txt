@@ -1,0 +1,16 @@
+SETTING commit not recorded | code 245c0c0cf0b2 | attention version 1 | integer model of the circuit, recommended unit
+CARD NVIDIA L4 | torch 2.14.1+cu130
+SPEED 128 x 2048, 2048 products | printed from the definition | 14.090 ms (12.752 to 14.370) | 38.10 thousand million products a second | places that differ from the printed one 0 of 262144
+SPEED 128 x 2048, 2048 products | by hand, exact sum | 18.603 ms (16.806 to 18.955) | 28.86 thousand million products a second | places that differ from the printed one 0 of 262144
+SPEED 128 x 2048, 2048 products | by hand, fp64 with a bound, then exact | 3.573 ms (3.272 to 3.609) | 150.25 thousand million products a second | places that differ from the printed one 0 of 262144
+SPEED 1 x 2048, 2048 products | printed from the definition | 0.355 ms (0.351 to 0.402) | 11.83 thousand million products a second | places that differ from the printed one 0 of 2048
+SPEED 1 x 2048, 2048 products | by hand, exact sum | 0.345 ms (0.341 to 0.364) | 12.17 thousand million products a second | places that differ from the printed one 0 of 2048
+SPEED 1 x 2048, 2048 products | by hand, fp64 with a bound, then exact | 0.298 ms (0.287 to 0.331) | 14.07 thousand million products a second | places that differ from the printed one 0 of 2048
+SPEED 128 x 128, 128 products | printed from the definition | 0.093 ms (0.091 to 0.122) | 22.50 thousand million products a second | places that differ from the printed one 0 of 16384
+SPEED 128 x 128, 128 products | by hand, exact sum | 0.088 ms (0.086 to 0.094) | 23.94 thousand million products a second | places that differ from the printed one 0 of 16384
+SPEED 128 x 128, 128 products | by hand, fp64 with a bound, then exact | 0.575 ms (0.575 to 0.596) | 3.65 thousand million products a second | places that differ from the printed one 0 of 16384
+SPEED 64 x 6144, 2048 products | printed from the definition | 21.492 ms (20.998 to 21.584) | 37.47 thousand million products a second | places that differ from the printed one 0 of 393216
+SPEED 64 x 6144, 2048 products | by hand, exact sum | 28.669 ms (28.008 to 28.810) | 28.09 thousand million products a second | places that differ from the printed one 0 of 393216
+SPEED 64 x 6144, 2048 products | by hand, fp64 with a bound, then exact | 6.428 ms (6.391 to 6.459) | 125.29 thousand million products a second | places that differ from the printed one 0 of 393216
+SPEED DONE
+SPEED_EXIT 0 | 15 s

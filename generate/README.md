@@ -56,4 +56,6 @@ BIG=1 bash generate/gpu/test_gpu.sh hip                            # also a matr
 python generate/gpu/speed_gpu.py generate/gpu/answer.cu pytorch    # speed beside the kernels written by hand
 ```
 
+If a rented machine shows more processors than it gives you, set `OMP_NUM_THREADS` to the number you really have; otherwise the comparison on the CPU hardly moves.
+
 Records: [`gpu/results/`](gpu/results/). The printed kernel is simple and not fast: one exact sum for each thread.
