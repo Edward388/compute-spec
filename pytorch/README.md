@@ -63,7 +63,7 @@ Other switches: `--unit` runs the integer model of the circuit instead of the qu
 
 **Qwen3-0.6B and Qwen3-1.7B, their code unchanged, 8 prompts each: on an AMD Instinct MI300X every operation and every final score is the same, bit for bit, as on an Intel Xeon and an NVIDIA A100.** This is measured on that range, not proved. It ran as software; no chip was built.
 
-These are not the bits that ordinary PyTorch gives. Our results follow a written rule: a linear layer, for example, is the exact sum of its products, rounded once. In our quality test, 102,200 predictions for each model, neither model could be told apart from ordinary PyTorch.
+These are not the bits that ordinary PyTorch gives. Our results follow a written rule: a linear layer, for example, is the exact sum of its products, rounded once. In our quality test, 102,200 predictions for each model, neither model could be told apart from ordinary PyTorch, by the rule we had fixed before the runs. The rule and its limits are below the table.
 
 | MI300X against the record of the Xeon | 0.6B | 1.7B |
 |---|---|---|
@@ -93,7 +93,7 @@ The newly rented machine ran one package from start to end: 25 of 25 steps that 
 | Ours, attention version 2: difference, 95 % interval | +0.00007 [-0.00046, +0.00061] | -0.00021 [-0.00065, +0.00023] |
 | Limit for "cannot be told apart", fixed before the runs | 0.00048 | 0.00094 |
 
-Measured on an A100. The limit is the far end of the interval between ordinary PyTorch on the Xeon and on the A100.
+Measured on an A100. The limit is the far end of the interval between ordinary PyTorch on the Xeon and on the A100. The rule, word for word, where U is this limit and D the difference: "A line with |mean of D| <= U 'cannot be told apart from ordinary PyTorch'. Its own interval is printed beside it, also when it does not contain 0." So the rule looks at the mean, not at the whole interval. All four intervals contain zero. For the 0.6B model both intervals reach past the limit, so a difference of that size is not ruled out.
 
 | What was established | How |
 |---|---|
@@ -105,7 +105,7 @@ Measured on an A100. The limit is the far end of the interval between ordinary P
 
 **What went wrong on the way.** One setting that is not the default left part of a long text uncomputed on the MI300X. A count of the outputs caught it. That setting started a kernel with more than 2^32 threads at once. With HIP runtime 7.2.53211 and driver 31.60 we saw the launch report success and run the number of threads modulo 2^32, in 9 of 9 cases. The [HIP 5.7 documentation](https://rocm.docs.amd.com/projects/HIP/en/docs-5.7.0/reference/kernel_language.html) gives this size as a limit, and [helion pull request 4998](https://github.com/pytorch/helion/pull/4998) already describes the same behaviour. Our software now splits such work, and stops with an error on every card if a launch would still be too large. The bit comparisons above stay below the limit.
 
-**Others.** The same bits for language models on different chips have been reached before. [SamePath](https://arxiv.org/abs/2612.11575) does it across NVIDIA and AMD, on more GPUs and larger models than ours, and reports up to 55 % of default throughput; its [repository](https://github.com/Afterglow231/SamePath) adds Google TPU v6e. [Canonifier](https://arxiv.org/abs/2612.08359) does it on GPUs of several makers, and [BitExact LLM](https://arxiv.org/abs/2612.14014) on NVIDIA GPUs and CPUs, both with exact whole-number arithmetic. [Certunda](https://arxiv.org/abs/2612.12468) certifies kernels on NVIDIA H100 and AMD MI300X against one reference: the exact value, rounded once. Our linear layers follow that same kind of rule. What we are building is one written rule that software on existing chips and an open circuit design both follow. So far this covers matrix products. The circuit and the error bounds of the software are proved in Lean; the kernels themselves are tested, and no chip has been built.
+**Others.** The same bits for language models on different chips have been reached before. [SamePath](https://arxiv.org/abs/2612.11575) does it across NVIDIA and AMD, on more GPUs and larger models than ours, and reports up to 55 % of default throughput; its [repository](https://github.com/Afterglow231/SamePath), as of December 27, 2026, also reports Google TPU v6e, equal to its GPU answers in [81 configurations](https://github.com/Afterglow231/SamePath/blob/main/tpu/README.md#validation) of two models. [Canonifier](https://arxiv.org/abs/2612.08359) does it on GPUs of several makers, and [BitExact LLM](https://arxiv.org/abs/2612.14014) on NVIDIA GPUs and CPUs, both with exact whole-number arithmetic. [Certunda](https://arxiv.org/abs/2612.12468) certifies kernels on NVIDIA H100 and AMD MI300X against one reference: the exact value, rounded once. Our linear layers follow that same kind of rule. What we are building is one written rule that software on existing chips and an open circuit design both follow. So far this covers matrix products. The circuit and the error bounds of the software are proved in Lean; the kernels themselves are tested, and no chip has been built.
 
 **Not known yet:** other models, longer texts, sampling, training, several GPUs, other AMD cards, other versions of ROCm or PyTorch.
 
