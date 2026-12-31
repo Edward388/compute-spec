@@ -1,0 +1,31 @@
+SETTING commit not recorded | code 4d4993ffc3ab | attention version 1 | fp64 first; undecided outputs: small products everything in one kernel, else: one list of 4096 on the GPU; test for exact fp64 sums: scores on, second product and linear layers off
+DIAG {'case': 'lm_head of Qwen3-0.6B, the first 110 rows', 'outputs': 16712960, 'threads': 4278517760, 'threads_minus_2_to_32': -16449536, 'error': None, 'computed': 16712960, 'expected_if_threads_are_counted_in_32_bits': 16712960, 'different': 0, 'different_among_the_computed': 0, 'never_written': 2465, 'written_beyond_the_computed': 0}
+DIAG {'case': 'lm_head of Qwen3-0.6B, the first 111 rows', 'outputs': 16864896, 'threads': 4317413376, 'threads_minus_2_to_32': 22446080, 'error': None, 'computed': 87680, 'expected_if_threads_are_counted_in_32_bits': 87680, 'different': 16774719, 'different_among_the_computed': 0, 'never_written': 16777226, 'written_beyond_the_computed': 0, 'first_different': 87680, 'last_different': 16864895, 'row': 0, 'column': 87680, 'new_kernel': '0x40e0', 'way_in_use': '0xbfe1', 'exact_on_the_CPU': '0xbfe1'}
+DIAG {'case': 'lm_head of Qwen3-0.6B, the first 512 rows', 'outputs': 77791232, 'threads': 19914555392, 'threads_minus_2_to_32': 15619588096, 'error': None, 'computed': 10682368, 'expected_if_threads_are_counted_in_32_bits': 10682368, 'different': 67097371, 'different_among_the_computed': 0, 'never_written': 67110520, 'written_beyond_the_computed': 0, 'first_different': 10682368, 'last_different': 77791231, 'row': 70, 'column': 46848, 'new_kernel': '0x40e0', 'way_in_use': '0xc040', 'exact_on_the_CPU': '0xc040'}
+DIAG {'case': '2^24 -1 outputs', 'outputs': 16777215, 'threads': 4294967040, 'threads_minus_2_to_32': -256, 'error': None, 'computed': 16777215, 'expected_if_threads_are_counted_in_32_bits': 16777215, 'different': 0, 'different_among_the_computed': 0, 'never_written': 12142, 'written_beyond_the_computed': 0}
+DIAG {'case': '2^24 +0 outputs', 'outputs': 16777216, 'threads': 4294967296, 'threads_minus_2_to_32': 0, 'error': "RuntimeError('CUDA driver error 1')", 'computed': 0}
+Traceback (most recent call last):
+  File "/tmp/p/diag.py", line 22, in <module>
+    for q in (-1, 0, 1): case(f"2^24 {q:+d} outputs", X, W[:, :2 ** 24 + q], E[:2 ** 24 + q])
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/p/diag.py", line 12, in case
+    M, N = x.shape[1], w.shape[1]; n = M * N; o = torch.full((1, M, N), 7.0, dtype=torch.bfloat16, device="cuda"); c = torch.zeros(2, dtype=torch.int32, device="cuda")
+                                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+torch.AcceleratorError: HIP error: invalid argument
+HIP kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.
+For debugging consider passing AMD_SERIALIZE_KERNEL=3
+Compile with `TORCH_USE_HIP_DSA` to enable device-side assertions.
+
+
+The smallest example, one kernel that counts its blocks (output only):
+AMD Instinct MI300X VF, HIP runtime 70253211, largest grid along x as reported 2147483647
+blocks 16777215 x 256 = 4294967040 threads (2^32 -256): launch says hipSuccess, wait says hipSuccess, blocks that ran 16777215
+blocks 16777216 x 256 = 4294967296 threads (2^32 +0): launch says hipErrorInvalidConfiguration, wait says hipSuccess, blocks that ran 0
+blocks 16777217 x 256 = 4294967552 threads (2^32 +256): launch says hipSuccess, wait says hipSuccess, blocks that ran 1   <- fewer, and no error
+blocks 16864896 x 256 = 4317413376 threads (2^32 +22446080): launch says hipSuccess, wait says hipSuccess, blocks that ran 87680   <- fewer, and no error
+blocks 77791232 x 256 = 19914555392 threads (2^32 +15619588096): launch says hipSuccess, wait says hipSuccess, blocks that ran 10682368   <- fewer, and no error
+diag exit 1
+many exit 1
+launch exit 0
+mean exit 0
+speed 0.6B exit 0

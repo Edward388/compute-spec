@@ -1,0 +1,14 @@
+# Records
+
+The records behind the figures on https://yoonsulee.org/compute for whole models on CPUs and GPUs. The TPU is in `../../tpu/`, the circuits in `../../synth/` and `../../stage2/`.
+
+| Record | What it holds |
+|---|---|
+| `bits_2026-12-30.txt`, `speed_2026-12-30.txt` | the first comparison and speeds, Xeon and A100 |
+| `a100_xeon_2026-12-30.txt` | all ways of computing on the A100 and the Xeon against the reference |
+| `h100_2026-12-30/`, `rtx_pro_4500_2026-12-30/`, `rtx_5090_2026-12-30/`, `mi300x_2026-12-30/` | the whole package on each card |
+| `mi300x_first_machine_2026-12-30/` | the same comparison on the machine rented before |
+| `mi300x_launch_2026-12-30.txt` | launches just below, at and above 2^32 threads |
+| `quality_2026-12-30.txt` | loss per token, 102,200 predictions for each model |
+
+Not here: the lists of hashes that each run writes (about 1 MB each). All 51 of them hold exactly what the references in `../bits/` hold (`compare_records.py`).
