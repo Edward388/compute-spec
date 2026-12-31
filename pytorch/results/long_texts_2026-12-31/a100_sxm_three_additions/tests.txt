@@ -1,0 +1,97 @@
+adce30c
+CODE e9344083ec5ee3a4
+adce30c
+CODE 09db3cf39b360c9f
+SETTING commit adce30c | code 6c1204527912 | attention version 2 | fp64 first; undecided outputs: small products everything in one kernel, else: one list of 4096 on the GPU; test for exact fp64 sums: scores on, second product and linear layers off; weights kept in fp64 on; softmax in one kernel on
+SOFT time, 16 x 1 x 40: PyTorch: median 0.023 ms | exact, one thread for a row: median 0.084 ms | new: median 0.044 ms
+SOFT time, 12 x 512 x 512: PyTorch: median 0.036 ms | exact, one thread for a row: median 0.990 ms | new: median 0.132 ms
+SOFT time, 16 x 512 x 512: PyTorch: median 0.040 ms | exact, one thread for a row: median 0.994 ms | new: median 0.162 ms
+SOFT time, 16 x 2048 x 2048: PyTorch: median 0.356 ms | exact, one thread for a row: median 5.615 ms | new: median 1.270 ms
+SOFT NVIDIA A100-SXM4-80GB ALL PASS
+PART soft_kinds EXIT 0
+SETTING commit adce30c | code 6c1204527912 | attention version 2 | fp64 first; undecided outputs: small products everything in one kernel, else: one list of 4096 on the GPU; test for exact fp64 sums: scores on, second product and linear layers off; weights kept in fp64 on; softmax in one kernel on
+WORST rows 384, weights 332800, input e27ebd36d5287fba | worked out before the card runs: 1.0 x bound: 0 wrong, 384 rows exactly, 0.5 x bound: 0 wrong, 384 rows exactly, 0.25 x bound: 0 wrong, 379 rows exactly, 0.1 x bound: 0 wrong, 298 rows exactly, 0.03 x bound: 27 wrong, 33 rows exactly, 0.01 x bound: 37 wrong, 0 rows exactly, 0.0 x bound: 37 wrong, 0 rows exactly
+WORST bound times 1.0: wrong weights 0 / expected 0, rows exactly again 384 / expected 384, rows by the quick way 384 | PASS
+WORST bound times 0.5: wrong weights 0 / expected 0, rows exactly again 384 / expected 384, rows by the quick way 384 | PASS
+WORST bound times 0.25: wrong weights 0 / expected 0, rows exactly again 379 / expected 379, rows by the quick way 384 | PASS
+WORST bound times 0.1: wrong weights 0 / expected 0, rows exactly again 298 / expected 298, rows by the quick way 384 | PASS
+WORST bound times 0.03: wrong weights 27 / expected 27, rows exactly again 33 / expected 33, rows by the quick way 384 | PASS
+WORST bound times 0.01: wrong weights 37 / expected 37, rows exactly again 0 / expected 0, rows by the quick way 384 | PASS
+WORST bound times 0.0: wrong weights 37 / expected 37, rows exactly again 0 / expected 0, rows by the quick way 384 | PASS
+WORST the exact routine on the CPU against the whole numbers: compared 332800, different 0 | PASS
+WORST spoilt, one thread adds nothing: wrong weights 213352 (has to be noticed) | PASS
+WORST spoilt, the last round of additions is missing: wrong weights 330154 (has to be noticed) | PASS
+WORST NVIDIA A100-SXM4-80GB ALL PASS
+PART soft_worst EXIT 0
+SETTING commit adce30c | code 6c1204527912 | attention version 2 | fp64 first; undecided outputs: small products everything in one kernel, else: one list of 4096 on the GPU; test for exact fp64 sums: scores on, second product and linear layers off; weights kept in fp64 on; softmax in one kernel on
+KEEP 1024 x 2048 used three times: copied 1, expected 1 | PASS
+KEEP 2048 x 1024 used three times: copied 1, expected 1 | PASS
+KEEP 3072 x 1024 used three times: copied 1, expected 1 | PASS
+KEEP 1024 x 3072 used three times: copied 1, expected 1 | PASS
+KEEP 2048 x 6144 used three times: copied 1, expected 1 | PASS
+KEEP 1000 x 1028 used three times: copied 1, expected 1 | PASS
+KEEP answers: compared 6129600, different from the way without keeping 0, from the exact routine 0 | PASS
+KEEP changed: in place (mul_): copied again 1, compared 204800, different 0, PyTorch's own mark moved | PASS
+KEEP changed: through .data, all 1,024 times larger: copied again 1, compared 204800, different 0, PyTorch's own mark did NOT move | PASS
+KEEP changed: through .data.copy_: copied again 1, compared 204800, different 0, PyTorch's own mark did NOT move | PASS
+KEEP changed: one last bit of the first weight: copied again 1, compared 204800, different 0, PyTorch's own mark did NOT move | PASS
+KEEP changed: one last bit of the last weight: copied again 1, compared 204800, different 0, PyTorch's own mark did NOT move | PASS
+KEEP changed: a sign: copied again 1, compared 204800, different 0, PyTorch's own mark did NOT move | PASS
+KEEP changed: two rows exchanged: copied again 1, compared 204800, different 0, PyTorch's own mark did NOT move | PASS
+KEEP changed: two columns exchanged: copied again 1, compared 204800, different 0, PyTorch's own mark did NOT move | PASS
+KEEP changed: through dlpack: copied again 1, compared 204800, different 0, PyTorch's own mark did NOT move | PASS
+KEEP changed: nothing: copied again 0, compared 204800, different 0, PyTorch's own mark did NOT move | PASS
+KEEP 300 single bits at random places, one at a time: noticed 300 of 300 | PASS
+KEEP other weights at the same place in memory: same place True, copied 1, different 0 | PASS
+KEEP recorded, weights exchanged before each of 20 plays: compared 4096000, different 0, copied 20 | PASS
+KEEP spoilt: the change is not looked at: wrong 204596 (has to be noticed) | PASS
+KEEP NVIDIA A100-SXM4-80GB ALL PASS
+PART keep EXIT 0
+SETTING commit adce30c | code 6c1204527912 | attention version 1 | fp64 first; undecided outputs: small products everything in one kernel, else: one list of 4096 on the GPU; test for exact fp64 sums: scores on, second product and linear layers off; weights kept in fp64 on; softmax in one kernel on
+BITS tokens recorded and played: {'recorded': 2, 'played': 216, 'passed_on': 17, 'moved_in': 8, 'moved_out': 6, 'seconds': 6.282574643846601, 'texts_not': {'arguments without names': 9, 'length seen for the first time, or no room for another recording': 8}, 'joined': 2, 'thrown_away': 2, 'loops': 8} | steps 224
+BITS left over by fp64 [undecided, lists too short, most in one, not all computed]: {'exact_at': [15338, 0, 58, 0], 'mean': [86, 0, 0, 0], 'softmax': [0, 0, 0, 0], 'joined': [38, 0, 0, 0]}
+BITS Qwen/Qwen3-0.6B, ours, fp64 first, NVIDIA A100-SXM4-80GB, torch 2.8.0+cu128, threads 8: prompts 8, operations 14777, steps 224, hash of everything dda5612267554df4
+self-test: 7 of 7 right (one changed hash, one changed step, nothing, too little and an empty reference are not SAME)
+RECORDS 0.6B attention 1 | SAME: 14,777 of 14,777 | operations the same 14,777 of 14,777 (yours: 14,777) | steps of the generation with the same scores 224 of 224 (yours: 224) | texts the same 8 of 8
+PART bits0.6B attention 1 EXIT 0
+SETTING commit adce30c | code 6c1204527912 | attention version 2 | fp64 first; undecided outputs: small products everything in one kernel, else: one list of 4096 on the GPU; test for exact fp64 sums: scores on, second product and linear layers off; weights kept in fp64 on; softmax in one kernel on
+BITS tokens recorded and played: {'recorded': 2, 'played': 216, 'passed_on': 17, 'moved_in': 8, 'moved_out': 6, 'seconds': 3.7283779700519517, 'texts_not': {'arguments without names': 9, 'length seen for the first time, or no room for another recording': 8}, 'joined': 2, 'thrown_away': 2, 'loops': 8} | steps 224
+BITS left over by fp64 [undecided, lists too short, most in one, not all computed]: {'exact_at': [15764, 0, 65, 0], 's_bb32': [126617, 0, 4, 0], 'mean': [102, 0, 0, 0], 'softmax': [0, 0, 0, 0], 'joined': [546, 0, 0, 0]}
+BITS Qwen/Qwen3-0.6B, ours, fp64 first, NVIDIA A100-SXM4-80GB, torch 2.8.0+cu128, threads 8: prompts 8, operations 14777, steps 224, hash of everything b7ee307ea6cdfc1a
+self-test: 7 of 7 right (one changed hash, one changed step, nothing, too little and an empty reference are not SAME)
+RECORDS 0.6B attention 2 | SAME: 14,777 of 14,777 | operations the same 14,777 of 14,777 (yours: 14,777) | steps of the generation with the same scores 224 of 224 (yours: 224) | texts the same 8 of 8
+PART bits0.6B attention 2 EXIT 0
+SETTING commit adce30c | code 6c1204527912 | attention version 1 | fp64 first; undecided outputs: small products everything in one kernel, else: one list of 4096 on the GPU; test for exact fp64 sums: scores on, second product and linear layers off; weights kept in fp64 on; softmax in one kernel on
+BITS tokens recorded and played: {'recorded': 2, 'played': 229, 'passed_on': 17, 'moved_in': 8, 'moved_out': 6, 'seconds': 3.722875023027882, 'texts_not': {'arguments without names': 9, 'length seen for the first time, or no room for another recording': 8}, 'joined': 2, 'thrown_away': 2, 'loops': 8} | steps 237
+BITS left over by fp64 [undecided, lists too short, most in one, not all computed]: {'exact_at': [16099, 0, 56, 0], 'mean': [90, 0, 0, 0], 'softmax': [0, 0, 0, 0], 'joined': [50, 0, 0, 0]}
+BITS Qwen/Qwen3-1.7B, ours, fp64 first, NVIDIA A100-SXM4-80GB, torch 2.8.0+cu128, threads 8: prompts 8, operations 14777, steps 237, hash of everything 20c3989fab2437f3
+self-test: 7 of 7 right (one changed hash, one changed step, nothing, too little and an empty reference are not SAME)
+RECORDS 1.7B attention 1 | SAME: 14,777 of 14,777 | operations the same 14,777 of 14,777 (yours: 14,777) | steps of the generation with the same scores 237 of 237 (yours: 237) | texts the same 8 of 8
+PART bits1.7B attention 1 EXIT 0
+SETTING commit adce30c | code 6c1204527912 | attention version 2 | fp64 first; undecided outputs: small products everything in one kernel, else: one list of 4096 on the GPU; test for exact fp64 sums: scores on, second product and linear layers off; weights kept in fp64 on; softmax in one kernel on
+BITS tokens recorded and played: {'recorded': 2, 'played': 229, 'passed_on': 17, 'moved_in': 8, 'moved_out': 6, 'seconds': 3.7493831689935178, 'texts_not': {'arguments without names': 9, 'length seen for the first time, or no room for another recording': 8}, 'joined': 2, 'thrown_away': 2, 'loops': 8} | steps 237
+BITS left over by fp64 [undecided, lists too short, most in one, not all computed]: {'exact_at': [16767, 0, 49, 0], 's_bb32': [123710, 0, 7, 0], 'mean': [90, 0, 0, 0], 'softmax': [0, 0, 0, 0], 'joined': [806, 0, 0, 0]}
+BITS Qwen/Qwen3-1.7B, ours, fp64 first, NVIDIA A100-SXM4-80GB, torch 2.8.0+cu128, threads 8: prompts 8, operations 14777, steps 237, hash of everything 52b9ee39fc6c69b5
+self-test: 7 of 7 right (one changed hash, one changed step, nothing, too little and an empty reference are not SAME)
+RECORDS 1.7B attention 2 | SAME: 14,777 of 14,777 | operations the same 14,777 of 14,777 (yours: 14,777) | steps of the generation with the same scores 237 of 237 (yours: 237) | texts the same 8 of 8
+PART bits1.7B attention 2 EXIT 0
+SETTING commit adce30c | code 6c1204527912 | attention version 2 | fp64 first; undecided outputs: small products everything in one kernel, else: one list of 4096 on the GPU; test for exact fp64 sums: scores on, second product and linear layers off; weights kept in fp64 on; softmax in one kernel on
+TEXT 0.6B scores, keys and values: compared 254,573,568, different 0, lengths recorded 7 / 7, played 21 / 21 | PASS
+TEXT 0.6B a text with padding goes the ordinary way:  | PASS
+TEXT 0.6B generate(): text and 40 tokens after it, all played: scores compared 18,232,320, different 0, texts played 3 of 3, not played: {'length seen for the first time, or no room for another recording': 7, 'mask': 1} | PASS
+TEXT 0.6B a weight changed through .data after the recording: played against not recorded 0, against nothing kept 0, against the old weights 147982 (has to differ) | PASS
+TEXT transformers 4.57.1
+TEXT 0.6B counts {'exact_at': [103412, 0, 190, 0], 's_bb32': [1122419, 0, 67, 0], 'mean': [4682, 0, 0, 0], 'softmax': [8064, 0, 0, 0], 'joined': [28, 0, 0, 0]} | copies 198 in 197 matrices, 4.44 GiB | SETTING commit adce30c | code 6c1204527912 | attention version 2 | fp64 first; undecided outputs: small products everything in one kernel, else: one list of 4096 on the GPU; test for exact fp64 sums: scores on, second product and linear layers off; weights kept in fp64 off; softmax in one kernel on
+TEXT NVIDIA A100-SXM4-80GB ALL PASS
+PART text0.6B EXIT 0
+SETTING commit adce30c | code 6c1204527912 | attention version 2 | fp64 first; undecided outputs: small products everything in one kernel, else: one list of 4096 on the GPU; test for exact fp64 sums: scores on, second product and linear layers off; weights kept in fp64 on; softmax in one kernel on
+TEXT 1.7B scores, keys and values: compared 254,573,568, different 0, lengths recorded 7 / 7, played 21 / 21 | PASS
+TEXT 1.7B a text with padding goes the ordinary way:  | PASS
+TEXT 1.7B generate(): text and 40 tokens after it, all played: scores compared 18,232,320, different 0, texts played 3 of 3, not played: {'length seen for the first time, or no room for another recording': 7, 'mask': 1} | PASS
+TEXT 1.7B a weight changed through .data after the recording: played against not recorded 0, against nothing kept 0, against the old weights 143523 (has to differ) | PASS
+TEXT transformers 4.57.1
+TEXT 1.7B counts {'exact_at': [88997, 0, 109, 0], 's_bb32': [1128878, 0, 54, 0], 'mean': [3866, 0, 0, 0], 'softmax': [8064, 0, 0, 0], 'joined': [19, 0, 0, 0]} | copies 198 in 197 matrices, 12.82 GiB | SETTING commit adce30c | code 6c1204527912 | attention version 2 | fp64 first; undecided outputs: small products everything in one kernel, else: one list of 4096 on the GPU; test for exact fp64 sums: scores on, second product and linear layers off; weights kept in fp64 off; softmax in one kernel on
+TEXT NVIDIA A100-SXM4-80GB ALL PASS
+PART text1.7B EXIT 0
+NEW_LONG ALL PASSED
+STEP_EXIT 0

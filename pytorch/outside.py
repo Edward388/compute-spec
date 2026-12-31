@@ -11,7 +11,7 @@ class Clock:
         if s.t is None: wait(); s.t = pc()
         return torch.zeros(1, dtype=torch.bool, device=ids.device)
 with torch.no_grad():
-    rec = replay.install(m, join=who == "joined"); f = m.forward
+    rec = replay.install(m, join=who == "joined", long=0); f = m.forward
     def full(marks=False):
         c = Clock(); c.t = None
         if marks:

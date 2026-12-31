@@ -1,0 +1,53 @@
+[0 s] version 59f87ee
+[20 s] models here
+[81 s] joined_1.7B: WHOLE 1.7B AMD Instinct MI300X VF ALL PASS exit 0 
+[180 s] speed_1.7B: SPLIT 1.7B whole PASS | 95 s exit 0 
+[202 s] joined_0.6B: WHOLE 0.6B AMD Instinct MI300X VF ALL PASS exit 0 
+[278 s] speed_0.6B: SPLIT 0.6B whole PASS | 71 s exit 0 
+[288 s] soft_worst: WORST AMD Instinct MI300X VF ALL PASS exit 0 
+[327 s] bits_1.7B: NEW_LONG ALL PASSED exit 0 
+[352 s] text_1.7B: TEXT AMD Instinct MI300X VF ALL PASS exit 0 
+[388 s] bits_0.6B: NEW_LONG ALL PASSED exit 0 
+[411 s] text_0.6B: TEXT AMD Instinct MI300X VF ALL PASS exit 0 
+[534 s] token_0.6B: WIN 0.6B ours, all ways: the same scores of all 100 steps and the same tokens: PASS | {'recorded': 8, 'played': 5544, 'passed_on': 56, 'moved_in': 112, 'moved_out': 0, 'seconds': 67.3060469840002, 'joined': 4, 'thrown_away': 0, 'loops': 28} exit 0 
+[661 s] token_1.7B: WIN 1.7B ours, all ways: the same scores of all 100 steps and the same tokens: PASS | {'recorded': 8, 'played': 5544, 'passed_on': 56, 'moved_in': 112, 'moved_out': 0, 'seconds': 65.64381748100004, 'joined': 4, 'thrown_away': 0, 'loops': 28} exit 0 
+[670 s] split_1.7B: WHOLE 1.7B AMD Instinct MI300X VF ALL PASS exit 0 
+[679 s] split_0.6B: WHOLE 0.6B AMD Instinct MI300X VF ALL PASS exit 0 
+  passed  nasty rows for the new softmax: 7 of 7
+  passed  softmax, all of the test: 1 of 1
+  passed  1.7B, joined texts, numbers compared: 1 of 1
+  passed  1.7B, attacks on the bound: 3 of 3
+  passed  1.7B, spoilt ones caught: 3 of 3
+  passed  1.7B, changed weights: 2 of 2
+  passed  1.7B, all of the joined test: 1 of 1
+  passed  1.7B, all our ways the same bits: 1 of 1
+  passed  1.7B, scores of the long texts as on the A100: 1 of 1
+  passed  1.7B, recorded texts: 1 of 1
+  passed  1.7B, 14,777 records, both attentions: 2 of 2
+  passed  1.7B, records, all of the test: 1 of 1
+  passed  1.7B, tokens, our ways the same bits: 1 of 1
+  passed  1.7B, tokens as in the session before: 1 of 1
+  passed  0.6B, joined texts, numbers compared: 1 of 1
+  passed  0.6B, attacks on the bound: 3 of 3
+  passed  0.6B, spoilt ones caught: 3 of 3
+  passed  0.6B, changed weights: 2 of 2
+  passed  0.6B, all of the joined test: 1 of 1
+  passed  0.6B, all our ways the same bits: 1 of 1
+  passed  0.6B, scores of the long texts as on the A100: 1 of 1
+  passed  0.6B, recorded texts: 1 of 1
+  passed  0.6B, 14,777 records, both attentions: 2 of 2
+  passed  0.6B, records, all of the test: 1 of 1
+  passed  0.6B, tokens, our ways the same bits: 1 of 1
+  passed  0.6B, tokens as in the session before: 1 of 1
+  passed  bits_0.6B ended well: 1 of 1
+  passed  bits_1.7B ended well: 1 of 1
+  passed  joined_0.6B ended well: 1 of 1
+  passed  joined_1.7B ended well: 1 of 1
+  passed  soft_worst ended well: 1 of 1
+  passed  speed_0.6B ended well: 1 of 1
+  passed  speed_1.7B ended well: 1 of 1
+  passed  text_0.6B ended well: 1 of 1
+  passed  text_1.7B ended well: 1 of 1
+  passed  token_0.6B ended well: 1 of 1
+  passed  token_1.7B ended well: 1 of 1
+RESULT: PASSED | 37 of 37

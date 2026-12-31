@@ -8,7 +8,7 @@ x = tok("The museum is closed on Mondays, but the garden stays open until sunset
 def measure(tag, T, wide):
     joined.T = T; joined.K = K0.replace(W0, "#define WIDE %d\n" % wide)
     if measure.wide != wide: joined._g = None; measure.wide = wide
-    rec = replay.install(m, join=True); q = m.generate(x, attention_mask=torch.ones_like(x), max_new_tokens=8, do_sample=False, eos_token_id=None, pad_token_id=0, output_logits=True, return_dict_in_generate=True); H.add(hash(b"".join(z.cpu().float().numpy().tobytes() for z in q.logits))); r = next(iter(rec.values())); t = []
+    rec = replay.install(m, join=True, long=0); q = m.generate(x, attention_mask=torch.ones_like(x), max_new_tokens=8, do_sample=False, eos_token_id=None, pad_token_id=0, output_logits=True, return_dict_in_generate=True); H.add(hash(b"".join(z.cpu().float().numpy().tobytes() for z in q.logits))); r = next(iter(rec.values())); t = []
     c = same.ones("joined", torch.device("cuda", 0)); c.zero_(); r.g.replay(); wait(); left = c.tolist()
     for _ in range(40): wait(); a = time.perf_counter(); r.g.replay(); wait(); t.append(time.perf_counter() - a)
     with profile(activities=[ProfilerActivity.CUDA]) as p:

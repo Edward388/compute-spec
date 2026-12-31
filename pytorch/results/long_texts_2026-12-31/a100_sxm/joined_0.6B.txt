@@ -1,0 +1,55 @@
+56a2270
+CODE 55c5673ada1b9836
+56a2270
+CODE 68399b01adebb48a
+SETTING commit 56a2270 | code a4e8786ba404 | attention version 2 | fp64 first; undecided outputs: small products everything in one kernel, else: one list of 4096 on the GPU; test for exact fp64 sums: scores on, second product and linear layers off; weights kept in fp64 in recorded texts; softmax in one kernel on
+WHOLE 0.6B | NVIDIA A100-SXM4-80GB | torch 2.8.0+cu128 | SETTING commit 56a2270 | code a4e8786ba404 | attention version 2 | fp64 first; undecided outputs: small products everything in one kernel, else: one list of 4096 on the GPU; test for exact fp64 sums: scores on, second product and linear layers off; weights kept in fp64 in recorded texts; softmax in one kernel on | blocks for a list 1024, threads for a place 32
+WHOLE 0.6B this model:  | PASS
+WHOLE 0.6B weights: 196 matrices, 6720 blocks to look at them, 0.03 s, memory 4.39 GiB
+WHOLE 0.6B scores, keys and values against the single operations: 36 texts, lengths 2 to 512, compared 773,011,584, different 0 | PASS
+WHOLE 0.6B weights changed: one weight in the middle: different 0, copies 1, back again 0, change seen in the answers 10431967 | PASS
+WHOLE 0.6B weights changed: a whole matrix times 1.5: different 0, copies 1, back again 0, change seen in the answers 13419840 | PASS
+WHOLE 0.6B spoilt: the list is not worked through: different 24,051,240 (has to be more than 0) | PASS
+WHOLE 0.6B spoilt: the row's own place is masked too: different 28,360,956 (has to be more than 0) | PASS
+WHOLE 0.6B spoilt: + the numbers that went around: left out: different 28,436,851 (has to be more than 0) | PASS
+WHOLE 0.6B right again:  | PASS
+WHOLE 0.6B attack, linear: 9216 places; bound times, wrong, sent on: 1: 0, 4416, 0.5: 0, 4416, 0.1: 0, 4402, 0.001: 0, 4106, 1e-09: 1965, 0
+WHOLE 0.6B attack, linear: wrong with the bound 0, without it 1965 (has to be more than 0) | PASS
+WHOLE 0.6B attack, scores fp32: 9216 places; bound times, wrong, sent on: 1: 0, 2429, 0.5: 3, 2418, 0.1: 19, 2380, 0.001: 713, 976, 1e-09: 1243, 0
+WHOLE 0.6B attack, scores fp32: wrong with the bound 0, without it 1243 (has to be more than 0) | PASS
+WHOLE 0.6B attack, scores bf16: 9216 places; bound times, wrong, sent on: 1: 0, 2118, 0.5: 2, 2099, 0.1: 11, 2061, 0.001: 506, 982, 1e-09: 957, 0
+WHOLE 0.6B attack, scores bf16: wrong with the bound 0, without it 957 (has to be more than 0) | PASS
+WHOLE 0.6B time for 8 texts of 512 tokens, recorded: single operations 722.4 ms (722.3 to 722.6), joined 363.3 ms (363.2 to 363.5), kernels of ours started for a text 538 | PASS
+WHOLE 0.6B split, one text: programs 774, working 45.91 ms
+WHOLE 0.6B    17.824 ms, 56 times: void cutlass::Kernel2<cutlass_80_tensorop_d884gemm_64x64_16x4_tn_align1>(cutlass_80_tensor
+WHOLE 0.6B    9.886 ms, 56 times: void cutlass::Kernel2<cutlass_80_tensorop_d884gemm_32x32_16x5_tn_align1>(cutlass_80_tensor
+WHOLE 0.6B    4.533 ms, 56 times: void cutlass::Kernel2<cutlass_80_tensorop_d884gemm_64x32_16x4_tn_align1>(cutlass_80_tensor
+WHOLE 0.6B    3.499 ms, 28 times: w_soft
+WHOLE 0.6B    3.076 ms, 140 times: w_dec
+WHOLE 0.6B    2.386 ms, 28 times: w_heads
+WHOLE 0.6B    1.195 ms, 28 times: w_sdec
+WHOLE 0.6B    0.797 ms, 56 times: w_norm
+WHOLE 0.6B    0.787 ms, 140 times: w_again
+WHOLE 0.6B    0.499 ms, 28 times: w_gate
+WHOLE 0.6B    0.486 ms, 1 times: w_see
+WHOLE 0.6B    0.460 ms, 56 times: w_prep
+WHOLE 0.6B    0.215 ms, 1 times: j_lin
+WHOLE 0.6B    0.114 ms, 56 times: Memset (Device)
+WHOLE 0.6B    0.102 ms, 28 times: w_sagain
+WHOLE 0.6B    0.007 ms, 1 times: w_fill
+WHOLE 0.6B    0.007 ms, 2 times: s_fun
+WHOLE 0.6B    0.006 ms, 1 times: j_norm
+WHOLE 0.6B    0.005 ms, 1 times: void at::native::(anonymous namespace)::CatArrayBatchedCopy<at::native::(anonymous namespa
+WHOLE 0.6B    0.005 ms, 1 times: w_len
+WHOLE 0.6B    0.004 ms, 2 times: void at::native::vectorized_elementwise_kernel<4, at::native::AUnaryFunctor<float, float, 
+WHOLE 0.6B    0.004 ms, 2 times: void at::native::vectorized_elementwise_kernel<4, at::native::bfloat16_copy_kernel_cuda(at
+WHOLE 0.6B    0.004 ms, 1 times: void at::native::unrolled_elementwise_kernel<at::native::direct_copy_kernel_cuda(at::Tenso
+WHOLE 0.6B    0.003 ms, 1 times: void at::native::vectorized_gather_kernel<16, long>(char*, char*, long*, int, long, long, 
+WHOLE 0.6B    0.003 ms, 1 times: w_new
+WHOLE 0.6B    0.003 ms, 1 times: void gemmk1_kernel<int, float, 256, 5, false, false, false, false, cublasGemvTensorStrided
+WHOLE 0.6B    0.002 ms, 1 times: void at::native::vectorized_elementwise_kernel<4, at::native::FillFunctor<int>, std::array
+WHOLE 0.6B    0.002 ms, 1 times: void (anonymous namespace)::elementwise_kernel_with_index<int, at::native::arange_cuda_out
+WHOLE 0.6B NVIDIA A100-SXM4-80GB ALL PASS
+PART whole0.6B EXIT 0
+NEW_LONG ALL PASSED
+STEP_EXIT 0

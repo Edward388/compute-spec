@@ -1,0 +1,29 @@
+SETTING commit 59f87ee | code a4e8786ba404 | attention version 2 | fp64 first; undecided outputs: small products everything in one kernel, else: one list of 4096 on the GPU; test for exact fp64 sums: scores on, second product and linear layers off; weights kept in fp64 in recorded texts; softmax in one kernel on
+SPLIT 0.6B whole | AMD Instinct MI300X VF | torch 2.8.0+rocm7.2.4.git6bea3e0b | 8 texts of 512 tokens | SETTING commit 59f87ee | code a4e8786ba404 | attention version 2 | fp64 first; undecided outputs: small products everything in one kernel, else: one list of 4096 on the GPU; test for exact fp64 sums: scores on, second product and linear layers off; weights kept in fp64 in recorded texts; softmax in one kernel on
+SPLIT 0.6B ready: ordinary PyTorch, 2.9 s, memory held more than before 0.07 GiB
+SPLIT 0.6B ready: ordinary PyTorch, recorded, 0.2 s, memory held more than before 0.11 GiB
+SPLIT 0.6B ready: ordinary PyTorch, torch.compile, 19.5 s, memory held more than before 0.00 GiB
+SPLIT 0.6B ready: ordinary PyTorch, torch.compile, recorded, 0.4 s, memory held more than before 0.03 GiB
+SPLIT 0.6B ready: ours, 0.6 s, memory held more than before 0.12 GiB
+SPLIT 0.6B ready: ours, recorded, 1.0 s, memory held more than before 0.27 GiB
+SPLIT 0.6B ready: ours, weights kept in fp64, 0.3 s, memory held more than before 3.52 GiB
+SPLIT 0.6B ready: ours, softmax by the new kernel, 0.2 s, memory held more than before 0.00 GiB
+SPLIT 0.6B ready: ours, both, 0.2 s, memory held more than before 0.00 GiB
+SPLIT 0.6B ready: ours, both, recorded, 1.0 s, memory held more than before 0.15 GiB
+SPLIT 0.6B ready: ours, all three, as in use (replay.py), 0.6 s, memory held more than before 3.47 GiB
+SPLIT 0.6B weights kept in fp64: 6.57 GiB more, 392 layers; the model itself 1.11 GiB
+SPLIT 0.6B ordinary PyTorch: 188.8 ms (187.1 to 258.3), 7 times | 100.0 % of ordinary, 25.7 % of the fastest ordinary | clock 0 0 0 0 0 0 0 | scores ['02b9aee6c8662970']
+SPLIT 0.6B ordinary PyTorch, recorded: 87.2 ms (87.2 to 87.3), 7 times | 216.5 % of ordinary, 55.7 % of the fastest ordinary | clock 0 0 0 0 0 0 0 | scores ['02b9aee6c8662970']
+SPLIT 0.6B ordinary PyTorch, torch.compile: 74.5 ms (73.9 to 117.5), 7 times | 253.3 % of ordinary, 65.2 % of the fastest ordinary | clock 0 0 0 0 0 0 0 | scores ['12a88f76049d8f88']
+SPLIT 0.6B ordinary PyTorch, torch.compile, recorded: 48.6 ms (48.5 to 48.6), 7 times | 388.7 % of ordinary, 100.0 % of the fastest ordinary | clock 0 0 0 0 0 0 0 | scores ['12a88f76049d8f88']
+SPLIT 0.6B ours: 956.6 ms (953.8 to 1028.8), 7 times | 19.7 % of ordinary, 5.1 % of the fastest ordinary | clock 0 0 0 0 0 0 0 | scores ['00d47d3efe0d2e8b']
+SPLIT 0.6B ours, recorded: 855.6 ms (855.3 to 855.8), 7 times | 22.1 % of ordinary, 5.7 % of the fastest ordinary | clock 0 0 0 0 0 0 0 | scores ['00d47d3efe0d2e8b']
+SPLIT 0.6B ours, weights kept in fp64: 994.9 ms (989.9 to 1060.9), 7 times | 19.0 % of ordinary, 4.9 % of the fastest ordinary | clock 0 0 0 0 0 0 0 | scores ['00d47d3efe0d2e8b']
+SPLIT 0.6B ours, softmax by the new kernel: 961.6 ms (952.9 to 1029.3), 7 times | 19.6 % of ordinary, 5.1 % of the fastest ordinary | clock 0 0 0 0 0 0 0 | scores ['00d47d3efe0d2e8b']
+SPLIT 0.6B ours, both: 1010.3 ms (990.4 to 1061.8), 7 times | 18.7 % of ordinary, 4.8 % of the fastest ordinary | clock 0 0 0 0 0 0 0 | scores ['00d47d3efe0d2e8b']
+SPLIT 0.6B ours, both, recorded: 609.2 ms (609.1 to 609.4), 7 times | 31.0 % of ordinary, 8.0 % of the fastest ordinary | clock 0 0 0 0 0 0 0 | scores ['00d47d3efe0d2e8b']
+SPLIT 0.6B ours, all three, as in use (replay.py): 161.2 ms (161.1 to 161.4), 7 times | 117.1 % of ordinary, 30.1 % of the fastest ordinary | clock 0 0 0 0 0 0 0 | scores ['00d47d3efe0d2e8b']
+SPLIT 0.6B fastest ordinary: ordinary PyTorch, torch.compile, recorded 48.6 ms | 40 % of ordinary: 472 ms, 40 % of the fastest: 121 ms | ours, all ways the same bits: PASS
+SPLIT 0.6B undecided after fp64 [all, products with more than the list holds, most in one, left out]: {'exact_at': [415457, 0, 71, 0], 's_bb32': [55510, 0, 61, 0], 'mean': [36467, 0, 0, 0], 'softmax': [0, 0, 0, 0], 'whole': [6112, 0, 0, 0]}
+SPLIT 0.6B whole PASS | 71 s
+exit 0

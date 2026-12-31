@@ -1,0 +1,7 @@
+  Marketing Name:          Intel(R) Xeon(R) Platinum 8462Y+   
+  Name:                    gfx942                             
+  Marketing Name:          AMD Instinct MI300X VF             
+HIP version: 7.2.53211-97f5574fe2
+               total        used        free      shared  buff/cache   available
+Mem:             215           6         170           0          40         209
+8

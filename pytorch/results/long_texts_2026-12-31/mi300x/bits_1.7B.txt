@@ -1,0 +1,18 @@
+59f87ee
+CODE 68399b01adebb48a
+SETTING commit 59f87ee | code a4e8786ba404 | attention version 1 | fp64 first; undecided outputs: small products everything in one kernel, else: one list of 4096 on the GPU; test for exact fp64 sums: scores on, second product and linear layers off; weights kept in fp64 in recorded texts; softmax in one kernel on
+BITS tokens recorded and played: {'recorded': 2, 'played': 229, 'passed_on': 17, 'moved_in': 8, 'moved_out': 6, 'seconds': 3.237517759000184, 'joined': 2, 'thrown_away': 2, 'loops': 8} | steps 237
+BITS left over by fp64 [undecided, lists too short, most in one, not all computed]: {'exact_at': [16099, 0, 56, 0], 'mean': [90, 0, 0, 0], 'softmax': [0, 0, 0, 0], 'joined': [50, 0, 0, 0]}
+BITS Qwen/Qwen3-1.7B, ours, fp64 first, AMD Instinct MI300X VF, torch 2.8.0+rocm7.2.4.git6bea3e0b, threads 8: prompts 8, operations 14777, steps 237, hash of everything 20c3989fab2437f3
+self-test: 7 of 7 right (one changed hash, one changed step, nothing, too little and an empty reference are not SAME)
+RECORDS 1.7B attention 1 | SAME: 14,777 of 14,777 | operations the same 14,777 of 14,777 (yours: 14,777) | steps of the generation with the same scores 237 of 237 (yours: 237) | texts the same 8 of 8
+PART bits1.7B attention 1 EXIT 0
+SETTING commit 59f87ee | code a4e8786ba404 | attention version 2 | fp64 first; undecided outputs: small products everything in one kernel, else: one list of 4096 on the GPU; test for exact fp64 sums: scores on, second product and linear layers off; weights kept in fp64 in recorded texts; softmax in one kernel on
+BITS tokens recorded and played: {'recorded': 2, 'played': 229, 'passed_on': 17, 'moved_in': 8, 'moved_out': 6, 'seconds': 2.785088887999791, 'joined': 2, 'thrown_away': 2, 'loops': 8} | steps 237
+BITS left over by fp64 [undecided, lists too short, most in one, not all computed]: {'exact_at': [16767, 0, 49, 0], 's_bb32': [123710, 0, 7, 0], 'mean': [90, 0, 0, 0], 'softmax': [0, 0, 0, 0], 'joined': [806, 0, 0, 0]}
+BITS Qwen/Qwen3-1.7B, ours, fp64 first, AMD Instinct MI300X VF, torch 2.8.0+rocm7.2.4.git6bea3e0b, threads 8: prompts 8, operations 14777, steps 237, hash of everything 52b9ee39fc6c69b5
+self-test: 7 of 7 right (one changed hash, one changed step, nothing, too little and an empty reference are not SAME)
+RECORDS 1.7B attention 2 | SAME: 14,777 of 14,777 | operations the same 14,777 of 14,777 (yours: 14,777) | steps of the generation with the same scores 237 of 237 (yours: 237) | texts the same 8 of 8
+PART bits1.7B attention 2 EXIT 0
+NEW_LONG ALL PASSED
+exit 0

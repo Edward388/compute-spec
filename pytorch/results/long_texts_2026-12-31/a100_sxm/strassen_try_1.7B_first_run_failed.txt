@@ -1,0 +1,20 @@
+20d3c01
+CODE 55c5673ada1b9836
+SETTING commit 20d3c01 | code a4e8786ba404 | attention version 2 | fp64 first; undecided outputs: small products everything in one kernel, else: one list of 4096 on the GPU; test for exact fp64 sums: scores on, second product and linear layers off; weights kept in fp64 in recorded texts; softmax in one kernel on
+TRY table of the seven products PASS
+TRY attack, exponents -40 to 40 at random, 65536 places | sent on by the plain way 0 | 1 x: new bound: wrong 0, sent on 0; x 0.01: wrong 0, sent on 0; x 1e-9: wrong 0, sent on 0; old bound: wrong 0, sent on 0 | 2 x: new bound: wrong 0, sent on 0; x 0.01: wrong 0, sent on 0; x 1e-9: wrong 0, sent on 0; old bound: wrong 0, sent on 0
+TRY attack, one half 2^50 times the other, 65536 places | sent on by the plain way 174 | 1 x: new bound: wrong 0, sent on 174; x 0.01: wrong 0, sent on 174; x 1e-9: wrong 87, sent on 0; old bound: wrong 0, sent on 174 | 2 x: new bound: wrong 0, sent on 174; x 0.01: wrong 0, sent on 174; x 1e-9: wrong 82, sent on 0; old bound: wrong 0, sent on 174
+TRY attack, some rows 2^60 times the others, 65536 places | sent on by the plain way 123 | 1 x: new bound: wrong 0, sent on 49186; x 0.01: wrong 0, sent on 49186; x 1e-9: wrong 23430, sent on 25709; old bound: wrong 32924, sent on 16243 | 2 x: new bound: wrong 0, sent on 49186; x 0.01: wrong 0, sent on 49186; x 1e-9: wrong 9964, sent on 39183; old bound: wrong 32719, sent on 16449
+TRY attack, few numbers, sums on the middle, 65536 places | sent on by the plain way 24994 | 1 x: new bound: wrong 0, sent on 27113; x 0.01: wrong 0, sent on 24994; x 1e-9: wrong 11753, sent on 1539; old bound: wrong 0, sent on 24994 | 2 x: new bound: wrong 0, sent on 29456; x 0.01: wrong 0, sent on 24994; x 1e-9: wrong 8179, sent on 8572; old bound: wrong 142, sent on 24723
+TRY attack: new bound PASS | bound left out is noticed PASS
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00, 73.03it/s]
+Traceback (most recent call last):
+  File "/root/win17/strassen_try.py", line 65, in <module>
+    wb = W[k]; w = wb.double(); xb = x.to(bf); M, K = x.shape; N = w.shape[0]; wt = w.T.contiguous(); wl = (w * w).sum(-1).sqrt(); t0 = clock(lambda: plain(xb, x, w, w.T, wl, wb)); b0 = clock(lambda: torch.bmm(x[None], w.T[None])); right, c0 = plain(xb, x, w, w.T, wl, wb); line = [f"plain: product {b0:.3f}, everything {t0:.3f} ms, sent on {int(c0)}"]; tot[0, 0] += b0; tot[0, 1] += t0
+                                     ^^^^^^^^
+TypeError: to() received an invalid combination of arguments - got (function), but expected one of:
+ * (torch.device device = None, torch.dtype dtype = None, bool non_blocking = False, bool copy = False, *, torch.memory_format memory_format = None)
+ * (torch.dtype dtype, bool non_blocking = False, bool copy = False, *, torch.memory_format memory_format = None)
+ * (Tensor tensor, bool non_blocking = False, bool copy = False, *, torch.memory_format memory_format = None)
+
+STEP_EXIT 1

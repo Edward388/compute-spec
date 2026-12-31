@@ -16,7 +16,7 @@ def switch(ours, play):
     replay.remove(m)
     if ours: q = cspec.install(); libs.extend(q if isinstance(q, tuple) else (q,)); same.ATTENTION = "2"
     if play:
-        k = (ours, play); r = replay.install(m, join=play in (2, 6), comp=play in (3, 5), loop=play in (4, 5, 6))
+        k = (ours, play); r = replay.install(m, join=play in (2, 6), comp=play in (3, 5), loop=play in (4, 5, 6), long=0)
         if k in KEEP: r.update(KEEP[k])
         KEEP[k] = r
 KEEP = {}
@@ -27,6 +27,7 @@ class Clock:      # a streamer of transformers: generate hands it every new toke
 def go(kw, scores=False):
     T.clear(); q = m.generate(g, attention_mask=torch.ones_like(g), max_new_tokens=N, do_sample=False, eos_token_id=-1, pad_token_id=0, streamer=Clock(), output_logits=scores, return_dict_in_generate=scores, **kw); wait(); assert len(T) == N + 1; t = (T[-1] - T[1]) / (N - 1)
     return t, (hashlib.sha256(b"".join(z.cpu().float().numpy().tobytes() for z in q.logits)).hexdigest()[:16] if scores else str(q[0].tolist()))
+if "close" in sys.argv: NEAR = ("ordinary PyTorch", "ordinary PyTorch, torch.compile, recorded and played", "ours, joined, recorded and played"); WAYS = [w for w in WAYS if w[0].replace(LOOP, "") in NEAR]; print(f"WIN {S} only the ways that were near the front on the same kind of card before: {[w[0] for w in WAYS]}")
 print("WIN", S, "| card", torch.cuda.get_device_name(), "| torch", torch.__version__, "|", same.setting()); B = {}; R = collections.defaultdict(list); H = collections.defaultdict(set); order = [w[0] for w in WAYS]
 for n, o, p, kw in WAYS: switch(o, p); a = time.perf_counter(); go(kw); B[n] = go(kw, True)[1]; print(f"WIN {S} warm: {n}: {time.perf_counter() - a:.1f} s for two runs, recordings and compiling included", flush=True)
 r = random.Random(seed); X = collections.defaultdict(list)
@@ -44,5 +45,6 @@ assert replay.SAID.get("loops", 0) > 0, "the recorded loop was not used"
 a, b = sorted(R[f]), sorted(R[best]); quart = lambda v: st.quantiles(v, n=4, method="inclusive"); (a1, am, a3), (b1, bm, b3) = quart(a), quart(b); swing = max(a3 - a1, b3 - b1); gap = am - bm
 print(f"WIN {S} verdict by the rule written before: fastest ordinary {1000 * am:.3f} ms, middle half {1000 * a1:.3f} to {1000 * a3:.3f}; ours {1000 * bm:.3f} ms, middle half {1000 * b1:.3f} to {1000 * b3:.3f} | gap {1000 * gap:.3f} ms, swing {1000 * swing:.3f} ms, {len(b)} times each | ours quicker in {sum(y < x for x, y in zip(R[f], R[best]))} of {len(b)} rounds | {'TIE' if abs(gap) <= swing else 'WON' if gap > 0 else 'LOST'}")
 for n in (f, best): print(f"WIN {S} every round, ms: {n}: " + " ".join(f"{1000 * v:.3f}" for v in R[n]))
+for n in (f, best): print(f"WIN {S} clock of every round, MHz: {n}: " + " ".join(f"{a:.0f}" for a, _ in X[n]))
 us = [n for n in order if n.startswith("ours")]; ok = len({B[n] for n in us}) == 1 and len(set.union(*[H[n] for n in us])) == 1 and replay.SAID.get("joined", 0) > 0
 print(f"WIN {S} ours, all ways: the same scores of all {N} steps and the same tokens: {'PASS' if ok else 'FAIL'} | {replay.SAID}"); sys.exit(not ok)

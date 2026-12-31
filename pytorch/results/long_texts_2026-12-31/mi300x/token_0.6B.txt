@@ -1,0 +1,21 @@
+SETTING commit 59f87ee | code a4e8786ba404 | attention version 2 | fp64 first; undecided outputs: small products everything in one kernel, else: one list of 4096 on the GPU; test for exact fp64 sums: scores on, second product and linear layers off; weights kept in fp64 in recorded texts; softmax in one kernel on
+WIN 0.6B only the ways that were near the front on the same kind of card before: ['ordinary PyTorch', 'ours, joined, recorded and played', 'ordinary PyTorch, torch.compile, recorded and played', 'ours, joined, recorded and played + next token chosen in the recording', 'ordinary PyTorch, torch.compile, recorded and played + next token chosen in the recording']
+WIN 0.6B | card AMD Instinct MI300X VF | torch 2.8.0+rocm7.2.4.git6bea3e0b | SETTING commit 59f87ee | code a4e8786ba404 | attention version 2 | fp64 first; undecided outputs: small products everything in one kernel, else: one list of 4096 on the GPU; test for exact fp64 sums: scores on, second product and linear layers off; weights kept in fp64 in recorded texts; softmax in one kernel on
+WIN 0.6B warm: ordinary PyTorch: 9.3 s for two runs, recordings and compiling included
+WIN 0.6B warm: ours, joined, recorded and played: 1.1 s for two runs, recordings and compiling included
+WIN 0.6B warm: ordinary PyTorch, torch.compile, recorded and played: 59.6 s for two runs, recordings and compiling included
+WIN 0.6B warm: ours, joined, recorded and played + next token chosen in the recording: 1.5 s for two runs, recordings and compiling included
+WIN 0.6B warm: ordinary PyTorch, torch.compile, recorded and played + next token chosen in the recording: 7.7 s for two runs, recordings and compiling included
+WIN 0.6B ordinary PyTorch: 100.0 % of ordinary | 20.18 ms for a token (19.50 to 20.90), 12 times | clock 0 MHz, power 0 W | scores feb53eece1577067
+WIN 0.6B ours, joined, recorded and played: 907.7 % of ordinary | 2.22 ms for a token (2.22 to 2.23), 12 times | clock 0 MHz, power 0 W | scores 61dd8502ba4f7411
+WIN 0.6B ordinary PyTorch, torch.compile, recorded and played: 803.8 % of ordinary | 2.51 ms for a token (2.50 to 2.52), 12 times | clock 0 MHz, power 0 W | scores 897d77c8b6b1a7c3
+WIN 0.6B ours, joined, recorded and played + next token chosen in the recording: 1091.1 % of ordinary | 1.85 ms for a token (1.85 to 1.85), 12 times | clock 0 MHz, power 0 W | scores 61dd8502ba4f7411
+WIN 0.6B ordinary PyTorch, torch.compile, recorded and played + next token chosen in the recording: 950.7 % of ordinary | 2.12 ms for a token (2.12 to 2.12), 12 times | clock 0 MHz, power 0 W | scores 9bfd70a4751271c5
+WIN 0.6B fastest ordinary way: ordinary PyTorch, torch.compile, recorded and played + next token chosen in the recording | ours, joined, recorded and played + next token chosen in the recording: 114.8 % of it
+WIN 0.6B verdict by the rule written before: fastest ordinary 2.122 ms, middle half 2.122 to 2.123; ours 1.849 ms, middle half 1.849 to 1.849 | gap 0.273 ms, swing 0.000 ms, 12 times each | ours quicker in 12 of 12 rounds | WON
+WIN 0.6B every round, ms: ordinary PyTorch, torch.compile, recorded and played + next token chosen in the recording: 2.123 2.122 2.122 2.122 2.122 2.123 2.122 2.123 2.123 2.122 2.122 2.122
+WIN 0.6B every round, ms: ours, joined, recorded and played + next token chosen in the recording: 1.849 1.849 1.848 1.849 1.849 1.850 1.850 1.849 1.849 1.849 1.849 1.849
+WIN 0.6B clock of every round, MHz: ordinary PyTorch, torch.compile, recorded and played + next token chosen in the recording: 0 0 0 0 0 0 0 0 0 0 0 0
+WIN 0.6B clock of every round, MHz: ours, joined, recorded and played + next token chosen in the recording: 0 0 0 0 0 0 0 0 0 0 0 0
+WIN 0.6B ours, all ways: the same scores of all 100 steps and the same tokens: PASS | {'recorded': 8, 'played': 5544, 'passed_on': 56, 'moved_in': 112, 'moved_out': 0, 'seconds': 67.3060469840002, 'joined': 4, 'thrown_away': 0, 'loops': 28}
+exit 0

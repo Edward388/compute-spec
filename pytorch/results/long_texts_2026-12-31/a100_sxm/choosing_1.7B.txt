@@ -1,0 +1,19 @@
+dfb8f76
+CODE 55c5673ada1b9836
+SETTING commit dfb8f76 | code a4e8786ba404 | attention version 2 | fp64 first; undecided outputs: small products everything in one kernel, else: one list of 4096 on the GPU; test for exact fp64 sums: scores on, second product and linear layers off; weights kept in fp64 in recorded texts; softmax in one kernel on
+TRY table of the seven products PASS
+TRY attack, exponents -40 to 40 at random, 65536 places | sent on by the plain way 0 | 1 x: new bound: wrong 0, sent on 0; x 0.01: wrong 0, sent on 0; x 1e-9: wrong 0, sent on 0; old bound: wrong 0, sent on 0 | 2 x: new bound: wrong 0, sent on 0; x 0.01: wrong 0, sent on 0; x 1e-9: wrong 0, sent on 0; old bound: wrong 0, sent on 0
+TRY attack, one half 2^50 times the other, 65536 places | sent on by the plain way 174 | 1 x: new bound: wrong 0, sent on 174; x 0.01: wrong 0, sent on 174; x 1e-9: wrong 87, sent on 0; old bound: wrong 0, sent on 174 | 2 x: new bound: wrong 0, sent on 174; x 0.01: wrong 0, sent on 174; x 1e-9: wrong 82, sent on 0; old bound: wrong 0, sent on 174
+TRY attack, some rows 2^60 times the others, 65536 places | sent on by the plain way 123 | 1 x: new bound: wrong 0, sent on 49186; x 0.01: wrong 0, sent on 49186; x 1e-9: wrong 23430, sent on 25709; old bound: wrong 32924, sent on 16243 | 2 x: new bound: wrong 0, sent on 49186; x 0.01: wrong 0, sent on 49186; x 1e-9: wrong 9964, sent on 39183; old bound: wrong 32719, sent on 16449
+TRY attack, few numbers, sums on the middle, 65536 places | sent on by the plain way 24994 | 1 x: new bound: wrong 0, sent on 27113; x 0.01: wrong 0, sent on 24994; x 1e-9: wrong 11753, sent on 1539; old bound: wrong 0, sent on 24994 | 2 x: new bound: wrong 0, sent on 29456; x 0.01: wrong 0, sent on 24994; x 1e-9: wrong 8179, sent on 8572; old bound: wrong 142, sent on 24723
+TRY attack: new bound PASS | bound left out is noticed PASS
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00, 73.20it/s]
+TRY 1.7B Q K V [512 x 2048 x 4096] plain: product 0.631, everything 0.711 ms, sent on 0 | 1 x: products 0.558, sums and lengths of the input 0.290, everything 0.947 ms, sent on 1 (0.0000 %), other bits 0 | 2 x: products 0.511, sums and lengths of the input 0.411, everything 1.151 ms, sent on 2 (0.0001 %), other bits 0
+TRY 1.7B output [512 x 2048 x 2048] plain: product 0.337, everything 0.403 ms, sent on 0 | 1 x: products 0.299, sums and lengths of the input 0.289, everything 0.656 ms, sent on 0 (0.0000 %), other bits 0 | 2 x: products 0.273, sums and lengths of the input 0.413, everything 0.807 ms, sent on 0 (0.0000 %), other bits 0
+TRY 1.7B gate, up [512 x 2048 x 12288] plain: product 1.864, everything 2.003 ms, sent on 0 | 1 x: products 1.547, sums and lengths of the input 0.287, everything 2.074 ms, sent on 0 (0.0000 %), other bits 0 | 2 x: products 1.349, sums and lengths of the input 0.410, everything 2.371 ms, sent on 1 (0.0000 %), other bits 0
+TRY 1.7B down [512 x 6144 x 2048] plain: product 0.759, everything 1.062 ms, sent on 1 | 1 x: products 0.703, sums and lengths of the input 0.371, everything 1.191 ms, sent on 1 (0.0001 %), other bits 0 | 2 x: products 0.633, sums and lengths of the input 0.425, everything 1.226 ms, sent on 3 (0.0003 %), other bits 0
+TRY 1.7B all 28 layers, 8 texts, plain: products 804 ms, everything (sums, bound, decision, again) 936 ms, weights kept 0.0 GiB more
+TRY 1.7B all 28 layers, 8 texts, cut 1 times: products 696 ms, everything (sums, bound, decision, again) 1091 ms, weights kept 18.4 GiB more
+TRY 1.7B all 28 layers, 8 texts, cut 2 times: products 620 ms, everything (sums, bound, decision, again) 1244 ms, weights kept 32.2 GiB more
+TRY ALL PASS NVIDIA A100-SXM4-80GB 2.8.0+cu128
+STEP_EXIT 0

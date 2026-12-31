@@ -1,0 +1,19 @@
+729f8c2
+CODE 55c5673ada1b9836
+729f8c2
+CODE 68399b01adebb48a
+SETTING commit 729f8c2 | code a4e8786ba404 | attention version 2 | fp64 first; undecided outputs: small products everything in one kernel, else: one list of 4096 on the GPU; test for exact fp64 sums: scores on, second product and linear layers off; weights kept in fp64 in recorded texts; softmax in one kernel on
+TEXT 1.7B switched on without being asked: soft True, keep recorded, lengths 4 | PASS
+TEXT 1.7B new softmax, not recorded: nothing is kept: copies 0, rows of softmax by the quick way 229376 | PASS
+TEXT 1.7B installed without a number: 4 lengths recorded, the fifth not: recorded 4, matrices kept 196 | PASS
+TEXT 1.7B long=0: none:  | PASS
+TEXT 1.7B scores, keys and values: compared 254,573,568, different 0, lengths recorded 7 / 7, played 21 / 21 | PASS
+TEXT 1.7B a text with padding goes the ordinary way:  | PASS
+TEXT 1.7B generate(): text and 40 tokens after it, all played: scores compared 18,232,320, different 0, texts played 3 of 3, not played: {'length seen for the first time, or no room for another recording': 14, 'mask': 1} | PASS
+TEXT 1.7B a weight changed through .data after the recording: played against not recorded 0, against nothing kept 0, against the old weights 143523 (has to differ) | PASS
+TEXT transformers 4.57.1
+TEXT 1.7B counts {'exact_at': [22702, 0, 65, 0], 's_bb32': [242201, 0, 49, 0], 'mean': [1052, 0, 0, 0], 'softmax': [4032, 0, 0, 0], 'whole': [2294, 0, 0, 0], 'joined': [19, 0, 0, 0]} | copies 198 in 197 matrices, 12.82 GiB | SETTING commit 729f8c2 | code a4e8786ba404 | attention version 2 | fp64 first; undecided outputs: small products everything in one kernel, else: one list of 4096 on the GPU; test for exact fp64 sums: scores on, second product and linear layers off; weights kept in fp64 off; softmax in one kernel on
+TEXT NVIDIA A100-SXM4-80GB ALL PASS
+PART text1.7B EXIT 0
+NEW_LONG ALL PASSED
+STEP_EXIT 0

@@ -122,7 +122,7 @@ The first pass uses fp64 and an error bound. If both ends of the interval round 
 |---|---|---|
 | Bound for a sum split over 256 threads | `KC/TreeSum.lean` | proved in Lean |
 | Mean, with the division | `KC/MeanOne.lean`, `KC/MeanFull.lean` (`mean_never_wrong`) | proved in Lean, up to 2^40 fp32 numbers |
-| Softmax, sum of the exponentials and division | `KC/SoftFull.lean` (`soft_never_wrong`) | proved in Lean; the kernel is **switched off** |
+| Softmax, sum of the exponentials and division | `KC/SoftFull.lean` (`soft_never_wrong`) | proved in Lean; the kernel is **switched off** (**December 31, 2026:** switched on by default since then, `CSPEC_SOFT=0` switches it off; tested in `results/long_texts_2026-12-31/`) |
 | That the kernels compute what the theorems describe | `test_mean.py`, `test_list.py`, `test_many.py`, `test_soft.py` | tested, not proved |
 
 The theorems take as a condition that fp64 arithmetic rounds to nearest, as IEEE 754 says (`IEEE64`). `machine_check.py` tests that on the card with 1,678 questions whose answers were worked out in exact fractions.
@@ -154,10 +154,21 @@ Run with `CSPEC_ANY=1 CSPEC_FAST=1 CSPEC_SAME=all CSPEC_ATTENTION=2`.
 
 The joined kernels (`joined.py`) are written by hand and tested. They are not proved and not printed from the definition. Figures and what is not done: [the entry](https://yoonsulee.org/compute#d2026-12-31-token), records in `results/token_a100_sxm_2026-12-31/`.
 
+## Long texts (December 31, 2026)
+
+Whole texts are recorded once for each length and played, weights are kept in fp64 for the products, softmax has a kernel of its own, and the steps between the products are joined (`whole.py`). The bits stay the same. Switches: `CSPEC_LONG=0`, `CSPEC_KEEP=0`, `CSPEC_SOFT=0`, `CSPEC_WHOLE=0`.
+
+| what | command |
+|---|---|
+| all tests of long texts, and the 14,777 records | `bash test_long.sh SOME_TEXT.txt soft keep whole0.6B text0.6B bits0.6B` |
+| speed of 8 texts of 512 tokens, by turns with ordinary PyTorch, also compiled and recorded | `python long_split.py Qwen/Qwen3-0.6B SOME_TEXT.txt whole 8 7` |
+
+`SOME_TEXT.txt`: any English text of at least 25,000 tokens; ours was the start of the test part of WikiText-2. The joined kernels are written by hand and tested, not proved. Figures: [the entry](https://yoonsulee.org/compute#d2026-12-31-long), records in `results/long_texts_2026-12-31/`.
+
 # The same bits for the whole model (December 30, 2026)
 
 **In the range measured, two Qwen3 models, 8 prompts, a Xeon CPU and an A100, every operation and every final score is the same, bit for bit.** Measured, not proved; software, no chip. Tables, speed and quality: https://yoonsulee.org/compute#d2026-12-30-bits . Raw record: [`results/bits_2026-12-30.txt`](results/bits_2026-12-30.txt); `page_numbers.py` takes every figure of that page from it again. What each operation computes and where it rounds: the head of `same.py`.
-Speed of December 31, 2026: 2.26 against 2.31 ms (0.6B) and 3.71 against 3.87 ms (1.7B) for one new token, ours against the fastest ordinary PyTorch we could set up, compiled, recorded and with the same loop, on one A100, December 31, 2026; long texts 18.8 and 15.2 % of ordinary PyTorch: [entry](https://yoonsulee.org/compute#d2026-12-31-token). The first version was slower than ordinary PyTorch: 4.5 times (0.6B) and 5.1 times (1.7B) on the A100, 4.8 times on the Xeon (0.6B). These come from separate runs, and speeds can differ by more than 15 % from run to run (added December 30, 2026). A newer version, not public yet, measured side by side with ordinary PyTorch in three jobs: 15.0 to 15.6 % of its speed for new tokens (0.6B), so slower than this one's figures; [record](results/speed_2026-12-30.txt), [why, and what comes next](https://yoonsulee.org/compute#d2026-12-30-speed) (added December 30, 2026).
+Speed of December 31, 2026: 2.26 against 2.31 ms (0.6B) and 3.71 against 3.87 ms (1.7B) for one new token, ours against the fastest ordinary PyTorch we could set up, compiled, recorded and with the same loop, on one A100, December 31, 2026; long texts 18.8 and 15.2 % of ordinary PyTorch: [entry](https://yoonsulee.org/compute#d2026-12-31-token). On an AMD MI300X: 114.8 and 104.6 % of the fastest ordinary PyTorch we could set up there, one token at a time (0.6B and 1.7B); long texts on the A100 and the MI300X: 11.1 to 30.1 % of that fastest PyTorch and 33.7 to 117.1 % of ordinary PyTorch, December 31, 2026: [entry](https://yoonsulee.org/compute#d2026-12-31-long). The first version was slower than ordinary PyTorch: 4.5 times (0.6B) and 5.1 times (1.7B) on the A100, 4.8 times on the Xeon (0.6B). These come from separate runs, and speeds can differ by more than 15 % from run to run (added December 30, 2026). A newer version, not public yet, measured side by side with ordinary PyTorch in three jobs: 15.0 to 15.6 % of its speed for new tokens (0.6B), so slower than this one's figures; [record](results/speed_2026-12-30.txt), [why, and what comes next](https://yoonsulee.org/compute#d2026-12-30-speed) (added December 30, 2026).
 
 # Version 1.1: every bf16 linear layer rounded correctly
 

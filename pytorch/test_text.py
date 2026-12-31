@@ -1,0 +1,24 @@
+"""Whole texts recorded once and played (replay.py, long=): the same bits as without? usage: test_text.py MODEL TEXT.txt      needs a GPU"""
+import sys, torch, cspec, same, replay
+from transformers import AutoModelForCausalLM, AutoTokenizer
+from transformers.cache_utils import DynamicCache
+name, text = sys.argv[1:]; lib = cspec.install(); same.ATTENTION = "2"; bad = 0; torch.set_grad_enabled(False)
+def say(what, ok, more=""): global bad; bad += not ok; print(f"TEXT {name[-4:]} {what}: {more} | {'PASS' if ok else 'FAIL'}", flush=True)
+ids = AutoTokenizer.from_pretrained(name)(open(text).read(), return_tensors="pt").input_ids.cuda(); m = AutoModelForCausalLM.from_pretrained(name, dtype=torch.bfloat16).cuda().eval()
+bits = lambda t: t.contiguous().view(torch.int16); diff = lambda a, b: int((bits(a) != bits(b)).sum()) if a.shape == b.shape else -1
+def ask(x, cache, last, **k): c = DynamicCache(config=m.config) if cache else None; o = m(input_ids=x, past_key_values=c, use_cache=cache, logits_to_keep=last, **k).logits.clone(); return [o] + ([t for l in c.layers for t in (l.keys, l.values)] if cache else [])
+cases = [(L, c, k, i) for L in (17, 300, 512) for c, k in ((False, 1), (True, 1)) for i in range(4)] + [(100, False, 0, i) for i in range(4)]; piece = lambda L, i: ids[:, 700 * i:700 * i + L]
+W_ = dict(same.WAY); say("switched on without being asked", W_["soft"] is True and W_["keep"] == "recorded" and replay.LONG == 4, f"soft {W_['soft']}, keep {W_['keep']}, lengths {replay.LONG}")
+same.WAY.update(soft=False, keep=False)      # the right answers: all three additions off
+R = [ask(piece(L, i), c, k) for L, c, k, i in cases]; mask = torch.ones(1, 300, dtype=torch.long, device="cuda"); mask[0, :9] = 0; pad = ask(piece(300, 1), False, 1, attention_mask=mask); gen = dict(max_new_tokens=40, do_sample=False, output_logits=True, return_dict_in_generate=True); g0 = [m.generate(piece(300, i), **gen) for i in range(3)]
+same.WAY.update(W_); same.COUNT_ONE = True; e = ask(piece(512, 0), False, 1)[0]; same.COUNT_ONE = False; say("new softmax, not recorded: nothing is kept", diff(e, R[cases.index((512, False, 1, 0))][0]) == 0 and not same.KEPT and same.settle().get("softmax", [0])[0] >= 0 and same.WAYS["softmax, one kernel"] > 0, f"copies {len(same.KEPT)}, rows of softmax by the quick way {same.WAYS['softmax, one kernel']}")
+replay.install(m, loop=True); a = [ask(piece(L, 0), False, 1)[0] for L in (512, 300, 17, 100, 64) for _ in range(3)]; S = replay.SAID; say("installed without a number: 4 lengths recorded, the fifth not", S["texts_recorded"] == 4 and len(same.KEPT) > 100 and diff(a[2], R[cases.index((512, False, 1, 0))][0]) == 0, f"recorded {S['texts_recorded']}, matrices kept {len(same.KEPT)}")
+replay.remove(m); same.forget(); replay.install(m, loop=True, long=0); [ask(piece(300, 0), False, 1) for _ in range(3)]; say("long=0: none", S["texts_recorded"] == 4 and not same.KEPT, "")
+replay.remove(m); replay.install(m, loop=True, long=8); S.update(texts_recorded=0, texts_played=0); n = d = 0
+for (L, c, k, i), r in zip(cases, R): o = ask(piece(L, i), c, k); n += sum(t.numel() for t in o); d += sum(diff(a, b) for a, b in zip(o, r)); assert len(o) == len(r)
+say("scores, keys and values", d == 0 and S["texts_recorded"] == 7 and S["texts_played"] == 21, f"compared {n:,}, different {d}, lengths recorded {S['texts_recorded']} / 7, played {S['texts_played']} / 21")
+p = S["texts_played"]; say("a text with padding goes the ordinary way", diff(ask(piece(300, 1), False, 1, attention_mask=mask)[0], pad[0]) == 0 and S["texts_played"] == p, "")
+g1 = [m.generate(piece(300, i), **gen) for i in range(3)]; q = sum(int((torch.stack(a.logits) != torch.stack(b.logits)).sum()) + int((a.sequences != b.sequences).sum()) for a, b in zip(g0, g1)); say("generate(): text and 40 tokens after it, all played", q == 0 and S["texts_played"] == p + 3, f"scores compared {3 * 40 * g0[0].logits[0].numel():,}, different {q}, texts played {S['texts_played'] - p} of 3, not played: {S.get('texts_not')}")
+w = m.model.layers[7].mlp.down_proj.weight; w.data.mul_(1.5); o = ask(piece(512, 2), False, 1)[0]; replay.remove(m); z = ask(piece(512, 2), False, 1)[0]; same.WAY["keep"] = False; y = ask(piece(512, 2), False, 1)[0]; old = R[cases.index((512, False, 1, 2))][0]
+say("a weight changed through .data after the recording", diff(o, z) == 0 and diff(o, y) == 0 and diff(o, old) > 0, f"played against not recorded {diff(o, z)}, against nothing kept {diff(o, y)}, against the old weights {diff(o, old)} (has to differ)")
+import transformers; print("TEXT transformers", transformers.__version__); print(f"TEXT {name[-4:]} counts {same.settle()} | copies {same.copied()} in {len(same.KEPT)} matrices, {sum(a.numel() * 8 + b.numel() * 8 for a, b, _ in same.KEPT.values()) / 2 ** 30:.2f} GiB | {same.setting()}"); print(f"TEXT {torch.cuda.get_device_name()} {'ALL PASS' if not bad else 'FAIL'}"); sys.exit(bool(bad))

@@ -1,0 +1,171 @@
+4a2148f
+CODE 487eddfc6903feba
+4a2148f
+CODE bb7ed04d62e8542b
+== parts
+SETTING commit 4a2148f | code 245c0c0cf0b2 | attention version 2 | fp64 first; undecided outputs: small products everything in one kernel, else: one list of 4096 on the GPU; test for exact fp64 sums: scores on, second product and linear layers off
+SPLIT 1.7B parts | NVIDIA A100-SXM4-80GB | torch 2.8.0+cu128 | 8 texts of 512 tokens | SETTING commit 4a2148f | code 245c0c0cf0b2 | attention version 2 | fp64 first; undecided outputs: small products everything in one kernel, else: one list of 4096 on the GPU; test for exact fp64 sums: scores on, second product and linear layers off
+SPLIT 1.7B ours, one text, with the profiler: GPU works 211.83 ms, 9868 programs | starts seen 78944, programs 78944, every program matched with its start by number: True, starts without a program {} | {'cudaLaunchKernel': 63224, 'cuLaunchKernel': 12360, 'cudaMemsetAsync': 1120, 'cudaMemcpyAsync': 2240}
+SPLIT 1.7B    step fp64 product: 88.13 ms (41.6 %), 392 programs
+SPLIT 1.7B    step lengths for the bound: 28.17 ms (13.3 %), 1344 programs
+SPLIT 1.7B    step softmax: 21.86 ms (10.3 %), 28 programs
+SPLIT 1.7B    step undecided: exactly again: 18.66 ms (8.8 %), 252 programs
+SPLIT 1.7B    step bf16 to fp64: 15.04 ms (7.1 %), 504 programs
+SPLIT 1.7B    step linear: rest: 9.28 ms (4.4 %), 3332 programs
+SPLIT 1.7B    step attention: rest: 9.06 ms (4.3 %), 1848 programs
+SPLIT 1.7B    step outside linear layers and attention: rest: 6.50 ms (3.1 %), 1155 programs
+SPLIT 1.7B    step bound and decision: 6.31 ms (3.0 %), 252 programs
+SPLIT 1.7B    step mean: 3.19 ms (1.5 %), 113 programs
+SPLIT 1.7B    step undecided: collect: 2.09 ms (1.0 %), 252 programs
+SPLIT 1.7B    step undecided: look for left-out ones: 1.85 ms (0.9 %), 252 programs
+SPLIT 1.7B    step single kernel: 1.01 ms (0.5 %), 1 programs
+SPLIT 1.7B    step tables (silu): 0.41 ms (0.2 %), 28 programs
+SPLIT 1.7B    step cos, sin, exp, rsqrt: 0.27 ms (0.1 %), 115 programs
+SPLIT 1.7B    program 75.52 ms, 140 times: void cutlass::Kernel2<cutlass_80_tensorop_d884gemm_64x64_16x4_tn_align1>(cutlass_80_tensorop_d884gemm_64x64_16x4_tn_align1::Params)
+SPLIT 1.7B    program 21.86 ms, 28 times: s_soft
+SPLIT 1.7B    program 18.66 ms, 252 times: s_again
+SPLIT 1.7B    program 16.07 ms, 504 times: void at::native::vectorized_elementwise_kernel<2, at::native::BinaryFunctor<double, double, double, at::native::binary_internal::MulFunctor<double> >, std::array<char*, 3ul> >(int, at::native::BinaryFunctor<double, double, double,
+SPLIT 1.7B    program 15.04 ms, 504 times: void at::native::unrolled_elementwise_kernel<at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#3}::operator()() const::{lambda()#6}::operator()() const::{lambda(double)#1}, std::array<char*, 2ul>, 4, TrivialO
+SPLIT 1.7B    program 11.98 ms, 504 times: void at::native::reduce_kernel<512, 1, at::native::ReduceOp<double, at::native::func_wrapper_t<double, at::native::sum_functor<double, double, double>::operator()(at::TensorIterator&)::{lambda(double, double)#1}>, unsigned int, do
+SPLIT 1.7B    program 7.85 ms, 56 times: void cutlass::Kernel2<cutlass_80_tensorop_d884gemm_32x32_16x5_tn_align1>(cutlass_80_tensorop_d884gemm_32x32_16x5_tn_align1::Params)
+SPLIT 1.7B    program 5.10 ms, 224 times: s_dec
+SPLIT 1.7B    program 4.59 ms, 56 times: void cutlass::Kernel2<cutlass_80_tensorop_d884gemm_64x32_16x4_tn_align1>(cutlass_80_tensorop_d884gemm_64x32_16x4_tn_align1::Params)
+SPLIT 1.7B    program 3.19 ms, 113 times: s_mean1
+SPLIT 1.7B    program 2.09 ms, 252 times: s_pick
+SPLIT 1.7B    program 1.85 ms, 252 times: s_over
+SPLIT 1.7B    program 1.75 ms, 756 times: void at::native::unrolled_elementwise_kernel<at::native::CUDAFunctor_add<long>, std::array<char*, 3ul>, 4, TrivialOffsetCalculator<2, unsigned int>, TrivialOffsetCalculator<1, unsigned int>, at::native::memory::LoadWithCast<2>, at
+SPLIT 1.7B    program 1.55 ms, 224 times: void at::native::vectorized_elementwise_kernel<4, at::native::(anonymous namespace)::where_kernel_impl(at::TensorIterator&)::{lambda()#1}::operator()() const::{lambda()#7}::operator()() const::{lambda(bool, int, int)#1}, std::arra
+SPLIT 1.7B    program 1.54 ms, 225 times: void at::native::elementwise_kernel<128, 4, at::native::gpu_kernel_impl_nocast<at::native::BinaryFunctor<c10::BFloat16, c10::BFloat16, c10::BFloat16, at::native::binary_internal::MulFunctor<float> > >(at::TensorIteratorBase&, at::
+SPLIT 1.7B    program 1.54 ms, 224 times: void at::native::unrolled_elementwise_kernel<at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#3}::operator()() const::{lambda()#5}::operator()() const::{lambda(short)#1}, std::array<char*, 2ul>, 4, TrivialOf
+SPLIT 1.7B    program 1.41 ms, 476 times: void at::native::vectorized_elementwise_kernel<4, at::native::compare_scalar_kernel<int>(at::TensorIteratorBase&, at::native::(anonymous namespace)::OpType, int)::{lambda(int)#1}, std::array<char*, 2ul> >(int, at::native::compare_
+SPLIT 1.7B    program 1.26 ms, 504 times: void at::native::vectorized_elementwise_kernel<2, at::native::sqrt_kernel_cuda(at::TensorIteratorBase&)::{lambda()#2}::operator()() const::{lambda()#1}::operator()() const::{lambda(double)#1}, std::array<char*, 2ul> >(int, at::nat
+SPLIT 1.7B    program 1.21 ms, 140 times: void at::native::elementwise_kernel<128, 4, at::native::gpu_kernel_impl_nocast<at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#3}::operator()() const::{lambda()#12}::operator()() const::{lambda(c10::BFloat1
+SPLIT 1.7B    program 1.21 ms, 28 times: s_dec32
+SPLIT 1.7B    program 1.17 ms, 309 times: void at::native::unrolled_elementwise_kernel<at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#3}::operator()() const::{lambda()#4}::operator()() const::{lambda(long)#1}, std::array<char*, 2ul>, 4, TrivialOff
+SPLIT 1.7B    program 1.04 ms, 224 times: void at::native::vectorized_elementwise_kernel<4, at::native::CUDAFunctorOnSelf_add<int>, std::array<char*, 2ul> >(int, at::native::CUDAFunctorOnSelf_add<int>, std::array<char*, 2ul>)
+SPLIT 1.7B ours, both, one text, with the profiler: GPU works 162.00 ms, 9084 programs | starts seen 72672, programs 72671, every program matched with its start by number: True, starts without a program {'cudaLaunchKernel': 1} | {'cudaLaunchKernel': 56952, 'cuLaunchKernel': 12360, 'cudaMemsetAsync': 1120, 'cudaMemcpyAsync': 2240}
+SPLIT 1.7B    step fp64 product: 88.05 ms (54.3 %), 392 programs
+SPLIT 1.7B    step undecided: exactly again: 18.70 ms (11.5 %), 252 programs
+SPLIT 1.7B    step attention: rest: 9.35 ms (5.8 %), 1848 programs
+SPLIT 1.7B    step linear: rest: 9.32 ms (5.8 %), 3332 programs
+SPLIT 1.7B    step lengths for the bound: 7.78 ms (4.8 %), 756 programs
+SPLIT 1.7B    step outside linear layers and attention: rest: 6.51 ms (4.0 %), 1155 programs
+SPLIT 1.7B    step bound and decision: 6.31 ms (3.9 %), 252 programs
+SPLIT 1.7B    step bf16 to fp64: 4.22 ms (2.6 %), 308 programs
+SPLIT 1.7B    step mean: 3.20 ms (2.0 %), 113 programs
+SPLIT 1.7B    step softmax: 2.94 ms (1.8 %), 28 programs
+SPLIT 1.7B    step undecided: collect: 2.09 ms (1.3 %), 252 programs
+SPLIT 1.7B    step undecided: look for left-out ones: 1.85 ms (1.1 %), 252 programs
+SPLIT 1.7B    step single kernel: 1.01 ms (0.6 %), 1 programs
+SPLIT 1.7B    step tables (silu): 0.42 ms (0.3 %), 28 programs
+SPLIT 1.7B    step cos, sin, exp, rsqrt: 0.27 ms (0.2 %), 115 programs
+SPLIT 1.7B    program 75.52 ms, 140 times: void cutlass::Kernel2<cutlass_80_tensorop_d884gemm_64x64_16x4_tn_align1>(cutlass_80_tensorop_d884gemm_64x64_16x4_tn_align1::Params)
+SPLIT 1.7B    program 18.70 ms, 252 times: s_again
+SPLIT 1.7B    program 7.77 ms, 56 times: void cutlass::Kernel2<cutlass_80_tensorop_d884gemm_32x32_16x5_tn_align1>(cutlass_80_tensorop_d884gemm_32x32_16x5_tn_align1::Params)
+SPLIT 1.7B    program 5.10 ms, 224 times: s_dec
+SPLIT 1.7B    program 4.59 ms, 56 times: void cutlass::Kernel2<cutlass_80_tensorop_d884gemm_64x32_16x4_tn_align1>(cutlass_80_tensorop_d884gemm_64x32_16x4_tn_align1::Params)
+SPLIT 1.7B    program 4.22 ms, 308 times: void at::native::unrolled_elementwise_kernel<at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#3}::operator()() const::{lambda()#6}::operator()() const::{lambda(double)#1}, std::array<char*, 2ul>, 4, TrivialO
+SPLIT 1.7B    program 4.14 ms, 308 times: void at::native::vectorized_elementwise_kernel<2, at::native::BinaryFunctor<double, double, double, at::native::binary_internal::MulFunctor<double> >, std::array<char*, 3ul> >(int, at::native::BinaryFunctor<double, double, double,
+SPLIT 1.7B    program 4.06 ms, 308 times: void at::native::reduce_kernel<512, 1, at::native::ReduceOp<double, at::native::func_wrapper_t<double, at::native::sum_functor<double, double, double>::operator()(at::TensorIterator&)::{lambda(double, double)#1}>, unsigned int, do
+SPLIT 1.7B    program 3.20 ms, 113 times: s_mean1
+SPLIT 1.7B    program 2.94 ms, 28 times: s_soft1
+SPLIT 1.7B    program 2.09 ms, 252 times: s_pick
+SPLIT 1.7B    program 1.85 ms, 252 times: s_over
+SPLIT 1.7B    program 1.75 ms, 756 times: void at::native::unrolled_elementwise_kernel<at::native::CUDAFunctor_add<long>, std::array<char*, 3ul>, 4, TrivialOffsetCalculator<2, unsigned int>, TrivialOffsetCalculator<1, unsigned int>, at::native::memory::LoadWithCast<2>, at
+SPLIT 1.7B    program 1.61 ms, 224 times: void at::native::vectorized_elementwise_kernel<4, at::native::(anonymous namespace)::where_kernel_impl(at::TensorIterator&)::{lambda()#1}::operator()() const::{lambda()#7}::operator()() const::{lambda(bool, int, int)#1}, std::arra
+SPLIT 1.7B    program 1.56 ms, 225 times: void at::native::elementwise_kernel<128, 4, at::native::gpu_kernel_impl_nocast<at::native::BinaryFunctor<c10::BFloat16, c10::BFloat16, c10::BFloat16, at::native::binary_internal::MulFunctor<float> > >(at::TensorIteratorBase&, at::
+SPLIT 1.7B    program 1.54 ms, 224 times: void at::native::unrolled_elementwise_kernel<at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#3}::operator()() const::{lambda()#5}::operator()() const::{lambda(short)#1}, std::array<char*, 2ul>, 4, TrivialOf
+SPLIT 1.7B    program 1.40 ms, 476 times: void at::native::vectorized_elementwise_kernel<4, at::native::compare_scalar_kernel<int>(at::TensorIteratorBase&, at::native::(anonymous namespace)::OpType, int)::{lambda(int)#1}, std::array<char*, 2ul> >(int, at::native::compare_
+SPLIT 1.7B    program 1.21 ms, 28 times: s_dec32
+SPLIT 1.7B    program 1.21 ms, 140 times: void at::native::elementwise_kernel<128, 4, at::native::gpu_kernel_impl_nocast<at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#3}::operator()() const::{lambda()#12}::operator()() const::{lambda(c10::BFloat1
+SPLIT 1.7B    program 1.18 ms, 309 times: void at::native::unrolled_elementwise_kernel<at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#3}::operator()() const::{lambda()#4}::operator()() const::{lambda(long)#1}, std::array<char*, 2ul>, 4, TrivialOff
+SPLIT 1.7B    program 1.11 ms, 224 times: void at::native::vectorized_elementwise_kernel<4, at::native::CUDAFunctorOnSelf_add<int>, std::array<char*, 2ul> >(int, at::native::CUDAFunctorOnSelf_add<int>, std::array<char*, 2ul>)
+SPLIT 1.7B    program 1.01 ms, 1 times: s_one
+SPLIT 1.7B parts PASS | 25 s
+PART parts EXIT 0
+SPLIT ALL PASSED 1.7B
+4a2148f
+CODE bb7ed04d62e8542b
+== parts
+SETTING commit 4a2148f | code 245c0c0cf0b2 | attention version 2 | fp64 first; undecided outputs: small products everything in one kernel, else: one list of 4096 on the GPU; test for exact fp64 sums: scores on, second product and linear layers off
+SPLIT 0.6B parts | NVIDIA A100-SXM4-80GB | torch 2.8.0+cu128 | 8 texts of 512 tokens | SETTING commit 4a2148f | code 245c0c0cf0b2 | attention version 2 | fp64 first; undecided outputs: small products everything in one kernel, else: one list of 4096 on the GPU; test for exact fp64 sums: scores on, second product and linear layers off
+SPLIT 0.6B ours, one text, with the profiler: GPU works 127.56 ms, 9812 programs | starts seen 78496, programs 78496, every program matched with its start by number: True, starts without a program {} | {'cudaLaunchKernel': 63224, 'cuLaunchKernel': 12360, 'cudaMemsetAsync': 672, 'cudaMemcpyAsync': 2240}
+SPLIT 0.6B    step fp64 product: 36.07 ms (28.3 %), 336 programs
+SPLIT 0.6B    step softmax: 22.96 ms (18.0 %), 28 programs
+SPLIT 0.6B    step lengths for the bound: 12.61 ms (9.9 %), 1344 programs
+SPLIT 0.6B    step undecided: exactly again: 11.17 ms (8.8 %), 252 programs
+SPLIT 0.6B    step attention: rest: 9.53 ms (7.5 %), 1848 programs
+SPLIT 0.6B    step linear: rest: 8.37 ms (6.6 %), 3332 programs
+SPLIT 0.6B    step bf16 to fp64: 7.50 ms (5.9 %), 504 programs
+SPLIT 0.6B    step outside linear layers and attention: rest: 6.24 ms (4.9 %), 1155 programs
+SPLIT 0.6B    step bound and decision: 4.94 ms (3.9 %), 252 programs
+SPLIT 0.6B    step mean: 3.46 ms (2.7 %), 113 programs
+SPLIT 0.6B    step undecided: collect: 1.72 ms (1.3 %), 252 programs
+SPLIT 0.6B    step undecided: look for left-out ones: 1.59 ms (1.2 %), 252 programs
+SPLIT 0.6B    step single kernel: 0.86 ms (0.7 %), 1 programs
+SPLIT 0.6B    step cos, sin, exp, rsqrt: 0.28 ms (0.2 %), 115 programs
+SPLIT 0.6B    step tables (silu): 0.27 ms (0.2 %), 28 programs
+SPLIT 0.6B    program 22.96 ms, 28 times: s_soft
+SPLIT 0.6B    program 16.11 ms, 84 times: void cutlass::Kernel2<cutlass_80_tensorop_d884gemm_64x64_16x4_tn_align1>(cutlass_80_tensorop_d884gemm_64x64_16x4_tn_align1::Params)
+SPLIT 0.6B    program 15.07 ms, 112 times: void cutlass::Kernel2<cutlass_80_tensorop_d884gemm_32x32_16x5_tn_align1>(cutlass_80_tensorop_d884gemm_32x32_16x5_tn_align1::Params)
+SPLIT 0.6B    program 11.17 ms, 252 times: s_again
+SPLIT 0.6B    program 7.50 ms, 504 times: void at::native::unrolled_elementwise_kernel<at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#3}::operator()() const::{lambda()#6}::operator()() const::{lambda(double)#1}, std::array<char*, 2ul>, 4, TrivialO
+SPLIT 0.6B    program 6.88 ms, 504 times: void at::native::vectorized_elementwise_kernel<2, at::native::BinaryFunctor<double, double, double, at::native::binary_internal::MulFunctor<double> >, std::array<char*, 3ul> >(int, at::native::BinaryFunctor<double, double, double,
+SPLIT 0.6B    program 5.64 ms, 504 times: void at::native::reduce_kernel<512, 1, at::native::ReduceOp<double, at::native::func_wrapper_t<double, at::native::sum_functor<double, double, double>::operator()(at::TensorIterator&)::{lambda(double, double)#1}>, unsigned int, do
+SPLIT 0.6B    program 4.79 ms, 56 times: void cutlass::Kernel2<cutlass_80_tensorop_d884gemm_64x32_16x4_tn_align1>(cutlass_80_tensorop_d884gemm_64x32_16x4_tn_align1::Params)
+SPLIT 0.6B    program 3.67 ms, 224 times: s_dec
+SPLIT 0.6B    program 3.46 ms, 113 times: s_mean1
+SPLIT 0.6B    program 1.83 ms, 756 times: void at::native::unrolled_elementwise_kernel<at::native::CUDAFunctor_add<long>, std::array<char*, 3ul>, 4, TrivialOffsetCalculator<2, unsigned int>, TrivialOffsetCalculator<1, unsigned int>, at::native::memory::LoadWithCast<2>, at
+SPLIT 0.6B    program 1.72 ms, 252 times: s_pick
+SPLIT 0.6B    program 1.59 ms, 252 times: s_over
+SPLIT 0.6B    program 1.50 ms, 225 times: void at::native::elementwise_kernel<128, 4, at::native::gpu_kernel_impl_nocast<at::native::BinaryFunctor<c10::BFloat16, c10::BFloat16, c10::BFloat16, at::native::binary_internal::MulFunctor<float> > >(at::TensorIteratorBase&, at::
+SPLIT 0.6B    program 1.35 ms, 476 times: void at::native::vectorized_elementwise_kernel<4, at::native::compare_scalar_kernel<int>(at::TensorIteratorBase&, at::native::(anonymous namespace)::OpType, int)::{lambda(int)#1}, std::array<char*, 2ul> >(int, at::native::compare_
+SPLIT 0.6B    program 1.29 ms, 504 times: void at::native::vectorized_elementwise_kernel<2, at::native::sqrt_kernel_cuda(at::TensorIteratorBase&)::{lambda()#2}::operator()() const::{lambda()#1}::operator()() const::{lambda(double)#1}, std::array<char*, 2ul> >(int, at::nat
+SPLIT 0.6B    program 1.28 ms, 140 times: void at::native::elementwise_kernel<128, 4, at::native::gpu_kernel_impl_nocast<at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#3}::operator()() const::{lambda()#12}::operator()() const::{lambda(c10::BFloat1
+SPLIT 0.6B    program 1.28 ms, 224 times: void at::native::unrolled_elementwise_kernel<at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#3}::operator()() const::{lambda()#5}::operator()() const::{lambda(short)#1}, std::array<char*, 2ul>, 4, TrivialOf
+SPLIT 0.6B    program 1.27 ms, 28 times: s_dec32
+SPLIT 0.6B    program 1.22 ms, 309 times: void at::native::unrolled_elementwise_kernel<at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#3}::operator()() const::{lambda()#4}::operator()() const::{lambda(long)#1}, std::array<char*, 2ul>, 4, TrivialOff
+SPLIT 0.6B    program 1.09 ms, 224 times: void at::native::vectorized_elementwise_kernel<4, at::native::(anonymous namespace)::where_kernel_impl(at::TensorIterator&)::{lambda()#1}::operator()() const::{lambda()#7}::operator()() const::{lambda(bool, int, int)#1}, std::arra
+SPLIT 0.6B    program 0.86 ms, 224 times: void at::native::vectorized_elementwise_kernel<4, at::native::CUDAFunctorOnSelf_add<int>, std::array<char*, 2ul> >(int, at::native::CUDAFunctorOnSelf_add<int>, std::array<char*, 2ul>)
+SPLIT 0.6B ours, both, one text, with the profiler: GPU works 99.91 ms, 9028 programs | starts seen 72224, programs 72223, every program matched with its start by number: True, starts without a program {'cudaLaunchKernel': 1} | {'cudaLaunchKernel': 56952, 'cuLaunchKernel': 12360, 'cudaMemsetAsync': 672, 'cudaMemcpyAsync': 2240}
+SPLIT 0.6B    step fp64 product: 36.90 ms (36.9 %), 336 programs
+SPLIT 0.6B    step undecided: exactly again: 11.61 ms (11.6 %), 252 programs
+SPLIT 0.6B    step attention: rest: 9.84 ms (9.8 %), 1848 programs
+SPLIT 0.6B    step linear: rest: 8.71 ms (8.7 %), 3332 programs
+SPLIT 0.6B    step outside linear layers and attention: rest: 6.47 ms (6.5 %), 1155 programs
+SPLIT 0.6B    step lengths for the bound: 6.03 ms (6.0 %), 756 programs
+SPLIT 0.6B    step bound and decision: 5.11 ms (5.1 %), 252 programs
+SPLIT 0.6B    step mean: 3.60 ms (3.6 %), 113 programs
+SPLIT 0.6B    step bf16 to fp64: 3.52 ms (3.5 %), 308 programs
+SPLIT 0.6B    step softmax: 3.21 ms (3.2 %), 28 programs
+SPLIT 0.6B    step undecided: collect: 1.78 ms (1.8 %), 252 programs
+SPLIT 0.6B    step undecided: look for left-out ones: 1.66 ms (1.7 %), 252 programs
+SPLIT 0.6B    step single kernel: 0.90 ms (0.9 %), 1 programs
+SPLIT 0.6B    step cos, sin, exp, rsqrt: 0.30 ms (0.3 %), 115 programs
+SPLIT 0.6B    step tables (silu): 0.28 ms (0.3 %), 28 programs
+SPLIT 0.6B    program 16.73 ms, 84 times: void cutlass::Kernel2<cutlass_80_tensorop_d884gemm_64x64_16x4_tn_align1>(cutlass_80_tensorop_d884gemm_64x64_16x4_tn_align1::Params)
+SPLIT 0.6B    program 15.10 ms, 112 times: void cutlass::Kernel2<cutlass_80_tensorop_d884gemm_32x32_16x5_tn_align1>(cutlass_80_tensorop_d884gemm_32x32_16x5_tn_align1::Params)
+SPLIT 0.6B    program 11.61 ms, 252 times: s_again
+SPLIT 0.6B    program 4.96 ms, 56 times: void cutlass::Kernel2<cutlass_80_tensorop_d884gemm_64x32_16x4_tn_align1>(cutlass_80_tensorop_d884gemm_64x32_16x4_tn_align1::Params)
+SPLIT 0.6B    program 3.79 ms, 224 times: s_dec
+SPLIT 0.6B    program 3.60 ms, 113 times: s_mean1
+SPLIT 0.6B    program 3.52 ms, 308 times: void at::native::unrolled_elementwise_kernel<at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#3}::operator()() const::{lambda()#6}::operator()() const::{lambda(double)#1}, std::array<char*, 2ul>, 4, TrivialO
+SPLIT 0.6B    program 3.25 ms, 308 times: void at::native::reduce_kernel<512, 1, at::native::ReduceOp<double, at::native::func_wrapper_t<double, at::native::sum_functor<double, double, double>::operator()(at::TensorIterator&)::{lambda(double, double)#1}>, unsigned int, do
+SPLIT 0.6B    program 3.21 ms, 28 times: s_soft1
+SPLIT 0.6B    program 3.18 ms, 308 times: void at::native::vectorized_elementwise_kernel<2, at::native::BinaryFunctor<double, double, double, at::native::binary_internal::MulFunctor<double> >, std::array<char*, 3ul> >(int, at::native::BinaryFunctor<double, double, double,
+SPLIT 0.6B    program 1.91 ms, 756 times: void at::native::unrolled_elementwise_kernel<at::native::CUDAFunctor_add<long>, std::array<char*, 3ul>, 4, TrivialOffsetCalculator<2, unsigned int>, TrivialOffsetCalculator<1, unsigned int>, at::native::memory::LoadWithCast<2>, at
+SPLIT 0.6B    program 1.78 ms, 252 times: s_pick
+SPLIT 0.6B    program 1.66 ms, 252 times: s_over
+SPLIT 0.6B    program 1.55 ms, 225 times: void at::native::elementwise_kernel<128, 4, at::native::gpu_kernel_impl_nocast<at::native::BinaryFunctor<c10::BFloat16, c10::BFloat16, c10::BFloat16, at::native::binary_internal::MulFunctor<float> > >(at::TensorIteratorBase&, at::
+SPLIT 0.6B    program 1.40 ms, 476 times: void at::native::vectorized_elementwise_kernel<4, at::native::compare_scalar_kernel<int>(at::TensorIteratorBase&, at::native::(anonymous namespace)::OpType, int)::{lambda(int)#1}, std::array<char*, 2ul> >(int, at::native::compare_
+SPLIT 0.6B    program 1.33 ms, 140 times: void at::native::elementwise_kernel<128, 4, at::native::gpu_kernel_impl_nocast<at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#3}::operator()() const::{lambda()#12}::operator()() const::{lambda(c10::BFloat1
+SPLIT 0.6B    program 1.33 ms, 224 times: void at::native::unrolled_elementwise_kernel<at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#3}::operator()() const::{lambda()#5}::operator()() const::{lambda(short)#1}, std::array<char*, 2ul>, 4, TrivialOf
+SPLIT 0.6B    program 1.32 ms, 28 times: s_dec32
+SPLIT 0.6B    program 1.26 ms, 309 times: void at::native::unrolled_elementwise_kernel<at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#3}::operator()() const::{lambda()#4}::operator()() const::{lambda(long)#1}, std::array<char*, 2ul>, 4, TrivialOff
+SPLIT 0.6B    program 1.15 ms, 224 times: void at::native::vectorized_elementwise_kernel<4, at::native::(anonymous namespace)::where_kernel_impl(at::TensorIterator&)::{lambda()#1}::operator()() const::{lambda()#7}::operator()() const::{lambda(bool, int, int)#1}, std::arra
+SPLIT 0.6B    program 0.90 ms, 224 times: void at::native::vectorized_elementwise_kernel<4, at::native::CUDAFunctorOnSelf_add<int>, std::array<char*, 2ul> >(int, at::native::CUDAFunctorOnSelf_add<int>, std::array<char*, 2ul>)
+SPLIT 0.6B    program 0.90 ms, 1 times: s_one
+SPLIT 0.6B parts PASS | 25 s
+PART parts EXIT 0
+SPLIT ALL PASSED 0.6B
+STEP_EXIT 0

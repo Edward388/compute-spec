@@ -4,8 +4,9 @@ The program stays as it is: install(model) puts itself in front of model.forward
 The idea is that of the CUDA graphs in vLLM and SGLang (Apache-2.0) and of the static cache in gpt-fast (BSD-3-Clause) and transformers; no code taken over. It works for ordinary PyTorch in the same way.
 install(model, loop=True) goes one step further, for generate() of transformers with the most likely token, one text: the choice of the token, the next input and the next position are recorded too, so the GPU does not wait for Python between two tokens. Only the number of the token comes back; while the program looks at it, the GPU is already at the next one. If the text ends there, that one step is thrown away.
 Anything else that generate() is asked for (sampling, several texts, other criteria for the end, other processors) goes the way of transformers. The loop is the same for ordinary PyTorch: it is no merit of our kernels.
+Whole texts (one text, the same number of tokens for the second time) are recorded too, at most 4 lengths; our weights are then kept in fp64, which takes 3.3 GiB more for Qwen3-0.6B and 10.5 GiB for 1.7B (same.py). Off: CSPEC_LONG=0 or install(model, long=0); without the copies: CSPEC_KEEP=0. After remove(model), same.forget() gives their memory back.
 Not covered: weights put in the place of others after the recording (new addresses): call install again."""
-import functools, time, torch, weakref
+import functools, os, time, torch, weakref
 from transformers.cache_utils import DynamicCache
 from transformers.modeling_outputs import CausalLMOutputWithPast
 JOIN = True      # models that joined.py knows: many operations in one kernel
@@ -88,13 +89,60 @@ def turn_in(model):      # generate() takes _sample from the class; ours looks w
         if u is None or not u.fits(input_ids, logits_processor, stopping_criteria, generation_config, kw, synced_gpus): return old(self, input_ids, logits_processor, stopping_criteria, generation_config, synced_gpus=synced_gpus, streamer=streamer, **kw)
         return u.run(input_ids, stopping_criteria, generation_config, streamer, kw)
     k._sample = _sample
-def install(model, first=64, join=None, comp=False, loop=False):
+class Text:
+    """A whole text at once, always with the same number of tokens: one text, nothing in the cache before it. The keys and values are handed out as copies."""
+    def __init__(s, inner, model, n, cache, last, dev):
+        t = time.perf_counter(); s.ids = torch.zeros(1, n, dtype=torch.long, device=dev); s.pool = torch.cuda.graph_pool_handle()
+        def f():
+            if w is not None: return whole.text(model, s.ids, last, w, cache)
+            c = DynamicCache(config=model.config) if cache else None; o = inner(input_ids=s.ids, past_key_values=c, use_cache=cache, logits_to_keep=last); return o.logits, [(l.keys, l.values) for l in c.layers] if cache else []
+        import same, whole; before = same.RECORDING; same.RECORDING = True; w = whole.weights(model) if whole.fits(model) else None; SAID["texts_whole"] = SAID.get("texts_whole", 0) + (w is not None)
+        try:
+            for _ in range(2): f()
+            s.g = torch.cuda.CUDAGraph()
+            with torch.cuda.graph(s.g, pool=s.pool): s.out, s.kv = f()
+        finally: same.RECORDING = before
+        torch.cuda.synchronize(); SAID["texts_recorded"] = SAID.get("texts_recorded", 0) + 1; SAID["seconds"] += time.perf_counter() - t
+    def play(s, ids, c):
+        s.ids.copy_(ids); s.g.replay(); SAID["texts_played"] = SAID.get("texts_played", 0) + 1
+        if c is not None: [c.update(k.clone(), v.clone(), i) for i, (k, v) in enumerate(s.kv)]
+        return CausalLMOutputWithPast(logits=s.out.clone(), past_key_values=c)
+def texts(inner, model, most):
+    """Whole texts: a length is recorded when it comes the second time, at most `most` lengths. What is not a plain text (padding, other positions, more than one text, something in the cache) goes the ordinary way."""
+    seen, rec = {}, {}; known = {"input_ids", "past_key_values", "attention_mask", "position_ids", "cache_position", "use_cache", "logits_to_keep", "return_dict", "labels", "inputs_embeds", "output_attentions", "output_hidden_states"}
+    def no(why): q = SAID.setdefault("texts_not", {}); q[why] = q.get(why, 0) + 1      # and None: the ordinary way
+    def go(a, k):
+        i, c, last = k.get("input_ids"), k.get("past_key_values"), k.get("logits_to_keep", 0)
+        if a or set(k) - known: return no("arguments not known: " + ", ".join(sorted(set(k) - known)) if not a else "arguments without names")
+        if i is not None and i.dim() == 2 and i.shape[1] == 1: return None      # one token: not a text
+        if i is None or i.dim() != 2 or i.shape[0] != 1 or i.shape[1] < 2 or i.device.type != "cuda" or torch.is_grad_enabled() or model.training or any(k.get(z) for z in ("output_attentions", "output_hidden_states")) or any(k.get(z) is not None for z in ("labels", "inputs_embeds")) or k.get("return_dict") is False or type(last) is not int: return no("not a plain text")
+        if c is not None and (type(c) is not DynamicCache or c.get_seq_length()): return no("cache of another kind or not empty: " + type(c).__name__)
+        use = k.get("use_cache"); use = model.config.use_cache if use is None else use
+        if bool(use) != (c is not None): return no("use_cache without a cache, or the other way round")
+        n = i.shape[1]; q = (n, c is not None, last); m, line = k.get("attention_mask"), None
+        if m is not None and (m.shape != i.shape or not bool(m.all())): return no("mask")
+        for z in ("position_ids", "cache_position"):
+            if k.get(z) is not None:
+                line = torch.arange(n, device=i.device) if line is None else line
+                if not torch.equal(k[z].reshape(-1), line): return no(z)
+        if q not in rec:
+            seen[q] = seen.get(q, 0) + 1
+            if seen[q] < 2 or len(rec) >= most: return no("length seen for the first time, or no room for another recording")
+            rec[q] = Text(inner, model, n, c is not None, last, i.device)
+        return rec[q].play(i, c)
+    return go
+LONG = int(os.environ.get("CSPEC_LONG", 4))
+def install(model, first=64, join=None, comp=False, loop=False, long=None):      # long: how many lengths of whole texts may be recorded; 4 unless said otherwise, 0 or CSPEC_LONG=0: none
+    long = LONG if long is None else long
     def ours():
         if not (JOIN if join is None else join): return False
         import joined; return joined.fits_model(model)
-    inner = model.__dict__.get("_before_replay") or model.forward; model.__dict__["_before_replay"] = inner; records = {}; pool = []
+    inner = model.__dict__.get("_before_replay") or model.forward; model.__dict__["_before_replay"] = inner; records = {}; pool = []; whole = texts(inner, model, long) if long else None
     @functools.wraps(inner)
     def forward(*a, **k):
+        if whole is not None:
+            o = whole(a, k)
+            if o is not None: return o
         i, c, m, p = k.get("input_ids"), k.get("past_key_values"), k.get("attention_mask"), k.get("position_ids"); layers = getattr(c, "layers", None)
         ok = not a and i is not None and i.shape == (1, 1) and i.device.type == "cuda" and type(c) is DynamicCache and layers and layers[0].is_initialized and not torch.is_grad_enabled() and k.get("labels") is None and k.get("inputs_embeds") is None and not k.get("output_attentions") and not k.get("output_hidden_states") and k.get("use_cache", True) and (m is None or m.dim() == 2) and k.get("return_dict") is not False
         n = layers[0].keys.shape[2] if ok else 0

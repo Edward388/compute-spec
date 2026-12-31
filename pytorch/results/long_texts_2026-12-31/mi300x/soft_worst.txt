@@ -1,0 +1,14 @@
+SETTING commit 59f87ee | code a4e8786ba404 | attention version 2 | fp64 first; undecided outputs: small products everything in one kernel, else: one list of 4096 on the GPU; test for exact fp64 sums: scores on, second product and linear layers off; weights kept in fp64 in recorded texts; softmax in one kernel on
+WORST rows 384, weights 332800, input e27ebd36d5287fba | worked out before the card runs: 1.0 x bound: 0 wrong, 384 rows exactly, 0.5 x bound: 0 wrong, 384 rows exactly, 0.25 x bound: 0 wrong, 379 rows exactly, 0.1 x bound: 0 wrong, 298 rows exactly, 0.03 x bound: 27 wrong, 33 rows exactly, 0.01 x bound: 37 wrong, 0 rows exactly, 0.0 x bound: 37 wrong, 0 rows exactly
+WORST bound times 1.0: wrong weights 0 / expected 0, rows exactly again 384 / expected 384, rows by the quick way 384 | PASS
+WORST bound times 0.5: wrong weights 0 / expected 0, rows exactly again 384 / expected 384, rows by the quick way 384 | PASS
+WORST bound times 0.25: wrong weights 0 / expected 0, rows exactly again 379 / expected 379, rows by the quick way 384 | PASS
+WORST bound times 0.1: wrong weights 0 / expected 0, rows exactly again 298 / expected 298, rows by the quick way 384 | PASS
+WORST bound times 0.03: wrong weights 27 / expected 27, rows exactly again 33 / expected 33, rows by the quick way 384 | PASS
+WORST bound times 0.01: wrong weights 37 / expected 37, rows exactly again 0 / expected 0, rows by the quick way 384 | PASS
+WORST bound times 0.0: wrong weights 37 / expected 37, rows exactly again 0 / expected 0, rows by the quick way 384 | PASS
+WORST the exact routine on the CPU against the whole numbers: compared 332800, different 0 | PASS
+WORST spoilt, one thread adds nothing: wrong weights 213352 (has to be noticed) | PASS
+WORST spoilt, the last round of additions is missing: wrong weights 330154 (has to be noticed) | PASS
+WORST AMD Instinct MI300X VF ALL PASS
+exit 0

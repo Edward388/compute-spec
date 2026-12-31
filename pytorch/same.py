@@ -15,7 +15,7 @@ CSPEC_SAME=cos,sin,mean,rsqrt,silu,attention,pow (or all) chooses them; the line
   That is CSPEC_ATTENTION=1. 2: step 1 gives fp32, rounded once from the exact sum; the rest as above. 3: as 2, and step 7 gives fp32, so that step 8 takes fp32 weights: exact sum in software, rounded once to bf16.
 Not for training. Anything else (other types, other dimensions) stays with PyTorch and is counted in LEFT."""
 import collections, ctypes, glob, hashlib, math, os, subprocess, tempfile, torch, cspec
-HERE = cspec.HERE; KERNELS = ("s_fun", "s_mean", "s_soft", "s_d2b", "s_dec", "s_soft32", "s_dec32", "s_bb32", "s_fb16", "s_unit32", "s_pick", "s_again", "s_over", "s_one", "s_mean1", "s_table", "s_soft1"); FILES = ("unit.h", "att.h", "sameops.h", "cr/crmath.h"); WINDOW = os.environ.get("CSPEC_WINDOW", "38")      # only for the counts of CSPEC_UNIT32
+HERE = cspec.HERE; KERNELS = ("s_fun", "s_mean", "s_soft", "s_d2b", "s_dec", "s_soft32", "s_dec32", "s_bb32", "s_fb16", "s_unit32", "s_pick", "s_again", "s_over", "s_one", "s_mean1", "s_table", "s_soft1", "s_see", "s_new", "s_fill", "s_lens"); FILES = ("unit.h", "att.h", "sameops.h", "cr/crmath.h"); WINDOW = os.environ.get("CSPEC_WINDOW", "38")      # only for the counts of CSPEC_UNIT32
 ATTENTION = os.environ.get("CSPEC_ATTENTION", "1"); assert ATTENTION in ("1", "2", "3")
 F = dict(cos=0, sin=1, exp=2, rsqrt=3); TABLES = ("silu", "sigmoid", "tanh", "cos", "sin", "exp", "rsqrt"); ALL = ("pow", "cos", "sin", "exp", "rsqrt", "mean", "silu", "sigmoid", "tanh", "attention")
 DONE = collections.Counter(); LEFT = collections.Counter(); ATT = collections.Counter(); _c = None; _g = None; _t = {}
@@ -69,6 +69,15 @@ extern "C" __global__ void s_soft1(const float *x, b16 *o, int *count, double f,
   if (!bad) for (int k = t; k < K; k += 256) { double y = (double)cr_exp(a[k] - m); b16 p = d2b(y / hi), q = d2b(y / lo); w[k] = p; if (p != q) bad = 1; }
   if (bad) atomicAdd(left, 1); __syncthreads();
   if (!t) { if (counted) atomicAdd(count + 1, 1); if (left[0]) { softmax_row(a, w, K); atomicAdd(count, 1); } } }
+// weights kept in fp64 with their lengths. st: [0] mark of the weights that were copied, [1] mark being computed, [2] 1: they changed, copy again, [3] how often copied. s_see looks at ALL weights before EVERY use, so a change by any way is seen, in a recorded program too:
+// mark = sum of (4 weights as one 64-bit number) * (an odd number that depends on the place), modulo 2^64. A change within one group of four always changes it; changes in several groups could cancel, by chance about once in 2^64
+FN unsigned long long odd_of(long j) { unsigned long long c = ((unsigned long long)j + 1) * 0x9E3779B97F4A7C15ull; c ^= c >> 32; c *= 0xD6E8FEB86659FD93ull; return (c ^ (c >> 32)) | 1; }
+extern "C" __global__ void s_see(const unsigned long long *w, unsigned long long *st, long groups, long n) { __shared__ unsigned long long S[256]; const long i = (long)blockIdx.x * 256 + threadIdx.x; const int t = threadIdx.x; unsigned long long s = 0; if (i < n) for (long j = i; j < groups; j += n) s += w[j] * odd_of(j); S[t] = s; __syncthreads();
+  for (int d = 128; d; d >>= 1) { if (t < d) S[t] += S[t + d]; __syncthreads(); } if (!t) atomicAdd(st + 1, S[0]); }
+extern "C" __global__ void s_new(unsigned long long *st, long n) { ID; st[2] = st[0] != st[1] || !st[3]; if (st[2]) { st[0] = st[1]; st[3]++; } st[1] = 0; }
+extern "C" __global__ void s_fill(const u16 *w, double *d, const unsigned long long *st, long all, long n) { ID; if (!st[2]) return; for (long j = i; j < all; j += n) { b32u32_u p; p.u = (unsigned)w[j] << 16; d[j] = (double)p.f; } }
+extern "C" __global__ void s_lens(const double *d, double *o, const unsigned long long *st, int K, long n) { __shared__ double S[256]; const int t = threadIdx.x; if (!st[2]) return; const double *a = d + (long)blockIdx.x * K; double s = 0; for (int k = t; k < K; k += 256) { double y = a[k] * a[k]; s += y; } S[t] = s; __syncthreads();
+  for (int d = 128; d; d >>= 1) { if (t < d) S[t] += S[t + d]; __syncthreads(); } if (!t) o[blockIdx.x] = sqrt(S[0]); }
 extern "C" __global__ void s_table(const b16 *x, const b16 *t, b16 *o, long n) { ID; o[i] = t[x[i]]; }
 extern "C" __global__ void s_d2b(const double *x, b16 *o, long n) { ID; o[i] = d2b(x[i]); }
 extern "C" __global__ void s_dec(const double *s, const double *nx, const double *nw, const double *gx, const double *gw, int *o, int M, int N, int K, long n) { ID; long h = i / ((long)M * N), r = i / N % M, c = i % N; o[i] = (int)decide(s[i], nx[h * M + r], nw[h * N + c], gx[h * M + r] * gw[h * N + c], K); }
@@ -119,17 +128,22 @@ def one(kernel, X, W):
     run("s_one", (I(k + 4 * COUNT_ONE), X.contiguous(), W.contiguous(), o, c, ctypes.c_double(FACTOR), I(M), I(N), I(K)), 256 * H * M * N, X.device); return o
 def few(M, n): return M <= 4 or n <= 65536 if ONE_M is None else M <= ONE_M      # where the single kernel was the quicker one on the A100 (where.py, December 30, 2026): 1,024 outputs in a row up to 64 rows, 3,072 up to about 20, 151,936 up to 4. Changes only the time
 def by_one(X, W): return WAY["one"] and X.device.type != "cpu" and few(X.shape[1], X.shape[0] * X.shape[1] * W.shape[1])
-_len = {}
-def lengths(t, d, keep=False):
-    """Euclidean length of each row, in fp64. keep: for weights, which do not change: computed once and kept as long as PyTorch says that the tensor has not been written to."""
-    k = None
-    if keep and WAY["keep"]:
-        try: k = (t.device, t.data_ptr(), tuple(t.shape), t._version)
-        except RuntimeError: pass
-        if k in _len: return _len[k][0]
-    z = (d * d).sum(-1).sqrt().contiguous()
-    if k: _len[k] = (z, t)      # holds the tensor, so that its address cannot be used again
-    return z
+def lengths(d):
+    """Euclidean length of each row, in fp64."""
+    return (d * d).sum(-1).sqrt().contiguous()
+KEPT = {}; SEE = 65536
+def kept(W):
+    """The fp64 copy of a matrix of weights (1 x N x K) and the lengths of its rows, kept between calls: (copy, lengths), or None where that is not possible. Costs 4 times the memory of the weights. Before every use the GPU goes through the weights (s_see) and makes both again if one of them changed, however it was changed.
+    An entry stays until forget(): a recorded program holds its address. If other weights come to the same place in memory, that is a change like any other."""
+    H, N, K = W.shape; E = N * K
+    if H != 1 or W.device.type == "cpu" or E % 4 or W.data_ptr() % 8 or not W.is_contiguous(): return None
+    q = (W.device, W.data_ptr(), N, K); e = KEPT.get(q)
+    if e is None:
+        try: e = KEPT[q] = (torch.empty(1, N, K, dtype=torch.float64, device=W.device), torch.empty(1, N, dtype=torch.float64, device=W.device), torch.zeros(4, dtype=torch.int64, device=W.device))
+        except torch.OutOfMemoryError: return None
+    w, l, st = e; g, z = ctypes.c_long(E // 4), min(SEE, E // 4); run("s_see", (W, st, g), z, W.device); run("s_new", (st,), 1, W.device); run("s_fill", (W, w, st, ctypes.c_long(E)), min(SEE, E), W.device); run("s_lens", (w, l, st, I(K)), 256 * N, W.device); return w, l
+def forget(): KEPT.clear()      # gives the memory back; not while a recorded program is still played
+def copied(): return sum(int(e[2][3]) for e in KEPT.values())      # how often a copy was made, all matrices together
 def listed(kernel, X, W, o, mark):
     """The undecided outputs exactly, all heads together. The CPU never waits for the GPU here; the counts stay on the GPU until settle()."""
     H, M, K = X.shape; N = W.shape[1]; n = H * M * N; x, w = X.contiguous(), W.contiguous()
@@ -149,8 +163,11 @@ def settle():
     return d
 STRICT = True
 # exact: costs more than it saves on the A100 (1.7B, whole model: 2.55 s without, 4.05 s with; speed_why.py, December 30, 2026). The scores (fp32) always use that test: there it settles most of the sums
-# keep: off, because a weight changed through .data does not change its _version, and then the kept length would be too small and the bound wrong
-WAY = dict(one=True, keep=False, exact=False, scores=True, together=True, list=True, zeros=True, table=True, short=True, mean=True, soft=False)      # scores: the same test for them. All of these only change the time, never a bit; speed_why.py turns them off
+# keep: the weights in fp64 (4 times their memory: 3.3 GiB more for Qwen3-0.6B, 10.5 GiB for 1.7B), see kept(). As it comes: only inside a recording of a whole text (replay.py), because without the recording looking after the weights costs a small model more than it saves. CSPEC_KEEP=0: never, CSPEC_KEEP=1: always
+# soft: softmax in one kernel; on since December 31, 2026 (proof, nasty rows, 14,777 records). CSPEC_SOFT=0: the way before
+RECORDING = False      # replay.py sets it while it records a whole text
+def keeps(): return RECORDING if WAY["keep"] == "recorded" else WAY["keep"]
+WAY = dict(one=True, keep={"0": False, "1": True}.get(os.environ.get("CSPEC_KEEP"), "recorded"), exact=False, scores=True, together=True, list=True, zeros=True, table=True, short=True, mean=True, soft=os.environ.get("CSPEC_SOFT") != "0")      # scores: the same test for them. All of these only change the time, never a bit; speed_why.py turns them off
 def place(t):
     """For each row of bf16 numbers a power of two (fp64) that divides all of them: the last place of the smallest one that is not 0."""
     b = t.contiguous().view(torch.int16).long(); e = torch.where(b & 32767 == 0, 512, ((b >> 7) & 255).clamp(min=1) - 134).amin(-1); return ((e.clamp(max=0) + 1023) << 52).view(torch.float64).contiguous()
@@ -179,7 +196,7 @@ def fast(X, W, keep=False):
     return o.view(torch.bfloat16)
 def longer(X, W, o, keep, n, H, M, N, K, C):
     WAYS["long way"] += n
-    x, w = X.double(), W.double(); s = torch.bmm(x, w.transpose(1, 2)).contiguous(); nx, nw = lengths(X, x), lengths(W, w, keep); run("s_dec", (s, nx, nw, *places(X, W, WAY["exact"]), o, I(M), I(N), I(K)), n, X.device); u = None
+    x = X.double(); e = kept(W) if keep and keeps() else None; w, nw = e or (lambda w: (w, lengths(w)))(W.double()); s = torch.bmm(x, w.transpose(1, 2)).contiguous(); nx = lengths(x); run("s_dec", (s, nx, nw, *places(X, W, WAY["exact"]), o, I(M), I(N), I(K)), n, X.device); u = None
     if WAY["list"] and X.device.type != "cpu": listed("exact_at", X, W, o, 65536); C["fp64"] = C.get("fp64", 0) + n
     else: u = (o == 65536).nonzero().flatten(); C["fp64"] = C.get("fp64", 0) + n - u.numel()
     if u is not None and u.numel():
@@ -255,5 +272,5 @@ def setting():
     v = next((open(f).read().strip() for f in (HERE + "/VERSION", os.path.dirname(HERE) + "/VERSION") if os.path.exists(f)), "not recorded"); h = hashlib.sha256(b"".join(open(f"{HERE}/{f}", "rb").read() for f in ("cspec.py", "same.py", *FILES))).hexdigest()[:12]
     small = ("small products" if ONE_M is None else f"up to {ONE_M} rows") + " everything in one kernel, else: " if WAY["one"] else ""
     way = f"fp64 first; undecided outputs: {small}{f'one list of {CAP} on the GPU' if WAY['list'] else 'collected by the CPU'}; test for exact fp64 sums: scores {'on' if WAY['scores'] else 'off'}, second product and linear layers {'on' if WAY['exact'] else 'off'}" if cspec.FAST else "integer model of the circuit" + (", any input" if cspec.ANY else ", recommended unit")
-    return f"SETTING commit {v} | code {h} | attention version {ATTENTION} | {way}"
+    return f"SETTING commit {v} | code {h} | attention version {ATTENTION} | {way}; weights kept in fp64 {'in recorded texts' if WAY['keep'] == 'recorded' else 'on' if WAY['keep'] else 'off'}; softmax in one kernel {'on' if WAY['soft'] else 'off'}"
 print(setting(), flush=True)

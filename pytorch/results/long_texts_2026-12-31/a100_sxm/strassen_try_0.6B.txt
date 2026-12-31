@@ -1,0 +1,13 @@
+729f8c2
+CODE 55c5673ada1b9836
+TRY table of the seven products PASS
+TRY 0.6B Q K V [512 x 1024 x 4096] plain 0.345 ms | 1 x: products 0.299, all with plain PyTorch steps 0.472 ms, undecided 0.00000 %, difference 0.0000 of the two bounds | 2 x: products 0.288, all with plain PyTorch steps 0.445 ms, undecided 0.00000 %, difference 0.0000 of the two bounds | 3 x: products 0.298, all with plain PyTorch steps 0.528 ms, undecided 0.00000 %, difference 0.0001 of the two bounds
+TRY 0.6B output [512 x 2048 x 1024] plain 0.197 ms | 1 x: products 0.178, all with plain PyTorch steps 0.300 ms, undecided 0.00000 %, difference 0.0000 of the two bounds | 2 x: products 0.158, all with plain PyTorch steps 0.268 ms, undecided 0.00000 %, difference 0.0000 of the two bounds | 3 x: products 0.162, all with plain PyTorch steps 0.351 ms, undecided 0.00000 %, difference 0.0000 of the two bounds
+TRY 0.6B gate, up [512 x 1024 x 6144] plain 0.494 ms | 1 x: products 0.448, all with plain PyTorch steps 0.654 ms, undecided 0.00000 %, difference 0.0000 of the two bounds | 2 x: products 0.410, all with plain PyTorch steps 0.607 ms, undecided 0.00000 %, difference 0.0000 of the two bounds | 3 x: products 0.412, all with plain PyTorch steps 0.718 ms, undecided 0.00000 %, difference 0.0001 of the two bounds
+TRY 0.6B down [512 x 3072 x 1024] plain 0.276 ms | 1 x: products 0.252, all with plain PyTorch steps 0.409 ms, undecided 0.00019 %, difference 0.0000 of the two bounds | 2 x: products 0.224, all with plain PyTorch steps 0.355 ms, undecided 0.00019 %, difference 0.0000 of the two bounds | 3 x: products 0.222, all with plain PyTorch steps 0.453 ms, undecided 0.00019 %, difference 0.0000 of the two bounds
+TRY 0.6B all 28 layers, 8 texts, cut 0 times: products 294 ms, with all sums 294 ms, weights kept 0.0 GiB (plain fp64)
+TRY 0.6B all 28 layers, 8 texts, cut 1 times: products 264 ms, with all sums 411 ms, weights kept 5.7 GiB
+TRY 0.6B all 28 layers, 8 texts, cut 2 times: products 242 ms, with all sums 375 ms, weights kept 10.0 GiB
+TRY 0.6B all 28 layers, 8 texts, cut 3 times: products 245 ms, with all sums 459 ms, weights kept 17.6 GiB
+TRY DONE NVIDIA A100-SXM4-80GB 2.8.0+cu128
+STEP_EXIT 0

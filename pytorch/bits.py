@@ -21,7 +21,7 @@ chip = torch.cuda.get_device_name() if dev == "cuda" else next((l.split(":")[1].
 what = f"{'ordinary PyTorch' if plain else 'ours, ' + ('fp64 first' if cspec.FAST else 'unit for any input' if cspec.ANY else 'recommended unit')}, {chip}"
 P = P[:int(os.environ.get("BITS_PROMPTS", 99))]
 REPLAY = os.environ.get("BITS_REPLAY") == "1"; LOOP = os.environ.get("BITS_LOOP") == "1"      # LOOP: with the choice of the token recorded as well
-if REPLAY: import replay; replay.install(model, loop=LOOP)
+if REPLAY: import replay; replay.install(model, loop=LOOP, long=int(os.environ.get("BITS_LONG", 0)))
 with torch.no_grad():
     model(tok("a b", return_tensors="pt")["input_ids"].to(dev)); ops.append(("model made", "inv_freq", H(model.model.rotary_emb.inv_freq))); cspec.C.update({k: 0 for k in cspec.C})
     for j, p in enumerate(P):

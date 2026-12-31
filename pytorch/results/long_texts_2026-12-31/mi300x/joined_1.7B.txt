@@ -1,0 +1,20 @@
+SETTING commit 59f87ee | code a4e8786ba404 | attention version 2 | fp64 first; undecided outputs: small products everything in one kernel, else: one list of 4096 on the GPU; test for exact fp64 sums: scores on, second product and linear layers off; weights kept in fp64 in recorded texts; softmax in one kernel on
+WHOLE 1.7B | AMD Instinct MI300X VF | torch 2.8.0+rocm7.2.4.git6bea3e0b | SETTING commit 59f87ee | code a4e8786ba404 | attention version 2 | fp64 first; undecided outputs: small products everything in one kernel, else: one list of 4096 on the GPU; test for exact fp64 sums: scores on, second product and linear layers off; weights kept in fp64 in recorded texts; softmax in one kernel on | blocks for a list 1024, threads for a place 32
+WHOLE 1.7B this model:  | PASS
+WHOLE 1.7B weights: 196 matrices, 21504 blocks to look at them, 0.37 s, memory 13.71 GiB
+WHOLE 1.7B scores, keys and values against the single operations: 36 texts, lengths 2 to 512, compared 773,011,584, different 0 | PASS
+WHOLE 1.7B weights changed: one weight in the middle: different 0, copies 1, back again 0, change seen in the answers 11050584 | PASS
+WHOLE 1.7B weights changed: a whole matrix times 1.5: different 0, copies 1, back again 0, change seen in the answers 13433145 | PASS
+WHOLE 1.7B spoilt: the list is not worked through: different 27,099,263 (has to be more than 0) | PASS
+WHOLE 1.7B spoilt: the row's own place is masked too: different 28,362,732 (has to be more than 0) | PASS
+WHOLE 1.7B spoilt: + the numbers that went around: left out: different 28,436,609 (has to be more than 0) | PASS
+WHOLE 1.7B right again:  | PASS
+WHOLE 1.7B attack, linear: 9216 places; bound times, wrong, sent on: 1: 0, 4416, 0.5: 0, 4416, 0.1: 0, 4402, 0.001: 0, 4103, 1e-09: 2013, 0
+WHOLE 1.7B attack, linear: wrong with the bound 0, without it 2013 (has to be more than 0) | PASS
+WHOLE 1.7B attack, scores fp32: 9216 places; bound times, wrong, sent on: 1: 0, 2429, 0.5: 3, 2418, 0.1: 19, 2380, 0.001: 713, 976, 1e-09: 1243, 0
+WHOLE 1.7B attack, scores fp32: wrong with the bound 0, without it 1243 (has to be more than 0) | PASS
+WHOLE 1.7B attack, scores bf16: 9216 places; bound times, wrong, sent on: 1: 0, 2118, 0.5: 2, 2099, 0.1: 11, 2061, 0.001: 506, 982, 1e-09: 957, 0
+WHOLE 1.7B attack, scores bf16: wrong with the bound 0, without it 957 (has to be more than 0) | PASS
+WHOLE 1.7B time for 8 texts of 512 tokens, recorded: single operations 965.6 ms (964.7 to 966.5), joined 271.2 ms (270.4 to 272.6), kernels of ours started for a text 538 | PASS
+WHOLE 1.7B AMD Instinct MI300X VF ALL PASS
+exit 0

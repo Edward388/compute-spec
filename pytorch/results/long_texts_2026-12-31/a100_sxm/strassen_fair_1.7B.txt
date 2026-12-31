@@ -1,0 +1,24 @@
+dfb8f76
+not committed:  M stage3/strassen_try.py
+CODE 55c5673ada1b9836
+SETTING commit dfb8f76
+not committed:  M stage3/strassen_try.py | code a4e8786ba404 | attention version 2 | fp64 first; undecided outputs: small products everything in one kernel, else: one list of 4096 on the GPU; test for exact fp64 sums: scores on, second product and linear layers off; weights kept in fp64 in recorded texts; softmax in one kernel on
+TRY table of the seven products PASS
+TRY attack, exponents -40 to 40 at random, 65536 places | sent on by the plain way 0 | 1 x: new bound: wrong 0, sent on 0; x 0.01: wrong 0, sent on 0; x 1e-9: wrong 0, sent on 0; old bound: wrong 0, sent on 0 | 2 x: new bound: wrong 0, sent on 0; x 0.01: wrong 0, sent on 0; x 1e-9: wrong 0, sent on 0; old bound: wrong 0, sent on 0
+TRY attack, one half 2^50 times the other, 65536 places | sent on by the plain way 174 | 1 x: new bound: wrong 0, sent on 174; x 0.01: wrong 0, sent on 174; x 1e-9: wrong 87, sent on 0; old bound: wrong 0, sent on 174 | 2 x: new bound: wrong 0, sent on 174; x 0.01: wrong 0, sent on 174; x 1e-9: wrong 82, sent on 0; old bound: wrong 0, sent on 174
+TRY attack, some rows 2^60 times the others, 65536 places | sent on by the plain way 123 | 1 x: new bound: wrong 0, sent on 49186; x 0.01: wrong 0, sent on 49186; x 1e-9: wrong 23430, sent on 25709; old bound: wrong 32924, sent on 16243 | 2 x: new bound: wrong 0, sent on 49186; x 0.01: wrong 0, sent on 49186; x 1e-9: wrong 10008, sent on 39139; old bound: wrong 32719, sent on 16449
+TRY attack, few numbers, sums on the middle, 65536 places | sent on by the plain way 24994 | 1 x: new bound: wrong 0, sent on 27113; x 0.01: wrong 0, sent on 24994; x 1e-9: wrong 11753, sent on 1539; old bound: wrong 0, sent on 24994 | 2 x: new bound: wrong 0, sent on 29456; x 0.01: wrong 0, sent on 24994; x 1e-9: wrong 8179, sent on 8572; old bound: wrong 142, sent on 24723
+TRY attack: new bound PASS | bound left out is noticed PASS
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00, 73.72it/s]
+TRY 1.7B Q K V, 2097152 outputs, plain sent on 0 | cut once: other bits 0, sent on 0 | cut twice: other bits 0, sent on 2
+TRY 1.7B output, 1048576 outputs, plain sent on 0 | cut once: other bits 0, sent on 0 | cut twice: other bits 0, sent on 0
+TRY 1.7B gate, up, 6291456 outputs, plain sent on 0 | cut once: other bits 0, sent on 0 | cut twice: other bits 0, sent on 1
+TRY 1.7B down, 1048576 outputs, plain sent on 1 | cut once: other bits 0, sent on 1 | cut twice: other bits 0, sent on 3
+TRY 1.7B Q K V, everything counted, ms: plain, as in use 0.535 (0.535 to 0.536) | cut once 0.521 (0.521 to 0.521) | cut twice 0.650 (0.649 to 0.650)
+TRY 1.7B output, everything counted, ms: plain, as in use 0.282 (0.282 to 0.283) | cut once 0.294 (0.293 to 0.294) | cut twice 0.372 (0.372 to 0.373)
+TRY 1.7B gate, up, everything counted, ms: plain, as in use 1.602 (1.602 to 1.603) | cut once 1.450 (1.450 to 1.451) | cut twice 1.671 (1.671 to 1.672)
+TRY 1.7B down, everything counted, ms: plain, as in use 0.800 (0.800 to 0.801) | cut once 0.811 (0.810 to 0.812) | cut twice 0.888 (0.887 to 0.888)
+TRY 1.7B all linear layers but the last, 8 texts, everything counted, ms: plain, as in use 722.309 (722.206 to 722.516) | cut once 690.163 (689.985 to 690.452) | cut twice 803.622 (803.470 to 803.809)
+TRY 1.7B clocks: plain, as in use Counter({1410: 43, 1155: 2}) | cut once Counter({1410: 42, 1155: 3}) | cut twice Counter({1410: 45}) | weights kept more: 1 x 18.4 GiB, 2 x 32.2 GiB
+TRY ALL PASS NVIDIA A100-SXM4-80GB 2.8.0+cu128
+STEP_EXIT 0
