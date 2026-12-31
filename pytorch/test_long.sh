@@ -2,6 +2,8 @@
 # Tests of long texts: new softmax, kept weights, recorded texts, joined kernels, the 14,777 records. usage: test_long.sh TEXT PART...    PART: soft keep whole0.6B whole1.7B text0.6B text1.7B bits0.6B bits1.7B
 set -uo pipefail; t=$1; shift; export PIP_BREAK_SYSTEM_PACKAGES=1 PYTHONWARNINGS=ignore TRANSFORMERS_VERBOSITY=error CSPEC_ANY=1 CSPEC_FAST=1 CSPEC_SAME=all CSPEC_ATTENTION=2 CSPEC_DIR=${CSPEC_DIR:-/tmp/cspec}; mkdir -p "$CSPEC_DIR"; bad=0
 python3 -c 'import torch; assert torch.version.hip' 2> /dev/null || python3 -c 'import nvidia.cuda_nvrtc' 2> /dev/null || pip install -q nvidia-cuda-nvrtc-cu12 2>&1 | tail -1
+v=$(python3 -c 'import torch; print(torch.__version__.split("+")[0])'); echo "TORCH $v"; [ "$v" = 2.8.0 ] || { echo "PyTorch $v: the records were made with PyTorch 2.8.0, and another version traces other operations (pip install torch==2.8.0)"; echo "NEW_LONG FAILED"; exit 3; }
+! pip show -q torchvision 2> /dev/null || python3 -c 'import torchvision' 2> /dev/null || { echo "torchvision does not fit PyTorch $v, and transformers imports it: remove it (pip uninstall torchvision torchaudio) or install the one made for this PyTorch"; echo "NEW_LONG FAILED"; exit 3; }
 [ "$(python3 -c 'import transformers; print(transformers.__version__)')" = 4.57.1 ] || pip install -q transformers==4.57.1 2>&1 | tail -1      # the records were made with it; another version has other operations
 echo "CODE $(cat same.py cspec.py replay.py whole.py joined.py test_whole.py bits.py test_soft_worst.py test_keep.py test_text.py | sha256sum | cut -c1-16)"
 end() { echo "PART $1 EXIT $2"; [ "$2" = 0 ] || bad=1; }; F='Warning|warn|dispatch key|previous kernel|new kernel|self.m.impl|Loading checkpoint|^ *$'
