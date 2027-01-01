@@ -5,7 +5,9 @@ For inference only: no gradients. CSPEC_CHECK=1 also computes every output with 
 import atexit, ctypes, json, os, runpy, subprocess, sys, tempfile, threading
 import torch
 HERE = os.path.dirname(os.path.abspath(__file__)); C = dict(calls=0, outputs=0, products=0, first=0, later=0, software=0, refused=0, most_passes=0, checked=0, wrong=0, left_to_pytorch=0); CHECK = os.environ.get("CSPEC_CHECK") == "1"; FAST = os.environ.get("CSPEC_FAST") == "1"; ANY = os.environ.get("CSPEC_ANY") == "1"      # ANY: the unit for any bf16 input (-DUNIT_ALL), no check at the entrance
-GEN = os.environ.get("CSPEC_GENERATED"); _gen = None      # GEN: a folder with answer.c as generate/Print.lean wrote it; then every bf16 product on the CPU is computed by that printed code
+GEN = os.environ.get("CSPEC_GENERATED")
+if os.environ.get("CSPEC_GENERATED32"):
+    import atexit, gen_ops; gen_ops.start(); atexit.register(gen_ops.report); _gen = None      # GEN: a folder with answer.c as generate/Print.lean wrote it; then every bf16 product on the CPU is computed by that printed code
 _cpu = None; _gpu = None; PER = {}      # PER: address of the weights -> [calls, rows, outputs, decided in the first pass, later passes, software, refused]
 def gen():
     """the printed answer.c with the glue gen_cpu.c (loops only), built once; its hash goes into the counts"""
@@ -15,6 +17,15 @@ def gen():
         subprocess.run(["gcc", "-std=gnu11", "-O3", "-march=native", "-fopenmp", "-shared", "-fPIC", f'-DANSWER="{a}"', "-o", so, HERE + "/gen_cpu.c"], check=True); _gen = ctypes.CDLL(so)
         print(f"GENERATED answer.c sha256 {hashlib.sha256(open(a, 'rb').read()).hexdigest()} | glue gen_cpu.c sha256 {hashlib.sha256(open(HERE + '/gen_cpu.c', 'rb').read()).hexdigest()}", flush=True)
     return _gen
+_gencu = None
+def gencu():
+    """the printed gpu/answer.cu (kernel and the loop that starts it), built once with nvcc (hipcc on AMD: gpu/answer.hip)"""
+    global _gencu
+    if _gencu is None:
+        import hashlib; hip = bool(torch.version.hip); a = os.path.join(os.path.abspath(GEN), "gpu", "answer.hip" if hip else "answer.cu"); so = os.path.join(os.environ.get("CSPEC_DIR") or tempfile.mkdtemp(prefix="cspec_"), "libgencu.so")
+        subprocess.run(["hipcc", "-O3", "-shared", "-fPIC", "-o", so, a] if hip else ["nvcc", "-O3", "-shared", "-Xcompiler", "-fPIC", "-o", so, a], check=True); _gencu = ctypes.CDLL(so)
+        print(f"GENERATED {os.path.basename(a)} sha256 {hashlib.sha256(open(a, 'rb').read()).hexdigest()}", file=sys.stderr, flush=True)
+    return _gencu
 def cpu():
     global _cpu
     if _cpu is None:
@@ -77,6 +88,10 @@ def entrance(A, keep):
 def matmul(X, W, keep=True):
     """X: M x K, W: N x K, both bf16 and contiguous. Returns M x N, every entry the exact sum rounded once."""
     global _gpu
+    if GEN and X.device.type != "cpu":
+        M, K = X.shape; N = W.shape[0]; assert K <= 2 ** 20; o = torch.empty(M, N, dtype=torch.int16, device=X.device); p = lambda t: ctypes.c_void_p(t.data_ptr()); U = ctypes.c_uint64
+        if gencu().start_all(p(X.view(torch.int16)), p(W.view(torch.int16)), p(o), U(M), U(N), U(K)): raise RuntimeError("the printed kernel did not start or did not finish")
+        C["calls"] += 1; C["outputs"] += M * N; C["products"] += M * N * K; C["generated"] = C.get("generated", 0) + M * N; return o.view(torch.bfloat16)
     if GEN and X.device.type == "cpu":
         M, K = X.shape; N = W.shape[0]; assert K <= 2 ** 20; o = torch.empty(M, N, dtype=torch.int16); p = lambda t: ctypes.c_void_p(t.data_ptr()); L = ctypes.c_long
         gen().gen_matmul(p(X.view(torch.int16)), p(W.view(torch.int16)), p(o), L(M), L(N), L(K)); C["calls"] += 1; C["outputs"] += M * N; C["products"] += M * N * K; C["generated"] = C.get("generated", 0) + M * N; return o.view(torch.bfloat16)
