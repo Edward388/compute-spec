@@ -36,12 +36,4 @@ Exact whole numbers and one rounding: there is no error bound to trust and nothi
 
 Each layer-kit run also changes the computation on purpose three ways that must be found (one weight scale off by one, the last bit of one output, two output rows swapped); every one was found on every chip. Whole texts in fv2 have been compared only on the CPU and the A40.
 
-To run the layer kit on your chip (CPU shown):
-
-```
-cd layers
-python layers_make.py MODEL_FOLDER text.txt 256 mine0.6B      # the inputs: the plain bf16 model on the first 256 tokens of text.txt
-python layers_run.py fastcpu MODEL_FOLDER q0.6B out.json      # needs q0.6B_x.npz (the inputs we used) beside q0.6B_refs.json
-```
-
-The inputs we used (`q0.6B_x.npz`, 83 MB, and `q1.7B_x.npz`, 143 MB) are not in this repository: they are too large. `inputs.sha256` gives their hashes, and the hash of their names and bits. They were made with ordinary PyTorch on one x86 CPU; on another chip (we tried an Apple M4) the same steps give other inputs, so compare the hash first. The next version makes them with our definition, the same on every chip: see `layers/README.md`. `text.txt` is the start of WikiText-2 (raw), CC BY-SA 3.0.
+To run the layer kit on your chip: [`layers/README.md`](layers/README.md). The inputs we used are files attached to the release [`fv2-layer-inputs-2027-01-01`](https://github.com/Edward388/compute-spec/releases/tag/fv2-layer-inputs-2027-01-01) (83 MB and 143 MB), with their hashes in `layers/inputs.sha256`. Made again with ordinary PyTorch on another chip they differ (on an Apple M4 CPU, 43,045,034 of 51,380,224 numbers for Qwen3-0.6B, most by about one step of bf16 in the first layer and growing from there); the next version makes them with our definition, the same on every chip.
