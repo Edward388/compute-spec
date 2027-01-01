@@ -44,4 +44,4 @@ python layers_make.py MODEL_FOLDER text.txt 256 mine0.6B      # the inputs: the 
 python layers_run.py fastcpu MODEL_FOLDER q0.6B out.json      # needs q0.6B_x.npz (the inputs we used) beside q0.6B_refs.json
 ```
 
-The inputs we used (`q0.6B_x.npz`, 83 MB, and `q1.7B_x.npz`, 143 MB) are not in this repository: they are too large. `inputs.sha256` gives their hashes, and the hash of their names and bits. Inputs made on another chip with plain bf16 PyTorch can differ from ours; compare the hash before comparing layers. `text.txt` is the start of WikiText-2 (raw), CC BY-SA 3.0.
+The inputs we used (`q0.6B_x.npz`, 83 MB, and `q1.7B_x.npz`, 143 MB) are not in this repository: they are too large. `inputs.sha256` gives their hashes, and the hash of their names and bits. They were made with ordinary PyTorch on one x86 CPU; on another chip (we tried an Apple M4) the same steps give other inputs, so compare the hash first. The next version makes them with our definition, the same on every chip: see `layers/README.md`. `text.txt` is the start of WikiText-2 (raw), CC BY-SA 3.0.
