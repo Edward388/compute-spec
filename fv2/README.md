@@ -32,6 +32,7 @@ Exact whole numbers and one rounding: there is no error bound to trust and nothi
 | Google TPU v5e, JAX, whole numbers, January 1, 2027 | the layer kit, both models | 196 of 196 and 196 of 196: `results/layers_2027-01-01/tpu_v5e/` |
 | AMD MI300X, our HIP kernel, January 1, 2027 | the layer kit, both models | 196 of 196 and 196 of 196: `results/layers_2027-01-01/mi300x/` |
 | Apple M4 CPU, January 1, 2027 | the layer kit, both models | 196 of 196 and 196 of 196: `results/layers_2027-01-01/apple_m4_cpu/` |
+| AWS Graviton4 CPU, January 1, 2027 | the layer kit, both models | 196 of 196 and 196 of 196: `results/layers_2027-01-01/aws_graviton4/` |
 | AMD MI300X, January 1, 2027 | speed of long texts, Qwen3-1.7B, 8 texts of 512 in one pass | ours 239.1 ms, then 118.5 ms; the fastest PyTorch we could set up 32.7 ms. We lose: `results/mi300x_long_texts_2027-01-01/` |
 
 Each layer-kit run also changes the computation on purpose three ways that must be found (one weight scale off by one, the last bit of one output, two output rows swapped); every one was found on every chip. Whole texts in fv2 have been compared only on the CPU and the A40.

@@ -1,0 +1,5 @@
+[09:57:32] machine: Neoverse-V2 | cores 4 | memory 30 GB | Ubuntu 24.04.5 LTS | aarch64
+[09:58:21] installed: 2.8.0+cpu 4.57.1 | g++ (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0
+[10:36:55] LAYERS RESULT Qwen--Qwen3-0.6B on cpu torch 2.8.0+cpu: linear layers 196 of 196, outputs different 0, weights different 0 | parts failed 0 | PASS (19 s) | 20 s
+[10:37:55] LAYERS RESULT Qwen--Qwen3-1.7B on cpu torch 2.8.0+cpu: linear layers 196 of 196, outputs different 0, weights different 0 | parts failed 0 | PASS (58 s) | 60 s
+[10:37:55] ALLDONE
