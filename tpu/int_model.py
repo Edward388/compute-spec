@@ -1,6 +1,7 @@
 """The unchanged model on the CPU with every floating-point operation done in 32-bit whole numbers (whole.py), compared with the record, operation by operation.
 Operations that only move numbers work on the whole-number view of the bits, so they cannot change one. An operation that is in neither list stops the run.
-usage: int_model.py MODEL_FOLDER RECORD.json 1|2 [SPOIL]     1|2: attention version; SPOIL: the last bit of one number of the SPOIL-th reciprocal root is changed, and this must be found"""
+usage: int_model.py MODEL_FOLDER RECORD.json 1|2 [SPOIL]     1|2: attention version; SPOIL: the last bit of one number of the SPOIL-th reciprocal root is changed, and this must be found
+WRITE=1 in the environment: the unchanged generate() then writes on, up to 32 words; the scores of every step and the words are compared with the record too"""
 import collections, hashlib, json, math, os, sys, threading, time, traceback
 sys.path.append(os.environ["JAXSITE"]); os.environ.setdefault("JAX_PLATFORMS", "cpu"); K = int(os.environ.get("TEXT", 0))
 import jax, jax.numpy as jnp, numpy as np, torch, whole, cspec
@@ -20,6 +21,7 @@ def heard(e, s, **k):
     if "/compile/" in e: COMP[0] += s; COMP[1] += "backend_compile" in e
 jax.monitoring.register_event_duration_secs_listener(heard)
 size = lambda n, least: n if PADDING == "0" else max(least, 1 << (int(n) - 1).bit_length())
+rows = lambda n: 1 if n == 1 else size(n, 64)      # one row stays one row: a new word costs one row, not 64
 def fill(a, to, v=0): a = np.asarray(a); b = np.full(to, v, np.int32); b[tuple(slice(0, n) for n in a.shape)] = a; return b
 def kernel(name, f, *a):      # on the chip; an operation that took too long there is done by the same whole numbers on the CPU, and this is counted
     c, t = list(COMP), time.time(); NOW[:] = [name, t]
@@ -32,9 +34,9 @@ def watch():      # one operation longer than the limit: say which, and stop (tr
 threading.Thread(target=watch, daemon=True).start()
 FLAT = lambda name, f: lambda *a: kernel(name, f, *[fill(np.ravel(x), size(np.size(x), 4096)) for x in a])[:np.size(a[0])]
 mul32, add32, to16, rsqrt32, cos32, sin32 = [FLAT(n, getattr(whole, n)) for n in ("mul32", "add32", "to16", "rsqrt32", "cos32", "sin32")]
-def dot(x, w, *k): M, K_, N = *x.shape, len(w); m, q, n = size(M, 64), size(K_, 64), size(N, 64); return kernel("dot", lambda a, b: whole.dot(a, b, *k), fill(x, (m, q)), fill(w, (n, q)))[:M, :N]
-def softmax(s): M, n = s.shape; return kernel("softmax", whole.softmax, fill(np.concatenate([s, np.full((M, size(n, 64) - n), 0 if PADDING == "bad" else -8388608, np.int32)], 1), (size(M, 64), size(n, 64)), -8388608))[:M, :n]
-def mean32(x): M, n = x.shape; return kernel("mean32", whole.mean32, fill(x, (size(M, 64), n)))[:M]
+def dot(x, w, *k): M, K_, N = *x.shape, len(w); m, q, n = rows(M), size(K_, 64), size(N, 64); return kernel("dot", lambda a, b: whole.dot(a, b, *k), fill(x, (m, q)), fill(w, (n, q)))[:M, :N]
+def softmax(s): M, n = s.shape; return kernel("softmax", whole.softmax, fill(np.concatenate([s, np.full((M, size(n, 64) - n), 0 if PADDING == "bad" else -8388608, np.int32)], 1), (rows(M), size(n, 64)), -8388608))[:M, :n]
+def mean32(x): M, n = x.shape; return kernel("mean32", whole.mean32, fill(x, (rows(M), n)))[:M]
 def two(f, a, b):
     ts = [t for t in (a, b) if isinstance(t, torch.Tensor) and t.dtype in IV]; dt = FP if any(t.dtype == FP for t in ts if t.dim()) else BF; x, y = np.broadcast_arrays(np.asarray(operand(a)), np.asarray(operand(b))); s = x.shape; r = f(x.reshape(-1), y.reshape(-1)); return T(to16(r) if dt == BF else r, s, dt)
 def two_bits(f, a, b): a, b = np.broadcast_arrays(np.asarray(a), np.asarray(b)); return f(a.reshape(-1), b.reshape(-1)).reshape(a.shape)
@@ -58,6 +60,8 @@ def mean(x, dim, keepdim=False, dtype=None): assert x.dtype == FP and [d % x.dim
 def square(x, y): assert y == 2; return two(mul32, x, x)
 def bmm(a, b): assert a.shape[-1] == 1 and a.dtype == b.dtype == FP; return two(mul32, a, b)      # one product per output, no sum
 def small(n): n = np.asarray(n); assert (0 <= n).all() and (n < 1 << 24).all(); m = jnp.asarray(n.astype(np.int32)); z = jax.lax.clz(jnp.maximum(m, 1)) - 8; return jnp.where(m == 0, 0, ((150 - z) << 23) | ((m << z) & 0x7fffff))      # exact
+def argmax(x, dim=None, keepdim=False):      # the order of floating-point numbers read off their bits; the first of equal ones
+    b = x.view(IV[x.dtype]).to(torch.int64); m = torch.iinfo(IV[x.dtype]).max; assert dim in (-1, x.dim() - 1) and not (((b & m) > (0x7f800000 if x.dtype == FP else 0x7f80)).any()); k = torch.where(b < 0, -(b & m), b); return (k == k.amax(-1, keepdim=True)).to(torch.int8).argmax(-1, keepdim=keepdim)
 def to(x, **k):
     d = k.get("dtype") or x.dtype
     if x.dtype == d: return x.view(IV[d]).clone().view(d)
@@ -66,7 +70,7 @@ def to(x, **k):
     if not x.is_floating_point() and d == FP: return T(small(x.numpy()), x.shape, FP)
     raise RuntimeError(f"GATE: conversion {x.dtype} to {d}")
 OPS = {"mul.Tensor": lambda a, b: two(mul32, a, b), "add.Tensor": lambda a, b: two(add32, a, b), "linear.default": lambda x, w, b=None: linear(x, w), "scaled_dot_product_attention.default": attention, "pow.Tensor_Scalar": square, "mean.dim": mean,
-       "rsqrt.default": one(rsqrt32), "cos.default": one(cos32), "sin.default": one(sin32), "silu.default": one(lambda x: silu[x]), "bmm.default": bmm, "neg.default": neg, "_to_copy.default": to}
+       "rsqrt.default": one(rsqrt32), "cos.default": one(cos32), "sin.default": one(sin32), "silu.default": one(lambda x: silu[x]), "bmm.default": bmm, "neg.default": neg, "_to_copy.default": to, "argmax.default": argmax}
 from moves import MOVES      # names, reasons and test: moves.py, test_allowed.py
 def swap(x, f): return f(x) if isinstance(x, torch.Tensor) and x.is_floating_point() else [swap(y, f) for y in x] if isinstance(x, (list, tuple)) else x
 def floats(x): return [x] if isinstance(x, torch.Tensor) and x.is_floating_point() else [z for y in x for z in floats(y)] if isinstance(x, (list, tuple)) else []
@@ -125,10 +129,21 @@ with torch.no_grad():
         with Ints(), Rec(): z = model(x).logits
         print("next word:", repr(tok.decode(int(z[0, -1].float().argmax()))))
     except Stop as e: first = int(e.args[0])
+WRITE = os.environ.get("WRITE") == "1"; written = True
+if WRITE and first is None:
+    at = sum(len(q) for q in R["texts"][:K]); wt = R["texts"][K]; ws = R["steps"][at:at + len(wt)]; steps = []; t1 = time.time()
+    def step(m, i, o):
+        HASHING[0] = True; steps.append(H(o)); HASHING[0] = False
+        print(f"  step {len(steps)}: {'the same scores' if len(steps) <= len(ws) and steps[-1] == ws[len(steps) - 1] else 'OTHER SCORES'}, {time.time() - t1:.0f} s", flush=True)
+    h = model.lm_head.register_forward_hook(step)
+    with torch.no_grad(), Ints(): g = model.generate(x, attention_mask=torch.ones_like(x), max_new_tokens=32, do_sample=False)
+    h.remove(); own = g[0, x.shape[1]:].tolist(); same_all = lambda s, w: len(s) == len(ws) > 0 and s == ws and w == wt; written = same_all(steps, own)
+    assert not same_all(steps[:-1] + ["0" * 16], own) and not same_all(steps, own[:-1] + [-1]) and not same_all([], []), "the comparison does not notice a change"
+    print(f"WRITTEN {len(own)} words, {time.time() - t1:.0f} s: {tok.decode(own)!r}"); print(f"INT_WRITE {jax.devices()[0].device_kind}{' EXCEPT ' + ','.join(sorted(SKIP)) if SKIP else ''} | {os.path.basename(record)} | text {K} | attention {att}: {'SAME' if written else 'DIFFERENT'} | steps with the same scores {sum(a == b for a, b in zip(steps, ws))} of {len(ws)} | words the same {sum(a == b for a, b in zip(own, wt))} of {len(wt)}")
 after = (json.dumps(cspec.C), json.dumps({str(k): v for k, v in same.DONE.items()})); good = len(ops) - (first is not None); clean = before == after
 print("TIME | kernel | calls | programs translated | translating s | computing s | where")
 for n, (c, p, a, b) in sorted(TIMES.items(), key=lambda v: -v[1][2] - v[1][3]): print(f"TIME | {n} | {c} | {p} | {a:.1f} | {b:.1f} | {'CPU, too long on the chip' if n in SKIP else jax.devices()[0].device_kind}")
 print(f"TIME | all | {sum(v[0] for v in TIMES.values())} | {sum(v[1] for v in TIMES.values())} | {sum(v[2] for v in TIMES.values()):.1f} | {sum(v[3] for v in TIMES.values()):.1f} | padding {PADDING}")
 print("whole-number operations:", ", ".join(f"{n} {COUNT[n]} ({NUMBERS[n]:,} numbers)" for n in OPS if COUNT[n])); print("moves, on whole-number views:", ", ".join(f"{n} {COUNT[n]}" for n in sorted(MOVES) if COUNT[n])); print("our C kernels used during the pass:", "none" if clean else "SOME")
 print(f"INT_MODEL {jax.devices()[0].device_kind}{' EXCEPT ' + ','.join(sorted(SKIP)) if SKIP else ''} | {os.path.basename(record)} | text {K} | attention {att}: " + (f"SAME {good:,} of {len(want):,}" if first is None and good == len(want) == 1848 and clean else f"DIFFERENT, first at operation {first} {ops[-1][:2]}, {good:,} of {len(want):,} the same") + f" | {time.time() - T0:.0f} s")
-sys.exit((first is None) if SPOIL >= 0 else not (first is None and good == len(want) == 1848 and clean))
+sys.exit((first is None) if SPOIL >= 0 else not (written and first is None and good == len(want) == 1848 and clean))

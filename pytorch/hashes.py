@@ -17,7 +17,7 @@ _, _, name, dev, out = sys.argv; lib = None if os.environ.get("PLAIN") == "1" el
 sync = torch.cuda.synchronize if dev == "cuda" else lambda: None; tok = AutoTokenizer.from_pretrained(name); model = AutoModelForCausalLM.from_pretrained(name, dtype=torch.bfloat16).to(dev).eval(); where = ["outside"]
 for n, m in model.named_modules():
     if n.count(".") == 2 or n in ("model.embed_tokens", "model.norm", "model.rotary_emb", "lm_head"): m.register_forward_pre_hook(lambda m, i, n=n: where.append(n)); m.register_forward_hook(lambda m, i, o: where.pop() and None)
-ops = []; tm = collections.defaultdict(lambda: [0, 0.0]); chip = torch.cuda.get_device_name() if dev == "cuda" else next((l.split(":")[1].strip() for l in open("/proc/cpuinfo") if "model name" in l), platform.machine())
+ops = []; tm = collections.defaultdict(lambda: [0, 0.0]); chip = torch.cuda.get_device_name() if dev == "cuda" else next((l.split(":")[1].strip() for l in (open("/proc/cpuinfo") if __import__("os").path.exists("/proc/cpuinfo") else ["model name: " + __import__("subprocess").run(["sysctl", "-n", "machdep.cpu.brand_string"], capture_output=True, text=True).stdout.strip()]) if "model name" in l), platform.machine())
 class Rec(TorchDispatchMode):
     def __torch_dispatch__(s, f, types, args=(), kw=None):
         sync(); t = time.perf_counter(); r = f(*args, **(kw or {})); sync(); t = time.perf_counter() - t; n = str(f)[5:]; q = r[0] if isinstance(r, (tuple, list)) and len(r) else r

@@ -1,0 +1,5 @@
+Inputs of fv2's layer kit for Qwen3-0.6B made again on an Apple M4 CPU with layers_make.py (ordinary PyTorch 2.8.0, plain bf16), January 1, 2027, against the published ones made on an Intel Xeon 6760P
+hash of names and bits: Xeon 11535ac7758eea22cccf8af0ccb16c144e087daba7f712df76bdc0305353cbaa | Apple M4 ad5bfd5977e235ad1766e881ec81c67dda99bc214128b904477dd3b10eba80c8
+layer 0 attention input: numbers 262144, different 0
+layer 0 input of the last MLP product: numbers 786432, different 65272 | relative difference of the different ones: median 0.66 %, 90th 2.0 %, 99th 18 %
+all 112 inputs: numbers 51380224, different 43045034 | relative difference of the different ones: median 2.26 %, 90th 13.1 %, 99th 83 %

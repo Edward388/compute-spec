@@ -1,0 +1,71 @@
+CHIPLINE tpu | TPU v5 lite | 1 | jax 0.11.2 | numpy 2.6.0 | python 3.12.16 | (its own Python environment)
+SOFTWARE jax 0.11.2 | jaxlib 0.11.2 | libtpu 0.0.48.1 | torch not there | torch-tpu not there | torch-xla not there | transformers not there | numpy 2.6.0 | python 3.12.16
+CHIP tpu | TPU v5 lite | jax 0.11.2 | devices 1
+right 1024 of 1024 | whole numbers, 32 bits | add, wraps around
+right 1024 of 1024 | whole numbers, 32 bits | subtract, wraps around
+right 1024 of 1024 | whole numbers, 32 bits | multiply, lower 32 bits, signed
+right 1024 of 1024 | whole numbers, 32 bits | multiply, lower 32 bits, unsigned
+right 1024 of 1024 | whole numbers, 32 bits | and
+right 1024 of 1024 | whole numbers, 32 bits | or
+right 1024 of 1024 | whole numbers, 32 bits | xor
+right 1024 of 1024 | whole numbers, 32 bits | not
+right 1024 of 1024 | whole numbers, 32 bits | shift left, 0 to 31
+right 1024 of 1024 | whole numbers, 32 bits | shift right, logical, 0 to 31
+right 1024 of 1024 | whole numbers, 32 bits | shift right, arithmetic, 0 to 31
+right 65 of 65 | whole numbers, 32 bits | shift left by 32 or more gives 0
+right 65 of 65 | whole numbers, 32 bits | shift right, logical, by 32 or more gives 0
+right 65 of 65 | whole numbers, 32 bits | shift right, arithmetic, by 32 or more gives the sign
+right 1024 of 1024 | whole numbers, 32 bits | less than, signed
+right 1024 of 1024 | whole numbers, 32 bits | less than, unsigned
+right 1024 of 1024 | whole numbers, 32 bits | leading zeros
+right 1024 of 1024 | whole numbers, 32 bits | number of ones
+right 1024 of 1024 | whole numbers, 32 bits | upper half of 32 x 32 out of 16-bit parts
+right 384 of 384 | sums and matrix products | int8 x int8 into int32, length 512 (dot_general)
+right 192 of 192 | sums and matrix products | int32 x int32, wraps around, length 300
+right 24 of 24 | sums and matrix products | sum of 300 int32, wraps around
+WRONG 0 of 45 | subnormal numbers, fp32 | fmul | first: 800000 3f000000 0 gives 0, right is 400000 | 45 of 45 are the typical fault
+WRONG 0 of 5 | subnormal numbers, fp32 | fadd | first: c00000 80800000 0 gives 0, right is 400000 | 5 of 5 are the typical fault
+WRONG 0 of 3 | subnormal numbers, fp32 | fdiv | first: 800000 40000000 0 gives 0, right is 400000 | 3 of 3 are the typical fault
+right 40 of 40 | a * b + c is not joined, fp32 | fmuladd
+right 40 of 40 | a * b - c is not joined, fp32 | fmulsub
+NOT POSSIBLE 40 questions | fma rounds once, fp32 | ffma | NotImplementedError: JAX has no operation that promises a joined a * b + c
+right 72 of 72 | ties of sums, fp32 | fadd
+right 24 of 24 | ties of products, fp32 | fmul
+WRONG 18 of 40 | quotients, fp32 | fdiv | first: 3fcadcdb 3fa4b22f 0 gives 3f9da9aa, right is 3f9da9a9 | 21 of 22 are the typical fault
+WRONG 23 of 44 | square roots, fp32 | fsqrt | first: 40197311 0 0 gives 3fc63316, right is 3fc63317 | 16 of 21 are the typical fault
+right 6 of 6 | infinity, NaN, -0, fp32 | fmul
+right 8 of 8 | infinity, NaN, -0, fp32 | fadd
+right 4 of 4 | infinity, NaN, -0, fp32 | fdiv
+right 3 of 3 | infinity, NaN, -0, fp32 | fsqrt
+right 2 of 2 | infinity, NaN, -0, fp32 | feq
+right 3 of 3 | infinity, NaN, -0, fp32 | flt
+WRONG 0 of 45 | subnormal numbers, fp64 | dmul | first: 10000000000000 3fe0000000000000 0 gives 0, right is 8000000000000 | 20 of 45 are the typical fault
+WRONG 0 of 5 | subnormal numbers, fp64 | dadd | first: 18000000000000 8010000000000000 0 gives 0, right is 8000000000000 | 3 of 5 are the typical fault
+WRONG 0 of 3 | subnormal numbers, fp64 | ddiv | first: 10000000000000 4000000000000000 0 gives 0, right is 8000000000000 | 3 of 3 are the typical fault
+WRONG 10 of 40 | a * b + c is not joined, fp64 | dmuladd | first: bfdf2c009ca052d4 3fce13057fd6ac40 3f71e2b629992e74 gives bfbc2d9cac019300, right is bfbc2d9cac0192e7 | 0 of 30 are the typical fault
+WRONG 10 of 40 | a * b - c is not joined, fp64 | dmulsub | first: bfdf2c009ca052d4 3fce13057fd6ac40 bf71e2b629992e74 gives bfbc2d9cac019300, right is bfbc2d9cac0192e7 | 0 of 30 are the typical fault
+NOT POSSIBLE 40 questions | fma rounds once, fp64 | dfma | NotImplementedError: JAX has no operation that promises a joined a * b + c
+WRONG 36 of 72 | ties of sums, fp64 | dadd | first: 3ff0000000000000 3ca0000000000002 0 gives 3ff0000000000000, right is 3ff0000000000001 | 18 of 36 are the typical fault
+WRONG 2 of 24 | ties of products, fp64 | dmul | first: 419c28db74000000 419e5a0674000000 0 gives 434ab58653b38140, right is 434ab58653b38144 | 0 of 22 are the typical fault
+WRONG 1 of 40 | quotients, fp64 | ddiv | first: bff26b30064ae22a 3ff922f1a3da6469 0 gives bfe772aa68712ea0, right is bfe772aa68712ed1 | 1 of 39 are the typical fault
+WRONG 5 of 44 | square roots, fp64 | dsqrt | first: 3ff5a649134f9bb3 0 0 gives 3ff29c93e7e9cb80, right is 3ff29c93e7e9cb9f | 1 of 39 are the typical fault
+WRONG 4 of 6 | infinity, NaN, -0, fp64 | dmul | first: 8000000000000000 3ff0000000000000 0 gives 0, right is 8000000000000000 | 2 of 2 are the typical fault
+WRONG 6 of 8 | infinity, NaN, -0, fp64 | dadd | first: 7fefffffffffffff 7c8fffffffffffff 0 gives 7ff0000000000000, right is 7fefffffffffffff | 2 of 2 are the typical fault
+right 4 of 4 | infinity, NaN, -0, fp64 | ddiv
+WRONG 1 of 3 | infinity, NaN, -0, fp64 | dsqrt | first: 8000000000000000 0 0 gives 0, right is 8000000000000000 | 1 of 2 are the typical fault
+right 2 of 2 | infinity, NaN, -0, fp64 | deq
+WRONG 2 of 3 | infinity, NaN, -0, fp64 | dlt | first: fff0000000000000 ffefffffffffffff 0 gives 0, right is 1 | 1 of 1 are the typical fault
+right 90 of 90 | fp64 to fp32 | d2f
+right 240 of 240 | whole numbers: upper half of 64 x 64 bits | mulhi
+right 20 of 20 | whole numbers: lower half of 64 x 64 bits | mullo
+right 120 of 120 | whole numbers: shifts | shl
+right 120 of 120 | whole numbers: shifts | shr
+right 120 of 120 | whole numbers: shifts | sar
+right 188 of 188 | whole numbers: place of the first 1 | clz
+WRONG 5 of 11 | whole numbers to fp64 | u2d | first: d39eebcc2a0970cb 0 0 gives 43ea73dd79854130, right is 43ea73dd7985412e | 2 of 6 are the typical fault
+WRONG 7 of 11 | whole numbers to fp64 | i2d | first: 95109924d67bf9be 0 0 gives c3dabbd9b6ca6100, right is c3dabbd9b6ca6102 | 0 of 4 are the typical fault
+WRONG 65026 of 65280 | bf16 to fp32, every finite number | convert | first: 1 gives 0, right is 10000 | 254 of 254 are the typical fault
+WRONG 1 of 2 | SELF-TEST, one answer changed on purpose | add | first: 2 2 gives 5, right is 4
+SPOILT ON PURPOSE one answer in each line: noticed 57 of 57
+OF THE 1,678: right 1236, wrong 362, not possible 80
+DONE tpu TPU v5 lite | questions 84137: right 83441, wrong 616, not possible 80 | self-test right | 4 s

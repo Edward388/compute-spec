@@ -1,0 +1,28 @@
+CHIPLINE tpu | TPU v5 lite | 1 | jax 0.11.2 | numpy 2.6.0 | python 3.12.16 | (its own Python environment)
+SETTING commit not recorded | code a4e8786ba404 | attention version 1 | integer model of the circuit, any input; weights kept in fp64 in recorded texts; softmax in one kernel on
+GATE stopped 22 / expected 22; an addition in the model goes to the whole-number addition
+  200 operations the same, 11 s
+  400 operations the same, 13 s
+  600 operations the same, 15 s
+  800 operations the same, 17 s
+  1000 operations the same, 19 s
+  1200 operations the same, 21 s
+  1400 operations the same, 23 s
+  1600 operations the same, 25 s
+  1800 operations the same, 27 s
+next word: 'Le'
+TIME | kernel | calls | programs translated | translating s | computing s | where
+TIME | dot | 1102 | 54 | 1.2 | 11.8 | TPU v5 lite
+TIME | softmax | 448 | 2 | 0.4 | 0.8 | TPU v5 lite
+TIME | mul32 | 930 | 7 | 0.5 | 0.5 | TPU v5 lite
+TIME | mean32 | 113 | 10 | 0.7 | 0.1 | TPU v5 lite
+TIME | add32 | 226 | 4 | 0.3 | 0.2 | TPU v5 lite
+TIME | to16 | 480 | 4 | 0.0 | 0.2 | TPU v5 lite
+TIME | cos32 | 1 | 1 | 0.2 | 0.0 | TPU v5 lite
+TIME | sin32 | 1 | 1 | 0.2 | 0.0 | TPU v5 lite
+TIME | rsqrt32 | 113 | 1 | 0.1 | 0.1 | TPU v5 lite
+TIME | all | 3414 | 84 | 3.6 | 13.8 | padding 1
+whole-number operations: mul.Tensor 368 (23,244,544 numbers), add.Tensor 225 (6,244,423 numbers), linear.default 197 (22,486,656 numbers), scaled_dot_product_attention.default 28 (1,777,664 numbers), pow.Tensor_Scalar 113 (6,285,312 numbers), mean.dim 113 (22,599 numbers), rsqrt.default 113 (22,599 numbers), cos.default 1 (3,968 numbers), sin.default 1 (3,968 numbers), silu.default 28 (5,332,992 numbers), bmm.default 1 (1,984 numbers), neg.default 56 (1,333,248 numbers), _to_copy.default 229 (12,578,591 numbers)
+moves, on whole-number views: _unsafe_view.default 1, cat.default 113, clone.default 28, embedding.default 1, expand.default 3, lift_fresh.default 56, slice.Tensor 116, transpose.int 113, unsqueeze.default 58, view.default 114
+our C kernels used during the pass: none
+INT_MODEL TPU v5 lite | qwen3-1.7b.json | text 6 | attention 1: SAME 1,848 of 1,848 | 29 s

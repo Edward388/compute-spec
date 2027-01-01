@@ -1,0 +1,62 @@
+CHIPLINE tpu | TPU v5 lite | 1 | jax 0.11.2 | numpy 2.6.0 | python 3.12.16 | (its own Python environment)
+SETTING commit not recorded | code a4e8786ba404 | attention version 1 | integer model of the circuit, any input; weights kept in fp64 in recorded texts; softmax in one kernel on
+GATE stopped 22 / expected 22; an addition in the model goes to the whole-number addition
+  200 operations the same, 9 s
+  400 operations the same, 11 s
+  600 operations the same, 13 s
+  800 operations the same, 15 s
+  1000 operations the same, 17 s
+  1200 operations the same, 19 s
+  1400 operations the same, 21 s
+  1600 operations the same, 23 s
+  1800 operations the same, 24 s
+next word: 'The'
+  step 1: the same scores, 25 s
+  step 2: the same scores, 53 s
+  step 3: the same scores, 68 s
+  step 4: the same scores, 84 s
+  step 5: the same scores, 99 s
+  step 6: the same scores, 114 s
+  step 7: the same scores, 130 s
+  step 8: the same scores, 145 s
+  step 9: the same scores, 161 s
+  step 10: the same scores, 176 s
+  step 11: the same scores, 192 s
+  step 12: the same scores, 207 s
+  step 13: the same scores, 223 s
+  step 14: the same scores, 239 s
+  step 15: the same scores, 254 s
+  step 16: the same scores, 270 s
+  step 17: the same scores, 287 s
+  step 18: the same scores, 303 s
+  step 19: the same scores, 318 s
+  step 20: the same scores, 334 s
+  step 21: the same scores, 350 s
+  step 22: the same scores, 366 s
+  step 23: the same scores, 382 s
+  step 24: the same scores, 398 s
+  step 25: the same scores, 414 s
+  step 26: the same scores, 429 s
+  step 27: the same scores, 445 s
+  step 28: the same scores, 460 s
+  step 29: the same scores, 476 s
+  step 30: the same scores, 492 s
+  step 31: the same scores, 507 s
+  step 32: the same scores, 523 s
+WRITTEN 32 words, 523 s: 'The sky appears blue because scattered sunlight interacts with molecules and small particles in the atmosphere, causing a phenomenon called Rayleigh scattering. This scattering separates the different colors of'
+INT_WRITE TPU v5 lite | qwen3-1.7b.json | text 0 | attention 1: SAME | steps with the same scores 32 of 32 | words the same 32 of 32
+TIME | kernel | calls | programs translated | translating s | computing s | where
+TIME | dot | 36366 | 91 | 16.0 | 295.8 | TPU v5 lite
+TIME | softmax | 14784 | 4 | 2.2 | 14.5 | TPU v5 lite
+TIME | mul32 | 30690 | 9 | 0.6 | 13.9 | TPU v5 lite
+TIME | mean32 | 3729 | 13 | 1.3 | 4.8 | TPU v5 lite
+TIME | to16 | 15840 | 5 | 0.1 | 5.5 | TPU v5 lite
+TIME | add32 | 7426 | 4 | 0.3 | 4.2 | TPU v5 lite
+TIME | rsqrt32 | 3729 | 1 | 0.1 | 2.3 | TPU v5 lite
+TIME | cos32 | 33 | 1 | 0.2 | 0.1 | TPU v5 lite
+TIME | sin32 | 33 | 1 | 0.2 | 0.1 | TPU v5 lite
+TIME | all | 112630 | 129 | 21.0 | 341.0 | padding 1
+whole-number operations: mul.Tensor 12144 (57,736,448 numbers), add.Tensor 7425 (15,510,341 numbers), linear.default 6501 (52,511,360 numbers), scaled_dot_product_attention.default 924 (4,415,488 numbers), pow.Tensor_Scalar 3729 (15,611,904 numbers), mean.dim 3729 (56,133 numbers), rsqrt.default 3729 (56,133 numbers), cos.default 33 (9,856 numbers), sin.default 33 (9,856 numbers), silu.default 924 (13,246,464 numbers), bmm.default 33 (4,928 numbers), neg.default 1848 (3,311,616 numbers), _to_copy.default 7589 (36,105,549 numbers), argmax.default 32 (32 numbers)
+moves, on whole-number views: _unsafe_view.default 33, cat.default 3729, clone.default 56, embedding.default 33, expand.default 99, lift_fresh.default 112, select.int 32, slice.Tensor 3892, transpose.int 3729, unsqueeze.default 1914, view.default 3762
+our C kernels used during the pass: none
+INT_MODEL TPU v5 lite | qwen3-1.7b.json | text 0 | attention 1: SAME 1,848 of 1,848 | 550 s

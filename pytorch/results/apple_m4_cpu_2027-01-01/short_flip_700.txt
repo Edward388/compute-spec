@@ -1,0 +1,14 @@
+self-test: 7 of 7 right (one changed hash, one changed step, nothing, too little and an empty reference are not SAME)
+model Qwen/Qwen3-0.6B at version c1899de289a0 (downloaded once)
+7 model files: hashes right
+SETTING commit not recorded | code a4e8786ba404 | attention version 1 | fp64 first; undecided outputs: small products everything in one kernel, else: one list of 4096 on the GPU; test for exact fp64 sums: scores on, second product and linear layers off; weights kept in fp64 in recorded texts; softmax in one kernel on
+BITS left over by fp64 [undecided, lists too short, most in one, not all computed]: {}
+BITS HF_CACHE/models--Qwen--Qwen3-0.6B/snapshots/c1899de289a04d12100db370d81485cdf75e47ca, ours, fp64 first, Apple M4, torch 2.8.0, threads 4: prompts 1, operations 1848, steps 32, hash of everything 824496d065992cc1
+BITS attention 1 {'outputs': 0, 'fp64': 0, 'exactly_again': 0, 'unit_outputs': 0, 'unit_first': 0, 'unit_later': 0, 'unit_software': 0, 'unit_most_passes': 0, 'unit_different': 0}
+BITS counts {'calls': 36069, 'outputs': 40280512, 'products': 42727981056, 'first': 0, 'later': 0, 'software': 0, 'refused': 0, 'most_passes': 0, 'checked': 0, 'wrong': 0, 'left_to_pytorch': 0, 'fp64': 40278603, 'exactly_again': 1909}
+BITS text "The sky appears blue because of the way light interacts with the Earth's atmosphere, where shorter wavelength
+
+DIFFERENT: first at operation 700 (prompt 0: model.layers.10, neg.default)
+operations the same 1,845 of 1,848 (yours: 1,848) | steps of the generation with the same scores 32 of 32 (yours: 32) | texts the same 1 of 1
+chip: Apple M4 | PyTorch 2.8.0 | g++ (Homebrew GCC 16.2.0) 16.2.0
+test: short, Qwen/Qwen3-0.6B, fp64 first, last bit of operation 700 changed on purpose | time 25 s, with checking the files 28 s

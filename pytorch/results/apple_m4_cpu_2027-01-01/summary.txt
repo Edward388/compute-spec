@@ -1,0 +1,8 @@
+full --model 0.6B --attention 1: self-test: 7 of 7 right (one changed hash, one changed step, nothing, too little and an empty reference are not SAME) | 161 s
+full --model 0.6B --attention 2: self-test: 7 of 7 right (one changed hash, one changed step, nothing, too little and an empty reference are not SAME) | 273 s
+full --model 1.7B --attention 1: self-test: 7 of 7 right (one changed hash, one changed step, nothing, too little and an empty reference are not SAME) | 768 s
+full --model 1.7B --attention 2: self-test: 7 of 7 right (one changed hash, one changed step, nothing, too little and an empty reference are not SAME) | 784 s
+short --flip 700: self-test: 7 of 7 right (one changed hash, one changed step, nothing, too little and an empty reference are not SAME) | 28 s
+LAYERS RESULT Qwen--Qwen3-0.6B on cpu torch 2.8.0: linear layers 196 of 196, outputs different 0, weights different 0 | parts failed 0 | PASS (9 s)
+LAYERS RESULT Qwen--Qwen3-1.7B on cpu torch 2.8.0: linear layers 196 of 196, outputs different 0, weights different 0 | parts failed 0 | PASS (26 s)
+MAC_DONE

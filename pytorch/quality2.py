@@ -3,7 +3,7 @@ A variant: plain, or NAMES:ATTENTION with NAMES as in CSPEC_SAME ("" = linear la
 import json, os, sys, time, torch, cspec, same
 from transformers import AutoModelForCausalLM, AutoTokenizer
 name, text, first, last, out, dev = sys.argv[1:7]; first, last = int(first), int(last); L = 512; tok = AutoTokenizer.from_pretrained(name); ids = tok(open(text).read(), return_tensors="pt").input_ids[0]; W = [ids[i * L:(i + 1) * L][None].to(dev) for i in range(first, last)]; assert len(W[-1][0]) == L
-load = lambda d: AutoModelForCausalLM.from_pretrained(name, dtype=d).to(dev).eval(); wait = lambda: torch.cuda.synchronize() if dev == "cuda" else None; F = open(out, "a"); chip = torch.cuda.get_device_name() if dev == "cuda" else next(l.split(":")[1].strip() for l in open("/proc/cpuinfo") if "model name" in l)
+load = lambda d: AutoModelForCausalLM.from_pretrained(name, dtype=d).to(dev).eval(); wait = lambda: torch.cuda.synchronize() if dev == "cuda" else None; F = open(out, "a"); chip = torch.cuda.get_device_name() if dev == "cuda" else next(l.split(":")[1].strip() for l in (open("/proc/cpuinfo") if __import__("os").path.exists("/proc/cpuinfo") else ["model name: " + __import__("subprocess").run(["sysctl", "-n", "machdep.cpu.brand_string"], capture_output=True, text=True).stdout.strip()]) if "model name" in l)
 @torch.no_grad()
 def run(m, x): return m(x, use_cache=False).logits[0].float()
 def nll(l, x): return torch.nn.functional.cross_entropy(l[:-1].double(), x[0, 1:], reduction="none")

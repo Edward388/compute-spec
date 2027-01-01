@@ -17,7 +17,7 @@ class Rec(TorchDispatchMode):
 P = ["Explain in two sentences why the sky is blue.", "What is 17 times 23?", "Write one line about the sea.", "Name three metals and their symbols, and say which one is the lightest.", "서울에서 부산까지 기차로 얼마나 걸려?",
      "Write a Python function that returns the n-th Fibonacci number.", "Translate into French: The museum is closed on Mondays, but the garden stays open until sunset.",
      "A train leaves at 9:40 and arrives at 13:05. It stops for 12 minutes on the way and the distance is 287 km. How fast does it go on average while it moves? Think about the units, show the steps in order, and then give the answer rounded to one decimal place."]
-chip = torch.cuda.get_device_name() if dev == "cuda" else next((l.split(":")[1].strip() for l in open("/proc/cpuinfo") if "model name" in l), platform.machine())
+chip = torch.cuda.get_device_name() if dev == "cuda" else next((l.split(":")[1].strip() for l in (open("/proc/cpuinfo") if __import__("os").path.exists("/proc/cpuinfo") else ["model name: " + __import__("subprocess").run(["sysctl", "-n", "machdep.cpu.brand_string"], capture_output=True, text=True).stdout.strip()]) if "model name" in l), platform.machine())
 what = f"{'ordinary PyTorch' if plain else 'ours, ' + ('fp64 first' if cspec.FAST else 'unit for any input' if cspec.ANY else 'recommended unit')}, {chip}"
 P = P[:int(os.environ.get("BITS_PROMPTS", 99))]
 REPLAY = os.environ.get("BITS_REPLAY") == "1"; LOOP = os.environ.get("BITS_LOOP") == "1"      # LOOP: with the choice of the token recorded as well
