@@ -1,0 +1,35 @@
+DEVICE tpu TPU v5 lite jax 0.11.2 | model Qwen--Qwen3-0.6B | tokens 256
+   layer 0: same (11 s)
+   layer 1: same (11 s)
+   layer 2: same (11 s)
+   layer 3: same (11 s)
+   layer 4: same (11 s)
+   layer 5: same (11 s)
+   layer 6: same (12 s)
+   layer 7: same (12 s)
+   layer 8: same (12 s)
+   layer 9: same (12 s)
+   layer 10: same (12 s)
+   layer 11: same (12 s)
+   layer 12: same (12 s)
+   layer 13: same (12 s)
+   layer 14: same (12 s)
+   layer 15: same (12 s)
+   layer 16: same (13 s)
+   layer 17: same (13 s)
+   layer 18: same (13 s)
+   layer 19: same (13 s)
+   layer 20: same (13 s)
+   layer 21: same (13 s)
+   layer 22: same (13 s)
+   layer 23: same (13 s)
+   layer 24: same (13 s)
+   layer 25: same (13 s)
+   layer 26: same (13 s)
+   layer 27: same (14 s)
+prepared weights of 196 linear layers, hash against the CPU's: compared 196, expected 196, different 0 | PASS
+outputs of 196 linear layers (28 layers x 7), hash against the CPU's, one by one: compared 196, expected 196, different 0 | PASS
+spoilt: weight scale k + 1 (layer 0 q_proj): compared 1, expected 1, different 1 (a spoilt way: must differ) | PASS
+spoilt: one output with its last bit changed: compared 1, expected 1, different 1 (a spoilt way: must differ) | PASS
+spoilt: two output rows swapped: compared 1, expected 1, different 1 (a spoilt way: must differ) | PASS
+LAYERS RESULT Qwen--Qwen3-0.6B on tpu TPU v5 lite jax 0.11.2: linear layers 196 of 196, outputs different 0, weights different 0 | parts failed 0 | PASS (14 s)

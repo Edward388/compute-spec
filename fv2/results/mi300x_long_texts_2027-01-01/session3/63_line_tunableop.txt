@@ -1,0 +1,4 @@
+I8 AMD Instinct MI300X VF | torch 2.8.0+rocm7.2.4.git6bea3e0b | hip 7.2.53211-97f5574fe2 | part line
+I8 TunableOp: tuned in eager passes in 68 s, then tuning switched off; results 6 entries
+I8 the line with TunableOp: fastest PyTorch (torch.compile, recorded), 8 texts in one pass: 32.7 ms (32.5 to 33.0), 7 times
+I8 ALL DONE

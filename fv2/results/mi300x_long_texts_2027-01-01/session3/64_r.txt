@@ -1,0 +1,31 @@
+SETTING commit 4937f14 | code a4e8786ba404 | attention version 1 | fp64 first; undecided outputs: small products everything in one kernel, else: one list of 4096 on the GPU; test for exact fp64 sums: scores on, second product and linear layers off; weights kept in fp64 in recorded texts; softmax in one kernel on
+BR 1.7B | AMD Instinct MI300X VF | torch 2.8.0+rocm7.2.4.git6bea3e0b | SETTING commit 4937f14 | code a4e8786ba404 | attention version 1 | fp64 first; undecided outputs: small products everything in one kernel, else: one list of 4096 on the GPU; test for exact fp64 sums: scores on, second product and linear layers off; weights kept in fp64 in recorded texts; softmax in one kernel on | AMD True
+BR 1.7B this model fits the long-text path:  | PASS
+BR 1.7B textb, 8 texts in one pass, fv2fast (torch._int_mm + join kernel) = whole.text text by text: texts 8, scores 1215488, different per text [0, 0, 0, 0, 0, 0, 0, 0] | PASS
+BR 1.7B textb, 8 texts in one pass, fv2_mfma = whole.text text by text: texts 8, scores 1215488, different per text [0, 0, 0, 0, 0, 0, 0, 0] | PASS
+BR 1.7B textb, 8 texts in one pass, fv2_mfma, weights through LDS = whole.text text by text: texts 8, scores 1215488, different per text [0, 0, 0, 0, 0, 0, 0, 0] | PASS
+BR 1.7B textb, 8 texts in one pass, fv2_mfma, weights through LDS, prefetch = whole.text text by text: texts 8, scores 1215488, different per text [0, 0, 0, 0, 0, 0, 0, 0] | PASS
+BR 1.7B fv2fast (torch._int_mm + join kernel): all of textb, 8 texts in one pass, recorded: 285.97 ms (285.51 to 286.65) | the 112 fv2 products alone (input scaling, products, joining, rounding): 210.95 ms (210.73 to 211.88) | R = 75.03 ms
+BR 1.7B fv2_mfma: all of textb, 8 texts in one pass, recorded: 241.29 ms (240.85 to 241.78) | the 112 fv2 products alone (input scaling, products, joining, rounding): 169.52 ms (169.33 to 169.81) | R = 71.77 ms
+BR 1.7B fv2_mfma, weights through LDS: all of textb, 8 texts in one pass, recorded: 239.11 ms (238.85 to 239.58) | the 112 fv2 products alone (input scaling, products, joining, rounding): 168.37 ms (168.34 to 168.43) | R = 70.74 ms
+BR 1.7B fv2_mfma, weights through LDS, prefetch: all of textb, 8 texts in one pass, recorded: 239.29 ms (239.01 to 239.66) | the 112 fv2 products alone (input scaling, products, joining, rounding): 168.39 ms (168.33 to 168.45) | R = 70.90 ms
+[W101 07:31:45.083598700 collection.cpp:1116] Warning: ROCTracer produced duplicate flow start: 1 (function operator())
+BR 1.7B where the time goes (fv2_mfma, weights through LDS, not recorded, a pass): kernels 10022, working 250.63 ms
+BR 1.7B     108.87 ms  43.4 %    5213 kernels  elementwise (input scaling, split, residual add)
+BR 1.7B      44.00 ms  17.6 %     112 kernels  fv2 products (int8 kernels, joining)
+BR 1.7B      20.37 ms   8.1 %     448 kernels  attention: heads (norm, rotation, fp64 copies)
+BR 1.7B      15.15 ms   6.0 %     449 kernels  attention: Q x K and softmax x V, fp64 products
+BR 1.7B      14.69 ms   5.9 %     901 kernels  copies
+BR 1.7B      11.22 ms   4.5 %     784 kernels  reductions (input scaling: max)
+BR 1.7B       9.75 ms   3.9 %     224 kernels  attention: softmax
+BR 1.7B       9.48 ms   3.8 %      57 kernels  norms
+BR 1.7B       8.11 ms   3.2 %     896 kernels  attention: decide and again (Q x K, x V)
+BR 1.7B       3.47 ms   1.4 %     898 kernels  other
+BR 1.7B       3.18 ms   1.3 %      28 kernels  gate (silu x up)
+BR 1.7B       1.61 ms   0.6 %       8 kernels  last layer
+BR 1.7B       0.72 ms   0.3 %       4 kernels  look at the weights
+BR 1.7B        other: 1.85 ms  Memcpy DtoD (Device -> Device)
+BR 1.7B        other: 1.61 ms  Memset (Device)
+BR 1.7B        other: 0.01 ms  s_fun
+BR 1.7B DECISION: ours all 239.11 ms (fv2_mfma, weights through LDS); the line (fastest PyTorch, 8 texts in one pass, TunableOp) is measured in its own step; products 168.37 + R 70.74
+BR ALL DONE

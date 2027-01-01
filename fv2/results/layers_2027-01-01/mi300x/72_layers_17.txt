@@ -1,0 +1,35 @@
+DEVICE AMD Instinct MI300X VF torch 2.8.0+rocm7.2.4.git6bea3e0b | model Qwen--Qwen3-1.7B | tokens 256
+   layer 0: same (1 s)
+   layer 1: same (2 s)
+   layer 2: same (3 s)
+   layer 3: same (4 s)
+   layer 4: same (5 s)
+   layer 5: same (6 s)
+   layer 6: same (8 s)
+   layer 7: same (9 s)
+   layer 8: same (10 s)
+   layer 9: same (11 s)
+   layer 10: same (12 s)
+   layer 11: same (13 s)
+   layer 12: same (14 s)
+   layer 13: same (15 s)
+   layer 14: same (16 s)
+   layer 15: same (17 s)
+   layer 16: same (18 s)
+   layer 17: same (19 s)
+   layer 18: same (21 s)
+   layer 19: same (22 s)
+   layer 20: same (23 s)
+   layer 21: same (24 s)
+   layer 22: same (25 s)
+   layer 23: same (26 s)
+   layer 24: same (27 s)
+   layer 25: same (28 s)
+   layer 26: same (29 s)
+   layer 27: same (31 s)
+prepared weights of 196 linear layers, hash against the CPU's: compared 196, expected 196, different 0 | PASS
+outputs of 196 linear layers (28 layers x 7), hash against the CPU's, one by one: compared 196, expected 196, different 0 | PASS
+spoilt: weight scale k + 1 (layer 0 q_proj): compared 1, expected 1, different 1 (a spoilt way: must differ) | PASS
+spoilt: one output with its last bit changed: compared 1, expected 1, different 1 (a spoilt way: must differ) | PASS
+spoilt: two output rows swapped: compared 1, expected 1, different 1 (a spoilt way: must differ) | PASS
+LAYERS RESULT Qwen--Qwen3-1.7B on AMD Instinct MI300X VF torch 2.8.0+rocm7.2.4.git6bea3e0b: linear layers 196 of 196, outputs different 0, weights different 0 | parts failed 0 | PASS (31 s)
