@@ -58,7 +58,7 @@ def test_itself(path, prompts, expected):
     say("self-test: 7 of 7 right (one changed hash, one changed step, nothing, too little and an empty reference are not SAME)")
 def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter); p.add_argument("what", nargs="?", default="short", choices=["short", "full"]); p.add_argument("--model", default="0.6B", choices=["0.6B", "1.7B"])
-    p.add_argument("--device", choices=["cpu", "cuda"]); p.add_argument("--unit", action="store_true"); p.add_argument("--plain", action="store_true"); p.add_argument("--flip", type=int); p.add_argument("--attention", default="1", choices=["1", "2"], help="2: the scores of the attention rounded once to fp32 instead of bf16; it has a reference of its own"); p.add_argument("--save", help="keep the hashes of this run in this file (nothing about the machine but its processor's name)"); p.add_argument("--model-dir"); p.add_argument("--any-version", action="store_true", help="go on with other versions of PyTorch or transformers"); a = p.parse_args(); t0 = time.time()
+    p.add_argument("--device", choices=["cpu", "cuda"]); p.add_argument("--unit", action="store_true"); p.add_argument("--generated", metavar="DIR", help="every bf16 product on the CPU by the printed generate/answer.c found in DIR"); p.add_argument("--plain", action="store_true"); p.add_argument("--flip", type=int); p.add_argument("--attention", default="1", choices=["1", "2"], help="2: the scores of the attention rounded once to fp32 instead of bf16; it has a reference of its own"); p.add_argument("--save", help="keep the hashes of this run in this file (nothing about the machine but its processor's name)"); p.add_argument("--model-dir"); p.add_argument("--any-version", action="store_true", help="go on with other versions of PyTorch or transformers"); a = p.parse_args(); t0 = time.time()
     try: import torch, transformers
     except ImportError as e: stop(f"{e}. pip install torch=={TORCH} transformers=={TRANSFORMERS}")
     have = (torch.__version__.split("+")[0], transformers.__version__)
@@ -78,7 +78,7 @@ def main():
     say(f"{len(M['files'])} model files: hashes right")
     with tempfile.TemporaryDirectory() as tmp:
         env = {k: v for k, v in os.environ.items() if not k.startswith("CSPEC_") and k != "PLAIN"}; env.update(CSPEC_DIR=tmp, CSPEC_ATTENTION=a.attention, BITS_PROMPTS=str(prompts), PYTHONDONTWRITEBYTECODE="1", TRANSFORMERS_VERBOSITY="error")
-        env.update({"PLAIN": "1"} if a.plain else {"CSPEC_SAME": "all", "CSPEC_ANY": "1", **({} if a.unit else {"CSPEC_FAST": "1"})}); env.update({} if a.flip is None else {"BITS_FLIP": str(a.flip)}); t1 = time.time()
+        env.update({"PLAIN": "1"} if a.plain else {"CSPEC_SAME": "all", "CSPEC_ANY": "1", **({} if a.unit else {"CSPEC_GENERATED": os.path.abspath(a.generated)} if a.generated else {"CSPEC_FAST": "1"})}); env.update({} if a.flip is None else {"BITS_FLIP": str(a.flip)}); t1 = time.time()
         r = subprocess.run([sys.executable, f"{HERE}/bits.py", d, dev, f"{tmp}/got.json"], env=env, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True); say(r.stdout)
         if r.returncode: say(r.stderr[-6000:]); stop("the run ended with an error, see above")
         got = json.load(open(f"{tmp}/got.json"))
@@ -89,5 +89,5 @@ def main():
         try: drv = " ".join(subprocess.run(q, capture_output=True, text=True).stdout.replace("=", " ").split())
         except OSError: drv = "unknown"
     else: chip = got["what"].split(", ", 1)[1].split(", ")[-1]
-    print(line); print(more); print(f"chip: {chip}" + (f" | driver: {drv}" if drv else "") + f" | PyTorch {torch.__version__} | {gcc}"); print(f"test: {a.what}, {M['repo']}, {'ordinary PyTorch' if a.plain else 'unit' if a.unit else 'fp64 first'}{'' if a.flip is None else f', last bit of operation {a.flip} changed on purpose'} | time {time.time() - t1:.0f} s, with checking the files {time.time() - t0:.0f} s"); sys.exit(0 if line.startswith("SAME") else 1)
+    print(line); print(more); print(f"chip: {chip}" + (f" | driver: {drv}" if drv else "") + f" | PyTorch {torch.__version__} | {gcc}"); print(f"test: {a.what}, {M['repo']}, {'ordinary PyTorch' if a.plain else 'unit' if a.unit else 'generated answer.c' if a.generated else 'fp64 first'}{'' if a.flip is None else f', last bit of operation {a.flip} changed on purpose'} | time {time.time() - t1:.0f} s, with checking the files {time.time() - t0:.0f} s"); sys.exit(0 if line.startswith("SAME") else 1)
 if __name__ == "__main__": main()

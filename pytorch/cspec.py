@@ -5,7 +5,16 @@ For inference only: no gradients. CSPEC_CHECK=1 also computes every output with 
 import atexit, ctypes, json, os, runpy, subprocess, sys, tempfile, threading
 import torch
 HERE = os.path.dirname(os.path.abspath(__file__)); C = dict(calls=0, outputs=0, products=0, first=0, later=0, software=0, refused=0, most_passes=0, checked=0, wrong=0, left_to_pytorch=0); CHECK = os.environ.get("CSPEC_CHECK") == "1"; FAST = os.environ.get("CSPEC_FAST") == "1"; ANY = os.environ.get("CSPEC_ANY") == "1"      # ANY: the unit for any bf16 input (-DUNIT_ALL), no check at the entrance
+GEN = os.environ.get("CSPEC_GENERATED"); _gen = None      # GEN: a folder with answer.c as generate/Print.lean wrote it; then every bf16 product on the CPU is computed by that printed code
 _cpu = None; _gpu = None; PER = {}      # PER: address of the weights -> [calls, rows, outputs, decided in the first pass, later passes, software, refused]
+def gen():
+    """the printed answer.c with the glue gen_cpu.c (loops only), built once; its hash goes into the counts"""
+    global _gen
+    if _gen is None:
+        import hashlib; a = os.path.join(os.path.abspath(GEN), "answer.c"); so = os.path.join(os.environ.get("CSPEC_DIR") or tempfile.mkdtemp(prefix="cspec_"), "libgen.so")
+        subprocess.run(["gcc", "-std=gnu11", "-O3", "-march=native", "-fopenmp", "-shared", "-fPIC", f'-DANSWER="{a}"', "-o", so, HERE + "/gen_cpu.c"], check=True); _gen = ctypes.CDLL(so)
+        print(f"GENERATED answer.c sha256 {hashlib.sha256(open(a, 'rb').read()).hexdigest()} | glue gen_cpu.c sha256 {hashlib.sha256(open(HERE + '/gen_cpu.c', 'rb').read()).hexdigest()}", flush=True)
+    return _gen
 def cpu():
     global _cpu
     if _cpu is None:
@@ -68,6 +77,9 @@ def entrance(A, keep):
 def matmul(X, W, keep=True):
     """X: M x K, W: N x K, both bf16 and contiguous. Returns M x N, every entry the exact sum rounded once."""
     global _gpu
+    if GEN and X.device.type == "cpu":
+        M, K = X.shape; N = W.shape[0]; assert K <= 2 ** 20; o = torch.empty(M, N, dtype=torch.int16); p = lambda t: ctypes.c_void_p(t.data_ptr()); L = ctypes.c_long
+        gen().gen_matmul(p(X.view(torch.int16)), p(W.view(torch.int16)), p(o), L(M), L(N), L(K)); C["calls"] += 1; C["outputs"] += M * N; C["products"] += M * N * K; C["generated"] = C.get("generated", 0) + M * N; return o.view(torch.bfloat16)
     if FAST: import same; return same.fast(X[None], W[None], keep)[0]      # the same numbers by another way: fp64 with a bound, the rest exactly
     M, K = X.shape; N = W.shape[0]; n = M * N; assert K <= 2 ** 20; C["calls"] += 1; C["outputs"] += n; C["products"] += n * K; x, w = X.view(torch.int16), W.view(torch.int16); bx, bw = entrance(X, False), entrance(W, keep)
     if X.device.type == "cpu":
