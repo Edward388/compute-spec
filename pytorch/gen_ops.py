@@ -1,4 +1,4 @@
-"""CSPEC_GENERATED32=DIR (bf16 results: the fp32 result first, then rounded to bf16, the two steps PyTorch takes): the float operations PyTorch itself would round (mul, add, the change fp32 -> bf16, bmm) run on the CPU
+"""CSPEC_GENERATED32=DIR (also neg of bf16, bf16 -> fp32 and argmax of fp32 by DIR/neg16.c, b16to32.c, argmax32.c; bf16 results: the fp32 result first, then rounded to bf16, the two steps PyTorch takes): the float operations PyTorch itself would round (mul, add, the change fp32 -> bf16, bmm) run on the CPU
 through the C that Lean printed from One/G/Ops.lean (DIR/answer32_f32.c, DIR/answer32_b16.c), with the loops of gen32.c.
 What stays with PyTorch here: moves (view, cat, broadcast, bf16 -> fp32, which is exact), and a Python number turned into a
 tensor of the operation's type. Counts are kept in DONE and LEFT (by operation and types)."""
@@ -16,6 +16,16 @@ def lib(out):
         _lib[out] = ctypes.CDLL(so)
         print(f"GENERATED32 answer32_{out}.c sha256 {hashlib.sha256(open(a, 'rb').read()).hexdigest()} | glue gen32.c sha256 {hashlib.sha256(open(os.path.join(HERE, 'gen32.c'), 'rb').read()).hexdigest()}", file=sys.stderr, flush=True)
     return _lib[out]
+_mv = {}
+def moves(kind):     # neg16.c, b16to32.c, argmax32.c printed from One/G/Moves.lean, each with the loop of gen_moves.c
+    if kind not in _mv:
+        d = os.path.abspath(os.environ["CSPEC_GENERATED32"]); a = os.path.join(d, {"neg": "neg16.c", "widen": "b16to32.c", "argmax": "argmax32.c"}[kind])
+        so = os.path.join(os.environ.get("CSPEC_DIR") or tempfile.mkdtemp(prefix="gen32_"), f"libgenmv_{kind}.so")
+        subprocess.run(["gcc", "-std=gnu11", "-O2", *([] if sys.platform == "darwin" else ["-fopenmp"]), "-shared", "-fPIC", f'-DANSWER="{a}"', f"-DKIND_{kind.upper()}",
+                        "-o", so, os.path.join(HERE, "gen_moves.c")], check=True)
+        _mv[kind] = ctypes.CDLL(so)
+        print(f"GENERATED32 {os.path.basename(a)} sha256 {hashlib.sha256(open(a, 'rb').read()).hexdigest()} | glue gen_moves.c sha256 {hashlib.sha256(open(os.path.join(HERE, 'gen_moves.c'), 'rb').read()).hexdigest()}", file=sys.stderr, flush=True)
+    return _mv[kind]
 P = lambda t: ctypes.c_void_p(t.data_ptr()); L = ctypes.c_long
 def bits32(t):          # fp32 bits of a float tensor; bf16 -> fp32 is exact (a move)
     return t.to(torch.float32).contiguous().view(torch.int32)
@@ -41,6 +51,24 @@ class Gen(TorchDispatchMode):
             if f is A._to_copy.default and isinstance(args[0], torch.Tensor) and args[0].device.type == "cpu" and args[0].dtype == torch.float32 \
                     and kw.get("dtype") == torch.bfloat16 and kw.get("device") in (None, torch.device("cpu")) and set(kw) <= {"dtype", "device", "layout", "memory_format"}:
                 r = run("g_one", torch.bfloat16, bits32(args[0])).reshape(args[0].shape); DONE["_to_copy", "fp32 to bf16"] += 1; return r
+            if f is A.neg.default and isinstance(args[0], torch.Tensor) and args[0].device.type == "cpu" and args[0].dtype == torch.bfloat16 and not kw:
+                x = args[0].contiguous().view(torch.int16); o = torch.empty_like(x); moves("neg").g_neg(P(x), P(o), L(x.numel()))
+                DONE["neg", "bf16"] += 1; return o.view(torch.bfloat16)
+            if f is A._to_copy.default and isinstance(args[0], torch.Tensor) and args[0].device.type == "cpu" and args[0].dtype == torch.bfloat16 \
+                    and kw.get("dtype") == torch.float32 and kw.get("device") in (None, torch.device("cpu")) and set(kw) <= {"dtype", "device", "layout", "memory_format"}:
+                x = args[0].contiguous().view(torch.int16); o = torch.empty(x.shape, dtype=torch.int32); moves("widen").g_widen(P(x), P(o), L(x.numel()))
+                DONE["_to_copy", "bf16 to fp32"] += 1; return o.view(torch.float32)
+            if f is A.argmax.default and isinstance(args[0], torch.Tensor) and args[0].device.type == "cpu" and args[0].dtype == torch.float32:
+                x = args[0]; dim = args[1] if len(args) > 1 else kw.get("dim"); keep = args[2] if len(args) > 2 else kw.get("keepdim", False)
+                if x.numel() > 0 and (dim is None or dim in (-1, x.dim() - 1)) and x.dim() >= 1:
+                    row = x.reshape(-1) if dim is None else x; K = row.shape[-1]
+                    if 0 < K < 2 ** 32:
+                        xs = row.contiguous().view(torch.int32).reshape(-1, K); o = torch.empty(xs.shape[0], dtype=torch.int64)
+                        moves("argmax").g_argmax(P(xs), P(o), L(xs.shape[0]), L(K))
+                        o = o.reshape(()) if dim is None else o.reshape(x.shape[:-1])
+                        if keep and dim is not None: o = o.unsqueeze(-1)
+                        elif keep: o = o.reshape([1] * x.dim())
+                        DONE["argmax", "fp32"] += 1; return o
             if f is A.bmm.default and all(v.device.type == "cpu" and v.dtype == torch.float32 for v in args[:2]):
                 x, y = args[:2]; B, M, K = x.shape; N = y.shape[2]; o = torch.empty(B, M, N, dtype=torch.int32)
                 for i in range(B):
