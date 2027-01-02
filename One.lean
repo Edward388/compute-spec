@@ -16,3 +16,5 @@ import One.G.AxiomsSoft
 import One.G.AxiomsSoftNever
 import One.G.CRightRsqrt
 import One.G.AxiomsTrig
+import One.G.AxiomsTrigDone
+import One.AxiomsGpuT

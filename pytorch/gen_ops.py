@@ -40,6 +40,9 @@ class Gen(TorchDispatchMode):
         kw = kw or {}
         if _soft_orig is None: _patch_same()
         try:
+            if _gpu() and (EMU_ALL or any(isinstance(v, torch.Tensor) and v.device.type != "cpu" for v in args)):   # on a GPU: the printed CUDA/HIP of gen_gpu.py
+                import gen_gpu; r = gen_gpu.dispatch(f, args, kw, DONE)
+                if r is not NotImplemented: return r
             if f in (A.mul.Tensor, A.add.Tensor) and not (f is A.add.Tensor and kw.get("alpha", 1) != 1):
                 x, y = args[:2]
                 if all(not isinstance(v, torch.Tensor) or v.device.type == "cpu" for v in (x, y)):
@@ -109,6 +112,10 @@ class Gen(TorchDispatchMode):
         if f not in (A.view.default, A._unsafe_view.default, A.slice.Tensor, A.transpose.int, A.cat.default, A.unsqueeze.default, A.expand.default, A.clone.default, A.t.default):
             LEFT[f.__name__, ",".join(str(v.dtype).replace("torch.", "") for v in args if isinstance(v, torch.Tensor))] += 1
         return f(*args, **kw)
+EMU_ALL = os.environ.get("GEN32_GPU_EMU_ALL") == "1"     # test without a card: CPU tensors too go to gen_gpu.py, its .cu files emulated by g++
+def _gpu():               # the printed GPU files are there (DIR/gpu, or CSPEC_GENERATED32GPU): tensors on a GPU go to gen_gpu.py
+    d = os.environ.get("CSPEC_GENERATED32GPU") or os.path.join(os.path.abspath(os.environ["CSPEC_GENERATED32"]), "gpu")
+    return os.path.isdir(d)
 MODE = None
 def start():
     global MODE
@@ -132,6 +139,8 @@ def smoves(kind):
     return _mv[kind]
 _soft_orig = None
 def gen_softmax16(s):      # last dimension, fp32 in, bf16 out, as same.softmax16
+    if (s.device.type != "cpu" or EMU_ALL) and _gpu():
+        import gen_gpu; DONE["softmax", "fp32 to bf16 gpu"] += 1; return gen_gpu.softmax16(s)
     if s.device.type != "cpu":
         LEFT["softmax", "not on the CPU"] += 1; return _soft_orig(s)
     K = s.shape[-1]
