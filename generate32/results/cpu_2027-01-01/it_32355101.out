@@ -1,0 +1,11 @@
+e2870a69f45f038fb6f88b420853ccd7871a743654d445dcdaaad958265b4eac  gen/i64to32.c
+7a54abf617a0b4e22a68bcc61ae89cca279bf645e81c1593b79b6fddbfb3400e  py/gen_ops.py
+f8d1331737db75f6a5681a9c317f0baab458f6a3bcd593cabced0a272884b045  py/gen_moves.c
+88ef43aec66df8b83e055044c728ccb738759d11a2a9e1f0827378e1ca71a8de  i64_check.py
+gcc (GCC) 11.5.0 20240719 (Red Hat 11.5.0-5)
+x86_64
+GENERATED32 i64to32.c sha256 e2870a69f45f038fb6f88b420853ccd7871a743654d445dcdaaad958265b4eac | glue gen_moves.c sha256 f8d1331737db75f6a5681a9c317f0baab458f6a3bcd593cabced0a272884b045
+printed i64to32.c vs exact reference: compared 1000000 / expected 1000000 / differing 0
+PyTorch 2.8.0+cu126 own conversion vs exact reference: compared 1000000 / expected 1000000 / differing 0
+DONE {('_to_copy', 'int64 to fp32'): 1}
+PASSED

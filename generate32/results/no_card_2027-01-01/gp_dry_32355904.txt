@@ -1,0 +1,26 @@
+GO_EXIT 0
+19:34:05 +2 s | 1 card: WS/tmp/gen32gpu_go.sh: line 13: nvidia-smi: command not found
+19:34:08 +5 s | 2 setup: 2.8.0+cu126 4.57.1
+19:34:08 +5 s | 2 printed GPU files: 34 hashes
+19:34:15 +12 s | 3 ops: RESULT PASSED
+19:34:28 +25 s | 4 spoilt: 6 of 6 caught
+19:34:28 +25 s | DRY: model steps not run: census, short, full x4, spoilt x2 with --device cpu --generated WS/tmp/gp_dry_32355904/kit/generate --generated32 WS/tmp/gp_dry_32355904/kit/generate32
+rows shape: x read at (i / 2) * n instead of i * n (answer32_f32_rows.cu) | mul fp32: inputs compared 2000 | expected 2000 | differ 1991 | unwritten 0 | DIFFERENT pow 2 fp32: inputs compared 2000 | expected 2000 | differ 1994 | unwritten 0 | DIFFERENT  | RESULT PASSED (spoilt copy, must be caught by
+dot shape: column (i + 1) % cols instead of i % cols (answer32_f32_dot.cu) | bmm fp32: inputs compared 4000 | expected 4000 | differ 4000 | unwritten 0 | DIFFERENT scores v2 (fp32 rows of widened bf16): inputs compared 1000 | expected 1000 | differ 498 | unwritten 0 | DIFFERENT  | RESULT PASSED (spo
+dot shape: only the first half of the places (answer32_f32_dot.cu) | add fp32: inputs compared 2000 | expected 2000 | differ 1000 | unwritten 1000 | DIFFERENT bmm fp32: inputs compared 4000 | expected 4000 | differ 2000 | unwritten 2000 | DIFFERENT  | RESULT PASSED (spoilt copy, must be caught by: d
+the launch loop (small card): the next launch starts 24 places on, not 12 (answer32_f32_rows.cu) | mul fp32: inputs compared 2000 | expected 2000 | differ 996 | unwritten 996 | DIFFERENT  | RESULT PASSED (spoilt copy, must be caught by: differing bits)
+the launch loop (small card): launches of 0 blocks (answer32_f32_rows.cu); must show as an error | mul fp32: ERROR RuntimeError('the printed kernel answer32_f32_rows did not start or did not finish')  | RESULT PASSED (spoilt copy, must be caught by: the launch refused as an error)
+the function letters in the GPU file only: positive bf16 x gets x + 32767 instead of x + 32768 (neg16_rows.cu) | neg bf16: inputs compared 2000 | expected 2000 | differ 987 | unwritten 0 | DIFFERENT  | RESULT PASSED (spoilt copy, must be caught by: differing bits)
+01_card.txt
+02_gpu_files.sha256
+02_setup.txt
+03_ops.txt
+04_spoilt_1_rows_offset.txt
+04_spoilt_2_dot_column.txt
+04_spoilt_3_dot_bound.txt
+04_spoilt_4_split_step.txt
+04_spoilt_5_no_blocks.txt
+04_spoilt_6_function.txt
+04_spoilt.txt
+end
+progress.txt

@@ -1,0 +1,59 @@
+self-test: 7 of 7 right (one changed hash, one changed step, nothing, too little and an empty reference are not SAME)
+model Qwen/Qwen3-0.6B at version c1899de289a0 (downloaded once)
+7 model files: hashes right
+SETTING commit not recorded | code aaaf465761c6 | attention version 1 | integer model of the circuit, any input; weights kept in fp64 in recorded texts; softmax in one kernel on
+
+^
+  File "/usr/local/lib/python3.12/dist-packages/transformers/models/qwen3/modeling_qwen3.py", line 410, in forward
+    hidden_states = decoder_layer(
+                    ^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/transformers/modeling_layers.py", line 94, in __call__
+    return super().__call__(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1773, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1879, in _call_impl
+    return inner()
+           ^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1827, in inner
+    result = forward_call(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/transformers/utils/deprecation.py", line 172, in wrapped_func
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/transformers/models/qwen3/modeling_qwen3.py", line 260, in forward
+    hidden_states, _ = self.self_attn(
+                       ^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1773, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1784, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/transformers/utils/deprecation.py", line 172, in wrapped_func
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/transformers/models/qwen3/modeling_qwen3.py", line 216, in forward
+    attn_output, attn_weights = attention_interface(
+                                ^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/transformers/integrations/sdpa_attention.py", line 96, in sdpa_attention_forward
+    attn_output = torch.nn.functional.scaled_dot_product_attention(
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/kit/pytorch/gen_ops.py", line 44, in __torch_dispatch__
+    import gen_gpu; r = gen_gpu.dispatch(f, args, kw, DONE)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/kit/pytorch/gen_gpu.py", line 165, in dispatch
+    import same; o = attention(*args, **kw); DONE["attention", "v" + same.ATTENTION + " gpu"] += 1; return o
+                     ^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/kit/pytorch/gen_gpu.py", line 111, in attention
+    w = softmax16(s.contiguous())
+        ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/kit/pytorch/gen_gpu.py", line 89, in softmax16
+    if bool((w == -1).any()): raise RuntimeError("generated softmax: soft_w gave its flag 0xffff (e or t outside the range)")
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: generated softmax: soft_w gave its flag 0xffff (e or t outside the range)
+GENERATED32 DONE _to_copy bf16 to fp32 gpu: 7 | _to_copy fp32 to bf16 gpu: 9 | _to_copy int64 to fp32: 1 | _to_copy int64 to fp32 gpu: 1 | add.Tensor torch.bfloat16 gpu: 6 | add.Tensor torch.float32: 3 | add.Tensor torch.float32 gpu: 7 | attention v1 gpu: 1 | bmm fp32 gpu: 1 | cos fp32 gpu: 1 | mean fp32 gpu: 7 | mul.Tensor torch.bfloat16 gpu: 16 | mul.Tensor torch.float32: 6 | mul.Tensor torch.float32 gpu: 9 | neg bf16 gpu: 4 | pow 2 torch.float32 gpu: 7 | rsqrt fp32 gpu: 7 | silu bf16 gpu: 1 | sin fp32 gpu: 1
+GENERATED32 LEFT __ilshift__.Scalar int32: 1 | __irshift__.Scalar int32: 1 | __lshift__.Scalar int32: 1 | __rshift__.Scalar int32: 1 | _cuda_version.default : 3 | _local_scalar_dense.default float32: 1 | _local_scalar_dense.default uint8: 311 | _to_copy.default bfloat16: 621 | _to_copy.default float32: 1 | _to_copy.default int64: 1 | abs.default float32: 1 | add_.Tensor float32,float32: 1 | alias.default bfloat16: 311 | arange.start : 1 | arange.start_step : 1 | bitwise_and.Scalar int32: 2 | bitwise_and.Tensor int32,int32: 1 | bitwise_and_.Tensor int32,int32: 1 | bitwise_left_shift.Scalar_Tensor int32: 2 | bitwise_not.default int32: 1 | bitwise_or.Scalar int32: 2 | bitwise_or.Tensor int32,int32: 1 | bitwise_or_.Tensor int32,int32: 1 | bitwise_right_shift.Scalar_Tensor int32: 2 | bitwise_xor.Scalar int32: 2 | bitwise_xor.Tensor int32,int32: 1 | bitwise_xor_.Tensor int32,int32: 1 | detach.default bfloat16: 2799 | div.Tensor float32: 1 | div.Tensor float32,float32: 1 | div_.Tensor float32,float32: 1 | dot.default float32,float32: 2 | embedding.default bfloat16,int64: 1 | empty.memory_format : 1131 | eq.Scalar float32: 1 | eq.Tensor float32,float32: 1 | floor_divide.default float32: 2 | floor_divide.default float32,float32: 1 | floor_divide_.Tensor float32,float32: 1 | ge.Scalar float32: 1 | ge.Tensor float32,float32: 1 | gt.Scalar float32: 1 | gt.Tensor float32,float32: 1 | le.Scalar float32: 1 | le.Tensor float32,float32: 1 | lift_fresh.default bfloat16: 4 | lift_fresh.default float32: 1 | lift_fresh.default int64: 2 | lift_fresh.default uint8: 311 | linear.default bfloat16,bfloat16: 10 | lt.Scalar float32: 1 | lt.Tensor float32,float32: 1 | mul_.Tensor float32,float32: 1 | ne.Scalar float32: 1 | ne.Tensor float32,float32: 1 | neg.default float32: 1 | ones.default : 117 | pow.Scalar float32: 3 | pow.Tensor_Tensor float32,float32: 1 | pow_.Tensor float32,float32: 1 | reciprocal.default float32: 3 | remainder.Scalar_Tensor float32: 2 | remainder.Tensor float32,float32: 1 | remainder_.Tensor float32,float32: 1 | rsub.Scalar float32: 2 | select.int int32: 1 | select.int uint8: 311 | set_.source_Storage uint8: 311 | sub.Tensor float32,float32: 1 | sub_.Tensor float32,float32: 1 | view.dtype uint8: 311
+
+NOT RUN: the run ended with an error, see above

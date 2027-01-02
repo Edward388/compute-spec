@@ -1,0 +1,25 @@
+== census, one prompt of 0.6B
+exit 0 | 40 s
+GENERATED32 DONE _to_copy bf16 to fp32 gpu: 3874 | _to_copy fp32 to bf16 gpu: 3910 | _to_copy int64 to fp32 gpu: 35 | add.Tensor torch.bfloat16 gpu: 3808 | add.Tensor torch.float32 gpu: 3845 | argmax fp32 gpu: 32 | attention v1 gpu: 952 | bmm fp32 gpu: 34 | cos fp32 gpu: 34 | mean fp32 gpu: 3842 | mul.Tensor torch.bfloat16 gpu: 8602 | mul.Tensor torch.float32 gpu: 3916 | neg bf16 gpu: 1904 | pow 2 torch.float32 gpu: 3842 | rsqrt fp32 gpu: 3842 | silu bf16 gpu: 952 | sin fp32 gpu: 34
+GENERATED32 LEFT __ilshift__.Scalar int32: 1 | __irshift__.Scalar int32: 1 | __lshift__.Scalar int32: 1 | __rshift__.Scalar int32: 1 | _local_scalar_dense.default bool: 98 | _local_scalar_dense.default float32: 1 | _local_scalar_dense.default uint8: 311 | _to_copy.default bfloat16: 311 | _to_copy.default int64: 32 | abs.default float32: 1 | add.Tensor int64: 32 | add.Tensor int64,int64: 32 | add_.Tensor float32,float32: 1 | alias.default bfloat16: 311 | all.default bool: 32 | any.default bool: 2 | arange.start : 2 | arange.start_step : 1 | bitwise_and.Scalar int32: 2 | bitwise_and.Tensor int32,int32: 1 | bitwise_and.Tensor int64,bool: 32 | bitwise_and_.Tensor int32,int32: 1 | bitwise_left_shift.Scalar_Tensor int32: 2 | bitwise_not.default bool: 32 | bitwise_not.default int32: 1 | bitwise_or.Scalar int32: 2 | bitwise_or.Tensor bool,bool: 64 | bitwise_or.Tensor int32,int32: 1 | bitwise_or_.Tensor int32,int32: 1 | bitwise_right_shift.Scalar_Tensor int32: 2 | bitwise_xor.Scalar int32: 2 | bitwise_xor.Tensor int32,int32: 1 | bitwise_xor_.Tensor int32,int32: 1 | contiguous.default bfloat16: 224 | contiguous.default float32: 1 | cumsum.default int64: 33 | detach.default bfloat16: 4129 | detach.default float32: 583 | detach.default uint8: 1946 | div.Tensor float32: 1 | div.Tensor float32,float32: 1 | div_.Tensor float32,float32: 1 | dot.default float32,float32: 2 | embedding.default bfloat16,int64: 34 | empty.memory_format : 1131 | eq.Scalar float32: 1 | eq.Scalar int64: 64 | eq.Tens
+16
+== check_chip.py short with a spoilt copy of answer32_f32_rows.cu (x read at (i / 2) * n): must be DIFFERENT
+self-test: 7 of 7 right (one changed hash, one changed step, nothing, too little and an empty reference are not SAME)
+DIFFERENT: first at operation 0 (model made, inv_freq)
+== check_chip.py short, every operation of gen_gpu.py by the emulated .cu files
+self-test: 7 of 7 right (one changed hash, one changed step, nothing, too little and an empty reference are not SAME)
+SAME: 1,848 of 1,848
+test: short, Qwen/Qwen3-0.6B, generated answer.c | time 38 s, with checking the files 42 s
+42 s
+== check_chip.py full, every operation of gen_gpu.py by the emulated .cu files
+self-test: 7 of 7 right (one changed hash, one changed step, nothing, too little and an empty reference are not SAME)
+BITS text 'We are given:\n\n- A train leaves at **9:40** and arrives at **13:05**.\n- It stops for **1'
+SAME: 14,777 of 14,777
+test: full, Qwen/Qwen3-0.6B, generated answer.c | time 272 s, with checking the files 275 s
+276 s
+== check_chip.py full --model 1.7B --attention 2, every operation of gen_gpu.py by the emulated .cu files
+self-test: 7 of 7 right (one changed hash, one changed step, nothing, too little and an empty reference are not SAME)
+SAME: 14,777 of 14,777
+test: full, Qwen/Qwen3-1.7B, generated answer.c | time 572 s, with checking the files 578 s
+579 s
+GP_MODEL_EXIT 0

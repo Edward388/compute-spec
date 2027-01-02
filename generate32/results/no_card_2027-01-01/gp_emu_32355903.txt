@@ -1,0 +1,109 @@
+== hashes of the printed GPU files
+9e589c1fa6a730dd
+17
+17
+== (a) nvcc
+Cuda compilation tools, release 12.2, V12.2.91
+NVCC compiled 68 | failed 0 | expected 68
+== (a) hipcc inside the image
+HIP version: 7.2.53211-97f5574fe2
+HIPCC compiled 68 | failed 0 | expected 68
+== (b) emulation, the card's files, 1,000,000 inputs an operation
+GENERATED32 GPU answer32_f32_rows.cu sha256 433abdb585400cd645b59b6a2d42055d1db0f9747dc074ddd924189af15371b7 (emulated on the CPU)
+mul fp32: inputs compared 1000000 | expected 1000000 | differ 0 | unwritten 0 | SAME
+GENERATED32 GPU answer32_f32_dot.cu sha256 da1066ec14dc065306d6fe2a37cc795986e739a5634596c381618b70e8ec8a5c (emulated on the CPU)
+add fp32: inputs compared 1000000 | expected 1000000 | differ 0 | unwritten 0 | SAME
+GENERATED32 GPU answer32_b16_dot.cu sha256 2bfe7aedf991f184b64c5513548df0e2bcf8e21f9b7b316d896b18a228673232 (emulated on the CPU)
+mul bf16: inputs compared 1000000 | expected 1000000 | differ 0 | unwritten 0 | SAME
+add bf16: inputs compared 1000000 | expected 1000000 | differ 0 | unwritten 0 | SAME
+fp32 to bf16: inputs compared 1000000 | expected 1000000 | differ 0 | unwritten 0 | SAME
+GENERATED32 GPU b16to32_rows.cu sha256 1664c15d1cc5035cf9329dcba4ccbc969aff66f60e82802cf426d12346196af3 (emulated on the CPU)
+bf16 to fp32: inputs compared 1000000 | expected 1000000 | differ 0 | unwritten 0 | SAME
+GENERATED32 GPU i64to32_rows.cu sha256 4838881465d9ae64db267aa923acbf5392aab385445df29caf578d153e2a7b0f (emulated on the CPU)
+int64 to fp32: inputs compared 1000000 | expected 1000000 | differ 0 | unwritten 0 | SAME
+GENERATED32 GPU neg16_rows.cu sha256 2d94f7eee591236602df748e8e45be3142e6344c98247010e158aba39ca1576a (emulated on the CPU)
+neg bf16: inputs compared 1000000 | expected 1000000 | differ 0 | unwritten 0 | SAME
+pow 2 fp32: inputs compared 1000000 | expected 1000000 | differ 0 | unwritten 0 | SAME
+pow 2 bf16: inputs compared 1000000 | expected 1000000 | differ 0 | unwritten 0 | SAME
+GENERATED32 GPU rsqrt32_rows.cu sha256 3dc5f334ad00e5f4fb1fa866eb25e77873eace7cc11427e5faf264a405c00af5 (emulated on the CPU)
+rsqrt: inputs compared 1000000 | expected 1000000 | differ 0 | unwritten 0 | SAME
+GENERATED32 GPU silu16_rows.cu sha256 2579194a568473913b29873aa98af84606a23c4496f1ac1981060d0eb4034c42 (emulated on the CPU)
+silu: inputs compared 1000000 | expected 1000000 | differ 0 | unwritten 0 | SAME
+GENERATED32 GPU sin32_rows.cu sha256 23ea1f30c4854fcb1047db6e109f8fcdc3e0b43a1057fb21d1a8d638862da6b6 (emulated on the CPU)
+sin: inputs compared 1000000 | expected 1000000 | differ 0 | unwritten 0 | SAME
+GENERATED32 GPU cos32_rows.cu sha256 39aa00e4e12911d11fb3fb0ee51e90a1ebf1c931ef21ce5ac5f603702e22f871 (emulated on the CPU)
+cos: inputs compared 1000000 | expected 1000000 | differ 0 | unwritten 0 | SAME
+GENERATED32 GPU argmax32_rows.cu sha256 1bc92b98d1c47a381dc33d9dec031456ef229e963b8a1d7bca71a39e3ef0bd12 (emulated on the CPU)
+argmax rows: inputs compared 1000 | expected 1000 | differ 0 | unwritten 0 | SAME
+GENERATED32 GPU mean32_rows.cu sha256 bf3ee053a6915514c9df79863f6a6673ef243f34ba9656bf078df4efd8bac4d7 (emulated on the CPU)
+mean rows: inputs compared 1000 | expected 1000 | differ 0 | unwritten 0 | SAME
+bmm fp32: inputs compared 1000000 | expected 1000000 | differ 0 | unwritten 0 | SAME
+GENERATED32 GPU exp32_rows.cu sha256 0dc72e60d31fdc454e8f86fd98099de6a65ccf72c984770deefabc5616aa9441 (emulated on the CPU)
+exp (in softmax): inputs compared 1000000 | expected 1000000 | differ 0 | unwritten 0 | SAME
+GENERATED32 GPU soft_thi_rows.cu sha256 0f5bc1b5b4a3c7ae51b3e567d5c18852fc334655759b8c83e1abfecf2e28df28 (emulated on the CPU)
+GENERATED32 GPU soft_tlo_rows.cu sha256 e4171ba727d648e9f0c2a5b02f1f072664e355b63c6172f37877d0db338b12c6 (emulated on the CPU)
+GENERATED32 GPU soft_w_rows.cu sha256 ebf4f46156525d750172dd07e2d6f840383998e418ee41315af4fda156008741 (emulated on the CPU)
+softmax16: inputs compared 1000000 | expected 1000000 | differ 0 | unwritten 0 | SAME
+scores v2 (fp32 rows of widened bf16): inputs compared 250000 | expected 250000 | differ 0 | unwritten 0 | SAME
+EMULATION launches 33 | threads 22337024
+GPU32 TEST | numbers compared 17252000 | operations failed 0 | same 20
+RESULT PASSED
+== (b) emulation, a small card (4 threads a block, 3 blocks a launch), 20,000 inputs
+mul fp32: inputs compared 20000 | expected 20000 | differ 0 | unwritten 0 | SAME
+add fp32: inputs compared 20000 | expected 20000 | differ 0 | unwritten 0 | SAME
+mul bf16: inputs compared 20000 | expected 20000 | differ 0 | unwritten 0 | SAME
+add bf16: inputs compared 20000 | expected 20000 | differ 0 | unwritten 0 | SAME
+fp32 to bf16: inputs compared 20000 | expected 20000 | differ 0 | unwritten 0 | SAME
+bf16 to fp32: inputs compared 20000 | expected 20000 | differ 0 | unwritten 0 | SAME
+int64 to fp32: inputs compared 20000 | expected 20000 | differ 0 | unwritten 0 | SAME
+neg bf16: inputs compared 20000 | expected 20000 | differ 0 | unwritten 0 | SAME
+pow 2 fp32: inputs compared 20000 | expected 20000 | differ 0 | unwritten 0 | SAME
+pow 2 bf16: inputs compared 20000 | expected 20000 | differ 0 | unwritten 0 | SAME
+rsqrt: inputs compared 20000 | expected 20000 | differ 0 | unwritten 0 | SAME
+silu: inputs compared 20000 | expected 20000 | differ 0 | unwritten 0 | SAME
+sin: inputs compared 20000 | expected 20000 | differ 0 | unwritten 0 | SAME
+cos: inputs compared 20000 | expected 20000 | differ 0 | unwritten 0 | SAME
+argmax rows: inputs compared 141 | expected 141 | differ 0 | unwritten 0 | SAME
+mean rows: inputs compared 141 | expected 141 | differ 0 | unwritten 0 | SAME
+bmm fp32: inputs compared 20000 | expected 20000 | differ 0 | unwritten 0 | SAME
+exp (in softmax): inputs compared 20000 | expected 20000 | differ 0 | unwritten 0 | SAME
+softmax16: inputs compared 19881 | expected 19881 | differ 0 | unwritten 0 | SAME
+scores v2 (fp32 rows of widened bf16): inputs compared 5000 | expected 5000 | differ 0 | unwritten 0 | SAME
+EMULATION launches 42483 | threads 509692
+GPU32 TEST | numbers compared 345163 | operations failed 0 | same 20
+RESULT PASSED
+== (c) spoilt copies
+-- rows shape: x read at (i / 2) * n instead of i * n (answer32_f32_rows.cu)
+mul fp32: inputs compared 20000 | expected 20000 | differ 19940 | unwritten 0 | DIFFERENT
+pow 2 fp32: inputs compared 20000 | expected 20000 | differ 19930 | unwritten 0 | DIFFERENT
+EMULATION launches 2 | threads 40192
+GPU32 TEST spoilt copies | numbers compared 40000 | operations failed 2 | different 2
+RESULT PASSED (spoilt copy, must be caught by: differing bits)
+-- dot shape: column (i + 1) % cols instead of i % cols (answer32_f32_dot.cu)
+bmm fp32: inputs compared 20000 | expected 20000 | differ 20000 | unwritten 0 | DIFFERENT
+scores v2 (fp32 rows of widened bf16): inputs compared 5000 | expected 5000 | differ 2562 | unwritten 0 | DIFFERENT
+EMULATION launches 7 | threads 89984
+GPU32 TEST spoilt copies | numbers compared 25000 | operations failed 2 | different 2
+RESULT PASSED (spoilt copy, must be caught by: differing bits)
+-- dot shape: only the first half of the places (answer32_f32_dot.cu)
+add fp32: inputs compared 20000 | expected 20000 | differ 10000 | unwritten 10000 | DIFFERENT
+bmm fp32: inputs compared 20000 | expected 20000 | differ 10000 | unwritten 10000 | DIFFERENT
+EMULATION launches 5 | threads 40576
+GPU32 TEST spoilt copies | numbers compared 40000 | operations failed 2 | different 2
+RESULT PASSED (spoilt copy, must be caught by: differing bits)
+-- the launch loop (small card): the next launch starts 24 places on, not 12 (answer32_f32_rows.cu)
+mul fp32: inputs compared 20000 | expected 20000 | differ 9996 | unwritten 9996 | DIFFERENT
+EMULATION launches 834 | threads 10004
+GPU32 TEST spoilt copies | numbers compared 20000 | operations failed 1 | different 1
+RESULT PASSED (spoilt copy, must be caught by: differing bits)
+-- the launch loop (small card): launches of 0 blocks (answer32_f32_rows.cu); must show as an error
+mul fp32: ERROR RuntimeError('the printed kernel answer32_f32_rows did not start or did not finish')
+EMULATION launches 0 | threads 0
+GPU32 TEST spoilt copies | numbers compared 0 | operations failed 1 | start error 1
+RESULT PASSED (spoilt copy, must be caught by: the launch refused as an error)
+-- the function letters in the GPU file only: positive bf16 x gets x + 32767 instead of x + 32768 (neg16_rows.cu)
+neg bf16: inputs compared 20000 | expected 20000 | differ 10041 | unwritten 0 | DIFFERENT
+EMULATION launches 1 | threads 20096
+GPU32 TEST spoilt copies | numbers compared 20000 | operations failed 1 | different 1
+RESULT PASSED (spoilt copy, must be caught by: differing bits)
+GP_EMU_EXIT 0

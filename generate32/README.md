@@ -14,13 +14,24 @@ the program, the proof and the printer of each are in [`One/G/`](../One/G). The 
 | `exp32.c` | exp, rounded once to fp32; a flag 0x7fc00001 means "not decided" | `Exp`, `ExpDone`, `AxiomsExp` | yes: every answer other than the flag | yes, all 2^32: no flag |
 | `soft_thi.c`, `soft_tlo.c`, `soft_w.c` | softmax after exp: the sum rounded to fp64, each weight divided with one rounding, then bf16 | `Soft*`, `AxiomsSoft`, `AxiomsSoftNever` | yes, and softmax as a whole | no |
 | `silu16.c` | silu (bf16), the exact value rounded once | `Silu*`, `AxiomsSilu` | yes, with its flag never given | yes, all 65,536 |
-| `sin32.c`, `cos32.c` | sin and cos, rounded once to fp32 | `Trig*`, `AxiomsTrig` | **in progress**: the method is proved; that the program follows it is not yet | yes, all 2^32: no flag |
+| `sin32.c`, `cos32.c` | sin and cos, rounded once to fp32 | `Trig*`, `AxiomsTrig`, `AxiomsTrigDone` | yes (January 1, 2027; until then: in progress) | yes, all 2^32: no flag |
 
 Trusted, not proved: the C compiler and the chip, and [`../pytorch/gen_ops.py`](../pytorch/gen_ops.py) with
 [`gen32.c`](../pytorch/gen32.c) and [`gen_moves.c`](../pytorch/gen_moves.c), which send each PyTorch operation to these
 functions and loop over the numbers. Moves and the integer records of generation stay with PyTorch.
 
-Run the whole model with them (CPU):
+## On a GPU
+
+[`gpu/`](gpu) holds CUDA (`.cu`) and HIP (`.hip`) printed by [`../One/G/PrintGpu32.lean`](../One/G/PrintGpu32.lean) from the same
+programs: each file is the C function above, letter for letter (checked by the printer), inside a rows or dot kernel and a
+launch loop. [`../One/GpuTextT.lean`](../One/GpuTextT.lean) proves that each file reads back to the same program and kernel,
+that the kernel writes every place exactly once and covers all of them in any order of the threads, and that each launch
+stays below 2^32 threads. `gpu/small/` is the same with a small chip card (4 threads a block, 3 blocks a launch), to test the
+splitting. [`../pytorch/gen_gpu.py`](../pytorch/gen_gpu.py) sends the operations on a CUDA device to them; its moves (stacking,
+broadcasting, gathering) are tested, not proved, and so are nvcc, hipcc and the card. CUDA ran on an NVIDIA A40 with the same
+bits as the record; HIP is compiled only. Results: [`results/`](results).
+
+Run the whole model with them (CPU; on a card, `--device cuda`):
 
 ```
 cd pytorch

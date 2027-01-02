@@ -1,0 +1,10 @@
+04:30:10 +2 s | 1 card: NVIDIA A40, 595.112.13, 46068 MiB
+04:30:22 +14 s | 2 setup: 2.8.0+cu128 4.57.1
+04:32:55 +167 s | round 1 0.6B printed: SAME: 14,777 of 14,777 | time 143 s
+04:33:58 +230 s | round 1 0.6B ordinary: DIFFERENT: first at operation 0 (model made, inv_freq) | time 58 s
+04:37:00 +412 s | round 1 1.7B printed: SAME: 14,777 of 14,777 | time 167 s
+04:38:46 +518 s | round 1 1.7B ordinary: DIFFERENT: first at operation 0 (model made, inv_freq) | time 99 s
+04:40:57 +649 s | round 2 0.6B printed: SAME: 14,777 of 14,777 | time 125 s
+04:41:58 +710 s | round 2 0.6B ordinary: DIFFERENT: first at operation 0 (model made, inv_freq) | time 56 s
+04:44:57 +889 s | round 2 1.7B printed: SAME: 14,777 of 14,777 | time 171 s
+04:46:45 +997 s | round 2 1.7B ordinary: DIFFERENT: first at operation 0 (model made, inv_freq) | time 101 s

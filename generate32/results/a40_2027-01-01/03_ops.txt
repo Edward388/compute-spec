@@ -1,0 +1,130 @@
+GENERATED32 answer32_f32.c sha256 f52eeb7dd68e73dfbc42051f3828c4d9947159e5e55e45c60002fa24283663d7 | glue gen32.c sha256 d6a730aae5e2fe6324a4b1b54237da08105e150b1aa847afdffe4b56dcc0e267
+nvcc warning : Support for offline compilation for architectures prior to '<compute/sm/lto>_75' will be removed in a future release (Use -Wno-deprecated-gpu-targets to suppress warning).
+GENERATED32 GPU answer32_f32_rows.cu sha256 433abdb585400cd645b59b6a2d42055d1db0f9747dc074ddd924189af15371b7
+mul fp32: inputs compared 1000000 | expected 1000000 | differ 0 | unwritten 0 | SAME
+nvcc warning : Support for offline compilation for architectures prior to '<compute/sm/lto>_75' will be removed in a future release (Use -Wno-deprecated-gpu-targets to suppress warning).
+GENERATED32 GPU answer32_f32_dot.cu sha256 da1066ec14dc065306d6fe2a37cc795986e739a5634596c381618b70e8ec8a5c
+add fp32: inputs compared 1000000 | expected 1000000 | differ 0 | unwritten 0 | SAME
+GENERATED32 answer32_b16.c sha256 1373c0c1943e3790fb55444ec8c11e28aa5730d352e36f8a80ce73d45a231251 | glue gen32.c sha256 d6a730aae5e2fe6324a4b1b54237da08105e150b1aa847afdffe4b56dcc0e267
+nvcc warning : Support for offline compilation for architectures prior to '<compute/sm/lto>_75' will be removed in a future release (Use -Wno-deprecated-gpu-targets to suppress warning).
+GENERATED32 GPU answer32_b16_dot.cu sha256 2bfe7aedf991f184b64c5513548df0e2bcf8e21f9b7b316d896b18a228673232
+mul bf16: inputs compared 1000000 | expected 1000000 | differ 0 | unwritten 0 | SAME
+add bf16: inputs compared 1000000 | expected 1000000 | differ 0 | unwritten 0 | SAME
+fp32 to bf16: inputs compared 1000000 | expected 1000000 | differ 0 | unwritten 0 | SAME
+GENERATED32 b16to32.c sha256 021a2fe74e38ca51507913e0ad84e64e26da8774d094b6d4ab67b91914c25641 | glue gen_moves.c sha256 7a6a4eb77666b8b7231f968a19e0110bad91c3262bf13e094563655d25ab0459
+nvcc warning : Support for offline compilation for architectures prior to '<compute/sm/lto>_75' will be removed in a future release (Use -Wno-deprecated-gpu-targets to suppress warning).
+/root/kit/generate32/gpu/b16to32_rows.cu(9): warning #177-D: variable "w" was declared but never referenced
+    W w [ 1ull ] = {0} ;
+      ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+GENERATED32 GPU b16to32_rows.cu sha256 1664c15d1cc5035cf9329dcba4ccbc969aff66f60e82802cf426d12346196af3
+bf16 to fp32: inputs compared 1000000 | expected 1000000 | differ 0 | unwritten 0 | SAME
+GENERATED32 i64to32.c sha256 e2870a69f45f038fb6f88b420853ccd7871a743654d445dcdaaad958265b4eac | glue gen_moves.c sha256 7a6a4eb77666b8b7231f968a19e0110bad91c3262bf13e094563655d25ab0459
+nvcc warning : Support for offline compilation for architectures prior to '<compute/sm/lto>_75' will be removed in a future release (Use -Wno-deprecated-gpu-targets to suppress warning).
+/root/kit/generate32/gpu/i64to32_rows.cu(9): warning #177-D: variable "w" was declared but never referenced
+    W w [ 1ull ] = {0} ;
+      ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+GENERATED32 GPU i64to32_rows.cu sha256 4838881465d9ae64db267aa923acbf5392aab385445df29caf578d153e2a7b0f
+int64 to fp32: inputs compared 1000000 | expected 1000000 | differ 0 | unwritten 0 | SAME
+GENERATED32 neg16.c sha256 e26e130d9eb0541e6deeb48af6cdc96b6d8af2aac942b92513a4103b94211b76 | glue gen_moves.c sha256 7a6a4eb77666b8b7231f968a19e0110bad91c3262bf13e094563655d25ab0459
+nvcc warning : Support for offline compilation for architectures prior to '<compute/sm/lto>_75' will be removed in a future release (Use -Wno-deprecated-gpu-targets to suppress warning).
+/root/kit/generate32/gpu/neg16_rows.cu(9): warning #177-D: variable "w" was declared but never referenced
+    W w [ 1ull ] = {0} ;
+      ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+GENERATED32 GPU neg16_rows.cu sha256 2d94f7eee591236602df748e8e45be3142e6344c98247010e158aba39ca1576a
+neg bf16: inputs compared 1000000 | expected 1000000 | differ 0 | unwritten 0 | SAME
+pow 2 fp32: inputs compared 1000000 | expected 1000000 | differ 0 | unwritten 0 | SAME
+pow 2 bf16: inputs compared 1000000 | expected 1000000 | differ 0 | unwritten 0 | SAME
+GENERATED32 rsqrt32.c sha256 bd7837985988eab1aab6a12816cd4747013fbb120dea8753e2642e5df059a3a0 | glue gen_moves.c sha256 7a6a4eb77666b8b7231f968a19e0110bad91c3262bf13e094563655d25ab0459
+nvcc warning : Support for offline compilation for architectures prior to '<compute/sm/lto>_75' will be removed in a future release (Use -Wno-deprecated-gpu-targets to suppress warning).
+/root/kit/generate32/gpu/rsqrt32_rows.cu(9): warning #177-D: variable "w" was declared but never referenced
+    W w [ 1ull ] = {0} ;
+      ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+GENERATED32 GPU rsqrt32_rows.cu sha256 3dc5f334ad00e5f4fb1fa866eb25e77873eace7cc11427e5faf264a405c00af5
+rsqrt: inputs compared 1000000 | expected 1000000 | differ 0 | unwritten 0 | SAME
+GENERATED32 silu16.c sha256 e79be6b7fe5fb989527f32abd822e552dd344fe0c8d41a4112d0f87b1f1ac786 | glue gen_moves.c sha256 7a6a4eb77666b8b7231f968a19e0110bad91c3262bf13e094563655d25ab0459
+nvcc warning : Support for offline compilation for architectures prior to '<compute/sm/lto>_75' will be removed in a future release (Use -Wno-deprecated-gpu-targets to suppress warning).
+/root/kit/generate32/gpu/silu16_rows.cu(9): warning #177-D: variable "w" was declared but never referenced
+    W w [ 1ull ] = {0} ;
+      ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+GENERATED32 GPU silu16_rows.cu sha256 2579194a568473913b29873aa98af84606a23c4496f1ac1981060d0eb4034c42
+silu: inputs compared 1000000 | expected 1000000 | differ 0 | unwritten 0 | SAME
+GENERATED32 sin32.c sha256 e7a8841fc247839c0df322e92dd02fe4c8df46c00f11c62210cbd83a4af37452 | glue gen_moves.c sha256 7a6a4eb77666b8b7231f968a19e0110bad91c3262bf13e094563655d25ab0459
+nvcc warning : Support for offline compilation for architectures prior to '<compute/sm/lto>_75' will be removed in a future release (Use -Wno-deprecated-gpu-targets to suppress warning).
+/root/kit/generate32/gpu/sin32_rows.cu(9): warning #177-D: variable "w" was declared but never referenced
+    W w [ 1ull ] = {0} ;
+      ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+GENERATED32 GPU sin32_rows.cu sha256 23ea1f30c4854fcb1047db6e109f8fcdc3e0b43a1057fb21d1a8d638862da6b6
+sin: inputs compared 1000000 | expected 1000000 | differ 0 | unwritten 0 | SAME
+GENERATED32 cos32.c sha256 3546696baef7c6216e5febd6510b22a2bbe00b7e7d2cf0f55ff4066f71e7aa7b | glue gen_moves.c sha256 7a6a4eb77666b8b7231f968a19e0110bad91c3262bf13e094563655d25ab0459
+nvcc warning : Support for offline compilation for architectures prior to '<compute/sm/lto>_75' will be removed in a future release (Use -Wno-deprecated-gpu-targets to suppress warning).
+/root/kit/generate32/gpu/cos32_rows.cu(9): warning #177-D: variable "w" was declared but never referenced
+    W w [ 1ull ] = {0} ;
+      ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+GENERATED32 GPU cos32_rows.cu sha256 39aa00e4e12911d11fb3fb0ee51e90a1ebf1c931ef21ce5ac5f603702e22f871
+cos: inputs compared 1000000 | expected 1000000 | differ 0 | unwritten 0 | SAME
+GENERATED32 argmax32.c sha256 89269da6e0fade58e6619f1d87f8fb918cc618ccaa175dc09d83da0f745a91e5 | glue gen_moves.c sha256 7a6a4eb77666b8b7231f968a19e0110bad91c3262bf13e094563655d25ab0459
+nvcc warning : Support for offline compilation for architectures prior to '<compute/sm/lto>_75' will be removed in a future release (Use -Wno-deprecated-gpu-targets to suppress warning).
+/root/kit/generate32/gpu/argmax32_rows.cu(9): warning #177-D: variable "w" was declared but never referenced
+    W w [ 1ull ] = {0} ;
+      ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+GENERATED32 GPU argmax32_rows.cu sha256 1bc92b98d1c47a381dc33d9dec031456ef229e963b8a1d7bca71a39e3ef0bd12
+argmax rows: inputs compared 1000 | expected 1000 | differ 0 | unwritten 0 | SAME
+GENERATED32 mean32.c sha256 9735f5fb7b491e3a70e552caafddd7d96c671196743a54eed2b17038fbfc3143 | glue gen_moves.c sha256 7a6a4eb77666b8b7231f968a19e0110bad91c3262bf13e094563655d25ab0459
+nvcc warning : Support for offline compilation for architectures prior to '<compute/sm/lto>_75' will be removed in a future release (Use -Wno-deprecated-gpu-targets to suppress warning).
+GENERATED32 GPU mean32_rows.cu sha256 bf3ee053a6915514c9df79863f6a6673ef243f34ba9656bf078df4efd8bac4d7
+mean rows: inputs compared 1000 | expected 1000 | differ 0 | unwritten 0 | SAME
+bmm fp32: inputs compared 1000000 | expected 1000000 | differ 0 | unwritten 0 | SAME
+GENERATED32 exp32.c sha256 7ee06bae0694a65c6ee15af18d26449f43a59153ddc2e457762145e05b1d3835 | glue gen_moves.c sha256 7a6a4eb77666b8b7231f968a19e0110bad91c3262bf13e094563655d25ab0459
+nvcc warning : Support for offline compilation for architectures prior to '<compute/sm/lto>_75' will be removed in a future release (Use -Wno-deprecated-gpu-targets to suppress warning).
+/root/kit/generate32/gpu/exp32_rows.cu(9): warning #177-D: variable "w" was declared but never referenced
+    W w [ 1ull ] = {0} ;
+      ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+GENERATED32 GPU exp32_rows.cu sha256 0dc72e60d31fdc454e8f86fd98099de6a65ccf72c984770deefabc5616aa9441
+exp (in softmax): inputs compared 1000000 | expected 1000000 | differ 0 | unwritten 0 | SAME
+GENERATED32 answer32_f32.c sha256 f52eeb7dd68e73dfbc42051f3828c4d9947159e5e55e45c60002fa24283663d7 | glue gen_moves.c sha256 7a6a4eb77666b8b7231f968a19e0110bad91c3262bf13e094563655d25ab0459
+GENERATED32 soft_thi.c sha256 c0ba6c6dab0adbdbc767292b4c266529b5e768cc0804c9b9bcd3fb810b6008af | glue gen_moves.c sha256 7a6a4eb77666b8b7231f968a19e0110bad91c3262bf13e094563655d25ab0459
+GENERATED32 soft_tlo.c sha256 0cf22952a68bc1fd20f25659967bde40a8937608fd849528db699beb853cb511 | glue gen_moves.c sha256 7a6a4eb77666b8b7231f968a19e0110bad91c3262bf13e094563655d25ab0459
+GENERATED32 soft_w.c sha256 25ba3627009b272be38afe10a9b54832b5af5dd0c1d72180b98c8c3e31abc8fd | glue gen_moves.c sha256 7a6a4eb77666b8b7231f968a19e0110bad91c3262bf13e094563655d25ab0459
+nvcc warning : Support for offline compilation for architectures prior to '<compute/sm/lto>_75' will be removed in a future release (Use -Wno-deprecated-gpu-targets to suppress warning).
+GENERATED32 GPU soft_thi_rows.cu sha256 0f5bc1b5b4a3c7ae51b3e567d5c18852fc334655759b8c83e1abfecf2e28df28
+nvcc warning : Support for offline compilation for architectures prior to '<compute/sm/lto>_75' will be removed in a future release (Use -Wno-deprecated-gpu-targets to suppress warning).
+GENERATED32 GPU soft_tlo_rows.cu sha256 e4171ba727d648e9f0c2a5b02f1f072664e355b63c6172f37877d0db338b12c6
+nvcc warning : Support for offline compilation for architectures prior to '<compute/sm/lto>_75' will be removed in a future release (Use -Wno-deprecated-gpu-targets to suppress warning).
+/root/kit/generate32/gpu/soft_w_rows.cu(9): warning #177-D: variable "w" was declared but never referenced
+    W w [ 1ull ] = {0} ;
+      ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+GENERATED32 GPU soft_w_rows.cu sha256 ebf4f46156525d750172dd07e2d6f840383998e418ee41315af4fda156008741
+softmax16: inputs compared 1000000 | expected 1000000 | differ 0 | unwritten 0 | SAME
+scores v2 (fp32 rows of widened bf16): inputs compared 250000 | expected 250000 | differ 0 | unwritten 0 | SAME
+GPU32 TEST | numbers compared 17252000 | operations failed 0 | same 20
+RESULT PASSED

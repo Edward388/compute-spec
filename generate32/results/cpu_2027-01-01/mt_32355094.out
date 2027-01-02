@@ -1,0 +1,29 @@
+9735f5fb7b491e3a70e552caafddd7d96c671196743a54eed2b17038fbfc3143  mean32.c
+c149e82807d0b51da975d9182462790c9065a005e6412f944ef89d87920582a1  ties.cpp
+d67fd94afb9b396e499330bbba52d90aee41622d5e58aacea25eb4b0a6a5a931  spoil.py
+6919106fe7e0be4cd9756e9f4624497f6b78e293f9a22895af5d7f60dfd22b28  sameops.h
+TIES midpoint below 4M, lower fp32 neighbour even: differing above 0, on 0, below 0
+TIES midpoint below 4M, lower fp32 neighbour odd : differing above 0, on 0, below 0
+TIES midpoint above 4M, lower fp32 neighbour even: differing above 0, on 0, below 0
+TIES midpoint above 4M, lower fp32 neighbour odd : differing above 0, on 0, below 0
+TIES rows above 48000, exactly on 12864, below 48000
+TIES differing above 0, exactly on 0, below 0
+TIES rows compared 108864 expected 108864 differing 0
+PASSED
+printed exit 0
+SPOILT count CAUGHT: TIES rows compared 108864 expected 108864 differing 108864
+SPOILT divide_more NOT CAUGHT BY THESE ROWS: TIES rows compared 108864 expected 108864 differing 0
+SPOILT fp32_place CAUGHT: TIES rows compared 108864 expected 108864 differing 108864
+SPOILT nan NOT CAUGHT BY THESE ROWS: TIES rows compared 108864 expected 108864 differing 0
+SPOILT nan_flag NOT CAUGHT BY THESE ROWS: TIES rows compared 108864 expected 108864 differing 0
+SPOILT sign CAUGHT: TIES rows compared 108864 expected 108864 differing 54432
+SPOILT sticky_quot NOT CAUGHT BY THESE ROWS: TIES rows compared 108864 expected 108864 differing 0
+SPOILT sticky_sum CAUGHT: TIES rows compared 108864 expected 108864 differing 7728
+SPOILT subnormal NOT CAUGHT BY THESE ROWS: TIES rows compared 108864 expected 108864 differing 0
+SPOILT sumplace CAUGHT: TIES rows compared 108864 expected 108864 differing 108864
+SPOILT third_digit CAUGHT: TIES rows compared 108864 expected 108864 differing 19680
+SPOILT window CAUGHT: TIES rows compared 108864 expected 108864 differing 47808
+TIES midpoint below 4M, lower fp32 neighbour even: differing above 0, on 0, below 0
+TIES midpoint below 4M, lower fp32 neighbour odd : differing above 0, on 0, below 0
+TIES midpoint above 4M, lower fp32 neighbour even: differing above 7728, on 0, below 0
+TIES midpoint above 4M, lower fp32 neighbour odd : differing above 0, on 0, below 0

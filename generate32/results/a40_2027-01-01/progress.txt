@@ -1,0 +1,13 @@
+04:04:59 +2 s | 1 card: NVIDIA A40, 595.112.07, 46068 MiB
+04:05:13 +16 s | 2 setup: 2.8.0+cu128 4.57.1
+04:05:13 +16 s | 2 printed GPU files: 34 hashes
+04:05:42 +45 s | 3 ops: RESULT PASSED
+04:06:05 +68 s | 4 spoilt: 6 of 6 caught
+04:06:36 +99 s | 5 census: GENERATED32 LEFT __ilshift__.Scalar int32: 1 | __irshift__.Scalar int32: 1 | __lshift__.Scalar int32: 1 | __rshift__.Scalar int32: 1 | _cuda_version.default : 3 | _local_scalar_dense.default bool: 98 | _local_scalar_dense.default float32: 1 | _local_scalar_dense.default uint8: 311 | _to_copy.default
+04:07:09 +132 s | 6 short 0.6B: self-test: 7 of 7 right (one changed hash, one changed step, nothing, too little and an empty reference are not SAME)
+04:09:28 +271 s | 7 full --model 0.6B: self-test: 7 of 7 right (one changed hash, one changed step, nothing, too little and an empty reference are not SAME)
+04:12:30 +453 s | 8 full --model 1.7B: self-test: 7 of 7 right (one changed hash, one changed step, nothing, too little and an empty reference are not SAME)
+04:14:52 +595 s | 9 full --model 0.6B --attention 2: self-test: 7 of 7 right (one changed hash, one changed step, nothing, too little and an empty reference are not SAME)
+04:17:56 +779 s | 10 full --model 1.7B --attention 2: self-test: 7 of 7 right (one changed hash, one changed step, nothing, too little and an empty reference are not SAME)
+04:18:26 +809 s | 11 model, spoilt 1_rows_offset: self-test: 7 of 7 right (one changed hash, one changed step, nothing, too little and an empty reference are not SAME)
+04:18:40 +823 s | 12 model, spoilt 3_dot_bound: self-test: 7 of 7 right (one changed hash, one changed step, nothing, too little and an empty reference are not SAME)

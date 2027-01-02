@@ -1,0 +1,56 @@
+Fri Jan  1 07:24:13 PM PST 2027
+== build
+⚠ [18307/18325] Replayed One.G.RsqrtMath
+⚠ [18311/18325] Replayed One.G.RsqrtRight
+⚠ [18313/18325] Replayed One.G.I64
+Build completed successfully (18325 jobs).
+real	0m12.497s
+== sorry
+no sorry in the files
+== axioms
+'One.Gpu.rows_kernel_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'One.Gpu.dot_kernel_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'One.Gpu.file_letters' depends on axioms: [propext, Classical.choice, Quot.sound]
+'One.Gpu.readGpuT_letters' depends on axioms: [propext, Classical.choice, Quot.sound]
+== print
+READ BACK answer32_f32_rows.cu: the same function as answer32_f32.c, the same kernel and loop | 6425 letters | blocks of 128 threads, at most 16777215 blocks
+READ BACK answer32_f32_rows.hip: the same function as answer32_f32.c, the same kernel and loop | 6424 letters | blocks of 128 threads, at most 16777215 blocks
+READ BACK answer32_f32_dot.cu: the same function as answer32_f32.c, the same kernel and loop | 6447 letters | blocks of 128 threads, at most 16777215 blocks
+READ BACK answer32_f32_dot.hip: the same function as answer32_f32.c, the same kernel and loop | 6446 letters | blocks of 128 threads, at most 16777215 blocks
+READ BACK answer32_b16_rows.cu: the same function as answer32_b16.c, the same kernel and loop | 6392 letters | blocks of 128 threads, at most 16777215 blocks
+READ BACK answer32_b16_rows.hip: the same function as answer32_b16.c, the same kernel and loop | 6391 letters | blocks of 128 threads, at most 16777215 blocks
+READ BACK answer32_b16_dot.cu: the same function as answer32_b16.c, the same kernel and loop | 6414 letters | blocks of 128 threads, at most 16777215 blocks
+READ BACK answer32_b16_dot.hip: the same function as answer32_b16.c, the same kernel and loop | 6413 letters | blocks of 128 threads, at most 16777215 blocks
+READ BACK neg16_rows.cu: the same function as neg16.c, the same kernel and loop | 1445 letters | blocks of 128 threads, at most 16777215 blocks
+READ BACK neg16_rows.hip: the same function as neg16.c, the same kernel and loop | 1444 letters | blocks of 128 threads, at most 16777215 blocks
+READ BACK b16to32_rows.cu: the same function as b16to32.c, the same kernel and loop | 1315 letters | blocks of 128 threads, at most 16777215 blocks
+READ BACK b16to32_rows.hip: the same function as b16to32.c, the same kernel and loop | 1314 letters | blocks of 128 threads, at most 16777215 blocks
+READ BACK argmax32_rows.cu: the same function as argmax32.c, the same kernel and loop | 1648 letters | blocks of 128 threads, at most 16777215 blocks
+READ BACK argmax32_rows.hip: the same function as argmax32.c, the same kernel and loop | 1647 letters | blocks of 128 threads, at most 16777215 blocks
+READ BACK mean32_rows.cu: the same function as mean32.c, the same kernel and loop | 8959 letters | blocks of 128 threads, at most 16777215 blocks
+READ BACK mean32_rows.hip: the same function as mean32.c, the same kernel and loop | 8958 letters | blocks of 128 threads, at most 16777215 blocks
+READ BACK rsqrt32_rows.cu: the same function as rsqrt32.c, the same kernel and loop | 3114 letters | blocks of 128 threads, at most 16777215 blocks
+READ BACK rsqrt32_rows.hip: the same function as rsqrt32.c, the same kernel and loop | 3113 letters | blocks of 128 threads, at most 16777215 blocks
+READ BACK i64to32_rows.cu: the same function as i64to32.c, the same kernel and loop | 2065 letters | blocks of 128 threads, at most 16777215 blocks
+READ BACK i64to32_rows.hip: the same function as i64to32.c, the same kernel and loop | 2064 letters | blocks of 128 threads, at most 16777215 blocks
+READ BACK silu16_rows.cu: the same function as silu16.c, the same kernel and loop | 6525 letters | blocks of 128 threads, at most 16777215 blocks
+READ BACK silu16_rows.hip: the same function as silu16.c, the same kernel and loop | 6524 letters | blocks of 128 threads, at most 16777215 blocks
+READ BACK sin32_rows.cu: the same function as sin32.c, the same kernel and loop | 18116 letters | blocks of 128 threads, at most 16777215 blocks
+READ BACK sin32_rows.hip: the same function as sin32.c, the same kernel and loop | 18115 letters | blocks of 128 threads, at most 16777215 blocks
+READ BACK cos32_rows.cu: the same function as cos32.c, the same kernel and loop | 18144 letters | blocks of 128 threads, at most 16777215 blocks
+READ BACK cos32_rows.hip: the same function as cos32.c, the same kernel and loop | 18143 letters | blocks of 128 threads, at most 16777215 blocks
+READ BACK exp32_rows.cu: the same function as exp32.c, the same kernel and loop | 9130 letters | blocks of 128 threads, at most 16777215 blocks
+READ BACK exp32_rows.hip: the same function as exp32.c, the same kernel and loop | 9129 letters | blocks of 128 threads, at most 16777215 blocks
+READ BACK soft_thi_rows.cu: the same function as soft_thi.c, the same kernel and loop | 6338 letters | blocks of 128 threads, at most 16777215 blocks
+READ BACK soft_thi_rows.hip: the same function as soft_thi.c, the same kernel and loop | 6337 letters | blocks of 128 threads, at most 16777215 blocks
+READ BACK soft_tlo_rows.cu: the same function as soft_tlo.c, the same kernel and loop | 6325 letters | blocks of 128 threads, at most 16777215 blocks
+READ BACK soft_tlo_rows.hip: the same function as soft_tlo.c, the same kernel and loop | 6324 letters | blocks of 128 threads, at most 16777215 blocks
+READ BACK soft_w_rows.cu: the same function as soft_w.c, the same kernel and loop | 5403 letters | blocks of 128 threads, at most 16777215 blocks
+READ BACK soft_w_rows.hip: the same function as soft_w.c, the same kernel and loop | 5402 letters | blocks of 128 threads, at most 16777215 blocks
+PRINTED 34 files, 0 failed
+real	0m15.316s
+== print small
+READ BACK soft_w_rows.hip: the same function as soft_w.c, the same kernel and loop | 5374 letters | blocks of 4 threads, at most 3 blocks
+PRINTED 34 files, 0 failed
+36
+GP_DONE

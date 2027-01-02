@@ -1,0 +1,7 @@
+GENERATED32 answer32_f32.c sha256 f52eeb7dd68e73dfbc42051f3828c4d9947159e5e55e45c60002fa24283663d7 | glue gen32.c sha256 d6a730aae5e2fe6324a4b1b54237da08105e150b1aa847afdffe4b56dcc0e267
+nvcc warning : Support for offline compilation for architectures prior to '<compute/sm/lto>_75' will be removed in a future release (Use -Wno-deprecated-gpu-targets to suppress warning).
+GENERATED32 GPU answer32_f32_dot.cu sha256 ebda0db3e29f29a3a388bd931fd524f0f33ca4598430b553e7a69129a571689c
+add fp32: inputs compared 20000 | expected 20000 | differ 10000 | unwritten 10000 | DIFFERENT
+bmm fp32: inputs compared 20000 | expected 20000 | differ 10000 | unwritten 10000 | DIFFERENT
+GPU32 TEST spoilt copies | numbers compared 40000 | operations failed 2 | different 2
+RESULT PASSED (spoilt copy, must be caught by: differing bits)

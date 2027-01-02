@@ -1,0 +1,13 @@
+GENERATED32 answer32_f32.c sha256 f52eeb7dd68e73dfbc42051f3828c4d9947159e5e55e45c60002fa24283663d7 | glue gen32.c sha256 d6a730aae5e2fe6324a4b1b54237da08105e150b1aa847afdffe4b56dcc0e267
+nvcc warning : Support for offline compilation for architectures prior to '<compute/sm/lto>_75' will be removed in a future release (Use -Wno-deprecated-gpu-targets to suppress warning).
+/root/kit/spoilt/5_no_blocks/answer32_f32_rows.cu(89): warning #177-D: variable "blocks" was declared but never referenced
+  W blocks = left / 4ull + ( left % 4ull != 0 ? 1 : 0 ) ;
+    ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+GENERATED32 GPU answer32_f32_rows.cu sha256 bd74a32c5f335f7d2ba2b10be405171db211064ec71cac8ee2e2ea7ab03f5c0c
+GEN32 FELL BACK aten.mul.Tensor: RuntimeError('the printed kernel answer32_f32_rows did not start or did not finish')
+mul fp32: ERROR RuntimeError('the printed kernel answer32_f32_rows did not start or did not finish')
+GPU32 TEST spoilt copies | numbers compared 0 | operations failed 1 | start error 1
+RESULT PASSED (spoilt copy, must be caught by: the launch refused as an error)

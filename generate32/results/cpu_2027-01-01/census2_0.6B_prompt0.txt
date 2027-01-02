@@ -1,0 +1,72 @@
+   3744  PyTorch                      slice.Tensor                             in bfloat16                                 out bfloat16
+   3584  PyTorch                      view.default                             in bfloat16                                 out bfloat16
+   3584  PyTorch                      transpose.int                            in bfloat16                                 out bfloat16
+   3584  PyTorch                      cat.default                              in -                                        out bfloat16
+   1792  PyTorch                      unsqueeze.default                        in bfloat16                                 out bfloat16
+    256  PyTorch                      slice.Tensor                             in int64                                    out int64
+     98  PyTorch                      _local_scalar_dense.default              in bool                                     out -
+     96  PyTorch                      expand.default                           in float32                                  out float32
+     64  PyTorch                      select.int                               in int64                                    out int64
+     64  PyTorch                      clone.default                            in int64                                    out int64
+     64  PyTorch                      eq.Scalar                                in int64                                    out bool
+     64  PyTorch                      unsqueeze.default                        in float32                                  out float32
+     64  PyTorch                      unsqueeze.default                        in int64                                    out int64
+     64  PyTorch                      view.default                             in float32                                  out float32
+     64  PyTorch                      cat.default                              in -                                        out int64
+     64  PyTorch                      mul.Tensor                               in int64,int64                              out int64
+     64  PyTorch                      full.default                             in -                                        out bool
+     64  PyTorch                      bitwise_or.Tensor                        in bool,bool                                out bool
+     56  PyTorch                      lift_fresh.default                       in bfloat16                                 out bfloat16
+     33  PyTorch                      isin.Tensor_Tensor                       in int64,int64                              out bool
+     33  PyTorch                      cumsum.default                           in int64                                    out int64
+     33  PyTorch                      sub.Tensor                               in int64                                    out int64
+     32  PyTorch                      ge.Scalar                                in int64                                    out bool
+     32  PyTorch                      masked_fill_.Scalar                      in int64,bool                               out int64
+     32  PyTorch                      embedding.default                        in bfloat16,int64                           out bfloat16
+     32  PyTorch                      _to_copy.default                         in int64                                    out bool
+     32  PyTorch                      all.default                              in bool                                     out bool
+     32  PyTorch                      slice.Tensor                             in float32                                  out float32
+     32  PyTorch                      _to_copy.default                         in int64                                    out float32
+     32  PyTorch                      _unsafe_view.default                     in float32                                  out float32
+     32  PyTorch                      transpose.int                            in float32                                  out float32
+     32  PyTorch                      cat.default                              in -                                        out float32
+     32  PyTorch                      new_ones.default                         in int64                                    out int64
+     32  PyTorch                      add.Tensor                               in int64                                    out int64
+     32  PyTorch                      select.int                               in bfloat16                                 out bfloat16
+     32  PyTorch                      rsub.Scalar                              in int64                                    out int64
+     32  PyTorch                      add.Tensor                               in int64,int64                              out int64
+     32  PyTorch                      bitwise_not.default                      in bool                                     out bool
+     32  PyTorch                      bitwise_and.Tensor                       in int64,bool                               out int64
+     32  PyTorch                      max.default                              in int64                                    out int64
+     31  PyTorch                      index.Tensor                             in int64                                    out int64
+     28  PyTorch                      clone.default                            in bfloat16                                 out bfloat16
+      3  PyTorch                      lift_fresh.default                       in int64                                    out int64
+      2  PyTorch                      any.default                              in bool                                     out bool
+      2  PyTorch                      ones.default                             in -                                        out int64
+      1  PyTorch                      ones_like.default                        in int64                                    out int64
+      1  PyTorch                      lt.Scalar                                in int64                                    out bool
+   3616  ours: by hand                pow.Tensor_Scalar                        in float32                                  out float32
+   3616  ours: by hand                rsqrt.default                            in float32                                  out float32
+    896  ours: by hand                scaled_dot_product_attention.default     in bfloat16,bfloat16,bfloat16               out bfloat16
+    896  ours: by hand                silu.default                             in bfloat16                                 out bfloat16
+     32  ours: by hand                cos.default                              in float32                                  out float32
+     32  ours: by hand                sin.default                              in float32                                  out float32
+   6304  ours: generated answer.c     linear.default                           in bfloat16,bfloat16                        out bfloat16
+   8096  ours: generated answer32     mul.Tensor                               in bfloat16,bfloat16                        out bfloat16
+   3680  ours: generated answer32     _to_copy.default                         in float32                                  out bfloat16
+   3648  ours: generated answer32     _to_copy.default                         in bfloat16                                 out float32
+   3616  ours: generated answer32     add.Tensor                               in float32                                  out float32
+   3616  ours: generated answer32     mul.Tensor                               in float32,float32                          out float32
+   3584  ours: generated answer32     add.Tensor                               in bfloat16,bfloat16                        out bfloat16
+   1792  ours: generated answer32     neg.default                              in bfloat16                                 out bfloat16
+     64  ours: generated answer32     mul.Tensor                               in float32                                  out float32
+     32  ours: generated answer32     bmm.default                              in float32,float32                          out float32
+     32  ours: generated answer32     argmax.default                           in float32                                  out int64
+   3616  ours: generated answer32 inside mean.dim                                 in float32                                  out float32
+ALL 65345 | ours 47168 | PyTorch 18177
+TIME (seconds inside the operations, top level) PyTorch: 0.36 s (1.6 %) | ours: by hand: 1.02 s (4.6 %) | ours: generated answer.c: 16.86 s (75.4 %) | ours: generated answer32: 3.77 s (16.9 %) | ours: generated answer32 inside: 0.35 s (1.6 %)
+COUNT PyTorch: 18177
+COUNT ours: by hand: 9088
+COUNT ours: generated answer.c: 6304
+COUNT ours: generated answer32: 28160
+COUNT ours: generated answer32 inside: 3616

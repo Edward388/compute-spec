@@ -1,0 +1,12 @@
+GENERATED32 neg16.c sha256 e26e130d9eb0541e6deeb48af6cdc96b6d8af2aac942b92513a4103b94211b76 | glue gen_moves.c sha256 7a6a4eb77666b8b7231f968a19e0110bad91c3262bf13e094563655d25ab0459
+nvcc warning : Support for offline compilation for architectures prior to '<compute/sm/lto>_75' will be removed in a future release (Use -Wno-deprecated-gpu-targets to suppress warning).
+/root/kit/spoilt/6_function/neg16_rows.cu(9): warning #177-D: variable "w" was declared but never referenced
+    W w [ 1ull ] = {0} ;
+      ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+GENERATED32 GPU neg16_rows.cu sha256 f4328486da765ef85b6b0fd767c29ca375b6c3095239f0e411b4755d1392ca0c
+neg bf16: inputs compared 20000 | expected 20000 | differ 10041 | unwritten 0 | DIFFERENT
+GPU32 TEST spoilt copies | numbers compared 20000 | operations failed 1 | different 1
+RESULT PASSED (spoilt copy, must be caught by: differing bits)
