@@ -5,6 +5,8 @@ No silent CPU: `PYTORCH_ENABLE_MPS_FALLBACK=0` (an operation MPS cannot do raise
 
 Before the model: MPS exactness check (`mps_check.py`): 664,577 of 664,577 results exact (int32 and int64 add, multiply with overflow, shifts 0 to 63, bit operations, int32 matrix products); `torch._int_mm` and fp64 are not on MPS (they raise). `whole.py` against IEEE fp32 on the CPU (`apple/mps_whole_test.py`): 98,400 of 98,400 the same.
 
+**What this code is:** the hand-written whole-number code of way D (`tpu/int_model.py`, `tpu/whole.py`), not printed from the definition; nothing in it is proved, the bits are compared with the record. The printed and proved code is in `generate32/` (CPU and NVIDIA A40).
+
 ## Result (January 1, 2027, from the early morning to about 16:45, one Apple M4 machine at low priority; see results_M4_gpu_2027-01-01/progress.txt)
 
 | runs | result |
