@@ -6,3 +6,13 @@ import One.WholeRight
 import One.CRight
 import One.GpuText
 import One.FastIEEE
+import One.G.Axioms32
+import One.G.AxiomsMoves
+import One.G.AxiomsMean
+import One.G.AxiomsI64
+import One.G.AxiomsExp
+import One.G.AxiomsSilu
+import One.G.AxiomsSoft
+import One.G.AxiomsSoftNever
+import One.G.CRightRsqrt
+import One.G.AxiomsTrig

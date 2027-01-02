@@ -12,7 +12,7 @@ set_option linter.all false
 
 namespace One.C
 
-inductive COp | add | sub | mul | shl | shr | and | or | xor
+inductive COp | add | sub | mul | shl | shr | and | or | xor | div | mod
   deriving DecidableEq, Repr
 inductive Rel | lt | eq | ne
   deriving DecidableEq, Repr
@@ -55,6 +55,8 @@ def COp.run (o : COp) (a b : BitVec W) : Option (BitVec W) :=
   | .and => some (a &&& b)
   | .or => some (a ||| b)
   | .xor => some (a ^^^ b)
+  | .div => if b = 0 then none else some (a / b)
+  | .mod => if b = 0 then none else some (a % b)
 
 def Rel.run (r : Rel) (a b : BitVec W) : Bool :=
   match r with
@@ -89,6 +91,13 @@ def CFun.answer (W : ℕ) (f : CFun) (x y : ℕ → BitVec 16) (K : ℕ) : Optio
       (f.fin.run f.vars f.boxes s).bind fun s => (f.res.run f.vars f.boxes s).map fun r => r.setWidth 16
   else none
 
+/-- the same for inputs of `I` bits and an answer of `O` bits -/
+def CFun.answerW (W I O : ℕ) (f : CFun) (x y : ℕ → BitVec I) (K : ℕ) : Option (BitVec O) :=
+  if 1 < f.vars ∧ 0 < f.boxes ∧ K < 2 ^ W then
+    (timesO K (fun k (s : State W) => f.body.run f.vars f.boxes ((s.setV 0 ((x k).setWidth W)).setV 1 ((y k).setWidth W))) State.start).bind fun s =>
+      (f.fin.run f.vars f.boxes s).bind fun s => (f.res.run f.vars f.boxes s).map fun r => r.setWidth O
+  else none
+
 /-! ## The translation -/
 
 /-- a shift: plain when the distance is a constant that is small enough, else with a guard -/
@@ -120,6 +129,8 @@ def exp (W N : ℕ) : Exp → CExp
     | .shr => shift W .shr (exp W N a) (exp W N b)
     | .lt => .ite .lt (exp W N a) (exp W N b) (.lit 1) (.lit 0)
     | .eq => .ite .eq (exp W N a) (exp W N b) (.lit 1) (.lit 0)
+    | .div => .ite .ne (exp W N b) (.lit 0) (.bin .div (exp W N a) (exp W N b)) (.lit 0)
+    | .mod => .ite .ne (exp W N b) (.lit 0) (.bin .mod (exp W N a) (exp W N b)) (exp W N a)
 
 /-- statement `s`, then `k` -/
 def stm (W N : ℕ) : Stm → CStm → CStm
@@ -236,6 +247,20 @@ theorem exp_run (h0 : 0 < N) (hN : N < 2 ^ W) (e : Exp) (hV : e.vars ≤ V) : (e
     case eq =>
       show ((exp W N a).run V N s).bind _ = _
       rw [h1, Option.bind_some, h2, Option.bind_some]; exact bitlit _
+    case div =>
+      show ((exp W N b).run V N s).bind _ = _
+      rw [h2, Option.bind_some]
+      simp only [CExp.run, show (0 : ℕ) < 2 ^ W by positivity, if_true, Option.bind_some, Rel.run, h1, h2, COp.run, Exp.run, Op.run]
+      by_cases h : b.run N s = 0#W
+      · simp [h]
+      · simp [h]
+    case mod =>
+      show ((exp W N b).run V N s).bind _ = _
+      rw [h2, Option.bind_some]
+      simp only [CExp.run, show (0 : ℕ) < 2 ^ W by positivity, if_true, Option.bind_some, Rel.run, h1, h2, COp.run, Exp.run, Op.run]
+      by_cases h : b.run N s = 0#W
+      · simp [h]
+      · simp [h]
     all_goals simp only [exp, CExp.run, h1, h2, Option.bind_some, COp.run]; rfl
 
 theorem timesO_some {α : Type*} {f : ℕ → α → Option α} {g : ℕ → α → α} : ∀ n (a : α), (∀ k, k < n → ∀ a, f k a = some (g k a)) → timesO n f a = some (times n g a)
@@ -279,6 +304,22 @@ theorem ofProg_right (p : Prog) (hp : p.fits W = true) (x y : ℕ → BitVec 16)
   have v0 : 1 < p.vars := by unfold Prog.vars; omega
   unfold CFun.answer ofProg
   rw [if_pos ⟨v0, h0, hK⟩, timesO_some (g := fun k s => p.step (x k) (y k) s) K _ (fun k _ s => by rw [stm_run h0 hN _ _ _ v1 hb]; rfl)]
+  simp only [Option.bind_some]
+  rw [stm_run h0 hN _ _ _ v2 hf]
+  simp only [CStm.run, Option.bind_some]
+  rw [exp_run h0 hN _ v3]; rfl
+
+/-- **The same for inputs of `I` bits and an answer of `O` bits.** -/
+theorem ofProg_rightW (p : Prog) (hp : p.fits W = true) (I O : ℕ) (x y : ℕ → BitVec I) (K : ℕ) (hK : K < 2 ^ W) :
+    (ofProg W p).answerW W I O x y K = some (p.answerW W O x y K) := by
+  simp only [Prog.fits, Bool.and_eq_true, decide_eq_true_eq] at hp
+  obtain ⟨⟨⟨h0, hN⟩, hb⟩, hf⟩ := hp
+  have v1 : p.body.vars ≤ p.vars := by unfold Prog.vars; omega
+  have v2 : p.fin.vars ≤ p.vars := by unfold Prog.vars; omega
+  have v3 : p.res.vars ≤ p.vars := by unfold Prog.vars; omega
+  have v0 : 1 < p.vars := by unfold Prog.vars; omega
+  unfold CFun.answerW ofProg
+  rw [if_pos ⟨v0, h0, hK⟩, timesO_some (g := fun k s => p.stepW (x k) (y k) s) K _ (fun k _ s => by rw [stm_run h0 hN _ _ _ v1 hb]; rfl)]
   simp only [Option.bind_some]
   rw [stm_run h0 hN _ _ _ v2 hf]
   simp only [CStm.run, Option.bind_some]

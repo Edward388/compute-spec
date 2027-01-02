@@ -1,0 +1,29 @@
+Fri Jan  1 11:58:21 AM PST 2027
+files:
+f52eeb7dd68e73dfbc42051f3828c4d9947159e5e55e45c60002fa24283663d7  lean/generate_g/answer32_f32.c
+1373c0c1943e3790fb55444ec8c11e28aa5730d352e36f8a80ce73d45a231251  lean/generate_g/answer32_b16.c
+cases 1000000 products 33685893 kinds [438236, 250500, 199568, 111696]
+== f32  (compiled: f52eeb7dd68e73df)
+cases 1000000 products 33685893 mismatches 0 | IEEE compared 450068 differ 0
+PASSED
+spoilt f32 fraction: CAUGHT (cases 1000000 products 33685893 mismatches 218081 | IEEE compared 450068 differ 123245 FAILED )
+spoilt f32 nan: CAUGHT (cases 1000000 products 33685893 mismatches 225953 | IEEE compared 450068 differ 0 FAILED )
+spoilt f32 negzero: CAUGHT (cases 1000000 products 33685893 mismatches 19300 | IEEE compared 450068 differ 11066 FAILED )
+spoilt f32 overflow: CAUGHT (cases 1000000 products 33685893 mismatches 2527 | IEEE compared 450068 differ 0 FAILED )
+spoilt f32 piece: CAUGHT (cases 1000000 products 33685893 mismatches 287963 | IEEE compared 450068 differ 157567 FAILED )
+spoilt f32 place: CAUGHT (cases 1000000 products 33685893 mismatches 647943 | IEEE compared 450068 differ 349434 FAILED )
+spoilt f32 sign: CAUGHT (cases 1000000 products 33685893 mismatches 250849 | IEEE compared 450068 differ 134124 FAILED )
+spoilt f32 tie: CAUGHT (cases 1000000 products 33685893 mismatches 36470 | IEEE compared 450068 differ 1483 FAILED )
+== b16  (compiled: 1373c0c1943e3790)
+cases 1000000 products 33685893 mismatches 0 | IEEE compared 111696 differ 0
+PASSED
+spoilt b16 fraction: CAUGHT (cases 1000000 products 33685893 mismatches 6541 | IEEE compared 111696 differ 592 FAILED )
+spoilt b16 nan: CAUGHT (cases 1000000 products 33685893 mismatches 225953 | IEEE compared 111696 differ 0 FAILED )
+spoilt b16 negzero: CAUGHT (cases 1000000 products 33685893 mismatches 19300 | IEEE compared 111696 differ 2854 FAILED )
+spoilt b16 overflow: CAUGHT (cases 1000000 products 33685893 mismatches 5753 | IEEE compared 111696 differ 1181 FAILED )
+spoilt b16 piece: CAUGHT (cases 1000000 products 33685893 mismatches 201044 | IEEE compared 111696 differ 28799 FAILED )
+spoilt b16 place: CAUGHT (cases 1000000 products 33685893 mismatches 640484 | IEEE compared 111696 differ 98019 FAILED )
+spoilt b16 sign: CAUGHT (cases 1000000 products 33685893 mismatches 243975 | IEEE compared 111696 differ 26724 FAILED )
+spoilt b16 tie: CAUGHT (cases 1000000 products 33685893 mismatches 4810 | IEEE compared 111696 differ 1844 FAILED )
+ALL PASSED
+Fri Jan  1 12:00:02 PM PST 2027

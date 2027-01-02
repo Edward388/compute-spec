@@ -1,0 +1,34 @@
+files:
+9735f5fb7b491e3a70e552caafddd7d96c671196743a54eed2b17038fbfc3143  ../tmp/mn/mean32.c
+6919106fe7e0be4cd9756e9f4624497f6b78e293f9a22895af5d7f60dfd22b28  ../tmp/mn/py/sameops.h
+da28071d98e69939579cd148ec2f0442626d7b9b60a7ebc0d6e4e17bfdbf4746  ../tmp/mn/py/cr/crmath.h
+kind random bits    71300 rows
+kind one band       71521 rows
+kind subnormal      71439 rows
+kind cancel         71695 rows
+kind near overflow  72256 rows
+kind zeros          71492 rows
+kind specials       71461 rows
+kind model          71537 rows
+kind ties           71140 rows
+kind short          71399 rows
+kind wide bands     71102 rows
+kind one sign       71295 rows
+kind sum tie        71476 rows
+kind quotient tie   70887 rows
+quotient-tie rows not found (random rows in their place): 0
+rows compared 1000001 / expected 1000001 / differing 0
+PASSED
+spoilt count: CAUGHT (rows compared 2 / expected 1000001 / differing 1 FAILED )
+spoilt divide_more: CAUGHT (rows compared 8 / expected 1000001 / differing 1 FAILED )
+spoilt fp32_place: CAUGHT (rows compared 2 / expected 1000001 / differing 1 FAILED )
+spoilt nan: CAUGHT (rows compared 1000001 / expected 1000001 / differing 1 FAILED )
+spoilt nan_flag: CAUGHT (rows compared 461 / expected 1000001 / differing 1 FAILED )
+spoilt sign: CAUGHT (rows compared 2 / expected 1000001 / differing 1 FAILED )
+spoilt sticky_quot: CAUGHT (rows compared 8 / expected 1000001 / differing 1 FAILED )
+spoilt sticky_sum: CAUGHT (rows compared 10 / expected 1000001 / differing 1 FAILED )
+spoilt subnormal: CAUGHT (rows compared 102 / expected 1000001 / differing 1 FAILED )
+spoilt sumplace: CAUGHT (rows compared 2 / expected 1000001 / differing 1 FAILED )
+spoilt third_digit: CAUGHT (rows compared 8 / expected 1000001 / differing 1 FAILED )
+spoilt window: CAUGHT (rows compared 2 / expected 1000001 / differing 1 FAILED )
+ALL PASSED

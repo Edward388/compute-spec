@@ -1,0 +1,23 @@
+e7a8841fc247839c0df322e92dd02fe4c8df46c00f11c62210cbd83a4af37452  sin32.c
+3546696baef7c6216e5febd6510b22a2bbe00b7e7d2cf0f55ff4066f71e7aa7b  cos32.c
+1c49570b4ea5a881119f593489f5b7172bb55bf21047894ead67548b6b442df5  trig_printed.cpp
+c35af9a9785e7dd346884b07633998a9cc95280bce834bb564d8d57f4872803d  trig_spoil.py
+da28071d98e69939579cd148ec2f0442626d7b9b60a7ebc0d6e4e17bfdbf4746  crmath.h
+SIN_PRINTED printed inputs 4294967296 expected 4294967296 flagged 0 decided 4294967296 mismatches 0
+PASSED
+SPOILT sin binade CAUGHT: SIN_PRINTED spoilt_binade inputs 4294967296 expected 4294967296 flagged 192 decided 4294967104 mismatches 4244635456 first 0xe8000000
+SPOILT sin nan CAUGHT: SIN_PRINTED spoilt_nan inputs 4294967296 expected 4294967296 flagged 0 decided 4294967296 mismatches 16777216 first 0xff800000
+SPOILT sin pi NOT CAUGHT: SIN_PRINTED spoilt_pi inputs 4294967296 expected 4294967296 flagged 0 decided 4294967296 mismatches 0
+SPOILT sin sign CAUGHT: SIN_PRINTED spoilt_sign inputs 4294967296 expected 4294967296 flagged 0 decided 4294967296 mismatches 2139095040 first 0x80000000
+SPOILT sin slack NOT CAUGHT: SIN_PRINTED spoilt_slack inputs 4294967296 expected 4294967296 flagged 0 decided 4294967296 mismatches 0
+SPOILT sin terms CAUGHT: SIN_PRINTED spoilt_terms inputs 4294967296 expected 4294967296 flagged 0 decided 4294967296 mismatches 2331668364 first 0x48000000
+SPOILT sin twoOverPi CAUGHT: SIN_PRINTED spoilt_twoOverPi inputs 4294967296 expected 4294967296 flagged 0 decided 4294967296 mismatches 835198790 first 0x48000000
+COS_PRINTED printed inputs 4294967296 expected 4294967296 flagged 0 decided 4294967296 mismatches 0
+PASSED
+SPOILT cos binade CAUGHT: COS_PRINTED spoilt_binade inputs 4294967296 expected 4294967296 flagged 1616029692 decided 2678937604 mismatches 2662160388 first 0x50000000
+SPOILT cos nan CAUGHT: COS_PRINTED spoilt_nan inputs 4294967296 expected 4294967296 flagged 0 decided 4294967296 mismatches 16777216 first 0x7f800000
+SPOILT cos pi NOT CAUGHT: COS_PRINTED spoilt_pi inputs 4294967296 expected 4294967296 flagged 0 decided 4294967296 mismatches 0
+SPOILT cos slack NOT CAUGHT: COS_PRINTED spoilt_slack inputs 4294967296 expected 4294967296 flagged 0 decided 4294967296 mismatches 0
+SPOILT cos terms CAUGHT: COS_PRINTED spoilt_terms inputs 4294967296 expected 4294967296 flagged 0 decided 4294967296 mismatches 2347799280 first 0xc8000000
+SPOILT cos twoOverPi CAUGHT: COS_PRINTED spoilt_twoOverPi inputs 4294967296 expected 4294967296 flagged 0 decided 4294967296 mismatches 835483496 first 0xd8000001
+SPOILT cos which CAUGHT: COS_PRINTED spoilt_which inputs 4294967296 expected 4294967296 flagged 0 decided 4294967296 mismatches 4278190054 first 0x40000000

@@ -20,17 +20,17 @@ namespace One.C
 inductive Sym
   | lp | rp | lb | rb | lc | rc | semi | comma | asg | quest | colon
   | plus | minus | times | and | or | xor | shl | shr | lt | eq | ne | inc
-  | zeros | kif | kfor | kret | w | v | x | y | j | k | n | W | u16 | const | ptr | name
+  | zeros | kif | kfor | kret | w | v | x | y | j | k | n | W | u16 | const | ptr | name | u32 | div | mod
   deriving DecidableEq, Repr
 
 def Sym.text : Sym → String
   | .lp => "(" | .rp => ")" | .lb => "[" | .rb => "]" | .lc => "{" | .rc => "}" | .semi => ";" | .comma => "," | .asg => "=" | .quest => "?" | .colon => ":"
   | .plus => "+" | .minus => "-" | .times => "*" | .and => "&" | .or => "|" | .xor => "^" | .shl => "<<" | .shr => ">>" | .lt => "<" | .eq => "==" | .ne => "!=" | .inc => "++"
   | .zeros => "{0}" | .kif => "if" | .kfor => "for" | .kret => "return" | .w => "w" | .v => "v" | .x => "x" | .y => "y" | .j => "j" | .k => "k" | .n => "n" | .W => "W"
-  | .u16 => "uint16_t" | .const => "const" | .ptr => "*restrict" | .name => "answer"
+  | .u16 => "uint16_t" | .const => "const" | .ptr => "*restrict" | .name => "answer" | .u32 => "uint32_t" | .div => "/" | .mod => "%"
 
 def Sym.all : List Sym := [.lp, .rp, .lb, .rb, .lc, .rc, .semi, .comma, .asg, .quest, .colon, .plus, .minus, .times, .and, .or, .xor, .shl, .shr, .lt, .eq, .ne, .inc,
-  .zeros, .kif, .kfor, .kret, .w, .v, .x, .y, .j, .k, .n, .W, .u16, .const, .ptr, .name]
+  .zeros, .kif, .kfor, .kret, .w, .v, .x, .y, .j, .k, .n, .W, .u16, .const, .ptr, .name, .u32, .div, .mod]
 
 inductive Tok
   | sym (s : Sym)
@@ -207,12 +207,13 @@ theorem readTokens_spread {σ : Type} (sp : σ → Tok → σ × Bool × ℕ) (t
 /-! ## Trees -/
 
 def COp.sym : COp → Sym
-  | .add => .plus | .sub => .minus | .mul => .times | .shl => .shl | .shr => .shr | .and => .and | .or => .or | .xor => .xor
+  | .add => .plus | .sub => .minus | .mul => .times | .shl => .shl | .shr => .shr | .and => .and | .or => .or | .xor => .xor | .div => .div | .mod => .mod
 def Rel.sym : Rel → Sym
   | .lt => .lt | .eq => .eq | .ne => .ne
 
 def Sym.op : Sym → Option COp
-  | .plus => some .add | .minus => some .sub | .times => some .mul | .shl => some .shl | .shr => some .shr | .and => some .and | .or => some .or | .xor => some .xor | _ => none
+  | .plus => some .add | .minus => some .sub | .times => some .mul | .shl => some .shl | .shr => some .shr | .and => some .and | .or => some .or | .xor => some .xor
+  | .div => some .div | .mod => some .mod | _ => none
 def Sym.rel : Sym → Option Rel
   | .lt => some .lt | .eq => some .eq | .ne => some .ne | _ => none
 
@@ -431,5 +432,53 @@ def readBack (l : List Char) : Option CFun := (readTokens l).bind fun ts => pFun
 theorem readBack_letters (f : CFun) : readBack (letters f) = some f := by
   unfold readBack letters
   rw [readTokens_spread]; exact pFun_toks f _ f.depth_le
+
+/-! ## Other widths: the type words of the inputs (`ti`) and of the answer (`tr`) -/
+
+open Tok in
+def headT (ti tr : Sym) : List Tok := [sym tr, sym .name, sym .lp, sym .const, sym ti, sym .ptr, sym .x, sym .comma, sym .const, sym ti, sym .ptr, sym .y, sym .comma, sym .W, sym .n, sym .rp, sym .lc, sym .W, sym .w, sym .lb]
+
+open Tok in
+def CFun.toksT (ti tr : Sym) (f : CFun) : List Tok :=
+  headT ti tr ++ num f.boxes :: (head2 ++ num f.vars :: (head3 ++ (f.body.toks ++ sym .rc :: (f.fin.toks ++ sym .kret :: sym .lp :: sym tr :: sym .rp :: (f.res.toks ++ [sym .semi, sym .rc])))))
+
+open Tok in
+def pFunT (ti tr : Sym) (f : ℕ) (l : List Tok) : Option CFun :=
+  (eat (headT ti tr) l).bind fun r =>
+  match r with
+  | num boxes :: r => (eat head2 r).bind fun r =>
+    match r with
+    | num vars :: r => (eat head3 r).bind fun r => (pStm f r).bind fun (body, r) => (eat [sym .rc] r).bind fun r => (pStm f r).bind fun (fin, r) =>
+        (eat [sym .kret, sym .lp, sym tr, sym .rp] r).bind fun r => (pExp f r).bind fun (res, r) => if r = [sym .semi, sym .rc] then some ⟨vars, boxes, body, fin, res⟩ else none
+    | _ => none
+  | _ => none
+
+theorem pFunT_toks (ti tr : Sym) (f : CFun) (g : ℕ) (h : f.depth ≤ g) : pFunT ti tr g (f.toksT ti tr) = some f := by
+  unfold CFun.depth at h
+  unfold pFunT CFun.toksT
+  rw [eat_append]; simp only [Option.bind_some]
+  rw [eat_append]; simp only [Option.bind_some]
+  rw [eat_append]; simp only [Option.bind_some]
+  rw [pStm_toks _ g _ (by omega) ⟨_, _, rfl, Or.inl rfl⟩]; simp only [Option.bind_some, eat, if_true]
+  rw [pStm_toks _ g _ (by omega) ⟨_, _, rfl, Or.inr rfl⟩]; simp only [Option.bind_some, eat, if_true]
+  rw [pExp_toks _ g _ (by omega)]; simp
+
+theorem CFun.depth_leT (ti tr : Sym) (f : CFun) : f.depth ≤ (f.toksT ti tr).length := by
+  have := f.body.depth_le; have := f.fin.depth_le; have := f.res.depth_le
+  simp only [CFun.depth, CFun.toksT, List.length_cons, List.length_append]; omega
+
+/-- **the text of the function**, with the type words `ti` and `tr` -/
+def lettersT (ti tr : Sym) (f : CFun) : List Char := spread layout (0, 0) (f.toksT ti tr)
+
+/-- **a text read as a function** -/
+def readBackT (ti tr : Sym) (l : List Char) : Option CFun := (readTokens l).bind fun ts => pFunT ti tr ts.length ts
+
+/-- **Printing loses nothing**, for any type words. -/
+theorem readBack_lettersT (ti tr : Sym) (f : CFun) : readBackT ti tr (lettersT ti tr f) = some f := by
+  unfold readBackT lettersT
+  rw [readTokens_spread]; exact pFunT_toks ti tr f _ (f.depth_leT ti tr)
+
+/-- with `uint16_t` for both, the old text -/
+theorem letters_u16 (f : CFun) : lettersT .u16 .u16 f = letters f := rfl
 
 end One.C

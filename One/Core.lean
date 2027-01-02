@@ -10,7 +10,7 @@ So no program of this language can read or write outside its arrays.
 
 namespace One
 
-inductive Op | add | sub | mul | shl | shr | and | or | xor | lt | eq
+inductive Op | add | sub | mul | shl | shr | and | or | xor | lt | eq | div | mod
   deriving DecidableEq, Repr
 
 inductive Exp
@@ -58,6 +58,8 @@ def Op.run (o : Op) (a b : BitVec W) : BitVec W :=
   | .xor => a ^^^ b
   | .lt => bit W (decide (a.toNat < b.toNat))
   | .eq => bit W (decide (a = b))
+  | .div => a / b                  -- x / 0 = 0
+  | .mod => a % b                  -- x % 0 = x
 
 def Exp.run (N : ℕ) (s : State W) : Exp → BitVec W
   | .var i => s.v i
@@ -93,5 +95,18 @@ def Prog.steps (p : Prog) (x y : ℕ → BitVec 16) (K : ℕ) : State W := times
 /-- the answer of program `p` in words of `W` bits -/
 def Prog.answer (W : ℕ) (p : Prog) (x y : ℕ → BitVec 16) (K : ℕ) : BitVec 16 :=
   (p.res.run p.boxes (p.fin.run p.boxes (p.steps x y K : State W))).setWidth 16
+
+/-! ## Inputs of `I` bits, an answer of `O` bits -/
+
+def Prog.stepW {I : ℕ} (p : Prog) (a b : BitVec I) (s : State W) : State W :=
+  p.body.run p.boxes ((s.setV 0 (a.setWidth W)).setV 1 (b.setWidth W))
+
+def Prog.stepsW {I : ℕ} (p : Prog) (x y : ℕ → BitVec I) (K : ℕ) : State W := times K (fun k s => p.stepW (x k) (y k) s) State.start
+
+/-- the answer of program `p` in words of `W` bits, for inputs of `I` bits: the low `O` bits of `res` -/
+def Prog.answerW (W O : ℕ) {I : ℕ} (p : Prog) (x y : ℕ → BitVec I) (K : ℕ) : BitVec O :=
+  (p.res.run p.boxes (p.fin.run p.boxes (p.stepsW x y K : State W))).setWidth O
+
+theorem Prog.answer_eq (p : Prog) (x y : ℕ → BitVec 16) (K : ℕ) : p.answer W x y K = p.answerW W 16 x y K := rfl
 
 end One
