@@ -1,0 +1,30 @@
+SETTING commit not recorded | code a4e8786ba404 | attention version 2 | integer model of the circuit, any input; weights kept in fp64 in recorded texts; softmax in one kernel on
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00, 29.92it/s]
+The module name  (originally ) is not a valid Python identifier. Please rename the original module to avoid import issues.
+GATE stopped 22 / expected 22; an addition in the model goes to the whole-number addition
+  200 operations the same, 212 s
+  400 operations the same, 563 s
+  600 operations the same, 925 s
+  800 operations the same, 1236 s
+  1000 operations the same, 1664 s
+  1200 operations the same, 2096 s
+  1400 operations the same, 2451 s
+  1600 operations the same, 2712 s
+  1800 operations the same, 3073 s
+next word: 'The'
+TIME | kernel | calls | programs translated | translating s | computing s | where
+TIME | softmax | 448 | 0 | 0.0 | 1562.4 | Apple M4 GPU (MPS)
+TIME | dot | 1102 | 0 | 0.0 | 1213.6 | Apple M4 GPU (MPS)
+TIME | rsqrt32 | 113 | 0 | 0.0 | 156.7 | Apple M4 GPU (MPS)
+TIME | mean32 | 113 | 0 | 0.0 | 127.6 | Apple M4 GPU (MPS)
+TIME | add32 | 226 | 0 | 0.0 | 107.6 | Apple M4 GPU (MPS)
+TIME | mul32 | 930 | 0 | 0.0 | 100.8 | Apple M4 GPU (MPS)
+TIME | to16 | 480 | 0 | 0.0 | 3.4 | Apple M4 GPU (MPS)
+TIME | cos32 | 1 | 0 | 0.0 | 1.7 | Apple M4 GPU (MPS)
+TIME | sin32 | 1 | 0 | 0.0 | 1.4 | Apple M4 GPU (MPS)
+TIME | all | 3414 | 0 | 0.0 | 3275.3 | padding 1
+whole-number operations: mul.Tensor 368 (14,246,656 numbers), add.Tensor 225 (3,827,227 numbers), linear.default 197 (13,782,144 numbers), scaled_dot_product_attention.default 28 (1,089,536 numbers), pow.Tensor_Scalar 113 (3,852,288 numbers), mean.dim 113 (13,851 numbers), rsqrt.default 113 (13,851 numbers), cos.default 1 (2,432 numbers), sin.default 1 (2,432 numbers), silu.default 28 (3,268,608 numbers), bmm.default 1 (1,216 numbers), neg.default 56 (817,152 numbers), _to_copy.default 229 (7,709,459 numbers)
+moves, on whole-number views: _unsafe_view.default 1, cat.default 113, clone.default 28, embedding.default 1, expand.default 3, lift_fresh.default 56, slice.Tensor 116, transpose.int 113, unsqueeze.default 58, view.default 114
+our C kernels used during the pass: none
+INT_MODEL Apple M4 GPU (MPS) | qwen3-1.7b-attention2.json | text 2 | attention 2: SAME 1,848 of 1,848 | 3301 s
+MPS_CPU_RESULTS 0 (results on the CPU while computing; 0 means every whole-number step ran on the Apple GPU)

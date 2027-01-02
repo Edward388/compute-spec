@@ -1,0 +1,18 @@
+SETTING commit not recorded | code a4e8786ba404 | attention version 1 | integer model of the circuit, any input; weights kept in fp64 in recorded texts; softmax in one kernel on
+The module name  (originally ) is not a valid Python identifier. Please rename the original module to avoid import issues.
+GATE stopped 22 / expected 22; an addition in the model goes to the whole-number addition
+TIME | kernel | calls | programs translated | translating s | computing s | where
+TIME | dot | 2 | 0 | 0.0 | 1.6 | Apple M4 GPU (MPS)
+TIME | rsqrt32 | 3 | 0 | 0.0 | 1.3 | Apple M4 GPU (MPS)
+TIME | mean32 | 3 | 0 | 0.0 | 1.0 | Apple M4 GPU (MPS)
+TIME | cos32 | 1 | 0 | 0.0 | 0.8 | Apple M4 GPU (MPS)
+TIME | sin32 | 1 | 0 | 0.0 | 0.7 | Apple M4 GPU (MPS)
+TIME | add32 | 4 | 0 | 0.0 | 0.7 | Apple M4 GPU (MPS)
+TIME | mul32 | 10 | 0 | 0.0 | 0.5 | Apple M4 GPU (MPS)
+TIME | to16 | 6 | 0 | 0.0 | 0.1 | Apple M4 GPU (MPS)
+TIME | all | 30 | 0 | 0.0 | 6.7 | padding 1
+whole-number operations: mul.Tensor 6 (147,200 numbers), add.Tensor 3 (575 numbers), linear.default 2 (70,656 numbers), pow.Tensor_Scalar 3 (94,208 numbers), mean.dim 3 (575 numbers), rsqrt.default 3 (575 numbers), cos.default 1 (2,944 numbers), sin.default 1 (2,944 numbers), bmm.default 1 (1,472 numbers), _to_copy.default 8 (170,775 numbers)
+moves, on whole-number views: _unsafe_view.default 1, cat.default 1, embedding.default 1, expand.default 3, slice.Tensor 1, transpose.int 2, unsqueeze.default 2, view.default 4
+our C kernels used during the pass: none
+INT_MODEL Apple M4 GPU (MPS) | qwen3-0.6b.json | text 0 | attention 1: DIFFERENT, first at operation 38 ('prompt 0: model.layers.0', 'rsqrt.default'), 38 of 1,848 the same | 9 s
+MPS_CPU_RESULTS 0 (results on the CPU while computing; 0 means every whole-number step ran on the Apple GPU)
