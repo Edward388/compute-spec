@@ -1,3 +1,4 @@
+import One.G.SiluP.P11   -- built after it: four chains of eight, so that a build holds about four parts (7 GB each) at once
 import One.G.SiluPBase
 
 /-! # The program computes the plan: inputs 24576 .. 26623 (kernel, `decide +kernel`, 64 checks of 32 inputs) -/
